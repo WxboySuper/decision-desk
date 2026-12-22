@@ -13,12 +13,6 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The broadcaster's auto feed loop has a Random races item: set how long each race shows and how long the period runs, and it cuts between closed races without repeating one until the others have had a turn. Crew rooms share it. (#61)
 - A state roundup with no state picked is Random: it shows an eligible state (on a primary night, a state with a race; on election night, a state with a closed poll), never repeats until every eligible state has had a turn, and can run as a loop item with its own period and seconds per state. (#65)
 
-### Changed
-- New general-election multiplayer rooms use data model v4; primary rooms remain on v3. (#65)
-
-### Sim
-- Multiplayer general-election nights replay with v4 generation while existing rooms retain their stored generator. (#65)
-
 ### Fixed
 - An in-app update now saves a broadcast that has not gone on air yet, including its auto feed and other prep, and reopens it. (#71)
 
