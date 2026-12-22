@@ -1,11 +1,26 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Your own music',
+    items: [
+      'Adding music files works again, and the broadcast control room has a Local music button.',
+    ],
+  },
+  {
+    title: 'Random races',
+    items: [
+      'The control room\'s auto feed can cut between random closed races for a set period, with a length you pick for each race.',
+      'A state roundup with no state picked shows a random state, and the loop can run random states for a set period.',
+    ],
+  },
+  {
     title: 'Broadcast desk',
     items: [
       'The decision desk always has races to watch on your broadcast.',
       'As we stand comes in race bars or President first, and a primary season airs a primary night board in its place.',
       'The delegate count fits the broadcast screen, with estimates labelled and no scrolling.',
+      'Presidential primaries say "presidential" in race lists and graphics, like "Iowa Democratic presidential primary".',
+      'In a primary season the desk labels primary races and flags a Surprise when the leader was not the pre-night favourite.',
     ],
   },
   {
@@ -20,6 +35,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'A new Studio Command look across the menus, the broadcast boards and the on-air graphics.',
       'A Windows app (beta) with fullscreen, remembered window size, invite links that open the game and in-app updates.',
       'An in-app update saves your game first and brings you back to the same night, control room or room after the restart.',
+      'The update panel lists every change since your version, not only the newest release.',
       'Election maps stay smoother during live counting.',
     ],
   },

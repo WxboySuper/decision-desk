@@ -81,6 +81,22 @@
   flex-direction: column;
   gap: 6px;
 }
+.du-changes {
+  max-height: 14rem;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.du-changes h4 {
+  margin: 8px 0 2px;
+  font-size: 12px;
+}
+.du-changes ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.du-changes li {
+  margin: 2px 0;
+}
 .du-actions {
   display: flex;
   gap: 8px;
