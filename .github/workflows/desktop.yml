@@ -1,13 +1,11 @@
 name: Desktop build
 
 # Windows desktop pilot only. The web CI gate does not need Rust.
-# Triggered by changes under desktop/ or manually; it never deploys or releases.
+# A pull request check for changes under desktop/, or run manually; it never deploys or releases.
+# Not run on pushes: merges to main are already built and published by release.yml.
 # The artifact holds the executable and the unsigned NSIS installer.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'desktop/**'
   pull_request:
     paths:
       - 'desktop/**'
