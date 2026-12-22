@@ -1,0 +1,25 @@
+src/ui/broadcaster-autofeed.ts
+  s_12df3916dbf4b3::t_2efe3ee955ae9b 6,14-25,29,204-220,222-236
+src/worker/broadcast-validation.ts
+  s_12df3916dbf4b3::t_76d80c8327bad8 122-125
+tests/broadcast-cycle-validation.test.ts
+  s_12df3916dbf4b3::t_1482b2cff4fa10 104-108
+tests/broadcaster-autofeed.test.ts
+  s_12df3916dbf4b3::t_220e2c2546c4a0 3-4,132-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fd652ec4ca160ee06fd4c476c3f0f264f43c9368",
+  "prompts": {},
+  "sessions": {
+    "s_12df3916dbf4b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3760969-2463-41dd-bd4f-20bdda7561a2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
