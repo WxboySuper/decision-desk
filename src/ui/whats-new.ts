@@ -4,6 +4,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     title: 'Broadcast desk',
     items: [
       'The decision desk always has races to watch on your broadcast.',
+      'Primary nights get the polls-closing graphic too, naming each party\'s primary.',
     ],
   },
   {

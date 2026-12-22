@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- Primary nights show the polls-closing graphic and its notice on the playing desk and in turn reports, labelled by each party's primary instead of President. (#72)
 - The broadcast decision desk always keeps at least five uncalled races on its watchlist. (#62)
 - A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 
