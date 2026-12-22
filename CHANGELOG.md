@@ -10,6 +10,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- On air, a single race picture fills the 16:9 frame at any window size and drops the map zoom controls, so no "Whole US" button shows on the program output.
+- A finished primary night stays on the board until the next night opens, instead of dropping back to the pre-night view.
+- The "NEXT POLLS CLOSE" box on the lower bar cuts a long state name short instead of running it out of the box.
 - As we stand stays off air during a primary, where it read delegate counts as seats and showed zeros and "1990 D NEEDED". It is not offered in the control room, auto feed or observer rotation. (#59)
 
 ### Changed
