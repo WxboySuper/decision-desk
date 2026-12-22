@@ -297,9 +297,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Solo nights now generate as version 4 (versions 1–3 are unchanged and byte-identical; multiplayer and primaries stay on version 3). Saves from version 4 nights load.
 
 ### Fixed
-- On air, the map frame drops its ← National results, map or tiles, and President / Senate / House controls.
-- On a House district map, city names appear only inside the district shown, so Louisville and Lexington no longer float outside a district.
-- On air, not-yet-reporting counties on the House county map use the same dark fill as the statewide map.
+- On air, the map frame drops its ← National results, map or tiles, and President / Senate / House controls (#85).
+- On a House district map, city names appear only inside the district shown, so Louisville and Lexington no longer float outside a district (#85).
+- On air, not-yet-reporting counties on the House county map use the same dark fill as the statewide map (#85).
 og
 
 All notable changes to Decision Desk Simulator. Newest first. Every pull request that changes behavior, the
