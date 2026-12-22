@@ -1,0 +1,43 @@
+src/ui/App.tsx
+  s_354a4d9c206aec::t_0218cebbc1433d 431
+src/ui/BroadcastRoom.tsx
+  s_354a4d9c206aec::t_21194add37e920 14,77,81,88
+src/ui/BroadcasterDesk.tsx
+  s_354a4d9c206aec::t_e45a20a0cc8c31 43,151,155-156
+src/ui/BroadcasterNightSettings.tsx
+  s_354a4d9c206aec::t_090bd5debbbdf8 4,41-46
+src/ui/Setup.tsx
+  s_354a4d9c206aec::t_08c199cdb27d62 9,30,35,102,112,150,194-196,221-222
+src/ui/broadcaster-night.ts
+  s_354a4d9c206aec::t_ea11f8ad6d7bde 3,5-16,25-27,33,41
+src/ui/desk-theme.css
+  s_354a4d9c206aec::t_60382766d3f777 76-77
+src/ui/friends.ts
+  s_354a4d9c206aec::t_9394d9226767b8 31-33
+src/ui/mp/Lobby.tsx
+  s_354a4d9c206aec::t_6f8718e8d3289e 170-185,230
+src/ui/whats-new.ts
+  s_354a4d9c206aec::t_1ffe0fe93b6149 3-8
+tests/random-night-ui.test.tsx
+  s_354a4d9c206aec::t_ac9e53724106e3 1-46
+tests/setup-ui.test.tsx
+  s_354a4d9c206aec::t_56e34cb62c647b 43
+tests/suites.json
+  s_354a4d9c206aec::t_f799a79420fcfd 72-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac68b25481961a4a1042a98fe572875453be06fe",
+  "prompts": {},
+  "sessions": {
+    "s_354a4d9c206aec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fadc4af8-2e77-48ec-a625-3e4a48cf0e03",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
