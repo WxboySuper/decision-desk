@@ -1,0 +1,23 @@
+.github/workflows/ci.yml
+  s_df1fc77acdf9da::t_57c78f759d0760 173
+CHANGELOG.md
+  s_df1fc77acdf9da::t_9010078de5dd98 12-14
+src/ui/desktop-updater.ts
+  s_df1fc77acdf9da::t_6dcc52a0af42a9 6-10,77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d8f7c3c594e39d62932ad06e5875c3416ba67579",
+  "prompts": {},
+  "sessions": {
+    "s_df1fc77acdf9da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f380a60a-3b2c-48c3-8323-96cf5d5f2999",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
