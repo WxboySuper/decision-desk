@@ -1,6 +1,13 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Random races',
+    items: [
+      'The control room\'s auto feed can cut between random closed races for a set period, with a length you pick for each race.',
+      'A state roundup with no state picked shows a random state, and the loop can run random states for a set period.',
+    ],
+  },
+  {
     title: 'Broadcast desk',
     items: [
       'The decision desk always has races to watch on your broadcast.',
