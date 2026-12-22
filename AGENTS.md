@@ -7,10 +7,12 @@ Production (the Cloudflare Worker) is deployed **only** by the GitHub Actions wo
 
 - **Never run `wrangler deploy`** (or `npx wrangler deploy`, or `npm run deploy` outside CI) to ship to production,
   not even "just once" and not even to verify something. `npm run deploy` refuses to run outside GitHub Actions.
-- To ship a change: open a pull request, get it merged to `main`. CI type-checks, builds, tests, deploys the tested
-  build, verifies the live `/version.json`, and smoke-tests multiplayer on the live site.
-- To redeploy `main` without a code change: `gh workflow run ci.yml --ref main`.
-- Pull requests are verified but never deployed. A failing CI run means nothing was deployed.
+- To ship a change: open a pull request and get it merged to `main`. CI type-checks, builds and tests (including
+  multiplayer against a local server), builds the desktop installer, then releases the website and desktop app together.
+- Releases are all or nothing. Never add a step that ships one platform without the others; anything that can fail
+  belongs before the release job, and the release job undoes what it shipped if a step fails.
+- To release `main` again without a code change: `gh workflow run ci.yml --ref main`.
+- Pull requests are verified but never released.
 - Never put Cloudflare credentials anywhere but the repository secret/variable (`CLOUDFLARE_API_TOKEN`,
   `CLOUDFLARE_ACCOUNT_ID`).
 
