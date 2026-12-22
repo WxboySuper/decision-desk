@@ -1,0 +1,19 @@
+.github/workflows/desktop.yml
+  s_e21f514b158b36::t_12ebbae5c8c7a9 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8c4aa826fd9e3eba758712429452f284e6db1585",
+  "prompts": {},
+  "sessions": {
+    "s_e21f514b158b36": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d63efe94cffeUKHGo6LKwzDwrc",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
