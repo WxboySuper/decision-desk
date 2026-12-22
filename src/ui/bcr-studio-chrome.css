@@ -651,16 +651,16 @@
 .bcr-app .live-row-line .badge.race-desk-status.ready { background: color-mix(in srgb, var(--sc-good) 18%, var(--sc-surface)); color: var(--sc-good); border-color: color-mix(in srgb, var(--sc-good) 45%, var(--sc-line)); }
 .bcr-app .mark-dot { background: var(--sc-surface); color: var(--sc-text-secondary); border: 1px solid var(--sc-line-strong); border-radius: 5px; }
 .bcr-app .race-list-status { font-family: var(--sc-font-ui); }
-/* Race reads: one plain fact per chip. Each tone sets its own text and background, so a chip never shows its text on its own colour. */
+/* Race reads: one plain fact per chip. Colours come from the shared tokens, mixed into the raised surface, so text stays readable. */
 .race-read-chips, .race-read-line { display: inline-flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
-.race-read-chip { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--sc-font-ui, inherit); font-size: 11px; font-weight: 700; line-height: 1.45; padding: 1px 7px; border-radius: 5px; border: 1px solid transparent; }
-.race-read-chip.tone-alert { background: #6b1f36; border-color: #b04a6c; color: #ffe1ea; }
-.race-read-chip.tone-call { background: #134a33; border-color: #2f8f63; color: #d4f7e4; }
-.race-read-chip.tone-close { background: #5c4311; border-color: #b8862b; color: #fff0c7; }
-.race-read-chip.tone-ahead { background: #173f66; border-color: #3f7fbf; color: #dcecff; }
-.race-read-chip.tone-pace { background: #1d4046; border-color: #3f8b93; color: #d6f5f7; }
-.race-read-chip.tone-wait { background: #3f3821; border-color: #8c7a3e; color: #f5e7b8; }
-.race-read-chip.tone-neutral { background: #272f3d; border-color: #4a5566; color: #dde3ec; }
+.race-read-chip { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--sc-font-ui, inherit); font-size: 11px; font-weight: 700; line-height: 1.45; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--sc-line-strong); color: var(--sc-text); background: var(--sc-surface-raised); }
+.race-read-chip.tone-alert { border-color: var(--sc-red); background: color-mix(in srgb, var(--sc-red) 30%, var(--sc-surface-raised)); }
+.race-read-chip.tone-call { border-color: var(--sc-good); background: color-mix(in srgb, var(--sc-good) 26%, var(--sc-surface-raised)); }
+.race-read-chip.tone-close { border-color: var(--sc-gold); background: color-mix(in srgb, var(--sc-gold) 30%, var(--sc-surface-raised)); }
+.race-read-chip.tone-ahead { border-color: var(--sc-blue); background: color-mix(in srgb, var(--sc-blue) 34%, var(--sc-surface-raised)); }
+.race-read-chip.tone-pace { border-color: var(--sc-cyan); background: color-mix(in srgb, var(--sc-cyan) 26%, var(--sc-surface-raised)); }
+.race-read-chip.tone-wait { border-color: var(--sc-warn); background: color-mix(in srgb, var(--sc-warn) 26%, var(--sc-surface-raised)); }
+.race-read-chip.tone-neutral { border-color: var(--sc-line-strong); background: var(--sc-surface-raised); }
 .bcr-app .race-list-ready { font-family: var(--sc-font-ui); }
 .bcr-app .live-empty { color: var(--sc-text-muted); }
 
