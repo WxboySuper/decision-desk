@@ -53,7 +53,7 @@ export function ShotPicture({ board, picture, page, shot, primarySeason, station
   }
   const party: PrimaryParty | undefined = contest.primary?.cycle?.party;
   return <PrimaryPartyContext.Provider value={party}>
-    <PrimaryBroadcast game={picture} contest={contest} stateZoom={contest.state} />
+    <PrimaryBroadcast game={picture} contest={contest} stateZoom={contest.state} onAir />
   </PrimaryPartyContext.Provider>;
 }
 

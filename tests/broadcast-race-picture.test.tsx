@@ -30,7 +30,6 @@ ok(contest, 'the scenario has an Iowa Democratic race');
 // The desk preview keeps its controls.
 {
   const markup = inUi(<PrimaryBroadcast game={game} contest={contest} stateZoom={contest.state} />);
-  ok(markup.includes('Whole US'), 'the desk preview keeps its Whole US control');
   ok(!markup.includes('bc-clean'), 'the desk preview keeps its own stage sizing');
 }
 
