@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
-- Play in the broadcast control room gets past a primary night's poll-closing hold instead of pausing again at once.
+- Play in the broadcast control room gets past a primary night's poll-closing hold instead of pausing again at once. (#67)
 
 ### Fixed
 - The broadcast decision desk always keeps at least five uncalled races on its watchlist. (#62)
