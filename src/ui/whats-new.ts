@@ -11,6 +11,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     items: [
       'The control room\'s auto feed can cut between random closed races for a set period, with a length you pick for each race.',
       'A state roundup with no state picked shows a random state, and the loop can run random states for a set period.',
+      'Random races favour races that have not been called: called ones get a check-in now and then, and each random races item can narrow to offices, close races or a minimum vote in.',
     ],
   },
   {
