@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Random races',
+    items: [
+      'The control room\'s auto feed can cut between random closed races for a set period, with a length you pick for each race.',
+    ],
+  },
+  {
     title: 'Surprise nights',
     items: [
       'Pick Random for the night\'s difficulty or the station\'s desk and the seed decides, with the surprise kept until the report.',
