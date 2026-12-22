@@ -1,0 +1,71 @@
+.github/workflows/ci.yml
+  s_cbdca71c56ba7e::t_8e39712544cddd 15-16,34,36,427,452,470,474,486-499,501,505,511,528,536,554,560,566,569-610,614
+CHANGELOG.md
+  s_cbdca71c56ba7e::t_d6352d660161ef 1-312
+docs/releases.md
+  s_cbdca71c56ba7e::t_d5c9dd65acfa78 100-105
+public/audio/CREDITS.md
+  s_cbdca71c56ba7e::t_ce4bc23054bcf1 1-4
+scripts/release-meta.mjs
+  s_cbdca71c56ba7e::t_b792b025f351ae 104-112,172-175,206
+src/ui/BroadcasterDesk.tsx
+  s_cbdca71c56ba7e::t_336a3153067b4d 56,59,428,432-435,452-454,462-463,466-473,476,478-482,487-491,509-510,586,588-594,599,613-619,682-684,763-764,766-774,780,816,821,1199,1660,1742,1752,1855,1871
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_cbdca71c56ba7e::t_3569a507741460 246
+src/ui/BroadcasterParts.tsx
+  s_cbdca71c56ba7e::t_cd027167158a76 1,122-136
+src/ui/BroadcasterPrep.tsx
+  s_cbdca71c56ba7e::t_aeee532923fe26 1,16-20,37-38,45-49,116-118,122-123
+src/ui/LiveSidebar.tsx
+  s_cbdca71c56ba7e::t_20374ea8c0cf5c 15-17,22-23,44-45,74-75,78,82-87,109-110,116,123,128,151,156,170-172,178,192,197-198
+src/ui/RaceReadChips.tsx
+  s_cbdca71c56ba7e::t_243044d3324b9e 1-9
+src/ui/bcr-studio-chrome.css
+  s_cbdca71c56ba7e::t_80d6ee307596d1 654-663
+src/ui/broadcaster-cue.ts
+  s_cbdca71c56ba7e::t_0ded9f14e231e8 169-175
+src/ui/broadcaster.css
+  s_cbdca71c56ba7e::t_15a9fec215dc24 82
+src/ui/observer-audio.ts
+  s_cbdca71c56ba7e::t_d39e1a80733847 13,27-29,110-111,147,180-210,314,330,545
+src/ui/race-read.ts
+  s_cbdca71c56ba7e::t_4dffd3504015cd 1-294
+src/ui/studio-boards-calls.css
+  s_cbdca71c56ba7e::t_ff62a69b3fcf4a 343-344,349
+src/ui/whats-new.ts
+  s_cbdca71c56ba7e::t_0aeb4f00b7b78b 20,22
+tests/broadcaster-take-order.test.ts
+  s_cbdca71c56ba7e::t_b30391f68e779e 1-20
+tests/ci-workflows.test.mjs
+  s_cbdca71c56ba7e::t_087a0cb4ca91e7 57,66-77
+tests/feed-monitor-transition.test.tsx
+  s_cbdca71c56ba7e::t_083a4500cdc389 1-11
+tests/observer-audio-controls.test.ts
+  s_cbdca71c56ba7e::t_029e551a2fd3a6 255-264
+tests/projection-name-strip.test.ts
+  s_cbdca71c56ba7e::t_5ca074e652a66b 1-27
+tests/race-read-ui.test.tsx
+  s_cbdca71c56ba7e::t_063d2913a3aa15 1-42
+tests/race-read.test.ts
+  s_cbdca71c56ba7e::t_fd44b7df938eee 1-239
+tests/release-meta.test.mjs
+  s_cbdca71c56ba7e::t_8ecafde93175d2 88-95
+tests/suites.json
+  s_cbdca71c56ba7e::t_ad5cf264172e32 8-9,99-100,112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b12153bae3349b443ab85a23dec985eb24ed6e81",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

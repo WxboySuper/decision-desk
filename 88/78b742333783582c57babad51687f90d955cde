@@ -1,0 +1,19 @@
+src/ui/broadcaster-program.tsx
+  s_789d55b3ee325c::t_bf6f8f2ba54e56 130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8878b742333783582c57babad51687f90d955cde",
+  "prompts": {},
+  "sessions": {
+    "s_789d55b3ee325c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc80fb19-cc23-49b9-9861-7257059bbf36",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

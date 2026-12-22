@@ -1,0 +1,25 @@
+src/ui/bcr-studio-projections.css
+  s_54cab281c5c78c::t_6ada9d81d54647 122,132
+src/ui/whats-new.ts
+  s_54cab281c5c78c::t_bbf47f304f7c15 13
+CHANGELOG.md
+  s_54cab281c5c78c::t_79748849ae3c43 13
+src/ui/studio-boards-calls.css
+  s_54cab281c5c78c::t_45da32b250378b 177,195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d6cf0f95566c9270c3dbd0443d0cb08c441f50ba",
+  "prompts": {},
+  "sessions": {
+    "s_54cab281c5c78c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29fe6-67a3-7db0-a0fe-ac13f78cf6a2",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
