@@ -1,0 +1,23 @@
+src/ui/BroadcasterDesk.tsx
+  s_e45fe0606084a3::t_ddd6a6b853f2ee 1798
+  s_e45fe0606084a3::t_9d2c4dedd8413f 1150-1189
+  s_e45fe0606084a3::t_83f9aacae0c4b7 44,46-47
+tests/broadcast-manual-save.test.ts
+  s_e45fe0606084a3::t_4c96fd8f11a4cb 40-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0266798babcbf8f3d96c4eef5f71063f974d8389",
+  "prompts": {},
+  "sessions": {
+    "s_e45fe0606084a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49fb6d14-811c-4c78-90ad-b54aafb606bd",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+src/ui/saves.ts
+  s_e45fe0606084a3::t_0a7a8acf64d23b 137
+  s_e45fe0606084a3::t_1b0467a93456de 128-132
+  s_e45fe0606084a3::t_79ba09024508ab 6
+tests/suites.json
+  s_e45fe0606084a3::t_b42c7fb648a42c 123
+src/ui/broadcast-manual-save.ts
+  s_e45fe0606084a3::t_f1882153faf760 1-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a332a90d893a68b7abdb0e7858599c56ce379b33",
+  "prompts": {},
+  "sessions": {
+    "s_e45fe0606084a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49fb6d14-811c-4c78-90ad-b54aafb606bd",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
