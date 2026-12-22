@@ -1046,7 +1046,7 @@ export class Room extends DurableObject<Env> {
     return calls;
   }
 
-  private normalizeOptions(input: unknown, fallbackGeneration: 1 | 2 | 3 | 4 | 5 = 4, fallbackReports = true, fallbackTooClose = false, fallbackHouseGeography: 1 | 2 = 1, fallbackDifficulty: NonNullable<RoomOptions['difficulty']> = 'normal'): RoomOptions | null {
+  private normalizeOptions(input: unknown, fallbackGeneration: 1 | 2 | 3 | 4 | 5 = 4, fallbackReports = true, fallbackTooClose = false, fallbackHouseGeography: 1 | 2 | 3 = 1, fallbackDifficulty: NonNullable<RoomOptions['difficulty']> = 'normal'): RoomOptions | null {
     if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
     const options = input as Partial<RoomOptions>;
     const broadcast = readBroadcastOptions(options);
