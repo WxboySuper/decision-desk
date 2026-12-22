@@ -12,6 +12,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ### Fixed
 - Leaving a control room or a produced cycle keeps its night in Saves instead of deleting it. A broadcast that fails to resume is kept, not deleted. (#66)
 - An update no longer fails with "Couldn’t reopen your control room after the update" for a control room that never went on air, and a stale control-room record no longer blocks an update. (#66, #60)
+- An in-app update now saves a broadcast that has not gone on air yet, including its auto feed and other prep, and reopens it. (#71)
+- Play in the broadcast control room gets past a primary night's poll-closing hold instead of pausing again at once. (#67)
 - The broadcast decision desk always keeps at least five uncalled races on its watchlist. (#62)
 - A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 

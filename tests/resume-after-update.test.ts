@@ -20,6 +20,7 @@ import {
   consumeStageResume,
   isStageResumeArmed,
   stageSessionAgrees,
+  sessionDue,
   type ResumeStore,
 } from '../src/ui/resume-after-update';
 
@@ -197,6 +198,11 @@ async function main() {
   ok(stageSessionAgrees({ v: 1, t: 120 } as never, 120), 'a session at the same sim minute as the cycle agrees');
   eq(stageSessionAgrees({ v: 1, t: 121 } as never, 120), false, 'a session at another minute does not');
   eq(stageSessionAgrees({ v: 1 } as never, 120), false, 'a session with no clock does not');
+
+  // An update restarts the app, so it must write the session even before the night is on air: prep would be lost.
+  eq(sessionDue(-1, 'timer'), false, 'the timer leaves an unstarted night unsaved');
+  eq(sessionDue(-1, 'update'), true, 'an update saves a night that is not on air yet');
+  eq(sessionDue(10, 'update'), true, 'an update saves a night in progress');
 
   // The reserved save id is what the pre-install save writes to.
   eq(RESUME_SAVE_ID, 'resume-after-update', 'the pre-install save has a fixed id');

@@ -42,7 +42,8 @@ import { makeOnAir, snapshotOnAir } from './broadcaster-onair';
 import type { SetupOptions, GameSnapshot } from '../sim/types';
 import { difficultyParam, recklessParam } from './broadcaster-night';
 import { loadSession, saveSession, type BroadcasterSessionState } from './broadcaster-session';
-import { browserResumeStore, clearActivity, recordActivity, registerSaver, stripResumedParam } from './resume-after-update';
+import { browserResumeStore, clearActivity, recordActivity, registerSaver, sessionDue, stripResumedParam } from './resume-after-update';
+import { releaseHoldForPlay } from './broadcaster-play';
 import { autoCycleId, buildBroadcastRecord, defaultBroadcastName, leaveControlRoom, namedSaveId, newNamedSaveId, savedAtText, startOverControlRoom } from './broadcast-saves';
 import { resumeBroadcastRecord, setPendingResume } from './broadcast-resume';
 import { getSave, makeRecord, putSave, type BroadcastMeta, type SaveRecord } from './saves';
@@ -1003,9 +1004,9 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     resume.current = false;
     // Pressing Play at a held closing plays through it.
     if (!game.playing) {
-      const at = closingAt(game, released.current);
-      if (at !== null) released.current.add(at);
+      releaseHoldForPlay(game, released.current, releasedNights.current);
       heldClosing.current = null;
+      heldNight.current = null;
     }
     if (!live) setLive(true);
     game.setPlaying(!game.playing);
@@ -1137,8 +1138,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   sessionRef.current = sessionState;
   useEffect(() => {
     // Returns whether the session was written. An update waits on this: a failed write blocks the install.
-    const save = (): boolean => {
-      if (game.t < 0 || link) return true;
+    const save = (reason: 'timer' | 'update' = 'timer'): boolean => {
+      if (!sessionDue(game.t, reason) || link) return true;
       const clock = (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time;
       const ok = saveSession({ seed: game.scenario.seed, clock, snapshot: game.snapshot(), state: sessionRef.current(), url: controlUrl(), primaries: primarySeason, ...(produced ? { cycleSeed: produced.cycleSeed } : {}) });
       void autosaveCycle(false);
@@ -1147,7 +1148,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     const timer = window.setInterval(() => { save(); }, SESSION_SAVE_MS);
     const onHide = () => { save(); };
     window.addEventListener('pagehide', onHide);
-    const unregister = link ? () => undefined : registerSaver('control-room', save);
+    const unregister = link ? () => undefined : registerSaver('control-room', () => save('update'));
     return () => { window.clearInterval(timer); window.removeEventListener('pagehide', onHide); unregister(); };
   }, [game, link]);
   const finished = game.isFinished();
