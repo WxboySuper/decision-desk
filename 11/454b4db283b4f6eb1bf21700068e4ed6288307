@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_3de11d6077aa5a::t_bfdbb41d95b1da 12-17
+desktop/src-tauri/tauri.conf.json
+  s_3de11d6077aa5a::t_66a454092b8e55 20
+src/ui/BroadcasterDesk.tsx
+  s_3de11d6077aa5a::t_57cb01f73b64cc 1464,1675,1758
+src/ui/local-music.ts
+  s_3de11d6077aa5a::t_f4b5c3d16d0608 26
+src/ui/whats-new.ts
+  s_3de11d6077aa5a::t_117828d1c00de4 3-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "11454b4db283b4f6eb1bf21700068e4ed6288307",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
