@@ -160,7 +160,7 @@ export function DesktopUpdates() {
           {status.kind === 'available' && (
             <div className="du-available">
               <b>Version {status.version} is available.</b>
-              {status.notes && <p className="small muted">{status.notes}</p>}
+              {status.notes && <p className="small muted" style={{ whiteSpace: 'pre-line', maxHeight: '12rem', overflowY: 'auto' }} tabIndex={0}>{status.notes}</p>}
               <div className="du-actions">
                 <button type="button" className="btn primary" onClick={() => void install()}>Download &amp; install</button>
                 <button type="button" className="btn ghost" onClick={() => later(status.version)}>Later</button>

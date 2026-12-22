@@ -88,3 +88,7 @@ the app. Offline checks fail silently: the app keeps working and shows no error.
 
 The Stable and Dev selection is stored locally as `decision-desk:desktop-update-channel`; an unset or
 invalid value falls back to Stable. Version comparison follows semver, including prerelease ordering.
+
+## Change notes
+
+Release notes are the `CHANGELOG.md` entries that the previous release on the same channel did not have. A rewritten entry counts as new. The same text is shown in the app's update prompt.
