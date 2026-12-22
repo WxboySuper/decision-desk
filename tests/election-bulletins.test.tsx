@@ -157,5 +157,7 @@ b.applyRemoteCalls(0, [{ contestId: b.contests[0].id, cand: 0 }]);
 assert.deepEqual([...publiclyCalledContestIds(a)], [...publiclyCalledContestIds(b)], 'Shared no-projection exclusions are independent of the viewer');
 const primary = fixture(); primary.scenario.primary = { config: { version: 3, party: 'D', candidates: ['One', 'Two'] }, startDate: '2028-01-10', totalDelegates: 4000, needed: 2001 };
 primary.t = 10;
-assert.equal(buildElectionBulletin(primary, { t: 0, tooClose: new Set() }), null, 'General-election interstitials do not enter the primary presentation flow');
+const primaryBulletin = buildElectionBulletin(primary, { t: 0, tooClose: new Set() });
+assert.ok(primaryBulletin && primaryBulletin.closings.length > 0, 'Primary-season poll closings enter the poll-closing flow');
+assert.ok(primaryBulletin!.closings.every(state => state.offices.every(office => office === 'Democratic primary')), 'Primary-season closings name the party primary, not a general-election office');
 console.log(`Election bulletins: ${assertions} status, snapshot, multiplayer, accessibility markup and replay checks passed.`);
