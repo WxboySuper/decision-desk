@@ -42,7 +42,7 @@
       }
     },
     "updater": {
-      "pubkey": "TAURI_UPDATER_PUBLIC_KEY_PLACEHOLDER",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlENkE1OTQzQjYwMjQ3NzAKUldSd1J3SzJRMWxxblNlZVRwVVRuZFl3M2kzcWVXcUZldEo2NVRkK2tGVzVTVStsaTlhUGVnWm0K",
       "endpoints": [
         "https://github.com/WxboySuper/decision-desk/releases/latest/download/latest.json"
       ]

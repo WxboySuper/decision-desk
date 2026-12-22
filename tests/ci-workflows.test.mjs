@@ -49,9 +49,9 @@ assert.match(release, /runs\?head_sha=.*status=success/, 'stable release reuses 
 assert.match(release, /Swatinem\/rust-cache@v2/, 'release caches Rust builds');
 assert.match(release, /cache: npm/, 'release caches npm');
 
-// The base Tauri config keeps a clear public-key placeholder and no committed signing key.
+// The base Tauri config carries the updater public key (never the private one).
 const tauri = JSON.parse(read('desktop/src-tauri/tauri.conf.json'));
-assert.equal(tauri.plugins.updater.pubkey, 'TAURI_UPDATER_PUBLIC_KEY_PLACEHOLDER');
+assert.match(Buffer.from(tauri.plugins.updater.pubkey, 'base64').toString('utf8'), /^untrusted comment: minisign public key: /, 'updater has a real public key');
 assert.ok(tauri.plugins.updater.endpoints[0].startsWith('https://github.com/'));
 
 console.log('CI and release workflows: passed');

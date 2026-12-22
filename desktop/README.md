@@ -84,9 +84,8 @@ automatically. **Download & install** downloads, verifies the updater signature,
 restarts the app. Update prompts and the panel stay hidden in broadcast routes and the output window,
 and offline checks fail silently.
 
-`desktop/src-tauri/tauri.conf.json` carries the updater public key as
-`TAURI_UPDATER_PUBLIC_KEY_PLACEHOLDER`. Replace it with the generated public key before publishing
-releases; setup, release channels and secrets are in [docs/releases.md](../docs/releases.md).
+`desktop/src-tauri/tauri.conf.json` carries the updater public key; the private key exists only as a
+repository secret and an offline backup. Setup, release channels and secrets are in [docs/releases.md](../docs/releases.md).
 
 ## Development
 
