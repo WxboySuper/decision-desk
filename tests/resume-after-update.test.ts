@@ -16,6 +16,10 @@ import {
   stripResumedParam,
   takeResumeAfterUpdate,
   type Activity,
+  armStageResume,
+  consumeStageResume,
+  isStageResumeArmed,
+  stageSessionAgrees,
   type ResumeStore,
 } from '../src/ui/resume-after-update';
 
@@ -150,6 +154,48 @@ async function main() {
   ok(deskRestoreProblem(DESK, null) !== null, 'a missing save gives a message');
   ok(deskRestoreProblem(DESK, { seed: 'OTHER' }) !== null, 'a save for another night gives a message');
   eq(deskRestoreProblem(DESK, { seed: 'ALPHA1' }), null, 'a matching save restores');
+
+  // A produced cycle: its cycle save and the open stage's broadcaster session are saved together, and either failing
+  // blocks the install.
+  {
+    const CYCLE: Activity = { kind: 'desk', seed: 'CYCLE1', playMode: 'turn' };
+    const bothOk = memory();
+    recordActivity(CYCLE, bothOk);
+    const offDesk = registerSaver('desk', () => true);
+    const offStage = registerSaver('control-room', () => true);
+    eq((await stageResumeAfterUpdate(bothOk)).ok, true, 'a produced cycle stages when the cycle and the stage session both save');
+    ok(bothOk.data.has(RESUME_KEY), 'a produced cycle sets the flag once both are saved');
+    offStage();
+    const sessionFails = memory();
+    recordActivity(CYCLE, sessionFails);
+    const stageFail = registerSaver('control-room', () => false);
+    eq((await stageResumeAfterUpdate(sessionFails)).ok, false, 'a failed stage session save blocks the install');
+    ok(!sessionFails.data.has(RESUME_KEY), 'a blocked produced cycle leaves no flag');
+    stageFail();
+    const cycleFails = memory();
+    recordActivity(CYCLE, cycleFails);
+    const throwing = registerSaver('control-room', () => true);
+    const cycleOff = registerSaver('desk', async () => { throw new Error('quota'); });
+    eq((await stageResumeAfterUpdate(cycleFails)).ok, false, 'a failed cycle save blocks the install even when the session saved');
+    cycleOff();
+    throwing();
+    offDesk();
+  }
+
+  // Produced stages resume their session only after an update restore, and only once.
+  eq(isStageResumeArmed('CYCLE1'), false, 'a normal load of a cycle does not arm a stage session');
+  armStageResume('CYCLE1');
+  ok(isStageResumeArmed('CYCLE1'), 'an update restore arms the produced stage');
+  ok(!isStageResumeArmed('OTHER'), 'arming is per cycle');
+  consumeStageResume('CYCLE1');
+  eq(isStageResumeArmed('CYCLE1'), false, 'the first stage to mount consumes the arming');
+  consumeStageResume('CYCLE1');
+  eq(isStageResumeArmed('CYCLE1'), false, 'consuming again does nothing');
+
+  // The session and the restored cycle must agree on the sim clock before the session is used.
+  ok(stageSessionAgrees({ v: 1, t: 120 } as never, 120), 'a session at the same sim minute as the cycle agrees');
+  eq(stageSessionAgrees({ v: 1, t: 121 } as never, 120), false, 'a session at another minute does not');
+  eq(stageSessionAgrees({ v: 1 } as never, 120), false, 'a session with no clock does not');
 
   // The reserved save id is what the pre-install save writes to.
   eq(RESUME_SAVE_ID, 'resume-after-update', 'the pre-install save has a fixed id');
