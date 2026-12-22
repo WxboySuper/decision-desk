@@ -12,7 +12,7 @@ assert.doesNotMatch(ci, /self-hosted/, 'no self-hosted runners');
 assert.doesNotMatch(ci, /pull_request_target/, 'never uses pull_request_target');
 assert.match(ci, /runs-on:\s*(ubuntu|windows)-latest/, 'uses GitHub-hosted runners');
 
-// Stages: plan, checks, gate, deploy, release.
+// Stages: plan, checks, gate, package, release.
 const job = (name) => ci.split(new RegExp(`^  ${name}:$`, 'm'))[1].split(/^  [a-z]+:$/m)[0];
 const condition = (name) => job(name).split(/^    (?:runs-on|strategy):/m)[0];
 
@@ -31,34 +31,37 @@ assert.match(job('plan'), /runs\?head_sha=.*status=success/, 'stable release reu
 // Builds are made once and reused.
 assert.match(job('build'), /name: dist/, 'web build is kept for the deploy');
 assert.match(job('build'), /name: desktop-dist/, 'desktop bundle is kept for the desktop stages');
-for (const name of ['desktop', 'release']) {
+for (const name of ['desktop', 'package']) {
   assert.match(job(name), /download-artifact@v4[\s\S]*name: desktop-dist/, `${name} reuses the desktop bundle`);
   assert.doesNotMatch(job(name), /run build:web|run: npm run build/, `${name} does not rebuild the web app`);
 }
 
-assert.match(job('summary'), /needs: \[plan, build, test, engine, changelog, desktop\]\s*\n\s*if: always\(\)/, 'gate runs after every check');
+assert.match(job('summary'), /needs: \[plan, build, test, multiplayer, engine, changelog, desktop\]\s*\n\s*if: always\(\)/, 'gate runs after every check');
+assert.match(job('summary'), /plan\|build\|test\|multiplayer\)/, 'the multiplayer check cannot be skipped');
+assert.match(job('multiplayer'), /wrangler dev[\s\S]*npm run mp:smoke[\s\S]*npm run mp:primary-smoke/, 'multiplayer is checked against a local server before anything ships');
 
-const deployIf = condition('deploy');
-assert.match(deployIf, /github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'/, 'deploy only runs on main, never on pull requests');
-assert.match(deployIf, /!inputs\.version/, 'a stable release run does not redeploy the site');
-// A skipped job anywhere upstream skips dependants unless they use a status function.
-assert.match(deployIf, /!cancelled\(\)/, 'deploy is not skipped just because a filtered job was skipped');
-assert.match(deployIf, /needs\.summary\.result == 'success'/, 'deploy requires the gate to pass');
-assert.match(deployIf, /needs\.build\.result == 'success'/, 'deploy requires the build to pass');
-assert.match(job('deploy'), /CLOUDFLARE_API_TOKEN: \$\{\{ secrets\.CLOUDFLARE_API_TOKEN \}\}/, 'deploy keeps Cloudflare credentials');
-assert.match(job('deploy'), /Verify the deployment is live/, 'deploy still verifies /version.json');
-assert.match(job('deploy'), /Smoke-test multiplayer on the live site/, 'deploy still smoke-tests multiplayer');
+// The installer is built and signed before anything is published.
+const pack = job('package');
+assert.match(pack, /TAURI_SIGNING_PRIVATE_KEY: \$\{\{ secrets\.TAURI_SIGNING_PRIVATE_KEY \}\}/, 'package signs updater artifacts');
+assert.match(pack, /Tauri did not produce the \.sig file/, 'package fails when updater signing is missing');
+assert.match(pack, /name: release-assets/, 'installer is held for the release');
+assert.doesNotMatch(pack, /gh release (create|upload|delete)|wrangler/, 'package publishes nothing');
 
+// Website and desktop ship from one job, or neither does.
 const releaseIf = condition('release');
 assert.match(releaseIf, /!cancelled\(\) && needs\.summary\.result == 'success'/, 'release requires passing checks');
-assert.match(releaseIf, /channel == 'stable'/, 'stable releases');
-assert.match(releaseIf, /channel == 'dev' && needs\.deploy\.result == 'success'/, 'dev release follows a successful deploy');
+assert.match(releaseIf, /github\.event_name != 'pull_request'/, 'pull requests never release');
+assert.match(releaseIf, /needs\.package\.result == 'success'/, 'nothing ships unless the installer was built');
 const release = job('release');
+assert.match(release, /wrangler deploy[\s\S]*Verify the deployment is live[\s\S]*npm run mp:smoke[\s\S]*gh release create/, 'desktop publishes only after the website checks out');
+assert.match(release, /if: github\.ref == 'refs\/heads\/main' && !inputs\.version\s+run: npx wrangler deploy/, 'a stable release does not redeploy the site');
+assert.match(release, /failure\(\) && steps\.web\.outcome == 'success'[\s\S]*wrangler rollback/, 'a failed release rolls the website back');
+assert.match(release, /failure\(\) && steps\.publish\.outputs\.created == 'true'/, 'a failed release removes only what it published');
 assert.match(release, /--prerelease/, 'dev release is a pre-release');
 assert.match(release, /--latest/, 'stable release is marked latest');
-assert.match(release, /TAURI_SIGNING_PRIVATE_KEY: \$\{\{ secrets\.TAURI_SIGNING_PRIVATE_KEY \}\}/, 'release signs updater artifacts');
-assert.match(release, /Tauri did not produce the \.sig file/, 'release fails when updater signing is missing');
-assert.match(release, /latest\.json/, 'release publishes updater metadata');
+assert.match(release, /latest\.json|release-assets/, 'release publishes updater metadata');
+assert.equal((ci.match(/wrangler deploy/g) ?? []).length, 1, 'there is one place that deploys');
+assert.match(job('plan'), /workflow_dispatch" \] && \[ -z "\$REQUESTED_VERSION"/, 'a manual run releases both as well');
 
 // The base Tauri config carries the updater public key (never the private one).
 const tauri = JSON.parse(read('desktop/src-tauri/tauri.conf.json'));
@@ -66,7 +69,7 @@ assert.match(Buffer.from(tauri.plugins.updater.pubkey, 'base64').toString('utf8'
 assert.ok(tauri.plugins.updater.endpoints[0].startsWith('https://github.com/'));
 
 assert.match(ci, /VITE_UPDATE_CHANNEL: \$\{\{ needs\.plan\.outputs\.channel \}\}/, 'the desktop bundle knows which channel it is built for');
-assert.match(release, /gh release upload windows-installer Decision-Desk-Setup\.exe --clobber/, 'website download file is refreshed');
+assert.match(job('release'), /gh release upload windows-installer Decision-Desk-Setup\.exe --clobber/, 'website download file is refreshed');
 assert.match(readFileSync(new URL('../src/ui/desktop.ts', import.meta.url), 'utf8'), /releases\/download\/windows-installer\/Decision-Desk-Setup\.exe/, 'site links the installer directly');
 
 console.log('CI and release workflows: passed');

@@ -15,10 +15,10 @@ If the public repository uses a different owner or name, update that check in
 
 | Channel | Trigger | Version | GitHub release |
 | --- | --- | --- | --- |
-| Dev | Every push to `main` whose CI run passes (and the site deploy succeeds) | `<base>-dev.<ci run number>` | Pre-release, tag `dev-<version>` |
+| Dev | Every push to `main` whose CI run passes (released together with the website) | `<base>-dev.<ci run number>` | Pre-release, tag `dev-<version>` |
 | Stable | Manual `workflow_dispatch` with a `version` input, or pushing a tag that starts with `v` | Full semver without a leading `v` | Full release, tag `v<version>` |
 
-Both channels come from the release stage of `.github/workflows/ci.yml` on `windows-latest`. It builds the web bundle with the
+Both channels are built by the package stage of `.github/workflows/ci.yml` on `windows-latest` and published by the release stage. The build uses the web bundle with the
 same `BUILD_NUMBER` and `BUILD_SHA` that CI used for the deployed web build, so the website and the
 desktop app show the same build number. For a stable release the job looks up the successful CI push
 run for the commit and reuses its run number; it fails when no such run exists. Versions are passed to
@@ -96,3 +96,9 @@ Release notes are the `CHANGELOG.md` entries that the previous release on the sa
 ## Website download
 
 The `windows-installer` release holds one file, `Decision-Desk-Setup.exe`, which the website links to. CI replaces it on each dev release until a stable release exists, then only on stable releases.
+
+## All or nothing
+
+The website and the desktop app are released by one job, after every check has passed and the installer is built
+and signed. If any step fails, the job rolls the website back and removes the desktop release it created. The one
+limit: Cloudflare cannot roll back across a new Durable Object migration, so a change that adds one needs care.

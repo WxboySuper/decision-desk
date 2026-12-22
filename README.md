@@ -56,9 +56,8 @@ multiplayer enabled. The Windows desktop shell has its own build notes in [deskt
 GitHub-hosted runners: type-check (app and Worker), production build, and the test suite
 (`npm test`), split into parallel shards from `tests/suites.json`. All jobs use GitHub-hosted runners. `CI summary` is
 the single required check that passes only when every job passed or was legitimately skipped. A push to `main` that
-passes is then **deployed to Cloudflare** with `wrangler deploy` (the Worker, its static assets, and Durable Object
-migrations), verified by comparing the live `/version.json` build id with the build that was tested, and
-smoke-tested with `npm run mp:smoke` against the live site. Pull requests are verified but never deployed.
+passes releases the website and the Windows app together: the installer is built first, then one job deploys to Cloudflare,
+checks the live site and publishes the installer. If any step fails, nothing stays released.
 
 Releases and the self-updating desktop app are documented in [docs/releases.md](docs/releases.md).
 Dev pre-releases are published after every successful `main` CI run; stable releases are manual
