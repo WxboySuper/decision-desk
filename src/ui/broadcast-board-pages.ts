@@ -38,7 +38,8 @@ export function hourRows({ calls, pickups }: TopOfHourData) {
 export function boardPageCount(board: BoardData): number {
   let rows: number;
   switch (board.kind) {
-    case 'asWeStand': return 1;
+    case 'asWeStand':
+    case 'primaryNight': return 1;
     case 'comingUp':
     case 'justClosed': rows = board.data?.states.length ?? 0; break;
     case 'topOfHour': rows = new Set([...board.data.calls, ...board.data.pickups].map(row => row.contestId)).size; break;

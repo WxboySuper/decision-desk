@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from '../sim/engine';
 import type { ObserverEvent, ObserverTier } from '../sim/observer-types';
-import { boardAvailable, emptyTracker, pickups, scanEvents } from './broadcast-graphics';
+import { emptyTracker, isPrimaryNight, pickups, scanEvents } from './broadcast-graphics';
 import { mostRecentClosing } from './broadcast-graphics';
 import type { BoardKind, ContestKind, EventTracker, NightEvent } from './broadcast-graphics-types';
 import { closingsAt, type PollClosing } from './election-bulletins';
@@ -65,15 +65,16 @@ export function pickObserverBoard(game: Game, state: ObserverBoardRotation): { k
   }
   const lastClosing = Math.max(...game.contests.map(contest => contest.closeT), Number.NEGATIVE_INFINITY);
   if (!game.contests.some(contest => contest.closeT <= game.t)) return { kind: null, state };
-  const allowed = new Set<BoardKind>(['closest', 'stillCounting']);
-  if (boardAvailable('asWeStand', game)) allowed.add('asWeStand');
+  // The seat board is As we stand on election nights and the primary night board during a primary season.
+  const seat: BoardKind = isPrimaryNight(game) ? 'primaryNight' : 'asWeStand';
+  const allowed = new Set<BoardKind>(['closest', 'stillCounting', seat]);
   if (pickups(game).rows.length) allowed.add('pickups');
   if (game.t < lastClosing) allowed.add('comingUp');
   const minuteOfHour = ((game.t % 60) + 60) % 60;
   if (game.t >= 0 && minuteOfHour < 10) allowed.add('topOfHour');
   for (let offset = 0; offset < OBSERVER_BOARD_ORDER.length; offset++) {
     const index = (state.nextIndex + offset) % OBSERVER_BOARD_ORDER.length;
-    const kind = OBSERVER_BOARD_ORDER[index];
+    const kind = OBSERVER_BOARD_ORDER[index] === 'asWeStand' ? seat : OBSERVER_BOARD_ORDER[index];
     if (allowed.has(kind)) return { kind, state: { ...state, nextIndex: (index + 1) % OBSERVER_BOARD_ORDER.length } };
   }
   return { kind: null, state };
