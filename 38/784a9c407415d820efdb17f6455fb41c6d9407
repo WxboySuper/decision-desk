@@ -1,0 +1,73 @@
+CHANGELOG.md
+  s_bcbdcf9af87c56::t_42971ada60c05d 14-29,34
+desktop/src-tauri/tauri.conf.json
+  s_bcbdcf9af87c56::t_56d6ad7dd8e3c6 20
+docs/broadcaster-mode.md
+  s_bcbdcf9af87c56::t_71dd5191a4786b 96-100
+src/shared/protocol.ts
+  s_bcbdcf9af87c56::t_427764930765aa 99-100,117
+src/ui/BroadcasterDesk.tsx
+  s_bcbdcf9af87c56::t_c0c5686b3c4e64 45,47,51,109-110,425-426,674-684,688-693,702-711,826,1030,1032,1164,1168,1210,1222-1224,1496,1649-1650,1708,1791
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_bcbdcf9af87c56::t_356520867784d4 45,89-90,208
+src/ui/BroadcasterPrep.tsx
+  s_bcbdcf9af87c56::t_8dfb317c918a1e 74-75,90,94
+src/ui/DesktopUpdates.tsx
+  s_bcbdcf9af87c56::t_70f6cfb5b59e74 12,21-29,69-70,187-203
+src/ui/broadcaster-autofeed.ts
+  s_bcbdcf9af87c56::t_c936f0b42142a9 6-10,14-26,28-29,33,35,60-63,69,123-124,144,147-237
+src/ui/broadcaster-play.ts
+  s_bcbdcf9af87c56::t_ebc5fe9b167cf1 1-12
+src/ui/broadcaster-types.ts
+  s_bcbdcf9af87c56::t_b63bfde61ba020 85-86,88-89
+src/ui/desktop-updater.ts
+  s_bcbdcf9af87c56::t_f4ada568eea656 15-22,39-46,60,62-64,190-194,196-197,199-212,214-217,219-280,282-317,325,327-331,344-345,353-354
+src/ui/desktop-updates.css
+  s_bcbdcf9af87c56::t_f984050a71b903 84-99
+src/ui/local-music.ts
+  s_bcbdcf9af87c56::t_d486766b9c032b 26
+src/ui/resume-after-update.ts
+  s_bcbdcf9af87c56::t_ca56618effc57b 159-164
+src/ui/whats-new.ts
+  s_bcbdcf9af87c56::t_af6abd89f43856 3-15,35
+src/worker/broadcast-validation.ts
+  s_bcbdcf9af87c56::t_c56e63553e3f69 9,120,122-126
+tests/broadcast-cycle-room.test.mjs
+  s_bcbdcf9af87c56::t_aff2e5cc701933 87,151
+tests/broadcast-cycle-validation.test.ts
+  s_bcbdcf9af87c56::t_853775f9af2272 98-108
+tests/broadcast-room.test.mjs
+  s_bcbdcf9af87c56::t_dc18decea7b1de 77,98,130-131,181
+tests/broadcaster-autofeed.test.ts
+  s_bcbdcf9af87c56::t_42d94b4777244c 3-4,73-167
+tests/broadcaster-primary.test.ts
+  s_bcbdcf9af87c56::t_9c71acfbe6647c 4-5,110-121
+tests/desktop-updater.test.ts
+  s_bcbdcf9af87c56::t_e61c9f7d3fa4fa 6,8-9,11-14,103,106,191-295
+tests/local-music.test.ts
+  s_bcbdcf9af87c56::t_d8cd7fd867abce 2-7,12-16
+tests/primary-multiplayer.test.ts
+  s_bcbdcf9af87c56::t_f3c79487f730dc 141
+tests/random-night.test.ts
+  s_bcbdcf9af87c56::t_36fdc905f7dbcc 68
+tests/resume-after-update.test.ts
+  s_bcbdcf9af87c56::t_f4bd637841b614 23,201-205
+tests/room-report.test.mjs
+  s_bcbdcf9af87c56::t_95ad214c19a342 137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "38784a9c407415d820efdb17f6455fb41c6d9407",
+  "prompts": {},
+  "sessions": {
+    "s_bcbdcf9af87c56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5188a242-a7bc-4891-9e95-a78fc522bb12",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
