@@ -39,6 +39,7 @@
     "tsx tests/room-reconnect-auth.test.mjs",
     "node tests/accounts.test.mjs",
     "tsx tests/primary.test.ts",
+    "tsx tests/primary-race-titles.test.ts",
     "tsx tests/primary-standings-cache.test.ts",
     "tsx tests/primary-map.test.ts",
     "tsx tests/primary-multiplayer.test.ts",
