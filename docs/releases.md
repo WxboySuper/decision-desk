@@ -48,8 +48,8 @@ Do not commit keys or generated release files.
    installs cannot verify future updates. Do not commit either key.
 
 2. Put the public key into `desktop/src-tauri/tauri.conf.json` under `plugins.updater.pubkey`,
-   replacing `TAURI_UPDATER_PUBLIC_KEY_PLACEHOLDER`. The placeholder is intentional and checked in;
-   until the real public key is configured, the updater cannot verify or install a release.
+   This is already done for this repository; a fork must replace the key with its own, or its
+   updater cannot verify or install a release.
 
 3. Add these GitHub Actions repository secrets to the public repository:
 

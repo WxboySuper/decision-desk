@@ -69,10 +69,10 @@ assert.deepEqual(tauriConfigOverride('0.1.0-dev.7', { updater: false }), {
 });
 assert.throws(() => tauriConfigOverride('bad'), /semver/i);
 
-// The checked-in Tauri config keeps a clear public-key placeholder and no generated key.
+// The checked-in Tauri config carries the updater public key.
 const conf = JSON.parse(readFileSync(new URL('../desktop/src-tauri/tauri.conf.json', import.meta.url), 'utf8'));
 assert.equal(conf.version, '0.1.0', 'base config keeps the static base version (no per-build bump)');
-assert.equal(conf.plugins?.updater?.pubkey, 'TAURI_UPDATER_PUBLIC_KEY_PLACEHOLDER');
+assert.match(Buffer.from(conf.plugins.updater.pubkey, 'base64').toString('utf8'), /^untrusted comment: minisign public key: /);
 assert.ok(Array.isArray(conf.plugins?.updater?.endpoints) && conf.plugins.updater.endpoints.length === 1);
 
 console.log('release metadata: passed');
