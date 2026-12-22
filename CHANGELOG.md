@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Changed
+- Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
+
 ### Fixed
 - Candidate names on a state projection's results card are no longer cut off by the vote count. (#80)
 

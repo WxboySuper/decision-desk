@@ -1196,7 +1196,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   useEffect(() => { if (!head) return; observerScore.duck(true); return () => observerScore.duck(false); }, [head?.id]);
   useEffect(() => {
     if (!presented || leadIn) return;
-    observerScore.stinger(presented.kind === 'president' ? 'president' : presented.kind === 'retraction' ? 'retraction' : presented.kind === 'closing' ? 'closing' : 'call');
+    observerScore.stinger(presented.kind === 'retraction' ? 'retraction' : presented.kind === 'closing' ? 'closing' : 'projection');
   }, [presented?.id, leadIn]);
   const calledShare = Math.round((onAir.aired().size / Math.max(1, game.contests.length)) * 20) / 20;
   useEffect(() => { observerScore.setIntensity(0.55 + 0.45 * calledShare); }, [calledShare]);
