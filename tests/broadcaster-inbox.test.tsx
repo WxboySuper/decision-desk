@@ -91,4 +91,12 @@ const closeMarkup = render({ entries: [closeAlert], year: 2028 });
 const closeRow = closeMarkup.split('</li>').find(row => row.includes('close-alert') || row.includes('Polls close at 7:00 PM')) ?? closeMarkup;
 ok(closeRow.includes('<time>7:00 PM</time>') && !closeRow.includes('<time>6:59 PM</time>'),
   'a poll-close alert is timestamped at the 7:00 PM close, not the 6:59 countdown');
+// The inbox is rebuilt on every view switch, so "Unread only" has to be remembered outside it.
+{
+  const before = (globalThis as { localStorage?: unknown }).localStorage;
+  (globalThis as { localStorage?: unknown }).localStorage = { getItem: (key: string) => key === 'decision-desk:broadcaster:unread-only' ? 'on' : null, setItem: () => {} };
+  ok(/<input type="checkbox" checked=""\/>Unread only/.test(render()), 'a remembered "Unread only" comes back checked');
+  (globalThis as { localStorage?: unknown }).localStorage = before;
+}
+
 console.log(`broadcaster inbox tests passed (${checks} checks)`);
