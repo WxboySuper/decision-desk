@@ -1,0 +1,19 @@
+tests/primary-desk-labels.test.ts
+  s_d88cc4689aed5f::t_0ac9640966161a 24-25,30,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "56cbb37dea373066125e251b599096c9ff0fa46d",
+  "prompts": {},
+  "sessions": {
+    "s_d88cc4689aed5f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "14272013-1463-4d4f-b1f2-38d46a3e980c",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
