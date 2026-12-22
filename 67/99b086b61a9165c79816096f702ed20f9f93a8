@@ -1,0 +1,34 @@
+src/ui/race-read.ts
+  s_ca374410269285::t_19db843b05a1ba 1-294
+tests/race-read.test.ts
+  s_ca374410269285::t_5e523ad5b3a71a 57-58
+  s_ca374410269285::t_a5831d32ca6ad6 231-233
+  s_ca374410269285::t_dc789ac42927af 1-56,59-98,100-103,105-112,114-230,234-239
+  s_ba24131edaf6fd::t_9e43b9e828702d 99,104,113
+tests/suites.json
+  s_ca374410269285::t_f04601d42462b6 97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6799b086b61a9165c79816096f702ed20f9f93a8",
+  "prompts": {},
+  "sessions": {
+    "s_ba24131edaf6fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "493428ac-9f4f-4365-bdc6-10b560a6415f",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_ca374410269285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f252ea92-6b14-4c81-9584-eb16da94fded",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}

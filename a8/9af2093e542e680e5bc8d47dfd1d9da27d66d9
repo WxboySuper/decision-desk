@@ -1,0 +1,31 @@
+src/ui/BroadcasterDesk.tsx
+  s_cbdca71c56ba7e::t_770ccb5ad9e6db 55-56,59,717-719,722-726,728-729,732,742,746-753,757,762-763,766,768,770,1794-1795
+src/ui/bcr-studio-chrome.css
+  s_f3f5710dadde57::t_c2ae2756038b07 999-1007
+src/ui/broadcaster-random-filters.tsx
+  s_f3f5710dadde57::t_df2101b9748bd7 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a89af2093e542e680e5bc8d47dfd1d9da27d66d9",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_f3f5710dadde57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a878e2bb-ae82-401c-b557-c42aeb8889c8",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
