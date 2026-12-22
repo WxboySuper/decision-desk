@@ -79,6 +79,7 @@ html:not([data-theme=dark]) .bcr-app .bcr-frame .primary-workspace{color:#17232e
 .bcr-stage{overflow:hidden;background:#000}
 .bcr-layer{position:absolute;inset:0;display:flex;flex-direction:column}
 .bcr-layer>.bc-stage{flex:1;min-height:0}
+.bcr-monitor-stage{position:relative;flex:1;min-height:0;width:100%;height:100%}
 .bcr-stage.tx-push.is-cover .bcr-layer{animation:bcr-push-out .38s cubic-bezier(.7,0,.3,1) forwards}
 .bcr-stage.tx-push.is-reveal .bcr-layer{animation:bcr-push-in .38s cubic-bezier(.7,0,.3,1) forwards}
 @keyframes bcr-push-out{to{transform:translateX(-100%)}}
