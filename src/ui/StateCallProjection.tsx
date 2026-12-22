@@ -103,7 +103,6 @@ export function StateCallProjection({ contest, candidate, candidates = contest.c
       <div className="state-call-intro-title"><span>{office}{district ? ` · ${contest.label}` : ''}</span><strong>{contest.stateName}</strong><p>{primary?.downBallot ? `${primary.party} NOMINATION` : primary ? `${primary.totalDelegates} DELEGATES AT STAKE` : presidential ? `${contest.ev} ELECTORAL ${contest.ev === 1 ? 'VOTE' : 'VOTES'}` : contest.kind === 'GOV' ? 'GOVERNOR PROJECTION' : 'BALANCE OF POWER'}</p></div>
       <div className="state-call-intro-network">{network}<span>PROJECTION</span></div>
       <div className="state-call-stripes"><i/><i/><i/></div>
-      <div className="state-call-check"><svg viewBox="0 0 100 100"><path d="M9 50 38 79 90 8" pathLength="1"/></svg><b>PROJECTED WINNER</b></div>
     </div>
   </section>;
 }

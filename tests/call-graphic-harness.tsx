@@ -24,6 +24,9 @@ import '../src/ui/call-graphic.css';
 import '../src/ui/state-call-projection.css';
 import '../src/ui/presidential-projection.css';
 import '../src/ui/election-bulletins.css';
+import '../src/ui/bcr-studio-projections.css';
+import '../src/ui/studio-boards-calls.css';
+import '../src/ui/studio-boards-projections.css';
 
 const params = new URLSearchParams(location.search);
 const mode = params.get('case') ?? 'final';

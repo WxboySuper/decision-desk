@@ -6,7 +6,8 @@ import { CallPresentationQueue, presidentialNominee } from './presidential-proje
 import { StateCallProjection } from './StateCallProjection';
 import { HouseCallProjection } from './HouseCallProjection';
 import { setHouseResultsView, useHouseResultsView } from './house-results-view';
-import { CALL_RESULTS_FADE_MS, callGraphicTiming, isPresidentialStateProjection } from './call-graphic-timing';
+import { callGraphicTiming, isPresidentialStateProjection } from './call-graphic-timing';
+import { projectionBeatStyle } from './projection-beats';
 import { captureStateCallResults, type StateCallResults } from './state-call-results';
 
 /** Explicit successful-call events avoid replaying saves, verdict updates or retractions. */
@@ -96,11 +97,12 @@ function CallGraphicDialog({ game, contestId, results, remaining = 1, nextPresid
     setReplay(value => value + 1);
   };
 
+  // The beats run from the moment the projection goes on air, the same moment the sound cue starts. Readiness only
+  // gates the buttons, so a slow asset load cannot move the slam off the sound.
   useEffect(() => {
-    if (!ready) return;
     const timer = window.setTimeout(() => setLanded(true), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : timing.resultsMs);
     return () => window.clearTimeout(timer);
-  }, [ready, replay, timing.resultsMs]);
+  }, [replay, timing.resultsMs]);
 
   useEffect(() => {
     if (embedded) return;
@@ -133,19 +135,18 @@ function CallGraphicDialog({ game, contestId, results, remaining = 1, nextPresid
     return () => window.removeEventListener('keydown', key, true);
   }, [onContinue, ready, animated]);
   useEffect(() => {
-    if (!(nextPresidential || autoAdvance) || !ready) return;
-    // Give the decisive state its on-air moment, then reveal the presidential call automatically.
-    // The queue remains occupied throughout, so a paused live clock never resumes between screens.
+    if (!(nextPresidential || autoAdvance)) return;
+    // The projection settles, then ends. The queue stays occupied until then, so a queued projection runs in full.
     const timer = window.setTimeout(onContinue, timing.autoAdvanceMs);
     return () => window.clearTimeout(timer);
-  }, [contestId, nextPresidential, autoAdvance, onContinue, ready, replay, timing.autoAdvanceMs]);
+  }, [contestId, nextPresidential, autoAdvance, onContinue, replay, timing.autoAdvanceMs]);
 
   return <div className={'call-graphic state-call-dialog' + (embedded ? ' is-embedded' : '')} ref={dialog} role="dialog" aria-modal={embedded ? 'false' : 'true'} aria-labelledby="call-graphic-title" aria-describedby="call-graphic-description">
     <h2 className="call-graphic-sr" id="call-graphic-title">{correction ? 'Call correction' : `${network} projects ${candidate.name}`}: {contest.title}</h2>
     <p className="call-graphic-sr" id="call-graphic-description">{correction ? (displayCall ? `${network} has withdrawn its earlier projection. Review the current results.` : 'Your earlier call was incorrect. Review the corrected results.') : displayCall ? `${network} made this projection. Each network keeps its own calls and score.` : 'Your call has been recorded. This is your network’s projection. The final count determines your score.'}</p>
-    <div className="call-graphic-screen">
+    <div className="call-graphic-screen" style={projectionBeatStyle()}>
       <div className="call-graphic-art" aria-hidden={animated && !landed} inert={animated && !landed}><Ctx.Provider value={ctx}><Broadcast key={contestId} game={game} clean projection displayCall={displayCall} /></Ctx.Provider></div>
-      {animated && <div ref={reel} className="state-call-animation-layer" data-ready={ready ? 'true' : 'false'} data-landed={landed ? 'true' : 'false'} aria-hidden={landed} style={{ animationDelay: `${timing.resultsMs - CALL_RESULTS_FADE_MS}ms` }}>
+      {animated && <div ref={reel} className="state-call-animation-layer" data-ready={ready ? 'true' : 'false'} data-landed={landed ? 'true' : 'false'} aria-hidden={landed}>
         {contest.kind === 'HOU' ? <HouseCallProjection {...projectionProps}/> : <StateCallProjection {...projectionProps} candidates={candidates} artRef={art}/>}
       </div>}
     </div>

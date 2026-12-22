@@ -27,6 +27,7 @@ ok(landing !== null && landing.kind === 'race' && landing.contestId === 'HOU-KY-
 const cue = readyPreviousShot(emptyCue(), { kind: 'chamber', view: 'president' });
 ok(cue.shot?.kind === 'chamber', 'an empty Up next takes the picture the projection covered');
 const readied = { ...emptyCue(), shot: { kind: 'chamber' as const, view: 'senate' as const } };
-ok(readyPreviousShot(readied, { kind: 'chamber', view: 'president' }).shot?.kind === 'chamber' && readyPreviousShot(readied, { kind: 'chamber', view: 'president' }).shot?.view === 'senate', 'a readied Up next item is kept, not replaced');
+const kept = readyPreviousShot(readied, { kind: 'chamber', view: 'president' }).shot;
+ok(kept?.kind === 'chamber' && kept.view === 'senate', 'a readied Up next item is kept, not replaced');
 
 console.log(`projection beats: ${checks} checks passed`);

@@ -39,12 +39,14 @@ export function projectionBeatStyle(): CSSProperties {
   } as CSSProperties;
 }
 
-/** The results picture a projection leaves on air: the race it called. TODO(red): not yet implemented. */
-export function projectionLandingShot(_contestId: string): Shot | null {
-  return null;
+
+/** The results picture a projection leaves on air: the race it called. */
+export function projectionLandingShot(contestId: string): Shot {
+  return { kind: 'race', contestId };
 }
 
-/** Up next takes the picture a projection covers, only when Up next is empty. TODO(red): not yet implemented. */
-export function readyPreviousShot(cue: Cue, _shot: Shot | null): Cue {
-  return cue;
+/** Up next takes the picture a projection covers, but only when Up next is empty: a readied item is never replaced. */
+export function readyPreviousShot(cue: Cue, shot: Shot | null): Cue {
+  if (!shot || cue.shot) return cue;
+  return { ...cue, shot };
 }
