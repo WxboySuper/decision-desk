@@ -65,7 +65,7 @@ assert.equal(saved.observer?.reckless, 'random');
 assert.equal(nightOf(generateScenario(saved)), nightOf(generateScenario(randomOptions)), 'a saved Random night reloads identically');
 
 // Rooms: an older client must not be sent a Random room.
-assert.equal(MP_PROTOCOL_VERSION, 19);
+assert.equal(MP_PROTOCOL_VERSION, 20);
 const randomRoom = { ...DEFAULT_ROOM_OPTIONS('RANDOM1'), difficulty: 'random' as const };
 assert.equal(canJoinRoom(randomRoom, 18), false, 'protocol 18 clients cannot join a Random room');
 assert.equal(canJoinRoom(randomRoom, 19), true);

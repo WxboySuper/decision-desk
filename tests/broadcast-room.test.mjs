@@ -74,7 +74,7 @@ function fixture() {
   async function join(name, credential, connection = 'crew', extra = {}) {
     const socket = new Socket();
     state.sockets.push(socket);
-    await send(socket, { type: 'join', name, protocolVersion: 18, ...(credential ? { broadcast: { connection, credential } } : {}), ...extra });
+    await send(socket, { type: 'join', name, protocolVersion: 20, ...(credential ? { broadcast: { connection, credential } } : {}), ...extra });
     return socket;
   }
   const broadcast = () => state.value.broadcast;
@@ -95,7 +95,7 @@ function fixture() {
 
 try {
   const basic = { broadcast: {}, modes: { pres: false, sen: true, hou: false } };
-  assert.equal(protocol.MP_PROTOCOL_VERSION, 19);
+  assert.equal(protocol.MP_PROTOCOL_VERSION, 20);
   assert.equal(protocol.canJoinRoom({ ...protocol.DEFAULT_ROOM_OPTIONS('GENERAL'), houseGeographyVersion: 2 }, 16), true);
   assert.equal(protocol.canJoinRoom({ ...protocol.DEFAULT_ROOM_OPTIONS('WATCH'), houseGeographyVersion: 2, watch: { observer: {} } }, 16), true);
   const defaults = { ...protocol.DEFAULT_ROOM_OPTIONS('BROADCST'), houseGeographyVersion: 2 };
@@ -127,7 +127,8 @@ try {
   assert.ok([directorCredential, crewInvite, viewerInvite].every(token => /^[a-f\d]{64}$/.test(token)));
   assert.deepEqual(f.state.value.options.broadcast, { version: 1, observer: {}, deskMode: 'ai' });
   assert.equal(protocol.canJoinRoom(f.state.value.options, 16), false);
-  assert.equal(protocol.canJoinRoom(f.state.value.options, 18), true);
+  assert.equal(protocol.canJoinRoom(f.state.value.options, 19), false);
+  assert.equal(protocol.canJoinRoom(f.state.value.options, 20), true);
   const status = await worker.fetch(new Request('https://game/api/rooms/' + code), f.env);
   assert.deepEqual(await status.json(), { exists: true, kind: 'broadcast', started: false, players: 1 });
 
@@ -177,7 +178,7 @@ try {
   director.attachment.protocolVersion = 16;
   await f.op(director, { kind: 'go-live' });
   assert.equal(director.last('error').fatal, true, 'a hibernated v16 socket cannot write');
-  director.attachment.protocolVersion = 18;
+  director.attachment.protocolVersion = 20;
 
   const claim = { kind: 'claim', job: 'graphics' };
   const claimA = f.makeOp(crewA, claim), claimB = f.makeOp(crewB, claim);
