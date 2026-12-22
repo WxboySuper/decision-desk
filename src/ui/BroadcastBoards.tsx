@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { BoardData, Chamber, ChamberStanding, DelegateCountData, Party, PickupRow, PrimaryNightData, PrimaryNightState, RaceRow } from './broadcast-graphics-types';
 import { boardLabel } from './broadcast-graphics-types';
-import { BOARD_PAGE_SIZE, boardPageCount, clampPage, hourRows, paginate } from './broadcast-board-pages';
+import { BOARD_PAGE_SIZE, RACE_PAGE_SIZE, boardPageCount, clampPage, hourRows, paginate } from './broadcast-board-pages';
 import { useBoardPageClock } from './use-board-page-clock';
 import { BALANCE_LAYOUTS, useBalanceLayout, type BalanceLayout } from './balance-layout';
 import { clockParts, fmtCompact, fmtPct, kindLabel, partyColor } from './format';
@@ -36,6 +36,8 @@ function Bar({ value, label }: { value: number; label: string }) {
 }
 
 const rowsOnPage = <T,>(rows: readonly T[], page: number) => paginate(rows, BOARD_PAGE_SIZE)[page] ?? [];
+
+const racesOnPage = (rows: readonly RaceRow[], page: number) => paginate(rows, RACE_PAGE_SIZE)[page] ?? [];
 
 function RaceTable({ rows, empty }: { rows: RaceRow[]; empty: string }) {
   if (!rows.length) return <div className="bb-empty">{empty}</div>;
@@ -210,9 +212,9 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       })}</div>}<Panel className="bb-flips"><h2>{board.office === 'PRES' ? 'RACES FLIPPED' : 'SEATS FLIPPED'}</h2><PickupList rows={rowsOnPage(board.data.rows, page)} year={year} /></Panel></main>;
     }
     case 'closest':
-      return <main className="bb-content"><RaceTable rows={rowsOnPage(board.data.rows, page)} empty="NO ACTIVE RACES TO SHOW" /></main>;
+      return <main className="bb-content"><RaceTable rows={racesOnPage(board.data.rows, page)} empty="NO ACTIVE RACES TO SHOW" /></main>;
     case 'watchlist':
-      return <main className="bb-content"><RaceTable rows={rowsOnPage(board.data.rows, page)} empty="NO RACES ON THE WATCHLIST" /></main>;
+      return <main className="bb-content"><RaceTable rows={racesOnPage(board.data.rows, page)} empty="NO RACES ON THE WATCHLIST" /></main>;
     case 'stillCounting':
       return <main className="bb-content bb-counting">
         <Panel className="bb-national-meter"><span>NATIONAL VOTE COUNTED</span><b>{pct(board.data.nationalPctIn)}</b><Bar value={board.data.nationalPctIn} label="National vote counted" /></Panel>
@@ -266,7 +268,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       </main>;
     }
     case 'stateRoundup':
-      return <main className="bb-content bb-roundup"><Panel className="bb-state-total"><span title={board.data.stateName}>{board.data.stateName || 'STATE RESULTS'}</span><b>{pct(board.data.pctIn)}</b><small>VOTE COUNTED</small><Bar value={board.data.pctIn} label={`${board.data.stateName} vote counted`} /></Panel><RaceTable rows={rowsOnPage(board.data.rows, page)} empty="NO RACES REPORTED FOR THIS STATE" /></main>;
+      return <main className="bb-content bb-roundup"><Panel className="bb-state-total"><span title={board.data.stateName}>{board.data.stateName || 'STATE RESULTS'}</span><b>{pct(board.data.pctIn)}</b><small>VOTE COUNTED</small><Bar value={board.data.pctIn} label={`${board.data.stateName} vote counted`} /></Panel><RaceTable rows={racesOnPage(board.data.rows, page).map(row => ({ ...row, title: row.title.replace(`${board.data.stateName} — `, '') }))} empty="NO RACES REPORTED FOR THIS STATE" /></main>;
   }
 }
 

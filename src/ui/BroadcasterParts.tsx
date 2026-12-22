@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Game } from '../sim/engine';
 import { AccessibleDialog } from './AccessibleDialog';
 import { crawlItems } from './observer-ticker';
@@ -85,7 +85,7 @@ export const TRANSITIONS: { kind: TransitionKind; label: string; hint: string }[
   { kind: 'stinger', label: 'Stinger', hint: 'Station logo burst, for big moments' },
 ];
 const COVER_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 520 };
-const REVEAL_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 480 };
+export const REVEAL_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 480 };
 export type TransitionPhase = 'idle' | 'cover' | 'reveal';
 
 /** Like the observer's stage wipe, but any transition: cover the picture, swap it while hidden, reveal.
@@ -117,6 +117,21 @@ export function TransitionOverlays({ phase, kind, station }: { phase: Transition
     <div className={'observer-wipe is-' + (kind === 'wipe' ? phase : 'idle')} aria-hidden="true"><i /></div>
     <div className={'bcr-stinger is-' + (kind === 'stinger' ? phase : 'idle')} aria-hidden="true"><i /><b>{station}</b></div>
   </>;
+}
+
+/** A monitor picture that changes shots the way the program does: with the given transition instead of a jump. */
+export function TransitionedPicture({ shot, how, station, children }: { shot: Shot; how: TransitionKind; station: string; children: (shot: Shot) => ReactNode }) {
+  const { phase, kind, run } = useStageTransition();
+  const [shown, setShown] = useState(shot);
+  const next = useRef(shot);
+  next.current = shot;
+  const changed = JSON.stringify(shot) !== JSON.stringify(shown);
+  // A transition already running declines a new one; its phase changes bring us back here to try again.
+  useEffect(() => { if (changed) run(how, () => setShown(next.current)); }, [changed, how, phase, run]);
+  return <div className={`bcr-stage bcr-monitor-stage tx-${kind} is-${phase}`}>
+    <div className="bcr-layer" inert><Fragment key={JSON.stringify(shown)}>{children(shown)}</Fragment></div>
+    <TransitionOverlays phase={phase} kind={kind} station={station} />
+  </div>;
 }
 
 export function Popover({ label, trigger, placement = 'below', lazy = false, buttonRef, onOpen, disabled = false, children }: {

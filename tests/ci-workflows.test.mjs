@@ -54,7 +54,7 @@ assert.match(releaseIf, /github\.event_name != 'pull_request'/, 'pull requests n
 assert.match(releaseIf, /needs\.package\.result == 'success'/, 'nothing ships unless the installer was built');
 const release = job('release');
 assert.match(release, /wrangler deploy[\s\S]*Verify the deployment is live[\s\S]*npm run mp:smoke[\s\S]*gh release create/, 'desktop publishes only after the website checks out');
-assert.match(release, /if: github\.ref == 'refs\/heads\/main' && !inputs\.version\s+run: npx wrangler deploy/, 'a stable release does not redeploy the site');
+assert.match(release, /if: github\.ref == 'refs\/heads\/main' && !inputs\.version && steps\.guard\.outputs\.superseded != 'true'\s+run: npx wrangler deploy/, 'a stable release does not redeploy the site');
 assert.match(release, /failure\(\) && steps\.web\.outcome == 'success'[\s\S]*wrangler rollback/, 'a failed release rolls the website back');
 assert.match(release, /failure\(\) && steps\.publish\.outputs\.created == 'true'/, 'a failed release removes only what it published');
 assert.match(release, /--prerelease/, 'dev release is a pre-release');
@@ -62,6 +62,18 @@ assert.match(release, /--latest/, 'stable release is marked latest');
 assert.match(release, /latest\.json|release-assets/, 'release publishes updater metadata');
 assert.equal((ci.match(/wrangler deploy/g) ?? []).length, 1, 'there is one place that deploys');
 assert.match(job('plan'), /workflow_dispatch" \] && \[ -z "\$REQUESTED_VERSION"/, 'a manual run releases both as well');
+
+// Runs on main start at once; only the release queues, and an older run cannot release over a newer one.
+assert.match(ci, /group: ci-\$\{\{ github\.ref == 'refs\/heads\/main' && github\.run_id \|\| github\.ref \}\}/, 'main runs do not wait for each other');
+assert.match(release, /group: deploy-production\s+cancel-in-progress: false\s+queue: max/, 'releases run one at a time and all keep their place');
+assert.match(release, /release-meta\.mjs superseded[\s\S]*wrangler deploy/, 'the newer-build check comes before the deploy');
+for (const name of ['Deploy', 'Publish release', 'Write change notes and the updater manifest']) {
+  assert.match(release.split(new RegExp(`- name: ${name}\\r?\\n`))[1].split('- name:')[0], /steps\.guard\.outputs\.superseded != 'true'/, `${name} is skipped for a superseded run`);
+}
+assert.doesNotMatch(pack, /release-meta\.mjs (notes|manifest)/, 'notes are written where releases are serialized');
+
+// upload-artifact drops the folder name when it uploads a single directory, so the release must name it again.
+assert.match(release, /name: release-assets\s+path: release-assets\r?\n/, 'the installer lands where the release looks for it');
 
 // The base Tauri config carries the updater public key (never the private one).
 const tauri = JSON.parse(read('desktop/src-tauri/tauri.conf.json'));

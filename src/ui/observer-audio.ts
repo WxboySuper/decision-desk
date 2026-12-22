@@ -10,7 +10,7 @@
 
 import { PIECES, type PieceId } from './observer-pieces';
 
-type StingerKind = 'call' | 'president' | 'retraction' | 'closing' | 'notification';
+type StingerKind = 'call' | 'president' | 'retraction' | 'closing' | 'notification' | 'projection';
 
 const LEGACY_KEY = 'decision-desk:audio:observer-muted';
 const MUSIC_KEY = 'decision-desk:audio:observer-music-muted';
@@ -24,6 +24,9 @@ export const SCORE_BPM = 104;
 /** The two background tracks and when each plays. */
 const BED_TRACKS = { news: '/audio/music/news-theme.mp3', dangerous: '/audio/music/dangerous.mp3' } as const;
 type BedId = keyof typeof BED_TRACKS;
+/** The broadcast's projection cue: a finished recording that slams about two seconds in. */
+const PROJECTION_TRACK = '/audio/projection.mp3';
+const PROJECTION_LEVEL = 0.7;
 /** The tracks are mastered at different loudness. "News Theme" is the louder file, so it is turned down to sit under the
  *  early night, and "Dangerous" is lifted so the tense stretch is the loudest music of the night. */
 const BED_LEVEL: Record<BedId, number> = { news: 0.38, dangerous: 1.1 };
@@ -104,6 +107,8 @@ export class ObserverScore {
   private bedVoices = new Map<BedId, { source: AudioBufferSourceNode; gain: GainNode }>();
   private bedWanted: BedId = 'news';
   private bedLoading = false;
+  private projection: AudioBuffer | null = null;
+  private projectionVoice: AudioBufferSourceNode | null = null;
   private musicMuted: boolean;
   private sfxMuted: boolean;
   private ducks = 0;
@@ -139,6 +144,7 @@ export class ObserverScore {
 
   setSfxMuted(muted: boolean) {
     this.sfxMuted = muted;
+    if (muted) this.stopProjection(); // it plays past the master gain, so muting has to stop it
     try { localStorage.setItem(SFX_KEY, String(muted)); } catch { /* the session still works */ }
     this.applyGain();
     if (!muted) void this.start();
@@ -169,6 +175,37 @@ export class ObserverScore {
     }));
     this.bedLoading = false;
     this.syncBed();
+  }
+
+  private async loadProjection(): Promise<void> {
+    const ctx = this.ctx;
+    if (!ctx || this.projection) return;
+    try {
+      const response = await fetch(PROJECTION_TRACK);
+      if (!response.ok) return;
+      const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
+      if (this.ctx === ctx) this.projection = buffer;
+    } catch { /* the call fanfare stands in */ }
+  }
+
+  /** The recording is already mastered, so it skips the hall and compressor. Returns false until it has loaded. */
+  private playProjection(t: number): boolean {
+    const ctx = this.ctx;
+    if (!ctx || !this.projection) return false;
+    this.stopProjection();
+    const source = ctx.createBufferSource();
+    source.buffer = this.projection;
+    const gain = ctx.createGain();
+    gain.gain.value = PROJECTION_LEVEL;
+    source.connect(gain); gain.connect(ctx.destination);
+    source.start(t);
+    this.projectionVoice = source;
+    return true;
+  }
+
+  private stopProjection() {
+    try { this.projectionVoice?.stop(); } catch { /* already stopped */ }
+    this.projectionVoice = null;
   }
 
   /** Make the right track play (looping) and the other fade away; silence it all while the music is off. */
@@ -274,7 +311,7 @@ export class ObserverScore {
         if (!Ctor) return;
         this.build(new Ctor());
       }
-      if (!this.sfxMuted) void this.loadSamples(LIVE_STINGER_SAMPLES);
+      if (!this.sfxMuted) { void this.loadSamples(LIVE_STINGER_SAMPLES); void this.loadProjection(); }
       if (!this.musicMuted && !this.externalMusic) void this.loadBed();
       const live = this.ctx as AudioContext;
       if (live.state === 'suspended') await live.resume();
@@ -290,6 +327,7 @@ export class ObserverScore {
     void (this.ctx as AudioContext | null)?.close?.();
     this.ctx = null; this.master = null; this.bed = null; this.noiseBuffer = null; this.brassWave = null; this.reedWave = null;
     this.samplesState = 'idle'; this.banks.clear();
+    this.projectionVoice = null; this.projection = null;
   }
 
   /** Lower the bed while a graphic is on air. Calls nest, so overlapping graphics stay ducked. */
@@ -504,6 +542,7 @@ export class ObserverScore {
   private playStinger(kind: StingerKind, t: number) {
     const out = this.master!;
     const q = 60 / SCORE_BPM; // a quarter note
+    if (kind === 'projection') { if (this.playProjection(t)) return; kind = 'call'; }
     if (kind === 'notification') {
       this.pluck(76, t, .22, .16, out);
       this.pluck(81, t + .10, .28, .14, out);

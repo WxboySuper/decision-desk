@@ -17,13 +17,15 @@ export function pollClosingTimeline(elapsedMs: number): { seconds: number; stage
 
 /** An illustrated replay of a closing that happened in the completed interval.
  * This display never advances the election clock or releases additional votes. */
-export function PollClosingGraphic({ states, year, ready, inspectStage, startedAt }: {
+export function PollClosingGraphic({ states, year, ready, inspectStage, startedAt, delayMs = 0 }: {
   states: PollClosing[];
   year: number;
   ready: boolean;
   inspectStage?: Exclude<PollClosingStage, 'transition'>;
   /** Host wall-clock time when this closing graphic began; an output window opened later resumes at this point. */
   startedAt?: number | null;
+  /** Time the transition still needs to clear the picture: :05 holds this long so all five seconds are seen. */
+  delayMs?: number;
 }) {
   const [seconds, setSeconds] = useState(5);
   const [stage, setStage] = useState<PollClosingStage>('countdown');
@@ -38,7 +40,8 @@ export function PollClosingGraphic({ states, year, ready, inspectStage, startedA
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reducedMotion.matches) { setStage('results'); return; }
     const started = typeof startedAt === 'number' && Number.isFinite(startedAt) ? startedAt : Date.now();
-    const elapsed = Math.max(0, Date.now() - started);
+    // Negative while the transition is still clearing.
+    const elapsed = Math.max(0, Date.now() - started) - delayMs;
     const initial = pollClosingTimeline(elapsed);
     setSeconds(initial.seconds);
     setStage(initial.stage);
@@ -63,7 +66,7 @@ export function PollClosingGraphic({ states, year, ready, inspectStage, startedA
       timers.forEach(window.clearTimeout);
       reducedMotion.removeEventListener('change', finish);
     };
-  }, [ready, stateKey, inspectStage, startedAt]);
+  }, [ready, stateKey, inspectStage, startedAt, delayMs]);
 
   return <section className="poll-closing-art" data-stage={displayedStage} data-ready={ready} aria-label={`Polls closed in ${states.map(state => state.stateName).join(', ')} at ${closingTime} Eastern`}>
     <h2 className="poll-closing-accessible-title" id="election-bulletin-title">POLLS CLOSED</h2>

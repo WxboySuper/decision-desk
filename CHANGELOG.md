@@ -1,5 +1,4 @@
-# Changel- On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
-og
+# Changelog
 
 All notable changes to Decision Desk Simulator. Newest first. Every pull request that changes behavior, the
 simulation, the UI or the build adds an entry under **Unreleased** (see `AGENTS.md`). Entries say what a player or
@@ -9,6 +8,26 @@ instead.
 Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what a replayed night looks like).
 
 ## Unreleased
+
+### Fixed
+- On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
+
+### Changed
+- The control room starts each polls-closing countdown by itself, and all five seconds show after the transition clears. Turn it off with "Start poll countdowns automatically". (#88)
+- State roundup, closest races and watchlist boards show six larger race cards a page, with bigger names and figures that use the whole card. (#87)
+- The auto feed monitor shows each cut with its transition, instead of jumping to the next picture. (#84)
+
+### Changed
+- Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
+
+### Fixed
+- On air, the map frame drops its ← National results, map or tiles, and President / Senate / House controls. (#85)
+- On a House district map, city names appear only inside the district shown, so Louisville and Lexington no longer float outside a district. (#85)
+- On air, not-yet-reporting counties on the House county map use the same dark fill as the statewide map. (#85)
+- Candidate names on a state projection's results card are no longer cut off by the vote count. (#80)
+
+### Fixed
+- A countdown, call or card taken while the auto feed runs no longer shows the feed's picture first: the graphic comes in from the take and the picture waits behind it. A graphic leaving for the next take, or for the picture behind it, changes in one transition instead of a hard cut. (#79)
 
 ### Fixed
 - On air, a single race picture fills the 16:9 frame at any window size and drops the map zoom controls, so no "Whole US" button shows on the program output. (#77)
@@ -27,6 +46,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The on-air delegate count fits the broadcast screen: awarded delegates are solid, estimates are striped and labelled, and it drops its footer under the lower scroll bar. (#73)
 
 ### Added
+- The broadcaster control room's race lists and prep list show up to three plain facts per race in place of the generic tags: margin (Close, Competitive, Running away), how the counted areas compare with their pre-night expectation ("D running ahead of expected by 4 pts" or "On expected"), counting pace against the night's typical pace (fast, slow or stalled), a lead change in the last 30 minutes, a flip from the previous holder, an upset against a Safe or Likely rating, and call confidence. Hover a chip for its reason. (#83)
+- The control room's race list filters to races whose lead changed, flipped, upset or near a call, and sorts by the biggest gap from expectation. Waiting labels (Election Day, more counties, a large batch) show only when the missing vote holds up a close race or a near call. (#83)
 - Primary season broadcasts air a Primary night board in place of As we stand: each party’s delegates against the number to win, and tonight’s states (called, leading, still to close). (#63)
 
 ### Fixed
