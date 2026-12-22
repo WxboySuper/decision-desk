@@ -158,11 +158,10 @@ function PrimaryNightBody({ data }: { data: PrimaryNightData }) {
       })}</div>
     </section>)}</div>
     <section className="bb-pn-states">
-      <h2>TONIGHT'S STATES</h2>
+      <h2>TONIGHT'S STATES{data.statesHidden > 0 && <small className="bb-pn-more">+{data.statesHidden} MORE</small>}</h2>
       <div className="bb-pn-chips">{data.states.map(state => <article className="bb-pn-chip" data-status={state.status} data-party={state.party ?? undefined} key={state.contestId}>
         <b>{state.state}</b>{state.party && <em>{state.party}</em>}<small title={state.stateName}>{stateStatus(state)}</small>
       </article>)}</div>
-      {data.statesHidden > 0 && <small className="bb-pn-more">+{data.statesHidden} MORE</small>}
     </section>
   </main>;
 }

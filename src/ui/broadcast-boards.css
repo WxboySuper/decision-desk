@@ -430,3 +430,6 @@
 
 /* With the lower scroll bar on air the station footer is gone; the page count floats in the corner instead. */
 .bb-page-floating { position: absolute; top: 1.2cqh; right: 1.2cqw; z-index: 3; }
+
+/* With the lower scroll bar on air the footer row is gone, so the body takes its space. */
+#root .bb-frame.bb-bars-on .bb-layout { grid-template-rows: 13cqh minmax(0, 1fr); }
