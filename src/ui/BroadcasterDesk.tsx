@@ -287,7 +287,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const toggleRivals = (on: boolean) => { setShowRivals(on); try { localStorage.setItem('decision-desk:broadcaster:rivals', on ? 'on' : 'off'); } catch { /* session only */ } };
   const [tracker, setTracker] = useState<EventTracker>(() => init?.tracker ?? emptyTracker());
   const preShow = useMemo(() => preShowWatch(game).map(race => race.contestId), [game]);
-  const [nightEvents, setNightEvents] = useState<NightEvent[]>(() => init?.nightEvents ?? [preShowSummaryEvent(game, preShow)]);
+  const [nightEvents, setNightEvents] = useState<NightEvent[]>(() => init?.nightEvents ?? [preShowSummaryEvent(game, deskWatchIds({}, game, { preShow, game }))]);
   const hiddenKey = `decision-desk:broadcaster:hidden-watch:${seed}`;
   const [hidden, setHidden] = useState<ReadonlySet<string>>(() => {
     try {

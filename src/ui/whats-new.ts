@@ -17,6 +17,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     title: 'Broadcast desk',
     items: [
       'The decision desk always has races to watch on your broadcast.',
+      'In a primary season the desk labels primary races and flags a Surprise when the leader was not the pre-night favourite.',
     ],
   },
   {

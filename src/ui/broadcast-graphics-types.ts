@@ -101,7 +101,8 @@ export type RaceRowCandidate = { name: string; last: string; party: Party; pct: 
 export type RaceRow = { contestId: string; title: string; kind: ContestKind; state: string; leader: RaceRowCandidate; runnerUp: RaceRowCandidate | null; marginPct: number; pctIn: number; called: boolean;
   /** watchlist: who flagged it (the producer and/or the desk). */ flaggedBy?: ('you' | 'desk')[];
   /** watchlist: the desk's current read. */ deskStatus?: DeskStatus;
-  deskMark?: string };
+  deskMark?: string;
+  /** primaries: one line on why the race is on the watchlist (shown on hover). */ deskReason?: string };
 export type ClosestData = { rows: RaceRow[] };
 
 export type CountingRow = RaceRow & { remainingVotes: number };
