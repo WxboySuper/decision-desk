@@ -62,6 +62,45 @@ export function buildManifest({ version, tag, repo, installer, signature, notes 
   };
 }
 
+/** Changelog entries as { section, text }, with wrapped lines joined onto their entry. */
+function changelogEntries(markdown) {
+  const entries = [];
+  let section = 'Changed';
+  let open = null;
+  for (const line of String(markdown ?? '').split(/\r?\n/)) {
+    if (line.startsWith('### ')) {
+      section = line.slice(4).trim();
+      open = null;
+    } else if (line.startsWith('- ')) {
+      open = { section, text: line.slice(2).trim() };
+      entries.push(open);
+    } else if (open && /^\s+\S/.test(line)) {
+      open.text += ` ${line.trim()}`;
+    } else {
+      open = null;
+    }
+  }
+  return entries;
+}
+
+/**
+ * Release notes: the entries in `current` that `previous` (the last release's CHANGELOG) does not have.
+ * With no previous release, everything under "## Unreleased".
+ */
+export function releaseNotes(current, previous) {
+  const hasPrevious = typeof previous === 'string';
+  const source = hasPrevious ? current : (/^## Unreleased[^\n]*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(current)?.[1] ?? '');
+  const seen = new Set(changelogEntries(previous).map((entry) => entry.text));
+  const sections = new Map();
+  for (const { section, text } of changelogEntries(source)) {
+    if (seen.has(text)) continue;
+    if (!sections.has(section)) sections.set(section, []);
+    sections.get(section).push(`- ${text}`);
+  }
+  if (!sections.size) return 'No player-facing changes since the last release.';
+  return [...sections].map(([section, lines]) => `### ${section}\n${lines.join('\n')}`).join('\n\n');
+}
+
 /** Minimal tauri build --config override: version and whether to sign updater artifacts. */
 export function tauriConfigOverride(version, { updater = true } = {}) {
   if (!isValidSemver(version)) throw new Error(`Tauri config version "${version}" is not valid semver.`);
@@ -128,6 +167,13 @@ function main(argv) {
     writeFileSync(out, `${JSON.stringify(tauriConfigOverride(version, { updater: !noUpdater }), null, 2)}\n`);
     return;
   }
+  if (command === 'notes') {
+    const [current, previous] = rest;
+    if (!current) throw new Error('Usage: release-meta.mjs notes <changelog> [previous-changelog]');
+    const read = (file) => readFileSync(file, 'utf8');
+    process.stdout.write(`${releaseNotes(read(current), previous ? read(previous) : undefined)}\n`);
+    return;
+  }
   if (command === 'manifest') {
     const flags = parseFlags(rest);
     const signature = readFileSync(String(flags['signature-file'] ?? ''), 'utf8');
@@ -144,7 +190,7 @@ function main(argv) {
     else process.stdout.write(`${JSON.stringify(manifest, null, 2)}\n`);
     return;
   }
-  throw new Error('Usage: release-meta.mjs <dev-version|stable-version|tag|installer-name|tauri-config|manifest> ...');
+  throw new Error('Usage: release-meta.mjs <dev-version|stable-version|tag|installer-name|tauri-config|notes|manifest> ...');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

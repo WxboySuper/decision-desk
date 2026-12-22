@@ -5,6 +5,7 @@ import {
   devVersion,
   installerName,
   isValidSemver,
+  releaseNotes,
   stableVersion,
   tagForDev,
   tagForStable,
@@ -74,5 +75,13 @@ const conf = JSON.parse(readFileSync(new URL('../desktop/src-tauri/tauri.conf.js
 assert.equal(conf.version, '0.1.0', 'base config keeps the static base version (no per-build bump)');
 assert.match(Buffer.from(conf.plugins.updater.pubkey, 'base64').toString('utf8'), /^untrusted comment: minisign public key: /);
 assert.ok(Array.isArray(conf.plugins?.updater?.endpoints) && conf.plugins.updater.endpoints.length === 1);
+
+// Release notes list what the last release did not have, grouped by section.
+const before = '# Changelog\n\n## Unreleased\n\n### Fixed\n- Old fix. (#1)\n';
+const after = '# Changelog\n\n## Unreleased\n\n### Added\n- New thing\n  wrapped. (#3)\n\n### Fixed\n- New fix. (#2)\n- Old fix. (#1)\n\n## 2026-01-01\n\n- Ancient. (#0)\n';
+assert.equal(releaseNotes(after, after.replace(/- New[^\n]*\n(  [^\n]*\n)?/g, '')), '### Added\n- New thing wrapped. (#3)\n\n### Fixed\n- New fix. (#2)');
+assert.equal(releaseNotes(before.replace(/\n/g, '\r\n'), before), 'No player-facing changes since the last release.');
+assert.equal(releaseNotes(after), '### Added\n- New thing wrapped. (#3)\n\n### Fixed\n- New fix. (#2)\n- Old fix. (#1)', 'first release lists Unreleased only');
+assert.equal(releaseNotes(before), '### Fixed\n- Old fix. (#1)', 'Unreleased may be the last section');
 
 console.log('release metadata: passed');
