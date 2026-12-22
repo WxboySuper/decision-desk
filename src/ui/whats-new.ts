@@ -17,7 +17,9 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     title: 'Broadcast desk',
     items: [
       'The decision desk always has races to watch on your broadcast.',
+      'The broadcaster control room stops at each primary poll closing for its countdown, like a general election.',
       'Save your broadcast from the control room and resume it from Saves, full election cycles included.',
+      'Primary nights get the polls-closing graphic too, naming each party\'s primary.',
       'As we stand comes in race bars or President first, and a primary season airs a primary night board in its place.',
       'The delegate count fits the broadcast screen, with estimates labelled and no scrolling.',
       'The on-air race picture fills the screen with no map zoom controls, and a finished primary night stays up until the next one opens.',

@@ -14,6 +14,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - A finished primary night stays on the board until the next night opens, instead of dropping back to the pre-night view. (#77)
 - On air, the picture stops above the lower bars instead of running under them, and the "NEXT POLLS CLOSE" box keeps long state names such as New Hampshire and North Carolina whole. (#77)
 - On air, candidate names keep a gap between first and last name, and lower-bar labels no longer run together. (#77)
+- The broadcaster control room holds the clock at each primary night's poll closings, runs the countdown and closing graphic for each one, and names the party primary, the same as a general election. Play at a hold lets the night run on. (#75)
+- Primary nights show the polls-closing graphic and its notice on the playing desk and in turn reports, labelled by each party's primary instead of President. (#72)
 - As we stand stays off air during a primary, where it read delegate counts as seats and showed zeros and "1990 D NEEDED". It is not offered in the control room, auto feed or observer rotation. (#59)
 
 ### Changed

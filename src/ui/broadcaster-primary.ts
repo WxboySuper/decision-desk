@@ -1,6 +1,7 @@
 import type { Game } from '../sim/engine';
 import type { FeedState } from './broadcaster-types';
 import { NIGHT_OPEN_LEAD_MIN, PRIMARY_LEAD_MIN, primaryNights, type PrimaryNight } from './primary-schedule';
+import { nextClosingStop, earliestStop } from './broadcaster-clock';
 import { cyclePartyStandingsCached } from './primary-standings';
 
 const EPS = 1e-9;
@@ -61,22 +62,24 @@ export function expireNights(state: FeedState, nowT: number): FeedState {
 }
 
 /** The minute a dead-time jump lands on, or null while a count is running or nothing is left to skip to:
- *  the next night's opening minute, else five minutes before the next closing. Solo jumps there locally;
- *  a room director sends it as a `skip` cap so every browser follows the room clock. */
-export function deadTimeTarget(game: Game, released: ReadonlySet<string>): number | null {
+ *  the first stop ahead, which is the next night's opening card or the next closing's countdown moment,
+ *  else five minutes before the next closing. A jump never passes a closing, so each one airs.
+ *  Solo jumps there locally; a room director sends it as a `skip` cap so every browser follows the room clock. */
+export function deadTimeTarget(game: Game, released: ReadonlySet<string>, releasedCloses: ReadonlySet<number> = new Set()): number | null {
   if (game.isFinished()) return null;
   const counting = game.contests.some(contest => contest.closeT <= game.t && contest.pctIn < 1);
   if (counting) return null;
   const next = game.contests.filter(contest => contest.closeT > game.t).sort((a, b) => a.closeT - b.closeT)[0];
   if (!next) return null;
-  const nightStop = nextNightStop(game, released);
+  const stop = earliestStop(nextNightStop(game, released), nextClosingStop(game, releasedCloses));
+  if (stop !== null && stop > game.t + EPS) return stop;
   const fallback = next.closeT - PRIMARY_LEAD_MIN;
-  return nightStop !== null && nightStop > game.t + EPS ? nightStop : fallback > game.t ? fallback : null;
+  return fallback > game.t ? fallback : null;
 }
 
-/** Jump over dead time between primary nights, to `deadTimeTarget`. */
-export function skipDeadTime(game: Game, released: ReadonlySet<string>): boolean {
-  const target = deadTimeTarget(game, released);
+/** Jump over dead time between primary nights and closings, to `deadTimeTarget`. */
+export function skipDeadTime(game: Game, released: ReadonlySet<string>, releasedCloses: ReadonlySet<number> = new Set()): boolean {
+  const target = deadTimeTarget(game, released, releasedCloses);
   if (target === null) return false;
   game.fastForward(target);
   return true;

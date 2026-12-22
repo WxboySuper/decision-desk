@@ -44,12 +44,12 @@ import { difficultyParam, recklessParam } from './broadcaster-night';
 import { loadSession, saveSession, type BroadcasterSessionState } from './broadcaster-session';
 import { browserResumeStore, clearActivity, recordActivity, registerSaver, sessionDue, stripResumedParam } from './resume-after-update';
 import { releaseHoldForPlay } from './broadcaster-play';
+import { closingAt, earliestStop, nextClosingStop, speedAfterFastForward, stepClock, fastForwardStop, FAST_FORWARD_SPEED } from './broadcaster-clock';
 import { autoCycleId, buildBroadcastRecord, defaultBroadcastName, leaveControlRoom, namedSaveId, newNamedSaveId, savedAtText, startOverControlRoom } from './broadcast-saves';
 import { resumeBroadcastRecord, setPendingResume } from './broadcast-resume';
 import { getSave, makeRecord, putSave, type BroadcastMeta, type SaveRecord } from './saves';
 import { LazyBoundary, LazySavesDialog } from './lazy-screens';
 import { localMusic } from './local-music';
-import { closingAt, nextClosingStop, speedAfterFastForward, stepClock, fastForwardStop, FAST_FORWARD_SPEED } from './broadcaster-clock';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
 import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
@@ -976,8 +976,9 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           raf = requestAnimationFrame(frame);
           return;
         }
-        const holdAt = holdRef.current.closings ? (primarySeason ? nextNightStop(game, releasedNights.current) : nextClosingStop(game, released.current)) : null;
-        const stopAt = primarySeason && ffRef.current === 'closing' ? nextNightStop(game, releasedNights.current) : fastForwardStop(game, ffRef.current, released.current);
+        // A primary night holds at its opening card and at each closing's countdown moment, whichever comes first.
+        const holdAt = holdRef.current.closings ? (primarySeason ? earliestStop(nextNightStop(game, releasedNights.current), nextClosingStop(game, released.current)) : nextClosingStop(game, released.current)) : null;
+        const stopAt = primarySeason && ffRef.current === 'closing' ? earliestStop(nextNightStop(game, releasedNights.current), nextClosingStop(game, released.current)) : fastForwardStop(game, ffRef.current, released.current);
         const step = stepClock(game, dt, { holdAt, stopAt });
         // Remember which closing we stopped for; only dealing with that closing resumes the night.
         if (step === 'held') {
@@ -985,7 +986,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           if (primarySeason) heldNight.current = nightAt(game, releasedNights.current)?.date ?? null;
         }
         // A primary season's quiet stretches between contest nights pass in an instant, up to the next night's card.
-        if (primarySeason && game.playing && !game.isFinished() && queueRef.current.length === 0 && heldNight.current === null) skipDeadTime(game, releasedNights.current);
+        if (primarySeason && game.playing && !game.isFinished() && queueRef.current.length === 0 && heldNight.current === null) skipDeadTime(game, releasedNights.current, released.current);
         // Every fast-forward ends on its exact stop; a closing hold also ends a fast-forward to the closing.
         if ((step === 'stopped' && ffRef.current) || (step === 'held' && ffRef.current === 'closing')) stopFfRef.current();
       } catch (error) { if (reported++ < 3) console.error('[broadcaster] clock tick failed; the night keeps running', error); }
