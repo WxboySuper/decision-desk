@@ -42,7 +42,7 @@ const CHAMBERS = [
 ] as const;
 const BOARDS = Object.keys(BOARD_LABEL) as BoardKind[];
 const FILTERABLE_BOARDS = new Set<BoardKind>(['watchlist', 'closest', 'pickups']);
-const SLOTS: FeedSlot[] = ['closest', 'latestCall', 'justClosed'];
+const SLOTS: FeedSlot[] = ['closest', 'latestCall', 'justClosed', 'random'];
 const BANNER_TAGS: { tag: string; tone: BannerSpec['tone'] }[] = [
   { tag: 'BREAKING NEWS', tone: 'first' },
   { tag: 'JUST IN', tone: 'rival' },

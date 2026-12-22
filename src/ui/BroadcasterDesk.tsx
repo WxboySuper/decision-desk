@@ -46,7 +46,7 @@ import { localMusic } from './local-music';
 import { closingAt, nextClosingStop, speedAfterFastForward, stepClock, fastForwardStop, FAST_FORWARD_SPEED } from './broadcaster-clock';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
-import { addFeedItem, currentFeedItem, emptyAutoFeed, jumpTo, moveFeedItem, removeFeedItem, resolveSource, slotLabel, stepFeed, updateFeedItem } from './broadcaster-autofeed';
+import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, jumpTo, moveFeedItem, nextRandomRace, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, removeFeedItem, resolveSource, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
 import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
 import type { AirMethod, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
@@ -104,6 +104,8 @@ const BATCH_MS = 8_000;
 const RETRACTION_MS = 7_000;
 /** An auto-feed slot with nothing to show (say, "latest call" before any call) is skipped after this pause. */
 const EMPTY_SLOT_MS = 2_000;
+/** Random races period lengths offered in the loop list (seconds). */
+const RANDOM_PERIOD_OPTIONS = [30, 60, 90, 120, 180, 300, 600];
 /** In the control room the calls on the map are the ones you aired. */
 const RACE_LIST_LABELS = { called: 'Aired calls', marksGroup: 'Desk' };
 /** Fast-forward speed (index into SPEEDS). Every jump still has an exact room-clock cap. */
@@ -653,10 +655,25 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const [feedSince, setFeedSince] = useState(() => Date.now());
   const feedShotRef = useRef(feedShot);
   feedShotRef.current = feedShot;
+  const airRef = useRef(air);
+  airRef.current = air;
+  /** The running random races period (see broadcaster-autofeed.ts). Local to this browser; it restarts on resume. */
+  const randomRun = useRef<RandomRun | null>(null);
+  /** Cut to the next random race for the running period, or null while none is eligible. */
+  const nextRandomShot = (): Shot | null => {
+    const next = randomRun.current && nextRandomRace(airRef.current, randomRun.current);
+    if (!next) return null;
+    randomRun.current = next.run;
+    return { kind: 'race', contestId: next.contestId };
+  };
   const playing = currentFeedItem(autoFeed);
   useEffect(() => {
     if (!playing) { setFeedShot(null); return; }
-    const shot = resolveSource(air, playing.source, feedShotRef.current);
+    let shot: Shot | null;
+    if (isRandomItem(playing)) {
+      randomRun.current = startRandomRun(randomRun.current, playing.id, air.t);
+      shot = nextRandomShot();
+    } else shot = resolveSource(air, playing.source, feedShotRef.current);
     setFeedSince(Date.now());
     if (shot) setFeedShot(shot);
     const timer = window.setTimeout(() => {
@@ -665,6 +682,15 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     }, shot ? playing.seconds * 1000 : EMPTY_SLOT_MS);
     return () => window.clearTimeout(timer);
   }, [playing?.id, playing?.seconds, feedCycle]);
+  useEffect(() => {
+    // Random races cut to a new race every raceSeconds until the period (the item's length) ends.
+    if (!isRandomItem(playing)) return;
+    const cut = window.setInterval(() => {
+      const shot = nextRandomShot();
+      if (shot) setFeedShot(shot);
+    }, (playing?.raceSeconds ?? RANDOM_RACE_SECONDS) * 1000);
+    return () => window.clearInterval(cut);
+  }, [playing?.id, playing?.raceSeconds, feedCycle]);
   useEffect(() => {
     // The auto feed waits while a graphic is up, so it never transitions underneath (or over) an animation.
     if (source !== 'auto' || !feedShot || busy || pendingTake.current || queuedShot || stage.isBusy() || sameShot(feedShot, program)) return;
@@ -779,7 +805,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     // A queued TAKE is picked up by its effect on the next render; do not wait for the next clock notification.
     if (applied && pendingTake.current) pumpPendingTake(n => n + 1);
   });
-  const addToFeed = (src: AutoFeedSource) => editFeed(a => addFeedItem(a, src, { transition: autoTx, seconds: 15 }));
+  const addToFeed = (src: AutoFeedSource) => editFeed(a => addFeedItem(a, src, { transition: autoTx }));
   const autoTransitionControls = <div className="bcr-auto-transition">
     <TransitionSelect label="Auto feed default" value={autoTx} onChange={setAutoTx} />
     <button className="btn" type="button" disabled={!autoFeed.items.length} onClick={() =>
@@ -1594,7 +1620,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
               <div className="bcr-seg-main">
                 <b>{sourceLabel(item.source)}{item.source.kind === 'slot' && <small> · smart</small>}</b>
                 <div className="bcr-seg-opts">
-                  <select aria-label="Length" value={item.seconds} onChange={e => editFeed(a => updateFeedItem(a, item.id, { seconds: Number(e.target.value) }))}>{[...new Set([...FEED_SECONDS, item.seconds])].sort((x, y) => x - y).map(s => <option key={s} value={s}>{s}s</option>)}</select>
+                  <select aria-label={isRandomItem(item) ? 'Period length' : 'Length'} value={item.seconds} onChange={e => editFeed(a => updateFeedItem(a, item.id, { seconds: Number(e.target.value) }))}>{[...new Set([...(isRandomItem(item) ? RANDOM_PERIOD_OPTIONS : FEED_SECONDS), item.seconds])].sort((x, y) => x - y).map(s => <option key={s} value={s}>{s}s</option>)}</select>
+                  {isRandomItem(item) && <select aria-label="Seconds per race" value={item.raceSeconds ?? RANDOM_RACE_SECONDS} onChange={e => editFeed(a => updateFeedItem(a, item.id, { raceSeconds: Number(e.target.value) }))}>{[...new Set([...FEED_SECONDS, item.raceSeconds ?? RANDOM_RACE_SECONDS])].sort((x, y) => x - y).map(s => <option key={s} value={s}>{s}s a race</option>)}</select>}
                   <select aria-label="Transition in" value={item.transition} onChange={e => editFeed(a => updateFeedItem(a, item.id, { transition: e.target.value as TransitionKind }))}>{TRANSITIONS.map(t => <option key={t.kind} value={t.kind}>{t.label}</option>)}</select>
                 </div>
               </div>

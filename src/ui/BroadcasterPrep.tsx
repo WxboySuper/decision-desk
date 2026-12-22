@@ -86,7 +86,7 @@ export function BroadcasterPrep(props: {
     ...watched.map(c => ({ kind: 'shot', shot: { kind: 'race', contestId: c.id } }) as const),
     ...shots.map(shot => ({ kind: 'shot', shot }) as const),
     ...primaryPartyShots.map(shot => ({ kind: 'shot', shot }) as const),
-    { kind: 'slot', slot: 'closest' }, { kind: 'slot', slot: 'latestCall' }, { kind: 'slot', slot: 'justClosed' },
+    { kind: 'slot', slot: 'closest' }, { kind: 'slot', slot: 'latestCall' }, { kind: 'slot', slot: 'justClosed' }, { kind: 'slot', slot: 'random' },
   ];
   const selectedPin = pins.find(entry => choiceKey(entry) === pinChoice);
   const selectedFeed = feedChoices.find(entry => choiceKey(entry) === feedChoice);
