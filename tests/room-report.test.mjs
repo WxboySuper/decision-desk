@@ -134,7 +134,7 @@ try {
   assert.equal(currentDefaultsNoGeography.collectiveReports, true);
   assert.equal(currentDefaultsNoGeography.generationVersion, 5, 'new general rooms default to generation 5');
   const defaults = { ...currentDefaultsNoGeography, generationVersion: 4 };
-  assert.equal(protocol.MP_PROTOCOL_VERSION, 18);
+  assert.equal(protocol.MP_PROTOCOL_VERSION, 19);
   assert.equal(defaults.tooCloseProjections, true);
   assert.equal(protocol.canJoinRoom(defaults, 11), true);
   assert.equal(protocol.canJoinRoom(defaults, 12), true);

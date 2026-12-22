@@ -65,7 +65,7 @@ function optionsForCreate(value: unknown): RoomOptions | null {
   if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2 && houseGeographyVersion !== 3) return null;
   if (houseGeographyVersion === 3 && (generationVersion ?? 5) < 4) return null;
   if (typeof collectiveReports !== 'boolean') return null;
-  if (!['calm', 'normal', 'wild', 'chaos'].includes(difficulty)) return null;
+  if (!['calm', 'normal', 'wild', 'chaos', 'random'].includes(difficulty)) return null;
   if (typeof seed !== 'string' || !/^[A-Z0-9]{1,16}$/.test(seed)) return null;
   if (!modes || typeof modes !== 'object' || Array.isArray(modes)) return null;
   const modeBits = modes as RoomOptions['modes'];

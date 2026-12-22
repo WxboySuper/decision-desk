@@ -69,6 +69,8 @@
     "tsx tests/uncertainty-scoring.test.ts",
     "tsx tests/seed-quality.test.ts",
     "tsx tests/difficulty-ui.test.tsx",
+    "tsx tests/random-night.test.ts",
+    "tsx tests/random-night-ui.test.tsx",
     "tsx tests/cloud-sync.test.ts",
     "tsx tests/legal-gate.test.tsx",
     "tsx tests/account-chip.test.tsx",

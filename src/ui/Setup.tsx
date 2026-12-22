@@ -6,7 +6,7 @@ import { CycleSetupFields, defaultCycleOptions } from './CycleSetupFields';
 import { Segmented } from './SetupControls';
 import { randomSeedString } from '../sim/rng';
 import { normalizePresidentialNames, PRESIDENTIAL_NAME_LIMIT } from '../sim/candidate-names';
-import type { Assist, Difficulty, PlayMode, SetupOptions } from '../sim/types';
+import type { Assist, DifficultyChoice, PlayMode, SetupOptions } from '../sim/types';
 import { LAB_BUILD } from './lab';
 import { DESKTOP_DOWNLOAD_URL, hasTauriShell } from './desktop';
 import type { FriendsWay } from './friends';
@@ -27,11 +27,12 @@ type Role = 'producer' | 'viewer';
 type RaceKey = 'pres' | 'sen' | 'hou' | 'gov';
 
 const NETWORKS = ['Network One', 'Capitol News Network', 'Beacon Decision Desk', 'The Tally', 'Prime Desk', 'Meridian Politics'];
-const DIFFICULTY: { id: Difficulty; label: string; short: string; sub: string }[] = [
+const DIFFICULTY: { id: DifficultyChoice; label: string; short: string; sub: string }[] = [
   { id: 'calm', label: 'Calm', short: 'Mostly straightforward.', sub: 'Mostly straightforward nights. A few races count in awkward ways.' },
   { id: 'normal', label: 'Normal', short: 'The standard night.', sub: 'The standard night.' },
   { id: 'wild', label: 'Wild', short: 'Mirages and late surprises.', sub: 'More races with mirages, held-back batches and late surprises. Your desk can still be fooled.' },
   { id: 'chaos', label: 'Chaos', short: 'Leads reverse. The count drags.', sub: 'Many awkward races. Expect early leads to reverse and the count to drag.' },
+  { id: 'random', label: 'Random', short: 'The seed decides.', sub: 'The seed picks the night\'s difficulty when it starts. It stays hidden until the report.' },
 ];
 const ASSIST: { id: Assist; label: string; sub: string }[] = [
   { id: 'rookie', label: 'Guided', sub: 'Confidence estimates and hints help you decide when to call.' },
@@ -98,7 +99,7 @@ export function Setup({ onStart, busy, friends, onLoad, onTutorial, onProduce, i
   const [nameError, setNameError] = useState('');
   const [cycle, setCycle] = useState(defaultCycleOptions);
   const [assist, setAssist] = useState<Assist>('rookie');
-  const [difficulty, setDifficulty] = useState<Difficulty>('normal');
+  const [difficulty, setDifficulty] = useState<DifficultyChoice>('normal');
   const [network, setNetwork] = useState(NETWORKS[0]);
   const [seed, setSeed] = useState('');
   const [showShakeups, setShowShakeups] = useState(false);
@@ -108,7 +109,7 @@ export function Setup({ onStart, busy, friends, onLoad, onTutorial, onProduce, i
   const [republicanName, setRepublicanName] = useState('');
   const [stationName, setStationName] = useState('');
   const [stationColor, setStationColor] = useState('');
-  const [reckless, setReckless] = useState(false);
+  const [desk, setDesk] = useState<'careful' | 'reckless' | 'random'>('careful');
 
   const together = tab === 'friends' && !!friends;
   const hosting: FriendsWay | null = together ? way : null;
@@ -146,7 +147,7 @@ export function Setup({ onStart, busy, friends, onLoad, onTutorial, onProduce, i
       network: network.trim() || 'Decision Desk',
       assist,
       ...(difficulty !== 'normal' ? { difficulty } : {}),
-      ...(station ? { observer: { reckless, ...branding } } : {}),
+      ...(station ? { observer: { reckless: desk === 'random' ? 'random' as const : desk === 'reckless', ...branding } } : {}),
       ...(isCycle ? { cycle } : {}),
       ...(!together && modes.pres && !isCycle ? { presidentialCandidates: normalizePresidentialNames({ D: democraticName, R: republicanName }) } : {}),
     };
@@ -190,8 +191,9 @@ export function Setup({ onStart, busy, friends, onLoad, onTutorial, onProduce, i
     {showShakeups && <div className="ds-shakeups" role="group" aria-label="Shake-up seeds">{SHAKEUPS.map(s => <button key={s.seed} type="button" className={seed === s.seed ? 'on' : ''} onClick={() => setSeed(s.seed)}><b>{s.seed}</b><small>{s.sub}</small></button>)}</div>}
   </div>;
 
-  const difficultyStep = () => <Step n={++step} title="How hard a night?">
-    <div className="ds-cards ds-cards-4">{DIFFICULTY.map(d => <ChoiceCard key={d.id} on={difficulty === d.id} title={d.label} sub={d.short} onClick={() => setDifficulty(d.id)}/>)}</div>
+  // Where a station makes the calls, the player is choosing what the station covers, not how hard the test is.
+  const difficultyStep = () => <Step n={++step} title={station ? 'What kind of night?' : 'How hard a night?'}>
+    <div className="ds-cards ds-cards-4 ds-cards-5">{DIFFICULTY.map(d => <ChoiceCard key={d.id} on={difficulty === d.id} title={d.label} sub={d.short} onClick={() => setDifficulty(d.id)}/>)}</div>
     {hard.sub !== hard.short && <p className="desk-field-note">{hard.sub}</p>}
   </Step>;
 
@@ -216,8 +218,8 @@ export function Setup({ onStart, busy, friends, onLoad, onTutorial, onProduce, i
       <label className="desk-field ds-color" htmlFor="desk-station-color">Color<input id="desk-station-color" type="color" value={stationColor || '#c8102e'} onChange={e => setStationColor(e.target.value)}/></label>
     </div>
     <span className="ds-label">Its decision desk</span>
-    <Segmented label="Station decision desk" value={reckless ? 'reckless' : 'careful'} onChange={v => setReckless(v === 'reckless')} options={[{ id: 'careful', label: 'Careful' }, { id: 'reckless', label: 'Reckless' }]}/>
-    <p className="desk-field-note">{reckless ? 'Calls earlier, and gets it wrong more often.' : 'Waits for strong evidence before it calls a race.'}</p>
+    <Segmented label="Station decision desk" value={desk} onChange={setDesk} options={[{ id: 'careful', label: 'Careful' }, { id: 'reckless', label: 'Reckless' }, { id: 'random', label: 'Random' }]}/>
+    <p className="desk-field-note">{desk === 'random' ? 'The seed picks careful or reckless when the night starts. It stays hidden until the report.' : desk === 'reckless' ? 'Calls earlier, and gets it wrong more often.' : 'Waits for strong evidence before it calls a race.'}</p>
   </Step>;
 
   const helpStep = () => <Step n={++step} title="How much help?">

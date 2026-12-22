@@ -95,10 +95,9 @@ function fixture() {
 
 try {
   const basic = { broadcast: {}, modes: { pres: false, sen: true, hou: false } };
-  assert.equal(protocol.MP_PROTOCOL_VERSION, 18);
+  assert.equal(protocol.MP_PROTOCOL_VERSION, 19);
   assert.equal(protocol.canJoinRoom({ ...protocol.DEFAULT_ROOM_OPTIONS('GENERAL'), houseGeographyVersion: 2 }, 16), true);
   assert.equal(protocol.canJoinRoom({ ...protocol.DEFAULT_ROOM_OPTIONS('WATCH'), houseGeographyVersion: 2, watch: { observer: {} } }, 16), true);
-  // Protocol 16 clients can only join geography 2 rooms, so this fixture keeps that version.
   const defaults = { ...protocol.DEFAULT_ROOM_OPTIONS('BROADCST'), houseGeographyVersion: 2 };
   for (const invalid of [
     { broadcast: null }, { broadcast: { version: 2 } }, { broadcast: { deskMode: 'other' } },

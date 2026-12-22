@@ -28,7 +28,7 @@ export function readBroadcastOptions(input: { broadcast?: unknown; watch?: unkno
   if (input.cycle !== undefined && value.deskMode === 'human') return null;
   const observer = value.observer === undefined ? {} : value.observer;
   if (!observer || typeof observer !== 'object' || Array.isArray(observer)) return null;
-  if (observer.reckless !== undefined && typeof observer.reckless !== 'boolean') return null;
+  if (observer.reckless !== undefined && observer.reckless !== true && observer.reckless !== false && observer.reckless !== 'random') return null;
   const station = observer.station;
   if (station !== undefined) {
     if (!station || typeof station !== 'object' || Array.isArray(station)) return null;

@@ -4,6 +4,7 @@ import { generateCycleSeason } from './primary-v5';
 import { generateScenario, generateScenarioSteps } from './generate';
 import { pickStation } from './data';
 import { hashSeed } from './rng';
+import { resolveRecklessChoice } from './random-night';
 import type { ConventionResult, VicePresident } from './cycle-convention';
 import type { Candidate, GameSnapshot, Scenario, ScoreSummary, SetupOptions } from './types';
 
@@ -85,7 +86,7 @@ export class CycleGame {
     if (setup.observer) {
       season.observer = {
         station: pickStation(hashSeed(setup.seed), setup.observer.station),
-        reckless: setup.observer.reckless ?? false,
+        reckless: resolveRecklessChoice(setup.seed, setup.observer.reckless),
       };
     }
     return new CycleGame(setup, season, new Game(season));

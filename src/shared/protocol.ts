@@ -1,7 +1,7 @@
 // Shared by the Cloudflare Durable Object (src/worker) and the browser client (src/ui/mp).
 // Multiplayer is simultaneous turn-based: every client runs the same deterministic sim from the same seed.
 // The server only coordinates turns and keeps each player's staged calls hidden until everyone has locked in.
-import type { CycleOptions, Difficulty, PrimaryOptions } from '../sim/types';
+import type { CycleOptions, DifficultyChoice, PrimaryOptions } from '../sim/types';
 import type { ObserverOptions } from '../sim/observer-types';
 import type { WatchClientMsg, WatchServerMsg } from './watch';
 import { readBroadcastOptions, type BroadcastClientMsg, type BroadcastJoinAccess, type BroadcastOptions, type BroadcastServerMsg } from './broadcast';
@@ -19,8 +19,8 @@ export interface RoomOptions {
   collectiveReports?: boolean;
   /** Explicit status projections require clients that understand the -1 decision token. */
   tooCloseProjections?: boolean;
-  /** V4 situation difficulty. Missing in saved rooms means normal. */
-  difficulty?: Difficulty;
+  /** V4 situation difficulty. Missing in saved rooms means normal. `random` is resolved from the seed on every client. */
+  difficulty?: DifficultyChoice;
   /** Versioned primary roster/rules; omitted for all existing general-election rooms. */
   primary?: PrimaryOptions;
   /** Full cycle rooms keep one primary-to-general turn log. */
@@ -96,8 +96,8 @@ export type ServerMsg =
 /** Multiplayer rooms always run exactly this many AI networks alongside the human players. */
 export const MP_AI_RIVALS = 2;
 export const MAX_PLAYERS = 4;
-/** Protocol 11 supports v4 general rooms, 12 adds v4 primaries, 13 adds district-based House counties, 14 adds v4 difficulty, 15 adds v5 shake-ups, 16 adds cycle rooms, 17 adds broadcaster rooms, 18 adds district-based presidential counties (House geography 3). */
-export const MP_PROTOCOL_VERSION = 18;
+/** Protocol 11 supports v4 general rooms, 12 adds v4 primaries, 13 adds district-based House counties, 14 adds v4 difficulty, 15 adds v5 shake-ups, 16 adds cycle rooms, 17 adds broadcaster rooms, 18 adds district-based presidential counties (House geography 3), 19 adds Random difficulty and Random station desks. */
+export const MP_PROTOCOL_VERSION = 19;
 export const generationForRoom = (options: RoomOptions): 1 | 2 | 3 | 4 | 5 => options.generationVersion ?? (options.cycle ? 5 : options.primary ? 3 : 1);
 export const houseGeographyForRoom = (options: RoomOptions): 1 | 2 | 3 => options.houseGeographyVersion === undefined ? 1 : options.houseGeographyVersion;
 export function canJoinRoom(options: RoomOptions, protocolVersion: unknown): boolean {
@@ -105,14 +105,16 @@ export function canJoinRoom(options: RoomOptions, protocolVersion: unknown): boo
   const generation = generationForRoom(options);
   const houseGeography = houseGeographyForRoom(options);
   const difficulty = options.difficulty ?? 'normal';
-  if (!['calm', 'normal', 'wild', 'chaos'].includes(difficulty)) return false;
+  if (!['calm', 'normal', 'wild', 'chaos', 'random'].includes(difficulty)) return false;
   if (houseGeography !== 1 && houseGeography !== 2 && houseGeography !== 3) return false;
   if (options.primary && options.primary.version !== 1 && options.primary.version !== 2 && options.primary.version !== 3) return false;
   if (options.primary && ((generation !== 3 && generation !== 4) || !options.collectiveReports)) return false;
   if (options.cycle && (!readCycleOptions(options.cycle) || generation !== 5 || !options.collectiveReports || options.primary)) return false;
   const supported = protocolVersion === undefined || protocolVersion === 1 ? 1 : Number.isInteger(protocolVersion) && (protocolVersion as number) >= 2 && (protocolVersion as number) <= MP_PROTOCOL_VERSION ? protocolVersion as number : 0;
   const primaryMinimum = options.primary ? options.primary.version + 5 : 6;
-  return (houseGeography < 2 || supported >= 13) && (houseGeography < 3 || (generation >= 4 && supported >= 18)) && (generation < 4 || difficulty === 'normal' || supported >= 14) && generation <= 5 && supported >= generation && (generation < 3 || supported >= 5) && (generation < 4 || supported >= 11) && (generation < 5 || supported >= 15) && (!options.primary || generation < 4 || supported >= 12) && (!options.collectiveReports || supported >= 3) && (!options.primary || supported >= primaryMinimum) && (!options.cycle || supported >= 16) && (!options.broadcast || supported >= 17) && (!options.modes.gov || supported >= 9) && (!options.tooCloseProjections || !!options.primary || supported >= 10);
+  // Old clients would resolve Random differently or not at all, so they may not join a room that uses it.
+  const usesRandom = difficulty === 'random' || options.broadcast?.observer?.reckless === 'random' || options.watch?.observer.reckless === 'random';
+  return (!usesRandom || supported >= 19) && (houseGeography < 2 || supported >= 13) && (houseGeography < 3 || (generation >= 4 && supported >= 18)) && (generation < 4 || difficulty === 'normal' || supported >= 14) && generation <= 5 && supported >= generation && (generation < 3 || supported >= 5) && (generation < 4 || supported >= 11) && (generation < 5 || supported >= 15) && (!options.primary || generation < 4 || supported >= 12) && (!options.collectiveReports || supported >= 3) && (!options.primary || supported >= primaryMinimum) && (!options.cycle || supported >= 16) && (!options.broadcast || supported >= 17) && (!options.modes.gov || supported >= 9) && (!options.tooCloseProjections || !!options.primary || supported >= 10);
 }
 
 export function readCycleOptions(value: unknown): CycleOptions | null {

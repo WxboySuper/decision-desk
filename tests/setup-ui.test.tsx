@@ -40,7 +40,7 @@ ok(!/disabled=""[^>]*>Full election cycle</.test(crew) && crew.includes('Your st
 ok(!crew.includes('A crew runs election night only for now.'), 'a crew is no longer told election night only');
 ok(renderToStaticMarkup(<Setup onStart={noop} busy={false} friends={friends} initialTab="friends" initialWay="crew" initialSeason="cycle"/>).includes('A crew runs the primaries and election night. Everyone watches the conventions together.'), 'a crew watches the conventions together');
 const party = together('watch');
-ok(!/disabled=""[^>]*>Full election cycle</.test(party) && party.includes('Your station') && party.includes('How hard a night?'), 'a watch party can cover a full cycle');
+ok(!/disabled=""[^>]*>Full election cycle</.test(party) && party.includes('Your station') && party.includes('What kind of night?') && !party.includes('How hard a night?'), 'a watch party is asked what kind of night it is');
 const rivals = together('rivals');
 ok(rivals.includes('How much help?') && !rivals.includes('Your station'), 'rival networks choose desk help, not a station');
 
