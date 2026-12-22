@@ -1,0 +1,21 @@
+tests/suites.json
+  s_bcbdcf9af87c56::t_7eb4018f0a3ff0 64
+tests/primary-poll-closings.test.ts
+  s_bcbdcf9af87c56::t_d84b392ed77188 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9dcf9d1d4ba520995f571ec0f0ca41650bd5aa01",
+  "prompts": {},
+  "sessions": {
+    "s_bcbdcf9af87c56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5188a242-a7bc-4891-9e95-a78fc522bb12",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
