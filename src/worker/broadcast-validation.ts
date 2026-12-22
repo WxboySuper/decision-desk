@@ -6,7 +6,7 @@ import {
 type Fields = Record<string, unknown>;
 const transitions = ['cut', 'wipe', 'push', 'dissolve', 'stinger'] as const;
 const chambers = ['PRES', 'SEN', 'GOV', 'HOU'] as const;
-const slots = ['closest', 'latestCall', 'justClosed'] as const;
+const slots = ['closest', 'latestCall', 'justClosed', 'random'] as const;
 
 function fields(value: unknown, keys: string): value is Fields {
   return !!value && typeof value === 'object' && !Array.isArray(value)
@@ -117,8 +117,11 @@ function airPatch(value: unknown): boolean {
       fields(overlay, 'spec transition') && overlaySpec(overlay.spec) && oneOf(overlay.transition, transitions)));
 }
 function playlistItem(value: unknown): boolean {
-  if (!fields(value, 'id source seconds transition') || !id(value.id) || !number(value.seconds, 3, 600) || !oneOf(value.transition, transitions)) return false;
+  if (!fields(value, 'id source seconds transition raceSeconds') || !id(value.id) || !number(value.seconds, 3, 600) || !oneOf(value.transition, transitions)) return false;
   const source = value.source;
+  const random = fields(source, 'kind slot') && source.kind === 'slot' && source.slot === 'random';
+  // Only the random races item carries a race length, and it stays within the desk's limits.
+  if ('raceSeconds' in value && (!random || !number(value.raceSeconds, 3, 120))) return false;
   return (fields(source, 'kind shot') && source.kind === 'shot' && shot(source.shot))
     || (fields(source, 'kind slot') && source.kind === 'slot' && oneOf(source.slot, slots));
 }
