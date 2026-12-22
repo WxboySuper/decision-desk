@@ -53,7 +53,7 @@ import { localMusic } from './local-music';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
 import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
-import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
+import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionedPicture, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
 import type { AirMethod, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
 import { emptyCue, clearCue, cueAction, cueLabels, planTake, takePictureTiming, dropFeedIds, removeShot, removeLowerThird, removeBanner, removeCrawl, removeOverlay, hasGraphics, isEmptyCue } from './broadcaster-cue';
@@ -1657,7 +1657,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
                 </div>
                 <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
               </> : kind === 'preview' ? <ShotPicture board={previewBoard} picture={previewGame} page={previewPage} shot={previewShot} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />
-                : <Fragment key={JSON.stringify(shot)}><ShotPicture board={dataForShot(shot)} picture={air} shot={shot} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} /></Fragment>}
+                : <TransitionedPicture shot={shot} how={playing?.transition ?? autoTx} station={station.name}>{shown => <ShotPicture board={dataForShot(shown)} picture={air} shot={shown} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />}</TransitionedPicture>}
               {kind === 'preview' && !nightOver && previewOverlay && <BroadcasterOverlayPreview key={`${previewOverlay.id}:${previewReplay}:${JSON.stringify(previewOverlay.overlay)}`}
                 game={game} air={previewGame} overlay={previewOverlay.overlay} feed={feed.items} events={nightEvents} station={station} />}
             </main>
@@ -1739,7 +1739,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   };
   let body: ReactNode;
   if (view === 'prep') {
-    body = <BroadcasterPrep game={game} shelf={shelf} onShelf={editShelf} deskWatch={deskWatch} onHideDeskRace={hideDeskRace} autoFeed={autoFeed} statusFor={statusFor}
+    body = <BroadcasterPrep game={game} shelf={shelf} onShelf={editShelf} deskWatch={deskWatch} onHideDeskRace={hideDeskRace} autoFeed={autoFeed} statusFor={statusFor} marks={deskMarks}
       onAddToFeed={addToFeed} onOpenAutoFeed={() => setView('autofeed')} onToggleWatch={toggleWatch}
       live={link ? link.live : live} roomRole={link ? role : undefined} onRestart={link ? () => { linkRef.current?.send({ kind: 'restart-night' }); } : undefined} onGoLive={() => { if (allowedViews.includes('director')) setView('director'); const l = linkRef.current; if (l) { if (role === 'director' && !l.live) l.send({ kind: 'go-live' }); return; } if (!live) { setLive(true); game.setPlaying(true); } }} />;
   } else if (view === 'director') {
@@ -1749,7 +1749,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       <section className="bcr-area bcr-rail" style={{ gridArea: 'board' }} aria-label="Races">
         <div className="bcr-rail-head"><span>{link && role !== 'director' ? 'Click a race to ready it in Up next' : 'Click a race to cut to it'}</span><TransitionSelect value={cutTx} onChange={setCutTx} label="Cut transition" /></div>
         <ShotContext game={air} shot={program} onSelect={chooseRace}>
-          <LiveSidebar persistKey="bcr:rail" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
+          <LiveSidebar reads persistKey="bcr:rail" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
         </ShotContext>
       </section>
     </>;
@@ -1852,7 +1852,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           <section className="bcr-area bcr-rail bcr-anchor-races" aria-label="Races">
             <BroadcastDeskCall game={air} contestId={deskPick} aired={onAir.isAired} readOnly status={deskPick ? deskStatus(game, game.byId.get(deskPick)!, onAir.isAired).label : undefined} />
             <ShotContext game={air} shot={deskPick ? { kind: 'race', contestId: deskPick } : program} onSelect={setDeskPick}>
-              <LiveSidebar persistKey="bcr:anchor" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
+              <LiveSidebar reads persistKey="bcr:anchor" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
             </ShotContext>
           </section>
         </aside>}
@@ -1868,7 +1868,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           <div className="bcr-rail-head"><span>{humanDesk ? 'Click a race to work it. Your calls go to Graphics; nothing airs until they take it.' : 'The AI desk is making the calls tonight'}</span></div>
           <BroadcastDeskCall key={deskPick} game={game} contestId={deskPick} aired={onAir.isAired} readOnly={!humanDesk} onDecide={decision => link.send({ kind: 'desk', decision })} />
           <ShotContext game={game} shot={deskPick ? { kind: 'race', contestId: deskPick } : program} onSelect={setDeskPick}>
-            <LiveSidebar persistKey="bcr:desk" game={game} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
+            <LiveSidebar reads persistKey="bcr:desk" game={game} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
           </ShotContext>
         </section>}
       </div>

@@ -243,7 +243,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
             setSelectedRace(id);
             activateGraphic(props, { kind: 'shot', shot: { kind: 'race', contestId: id } });
           }}>
-            <LiveSidebar persistKey={cueMode ? 'bcr:bin-races' : 'bcr:autofeed-races'} game={game} side="right"
+            <LiveSidebar reads persistKey={cueMode ? 'bcr:bin-races' : 'bcr:autofeed-races'} game={game} side="right"
               defaultStatus="all" search={needle} marks={props.marks} markReason={props.markReason} deskWatch={props.deskWatch} onHideDeskRace={props.onHideDeskRace} statusFor={props.statusFor}
               labels={{ called: 'Aired calls', marksGroup: 'Desk' }} renderRowAction={canPin ? contest => pinButton(shotGraphic(contest.title, { kind: 'race', contestId: contest.id })) : undefined} />
           </ShotContext>
