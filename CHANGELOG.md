@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Changed
-- The auto feed monitor shows each cut with its transition, instead of jumping to the next picture.
+- The auto feed monitor shows each cut with its transition, instead of jumping to the next picture. (#84)
 
 ### Changed
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
