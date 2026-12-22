@@ -85,8 +85,15 @@ export type TransitionKind = 'cut' | 'wipe' | 'push' | 'dissolve' | 'stinger';
 /** `random` cuts between randomly chosen closed races; its item carries `raceSeconds` (see broadcaster-autofeed.ts). */
 export type FeedSlot = 'closest' | 'latestCall' | 'justClosed' | 'random';
 export type AutoFeedSource = { kind: 'shot'; shot: Shot } | { kind: 'slot'; slot: FeedSlot };
+/** Offices a random races period may cut to. */
+export type RandomOffice = 'PRES' | 'SEN' | 'GOV' | 'HOU';
+/** How often a random races pick is a race the desk has already called: `occasional` 1 in 5 picks, `frequent` 1 in 3, `off` only when nothing else is ready. */
+export type CalledChance = 'occasional' | 'frequent' | 'off';
+/** The filters on a random races period. Each one is a preference: a pick widens past it when nothing else is ready. */
+export type RandomRaceOptions = { calledChance: CalledChance; offices: RandomOffice[]; /** 0 = any margin; else the margin in points */ closeWithin: 0 | 2 | 5 | 10; /** 0 = none; else percent of the vote in */ minVoteIn: 0 | 5 | 10 | 25 | 50 };
 export type AutoFeedItem = { id: string; source: AutoFeedSource; /** wall-clock seconds on screen (for `random`, the whole period) */ seconds: number; transition: TransitionKind;
-  /** `random` only: wall-clock seconds on each race before the next cut. */ raceSeconds?: number };
+  /** `random` only: wall-clock seconds on each race before the next cut. */ raceSeconds?: number;
+  /** Random races only. Missing on saves from before the filters: read it through randomRaceOptionsOf. */ randomRaces?: RandomRaceOptions };
 export type AutoFeedState = { items: AutoFeedItem[]; /** index of the item now playing */ index: number; /** next id number */ seq: number };
 
 // ── Cue, then TAKE (see docs/broadcaster-mode.md) ────────────────────────────────────────────────────────────────

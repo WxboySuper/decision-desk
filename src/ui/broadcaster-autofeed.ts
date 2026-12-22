@@ -1,8 +1,9 @@
 import type { Game } from '../sim/engine';
-import type { Contest } from '../sim/types';
+import type { Contest, Kind } from '../sim/types';
 import { pickSpotlight } from './observer-rundown';
 import { airableShot } from './broadcast-graphics';
-import type { AutoFeedItem, AutoFeedSource, AutoFeedState, FeedSlot, Shot, TransitionKind } from './broadcaster-types';
+import { leadMargin } from './format';
+import type { AutoFeedItem, AutoFeedSource, AutoFeedState, CalledChance, FeedSlot, RandomOffice, RandomRaceOptions, Shot, TransitionKind } from './broadcaster-types';
 
 /** Random periods (races or states): seconds per pick (the cut) and the period length (the item's own `seconds`). */
 export const RANDOM_RACE_SECONDS = 15;
@@ -34,6 +35,7 @@ export function addFeedItem(state: AutoFeedState, source: AutoFeedSource, opts: 
     seconds: opts.seconds ?? (random ? RANDOM_PERIOD_SECONDS : 15),
     transition: opts.transition ?? 'dissolve',
     ...(random ? { raceSeconds: clampRaceSeconds(opts.raceSeconds ?? RANDOM_RACE_SECONDS) } : {}),
+    ...(randomKindOf(source) === 'race' ? { randomRaces: randomRaceOptionsOf({}) } : {}),
   };
   return { ...state, items: [...state.items, item], seq: state.seq + 1 };
 }
@@ -61,13 +63,14 @@ export function moveFeedItem(state: AutoFeedState, id: string, delta: -1 | 1): A
 function clampRaceSeconds(seconds: number): number { return Math.max(RANDOM_RACE_LIMITS.min, Math.min(RANDOM_RACE_LIMITS.max, seconds)); }
 
 /** Change an item's dwell or transition; `raceSeconds` only applies to the random races item. */
-export function updateFeedItem(state: AutoFeedState, id: string, patch: Partial<Pick<AutoFeedItem, 'seconds' | 'transition' | 'raceSeconds'>>): AutoFeedState {
+export function updateFeedItem(state: AutoFeedState, id: string, patch: Partial<Pick<AutoFeedItem, 'seconds' | 'transition' | 'raceSeconds'>> & { randomRaces?: Partial<RandomRaceOptions> }): AutoFeedState {
   if (!state.items.some(item => item.id === id)) return state;
   const items = state.items.map(item => item.id !== id ? item : {
     ...item,
     ...(patch.seconds === undefined ? {} : { seconds: Math.max(3, Math.min(600, patch.seconds)) }),
     ...(patch.transition === undefined ? {} : { transition: patch.transition }),
     ...(patch.raceSeconds === undefined || !isRandomItem(item) ? {} : { raceSeconds: clampRaceSeconds(patch.raceSeconds) }),
+    ...(patch.randomRaces === undefined || randomKindOf(item.source) !== 'race' ? {} : { randomRaces: { ...randomRaceOptionsOf(item), ...patch.randomRaces } }),
   });
   return { ...state, items };
 }
@@ -164,11 +167,12 @@ export function randomRaceCandidates(game: Game): string[] {
 
 /** The state of one run of the random races item. `played` holds this period's races (nobody repeats until all
  *  have had a turn); `last` survives period boundaries so the same race never follows itself. */
-export type RandomRun = { itemId: string; startT: number; picks: number; played: string[]; last: string | null };
+export type RandomRun = { itemId: string; startT: number; picks: number; played: string[]; last: string | null;
+  /** The last pick was a called-race check-in (see randomRacePick). */ lastCalled?: boolean };
 
 /** Start a fresh period for an item. `last` carries over from the previous period. */
 export function startRandomRun(previous: RandomRun | null, itemId: string, t: number): RandomRun {
-  return { itemId, startT: Math.floor(t), picks: 0, played: [], last: previous?.last ?? null };
+  return { itemId, startT: Math.floor(t), picks: 0, played: [], last: previous?.last ?? null, lastCalled: previous?.lastCalled ?? false };
 }
 
 /** Choose the next race. Pure: `rand` returns a number in [0, 1). Returns null when nothing is eligible. */
@@ -211,16 +215,104 @@ export function randomStateCandidates(game: Game): string[] {
     .map(contest => contest.state))].sort();
 }
 
+// ── Random races filters ──────────────────────────────────────────────────────────────────────────────────────────
+// Each filter is a preference. A pick takes the first tier that has a usable race: 1 every filter; 2 drops the close
+// race and vote-in limits; 3 also drops the office filter; 4 any closed race. Only when tier 4 is empty is there
+// nothing to show, and the feed skips that item.
+
+export const RANDOM_OFFICES: readonly { id: RandomOffice; label: string }[] = [
+  { id: 'PRES', label: 'President' }, { id: 'SEN', label: 'Senate' }, { id: 'GOV', label: 'Governor' }, { id: 'HOU', label: 'House' },
+];
+export const RANDOM_RACE_DEFAULTS: RandomRaceOptions = { calledChance: 'occasional', offices: ['PRES', 'SEN', 'GOV', 'HOU'], closeWithin: 0, minVoteIn: 0 };
+/** Share of picks that are called-race check-ins, in the long run. */
+export const CALLED_SHARE: Record<CalledChance, number> = { occasional: 0.2, frequent: 1 / 3, off: 0 };
+
+/** The filters of a random races item. Items saved before the filters existed get the defaults. */
+export function randomRaceOptionsOf(item: Pick<AutoFeedItem, 'randomRaces'>): RandomRaceOptions {
+  const saved = item.randomRaces;
+  return { ...RANDOM_RACE_DEFAULTS, ...saved, offices: saved?.offices ? [...saved.offices] : [...RANDOM_RACE_DEFAULTS.offices] };
+}
+
+/** The office a race belongs to. Electoral votes by district count as President. */
+export function officeOf(kind: Kind): RandomOffice { return kind === 'PRES_CD' ? 'PRES' : kind; }
+
+/** Close: the margin is within `points` of the vote counted. A race with no votes yet is not close. */
+export function isCloseRace(contest: Contest, points: number): boolean { return contest.total > 0 && leadMargin(contest) * 100 <= points; }
+
+/** Whether the desk has called a race: a desk projection (aired or not) or a player call that was not retracted. A
+ *  retracted call is uncalled again. Reads the desk's full game, not the on-air view (which only holds aired calls). */
+export function isCalledRace(game: Game, contestId: string): boolean {
+  const call = game.calls.get(contestId);
+  return game.deskCallFor(contestId) !== null || (!!call && call.verdict !== 'retracted');
+}
+
+export type RandomTier = 1 | 2 | 3 | 4;
+const RANDOM_TIERS: readonly RandomTier[] = [1, 2, 3, 4];
+
+function tierMatches(tier: RandomTier, options: RandomRaceOptions): (contest: Contest) => boolean {
+  const offices = new Set<string>(options.offices);
+  return contest => (tier >= 3 || offices.has(officeOf(contest.kind)))
+    && (tier >= 2 || ((options.closeWithin === 0 || isCloseRace(contest, options.closeWithin)) && (options.minVoteIn === 0 || contest.pctIn >= options.minVoteIn / 100)));
+}
+
+type RandomPools = { uncalled: string[]; called: string[] };
+/** The races a tier may show, split by whether the desk has called them. Null when the tier has nothing usable: an
+ *  uncalled race, or a called one when check-ins are on or on the last tier. `allowLast` lets the race just aired in. */
+function tierPools(game: Game, ids: readonly string[], tier: RandomTier, options: RandomRaceOptions, last: string | null, allowLast: boolean): RandomPools | null {
+  const matches = tierMatches(tier, options);
+  const races = ids.filter(id => (allowLast || id !== last) && matches(game.byId.get(id)!));
+  const uncalled = races.filter(id => !isCalledRace(game, id));
+  const called = races.filter(id => isCalledRace(game, id));
+  const usable = uncalled.length > 0 || (called.length > 0 && (CALLED_SHARE[options.calledChance] > 0 || tier === 4));
+  return usable ? { uncalled, called } : null;
+}
+
+export type RandomRacePick = { contestId: string; run: RandomRun; called: boolean; tier: RandomTier };
+
+/** Choose the next race for a running period. Each pick rolls for a called-race check-in: after an uncalled pick the
+ *  odds are share / (1 - share), so called picks make up `share` of all picks and never run back to back while an
+ *  uncalled race is ready. Each pool keeps the no-repeat rule. `rand` is consumed in a fixed order (same seed, same pick). */
+export function randomRacePick(game: Game, options: RandomRaceOptions, run: RandomRun, rand: () => number): RandomRacePick | null {
+  const ids = randomRaceCandidates(game);
+  const share = CALLED_SHARE[options.calledChance];
+  const odds = share / (1 - share);
+  // First look for a tier with a race other than the one just aired; only if there is none may it repeat.
+  for (const allowLast of [false, true]) {
+    for (const tier of RANDOM_TIERS) {
+      const pools = tierPools(game, ids, tier, options, run.last, allowLast);
+      if (!pools) continue;
+      const roll = rand();
+      const useCalled = pools.called.length > 0 && (pools.uncalled.length === 0 || (!run.lastCalled && roll < odds));
+      const next = pickRandomRace(useCalled ? pools.called : pools.uncalled, run, rand);
+      if (next) return { contestId: next.contestId, run: { ...next.run, lastCalled: useCalled }, called: useCalled, tier };
+    }
+  }
+  return null;
+}
+
+/** A line for the producer when a pick widened past the filters, or null. */
+export function widenedNote(pick: RandomRacePick, options: RandomRaceOptions): string | null {
+  if (pick.tier === 2 && (options.closeWithin > 0 || options.minVoteIn > 0)) return 'No race meets the close-race or vote-in limit, so any race in these offices is showing.';
+  if (pick.tier === 3 && options.offices.length < RANDOM_OFFICES.length) return 'No race in these offices is ready, so races from any office are showing.';
+  if (pick.tier === 4) return pick.called ? 'No uncalled race is ready, so a called race is showing.' : 'Nothing matches the filters, so a race from any office is showing.';
+  return null;
+}
+
+export type RandomPick = { id: string; run: RandomRun; tier: RandomTier; note: string | null };
 /** Next pick for the running period (a race or a state): the id plus the advanced run, or null when none is eligible. */
-export function nextRandomPick(game: Game, kind: RandomKind, run: RandomRun): { id: string; run: RandomRun } | null {
-  const candidates = kind === 'race' ? randomRaceCandidates(game) : randomStateCandidates(game);
-  const next = pickRandomRace(candidates, run, seededRandom(randomSeed(game.scenario.seed, run)));
-  return next && { id: next.contestId, run: next.run };
+export function nextRandomPick(game: Game, kind: RandomKind, run: RandomRun, options: RandomRaceOptions = RANDOM_RACE_DEFAULTS): RandomPick | null {
+  const rand = seededRandom(randomSeed(game.scenario.seed, run));
+  if (kind === 'state') {
+    const next = pickRandomRace(randomStateCandidates(game), run, rand);
+    return next && { id: next.contestId, run: next.run, tier: 1, note: null };
+  }
+  const pick = randomRacePick(game, options, run, rand);
+  return pick && { id: pick.contestId, run: pick.run, tier: pick.tier, note: widenedNote(pick, options) };
 }
 
 /** Next race for the running period (see nextRandomPick). */
-export function nextRandomRace(game: Game, run: RandomRun): { contestId: string; run: RandomRun } | null {
-  const next = nextRandomPick(game, 'race', run);
+export function nextRandomRace(game: Game, run: RandomRun, options?: RandomRaceOptions): { contestId: string; run: RandomRun } | null {
+  const next = nextRandomPick(game, 'race', run, options);
   return next && { contestId: next.id, run: next.run };
 }
 
