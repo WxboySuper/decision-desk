@@ -93,7 +93,9 @@ Use the star beside a graphic to pin or unpin it. Pinned graphics appear first i
 remove pins. Watching a race in Prep also keeps it on the watchlist board.
 
 The Auto feed library shows the graphics that can run in the loop, including **Closest race**, **Latest call** and
-**Just closed**. Click a graphic to add it to the playlist, or use its star to keep it handy in Auto feed.
+**Just closed**, and **Random races**. Click a graphic to add it to the playlist, or use its star to keep it handy in Auto feed.
+
+**Random races** cuts to a random closed race every few seconds for the period set on the item. A race is not shown again until the others have had a turn, and the same race never plays twice in a row. Set the period length and seconds per race in the loop list. It uses the item's transition, and the picks are seeded so crew browsers in one room show the same races.
 
 ## Poll closings, any time
 The Graphics library's **Poll closings** filter and the Graphics view list **every poll closing of the night**, past and
