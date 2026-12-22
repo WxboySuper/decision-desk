@@ -1,0 +1,103 @@
+.github/workflows/ci.yml
+  s_3de11d6077aa5a::t_75e44e9fc929da 15-16,34,36,427,452,470,474,486-499,501,505,511,528,536,554,560,566,569-610,614
+.gitignore
+  s_3de11d6077aa5a::t_97efc50797faa2 7
+CHANGELOG.md
+  s_3de11d6077aa5a::t_774784c3d89704 1,12-31,49-50
+docs/releases.md
+  s_3de11d6077aa5a::t_3e53f457276afe 100-105
+public/audio/CREDITS.md
+  s_3de11d6077aa5a::t_4efaa2bc07f287 1-4
+scripts/release-meta.mjs
+  s_3de11d6077aa5a::t_cd03328d879c84 104-112,172-175,206
+src/ui/Broadcast.tsx
+  s_3de11d6077aa5a::t_81a4b085102d77 105
+src/ui/BroadcastBoards.tsx
+  s_3de11d6077aa5a::t_04f75908009e18 4,40-41,215,217,271
+src/ui/BroadcasterDesk.tsx
+  s_3de11d6077aa5a::t_b9c83ff5744cd1 56,59,273-283,439,443-446,463-465,473-474,477-484,487,489-493,498-502,520-521,597,599-605,610,624-630,693-695,774-775,777-785,791,827,832,1028,1210,1378,1536-1549,1585,1676,1680,1762,1772,1875,1891,1948
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_3de11d6077aa5a::t_c2b51768874c0c 246
+src/ui/BroadcasterParts.tsx
+  s_3de11d6077aa5a::t_61c66a8daead07 1,88,122-136
+src/ui/BroadcasterPrep.tsx
+  s_3de11d6077aa5a::t_117e4f0045340c 1,16-20,37-38,45-49,116-118,122-123
+src/ui/HouseDistrictMap.tsx
+  s_3de11d6077aa5a::t_73897c3ef3e72f 8,273
+src/ui/LiveSidebar.tsx
+  s_3de11d6077aa5a::t_f880989bf775b0 15-17,22-23,44-45,74-75,78,82-87,109-110,116,123,128,151,156,170-172,178,192,197-198
+src/ui/MapResults.tsx
+  s_3de11d6077aa5a::t_a1ffa9ec75fb75 93
+src/ui/ObserverClosing.tsx
+  s_3de11d6077aa5a::t_68f446b73f14b0 9-11,20-21,23,25
+src/ui/PollClosingGraphic.tsx
+  s_3de11d6077aa5a::t_81b71c66807125 20,27-28,43-44,69
+src/ui/RaceReadChips.tsx
+  s_3de11d6077aa5a::t_474986703a45a6 1-9
+src/ui/bcr-studio-chrome.css
+  s_3de11d6077aa5a::t_538402b7de49d9 654-663
+src/ui/broadcast-board-pages.ts
+  s_3de11d6077aa5a::t_fa2168c714c806 5-6,49-51
+src/ui/broadcaster-cue.ts
+  s_3de11d6077aa5a::t_d43d952cc60238 169-175
+src/ui/broadcaster-program.tsx
+  s_3de11d6077aa5a::t_8f9b894b778804 28,75,78,88,128
+src/ui/broadcaster.css
+  s_3de11d6077aa5a::t_b7600998040e50 82
+src/ui/house-county-results.css
+  s_3de11d6077aa5a::t_47255d6c7c28fa 74
+src/ui/houseCityLabels.ts
+  s_3de11d6077aa5a::t_6faa34286b45cc 52-81
+src/ui/observer-audio.ts
+  s_3de11d6077aa5a::t_2af738f24ff124 13,27-29,110-111,147,180-210,314,330,545
+src/ui/race-read.ts
+  s_3de11d6077aa5a::t_4b31fce599622e 1-294
+src/ui/studio-boards-base.css
+  s_3de11d6077aa5a::t_a753c0db79aa36 1078-1099
+src/ui/studio-boards-calls.css
+  s_3de11d6077aa5a::t_1edb23ecf705c2 343-344,349
+src/ui/whats-new.ts
+  s_3de11d6077aa5a::t_a54122d8819f0b 20,22
+tests/broadcast-boards.test.tsx
+  s_3de11d6077aa5a::t_e8e53253c693ea 72-77,79,102,105
+tests/broadcast-on-air-map-tools.test.ts
+  s_3de11d6077aa5a::t_2e1924c560f070 1-13
+tests/broadcaster-take-order.test.ts
+  s_3de11d6077aa5a::t_c4dd27221ab7eb 1-20
+tests/ci-workflows.test.mjs
+  s_3de11d6077aa5a::t_1eb72280a12360 57,66-77
+tests/feed-monitor-transition.test.tsx
+  s_3de11d6077aa5a::t_fb870ca5756172 1-11
+tests/house-county-fills.test.ts
+  s_3de11d6077aa5a::t_7610ddd5110106 1-12
+tests/house-map-cities.test.ts
+  s_3de11d6077aa5a::t_21663dd632d870 1-21
+tests/observer-audio-controls.test.ts
+  s_3de11d6077aa5a::t_8f626836379a22 255-264
+tests/projection-name-strip.test.ts
+  s_3de11d6077aa5a::t_8156818a5e0095 1-27
+tests/race-read-ui.test.tsx
+  s_3de11d6077aa5a::t_8b79ad32e09238 1-42
+tests/race-read.test.ts
+  s_3de11d6077aa5a::t_dfe844557ba257 1-239
+tests/release-meta.test.mjs
+  s_3de11d6077aa5a::t_bb2c99d19cc5b6 88-95
+tests/suites.json
+  s_3de11d6077aa5a::t_4eb96a246c0f01 8-9,99-100,112,153-156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa9091fd969cfbcc71defd765db5e5fa4fc0cb5a",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
