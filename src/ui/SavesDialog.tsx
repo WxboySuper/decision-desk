@@ -3,13 +3,41 @@ import type { Game } from '../sim/engine';
 import { AccessibleDialog } from './AccessibleDialog';
 import { IconButton } from './common';
 import { cloudList, deleteAccount, removeEverywhere, refreshMe, signInUrl, signOut, syncPortraits, syncSaves, useMe } from './cloud';
-import { deleteSave, downloadSave, getSave, listSaves, makeRecord, putSave, readSaveFile, type SaveMeta, type SaveRecord } from './saves';
+import { broadcastTypeLabel, sessionRows, renameSessionIn, type SessionRow } from './broadcast-saves';
+import { browserSessionStore } from './broadcast-resume';
+import { clearSession } from './broadcaster-session';
+import { restoreUrl } from './resume-after-update';
+import { deleteSave, downloadSave, getSave, listSaves, makeRecord, putSave, readSaveFile, renameSave, type SaveMeta, type SaveRecord } from './saves';
 
-/** Save/load dialog. `game` is null on the start screen (load only). */
-export function SavesDialog({ game, onLoad, onClose }: { game: Game | null; onLoad: (rec: SaveRecord) => void; onClose: () => void }) {
-  const [saves, setSaves] = useState<SaveMeta[] | null>(null);
+/** One row of the save manager: a save in the saves store, or a broadcaster session in this browser. */
+type Row = {
+  key: string;
+  name: string;
+  seed: string;
+  clock: string;
+  type: string;
+  savedAt: number;
+  meta?: SaveMeta;
+  session?: SessionRow;
+};
+
+const fromMeta = (m: SaveMeta): Row => ({
+  key: m.id, name: m.name, seed: m.seed, clock: m.clock, savedAt: m.savedAt,
+  type: m.broadcast ? broadcastTypeLabel(m) : m.mode === 'turn' ? `Turn-based${m.turn ? ` · turn ${m.turn}` : ''}` : 'Live clock',
+  meta: m,
+});
+const fromSession = (s: SessionRow): Row => ({
+  key: `session:${s.seed}`, name: s.name, seed: s.seed, clock: s.clock, savedAt: s.savedAt,
+  type: `Broadcast · ${s.primaries ? 'Primaries' : 'Election night'}`, session: s,
+});
+
+/** The save manager: every saved game in this install. `game` is null on the start screen and in the control room.
+ *  `only="broadcast"` lists just the broadcaster saves and sessions (the control room's own saves). */
+export function SavesDialog({ game, onLoad, onClose, only }: { game: Game | null; onLoad: (rec: SaveRecord) => void; onClose: () => void; only?: 'broadcast' }) {
+  const [rows, setRows] = useState<Row[] | null>(null);
   const [name, setName] = useState('');
   const [msg, setMsg] = useState('');
+  const [renaming, setRenaming] = useState<{ key: string; value: string } | null>(null);
   const file = useRef<HTMLInputElement>(null);
   const titleId = useId();
   const { me } = useMe();
@@ -19,8 +47,8 @@ export function SavesDialog({ game, onLoad, onClose }: { game: Game | null; onLo
   const saveNameId = useId();
 
   const refresh = () =>
-    listSaves()
-      .then(setSaves)
+    Promise.all([listSaves(), Promise.resolve(browserSessionStore() ? sessionRows(browserSessionStore()!) : [])])
+      .then(([metas, sessions]) => setRows([...metas.map(fromMeta), ...sessions.map(fromSession)].sort((a, b) => b.savedAt - a.savedAt)))
       .catch((e) => setMsg(String(e)));
   useEffect(() => {
     refresh();
@@ -55,8 +83,13 @@ export function SavesDialog({ game, onLoad, onClose }: { game: Game | null; onLo
       setMsg('Could not save: ' + (e as Error).message);
     }
   };
-  const load = async (id: string) => {
-    const rec = await getSave(id);
+  const load = async (row: Row) => {
+    if (row.session) {
+      // A session resumes by opening its control room, which reads the session on load.
+      location.assign(restoreUrl(row.session.url ?? `${location.pathname}?broadcaster=${row.seed}`));
+      return;
+    }
+    const rec = await getSave(row.key);
     if (!rec) return setMsg('That save is missing.');
     onLoad(rec);
   };
@@ -73,12 +106,45 @@ export function SavesDialog({ game, onLoad, onClose }: { game: Game | null; onLo
       setMsg((e as Error).message);
     }
   };
+  const commitRename = async () => {
+    if (!renaming) return;
+    const row = (rows ?? []).find((r) => r.key === renaming.key);
+    const next = renaming.value.trim();
+    setRenaming(null);
+    if (!row || !next) return;
+    try {
+      if (row.session) {
+        if (!renameSessionIn(browserSessionStore(), row.seed, next)) setMsg('That session is missing.');
+      } else {
+        await renameSave(row.key, next);
+      }
+      refresh();
+    } catch (e) {
+      setMsg('Could not rename: ' + (e as Error).message);
+    }
+  };
+  const remove = async (row: Row) => {
+    if (row.session) {
+      if (!window.confirm(`Delete the saved broadcast of seed ${row.seed}? It cannot be resumed afterwards.`)) return;
+      clearSession(row.seed);
+    } else if (cloudIds.has(row.key)) {
+      if (window.confirm('Delete this save from your cloud account too? OK = delete everywhere. Cancel = delete only on this device.')) await removeEverywhere(row.key);
+      else await deleteSave(row.key);
+    } else {
+      if (!window.confirm(`Delete the save “${row.name}”?`)) return;
+      await removeEverywhere(row.key);
+    }
+    refresh();
+    if (signedIn) cloudList().then(list => setCloudIds(new Set(list.map(x => x.id)))).catch(() => {});
+  };
+
+  const shown = (rows ?? []).filter((r) => only !== 'broadcast' || r.meta?.broadcast || r.session);
 
   return (
     <AccessibleDialog className="modal" ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
       <div className="modalcard wide" onClick={(e) => e.stopPropagation()}>
         <div className="mhead">
-          <h2 id={titleId}>{game ? 'Save points' : 'Load a saved game'}</h2>
+          <h2 id={titleId}>{only === 'broadcast' ? 'Saved broadcasts' : game ? 'Save points' : 'Saves'}</h2>
           <IconButton className="btn ghost" label="Close" icon="✕" onClick={onClose} />
         </div>
 
@@ -94,7 +160,7 @@ export function SavesDialog({ game, onLoad, onClose }: { game: Game | null; onLo
           </div>
         )}
         <p className="muted small">
-          Saves live in this browser (IndexedDB) and restore the exact moment: votes counted, your calls, rival calls, polls and the margin charts. Export a file to move a save to another browser, or sign in to sync them across devices.
+          Saves live in this browser (IndexedDB) and restore the exact moment: votes counted, your calls, rival calls, polls and the margin charts. Broadcasts and full cycles are saved as you play, and stay here until you delete them. Export a file to move a save to another browser, or sign in to sync them across devices.
         </p>
         {me?.available && (
           <div className="saverow cloudrow">
@@ -123,7 +189,7 @@ export function SavesDialog({ game, onLoad, onClose }: { game: Game | null; onLo
               <tr>
                 <th>Name</th>
                 <th>Election clock</th>
-                <th>Mode</th>
+                <th>Type</th>
                 <th className="r">Pts</th>
                 <th className="r">Calls</th>
                 <th>Saved</th>
@@ -131,45 +197,58 @@ export function SavesDialog({ game, onLoad, onClose }: { game: Game | null; onLo
               </tr>
             </thead>
             <tbody>
-              {(saves ?? []).map((s) => (
-                <tr key={s.id} style={{ cursor: 'default' }}>
-                  <td>
-                    <b title={s.name}>{s.auto ? '⟳ ' : ''}{s.name}</b>{cloudIds.has(s.id) ? <span title="Also in your cloud saves"> ☁</span> : null} <span className="muted small">seed {s.seed}</span>
-                  </td>
-                  <td>{s.clock}</td>
-                  <td>{s.mode === 'turn' ? `Turn-based${s.turn ? ` · turn ${s.turn}` : ''}` : 'Live clock'}</td>
-                  <td className="r">{s.points}</td>
-                  <td className="r">{s.calls}</td>
-                  <td className="muted small">{new Date(s.savedAt).toLocaleString()}</td>
-                  <td style={{ whiteSpace: 'nowrap' }}>
-                    <button className="btn primary" onClick={() => load(s.id)}>
-                      Load
-                    </button>{' '}
-                    <IconButton
-                      className="btn ghost"
-                      label={`Download save ${s.name} as a file`}
-                      title="Download as a file"
-                      icon="⬇"
-                      onClick={() => exportOne(s.id)}
-                    />{' '}
-                    <IconButton
-                      className="btn ghost"
-                      label={`Delete save ${s.name}`}
-                      title="Delete"
-                      icon="🗑"
-                      onClick={async () => {
-                        if (cloudIds.has(s.id) && !window.confirm('Delete this save from your cloud account too? OK = delete everywhere. Cancel = delete only on this device.')) await deleteSave(s.id);
-                        else await removeEverywhere(s.id);
-                        refresh();
-                        if (signedIn) cloudList().then(list => setCloudIds(new Set(list.map(x => x.id)))).catch(() => {});
-                      }}
-                    />
-                  </td>
-                </tr>
-              ))}
+              {shown.map((r) => {
+                const isBroadcast = !!(r.meta?.broadcast || r.session);
+                return (
+                  <tr key={r.key} style={{ cursor: 'default' }}>
+                    <td>
+                      {renaming?.key === r.key ? (
+                        <form onSubmit={(e) => { e.preventDefault(); void commitRename(); }} style={{ display: 'flex', gap: 6 }}>
+                          <label className="sr-only" htmlFor={`rename-${r.key}`}>New name for {r.name}</label>
+                          <input id={`rename-${r.key}`} autoFocus value={renaming.value} maxLength={60} onChange={(e) => setRenaming({ key: r.key, value: e.target.value })} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setRenaming(null); } }} />
+                          <button className="btn primary" type="submit">Save name</button>
+                        </form>
+                      ) : (
+                        <>
+                          <b title={r.name}>{r.meta?.auto || r.session ? '⟳ ' : ''}{r.name}</b>{cloudIds.has(r.key) ? <span title="Also in your cloud saves"> ☁</span> : null} <span className="muted small">seed {r.seed}</span>
+                        </>
+                      )}
+                    </td>
+                    <td>{r.clock}</td>
+                    <td>{r.type}</td>
+                    <td className="r">{isBroadcast ? '—' : r.meta?.points}</td>
+                    <td className="r">{isBroadcast ? '—' : r.meta?.calls}</td>
+                    <td className="muted small">{new Date(r.savedAt).toLocaleString()}</td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <button className="btn primary" onClick={() => load(r)}>
+                        {isBroadcast ? 'Resume' : 'Load'}
+                      </button>{' '}
+                      <button className="btn ghost" onClick={() => setRenaming({ key: r.key, value: r.name })} title="Give this save another name">
+                        Rename
+                      </button>{' '}
+                      {!r.session && (
+                        <IconButton
+                          className="btn ghost"
+                          label={`Download save ${r.name} as a file`}
+                          title="Download as a file"
+                          icon="⬇"
+                          onClick={() => exportOne(r.key)}
+                        />
+                      )}{' '}
+                      <IconButton
+                        className="btn ghost"
+                        label={`Delete save ${r.name}`}
+                        title="Delete"
+                        icon="🗑"
+                        onClick={() => remove(r)}
+                      />
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
-          {saves && saves.length === 0 && <p className="muted pad">No saves yet.</p>}
+          {rows && shown.length === 0 && <p className="muted pad">No saves yet.</p>}
         </div>
 
         <div className="mfoot">

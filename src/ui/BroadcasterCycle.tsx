@@ -30,7 +30,7 @@ function ProducedStage({ seed, cycleSeed, currentT, label, fresh, restore, child
     const minutes = Math.max(0, Math.round((Date.now() - saved.savedAt) / 60_000));
     const resume = () => {
       try { restore(saved); setState(saved.state); setChoice('ready'); }
-      catch { clearSession(seed); setError("Couldn't resume this stage (the app changed since it was saved). Start it over."); }
+      catch { setError("Couldn't resume this stage (the app changed since it was saved). It is kept in Saves until you delete it."); }
     };
     return <AccessibleDialog className="bcr-resume" ariaLabel="Resume your broadcast" closeOnEscape={false}>
       <div className="bcr-resume-card">
@@ -52,7 +52,7 @@ export function ProducedPrimaries({ cycle, onNew, onSeasonDone }: { cycle: Cycle
   const seed = cycle.primary.scenario.seed;
   return <ProducedStage seed={seed} cycleSeed={cycle.setup.seed} currentT={cycle.primary.t} label="PRIMARIES OF YOUR CYCLE" fresh={cycle.primary.t < 0}
     restore={saved => { cycle.primary = Game.restore(cycle.season, saved.snapshot); }}>
-    {state => <BroadcasterDesk key={seed} game={cycle.primary} initialState={state} noCrew onNew={() => { clearSession(seed); onNew(); }} onFinished={{ label: 'On to the conventions →', run: () => { clearSession(seed); onSeasonDone(); } }}/>}
+    {state => <BroadcasterDesk key={seed} game={cycle.primary} initialState={state} noCrew produced={{ cycleSeed: cycle.setup.seed }} onNew={onNew} onFinished={{ label: 'On to the conventions →', run: () => onSeasonDone() }}/>}
   </ProducedStage>;
 }
 
@@ -62,6 +62,6 @@ export function ProducedGeneral({ cycle, onNew }: { cycle: CycleGame; onNew: () 
   const seed = general.scenario.seed;
   return <ProducedStage seed={seed} cycleSeed={cycle.setup.seed} currentT={general.t} label="ELECTION NIGHT OF YOUR CYCLE" fresh={general.t < 0}
     restore={saved => { cycle.general = Game.restore(general.scenario, saved.snapshot); }}>
-    {state => <BroadcasterDesk key={seed} game={cycle.general!} initialState={state} noCrew onNew={() => { clearSession(seed); onNew(); }}/>}
+    {state => <BroadcasterDesk key={seed} game={cycle.general!} initialState={state} noCrew produced={{ cycleSeed: cycle.setup.seed }} onNew={onNew}/>}
   </ProducedStage>;
 }
