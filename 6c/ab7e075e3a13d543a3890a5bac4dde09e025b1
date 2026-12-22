@@ -1,0 +1,29 @@
+tests/primary-night-current.test.ts
+  s_cbdca71c56ba7e::t_94a7b00d08962a 1-30
+tests/suites.json
+  s_e56f0bc307ea6a::t_c037b175b4ee4d 123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6cab7e075e3a13d543a3890a5bac4dde09e025b1",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_e56f0bc307ea6a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b9bef762-d5be-4cef-b4c0-2cd97e5c56bf",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
