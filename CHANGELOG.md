@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
-- A dev (beta) desktop build checks the Dev update channel unless you pick another.
+- A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 
 ### Added
 - Night difficulty and the station's decision desk accept Random. The seed picks them, the night stays hidden until its report, and the same seed replays the same night. (#51)
