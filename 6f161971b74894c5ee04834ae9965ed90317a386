@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_12df3916dbf4b3::t_0e5cf9c129de6d 12-14
+src/ui/BroadcasterDesk.tsx
+  s_12df3916dbf4b3::t_e8c145bc76eea1 1003
+src/ui/broadcaster-play.ts
+  s_12df3916dbf4b3::t_b63ac01f819578 3,6,9-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6f161971b74894c5ee04834ae9965ed90317a386",
+  "prompts": {},
+  "sessions": {
+    "s_12df3916dbf4b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3760969-2463-41dd-bd4f-20bdda7561a2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
