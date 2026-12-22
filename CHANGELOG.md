@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
-- A What's new list on the start screen shows recent highlights for players.
+- A What's new list on the start screen shows recent highlights for players. (#48)
 - Desktop releases on GitHub and the in-app update prompt list what changed since the previous release. (#44)
 
 ### Fixed
