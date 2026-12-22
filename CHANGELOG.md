@@ -16,6 +16,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Changed
 - As we stand comes in two layouts, race bars (default) or President first, chosen with the Balance graphic setting in the control room and the observer broadcast. (#63)
+- Primary night bars show only delegates won, candidates rank by delegates, then states won, then votes, and the board names primary season, not election night. Boards drop their station footer while the lower scroll bar is on air. (#63)
 
 ### Added
 - Primary season broadcasts air a Primary night board in place of As we stand: each party’s delegates against the number to win, and tonight’s states (called, leading, still to close). (#63)
