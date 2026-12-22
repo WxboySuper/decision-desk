@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useMemo, useState, type ReactElement } from 'react';
 import type { Game } from '../sim/engine';
 import type { BroadcastRole } from '../shared/broadcast';
 import type { Contest } from '../sim/types';
@@ -13,6 +13,11 @@ import { currentPrimaryNight, primaryNights } from './primary-schedule';
 import { delegateCountLabel } from './broadcaster-cue';
 import { TonightsNight } from './BroadcasterNightSettings';
 import { RaceStatusAction, RaceStatusBadge, type RaceStatusFor } from './RaceListStatus';
+import { raceReads } from './race-read';
+import { RaceReadChips } from './RaceReadChips';
+import type { DeskMarks } from './desk-marks';
+import type { MarkKind } from './race-notes';
+import { activeCall } from './common';
 
 const CHAMBERS = [
   { chamber: 'PRES', view: 'president', label: 'President' },
@@ -29,12 +34,19 @@ export function BroadcasterPrep(props: {
   deskWatch: readonly string[];
   onHideDeskRace?: (id: string) => void;
   statusFor?: RaceStatusFor;
+  /** The desk's marks on each race, for the waiting labels in the race reads. */
+  marks?: DeskMarks;
   autoFeed: AutoFeedState; onAddToFeed: (source: AutoFeedSource) => void; onOpenAutoFeed: () => void;
   onToggleWatch: (contestId: string) => void;
   live: boolean; onGoLive: () => void;
   roomRole?: BroadcastRole; onRestart?: () => void;
 }): ReactElement {
   const [query, setQuery] = useState('');
+  const reads = useMemo(() => raceReads(props.game.contests, props.game.t, {
+    settled: c => !!activeCall(props.game, c) || !!props.game.deskCallFor(c.id),
+    marks: c => Object.keys(props.marks?.[c.id] ?? {}) as MarkKind[],
+    callThreshold: props.game.deskCallThreshold,
+  }), [props.game, props.game.t, props.marks]);
   const [browse, setBrowse] = useState(false);
   const [pinChoice, setPinChoice] = useState('');
   const [feedChoice, setFeedChoice] = useState('');
@@ -101,10 +113,14 @@ export function BroadcasterPrep(props: {
       {visible.map(c => {
         const watching = props.game.starred.has(c.id);
         const status = props.statusFor?.(c);
+        const read = reads.get(c.id);
+        // Same rule as the race list: the reads replace the desk status unless a call is out.
+        const readsShown = !!read && read.chips.length > 0 && !(status && (status.key === 'called' || status.key === 'deskCalled'));
         return <article className="bpr-race" key={c.id}>
           <div className="bpr-race-main">
             <b>{c.title}</b><span>{deskSet.has(c.id) && !c.total ? "Pre-election: " : ""}{ratingLabel(c)} · closes {fmtCloseHour(c.closeT)}</span>
-            {status && <RaceStatusBadge status={status} />}
+            {status && !readsShown && <RaceStatusBadge status={status} />}
+            {readsShown && read && <span className="race-read-line"><RaceReadChips chips={read.chips} /></span>}
             <div className="bpr-race-actions">
               {status?.action && <RaceStatusAction action={status.action} />}
               <button type="button" className={`bpr-star${watching ? ' is-on' : ''}`} aria-pressed={watching}
