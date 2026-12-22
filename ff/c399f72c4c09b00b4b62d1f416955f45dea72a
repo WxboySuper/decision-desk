@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_3de11d6077aa5a::t_6eb9a53a0fc69d 12-14
+src/ui/studio-boards-calls.css
+  s_ca374410269285::t_d588ebbb6f5560 343-344,349
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ffc399f72c4c09b00b4b62d1f416955f45dea72a",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_ca374410269285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f252ea92-6b14-4c81-9584-eb16da94fded",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

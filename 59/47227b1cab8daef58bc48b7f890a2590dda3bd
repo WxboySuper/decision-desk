@@ -1,0 +1,27 @@
+.github/workflows/ci.yml
+  s_3de11d6077aa5a::t_8062971bdc38e6 15-16,34,36,427,452,470,474,486-499,501,505,511,528,536,554,560,566,571-611,614
+docs/releases.md
+  s_3de11d6077aa5a::t_2fd17478dffdb5 100-105
+scripts/release-meta.mjs
+  s_3de11d6077aa5a::t_6381e3ce7c9df7 104-112,172-175,206
+tests/ci-workflows.test.mjs
+  s_3de11d6077aa5a::t_0048382ad5dc8c 57,66-74
+tests/release-meta.test.mjs
+  s_3de11d6077aa5a::t_d9642f6e9b8e8e 88-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5947227b1cab8daef58bc48b7f890a2590dda3bd",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

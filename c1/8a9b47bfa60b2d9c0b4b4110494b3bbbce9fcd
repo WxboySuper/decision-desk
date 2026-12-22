@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_696a435530c5e9::t_da568a9f7f0c38 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c18a9b47bfa60b2d9c0b4b4110494b3bbbce9fcd",
+  "prompts": {},
+  "sessions": {
+    "s_696a435530c5e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_696a435530c5e9",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

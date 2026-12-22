@@ -1,0 +1,31 @@
+CHANGELOG.md
+  s_df1fc77acdf9da::t_19ebb3f0c410ed 14
+src/ui/BroadcasterInbox.tsx
+  s_ba24131edaf6fd::t_b6f67c76187e17 189-190,193-195,261
+tests/broadcaster-inbox.test.tsx
+  s_ba24131edaf6fd::t_e6a5fa1a07498e 94-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f392b56ee00ddd270d233928d19320969b786ca",
+  "prompts": {},
+  "sessions": {
+    "s_ba24131edaf6fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "493428ac-9f4f-4365-bdc6-10b560a6415f",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_df1fc77acdf9da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f380a60a-3b2c-48c3-8323-96cf5d5f2999",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}

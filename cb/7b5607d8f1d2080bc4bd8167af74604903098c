@@ -1,0 +1,30 @@
+src/ui/BroadcasterDesk.tsx
+  s_ba24131edaf6fd::t_488332eee0c5da 586,588-594,599
+  s_ba24131edaf6fd::t_76d3c193764bba 59
+  s_ba24131edaf6fd::t_2956b8805912d3 682-684
+  s_ba24131edaf6fd::t_08c734b01caeac 452-454
+  s_ba24131edaf6fd::t_548ac8cd409ed4 613-619
+  s_ba24131edaf6fd::t_fb8aeb19be5103 462-463,466-473,476,478-482,487-491
+  s_ba24131edaf6fd::t_bf88d264d71c54 763-764,766-774,780
+  s_ba24131edaf6fd::t_4a101efd1adf65 428,432-435
+  s_ba24131edaf6fd::t_b5a382b1232e06 816,821
+  s_ba24131edaf6fd::t_b76c73585e9675 509-510
+src/ui/broadcaster-cue.ts
+  s_ba24131edaf6fd::t_4fc23f1889a3ab 173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb7b5607d8f1d2080bc4bd8167af74604903098c",
+  "prompts": {},
+  "sessions": {
+    "s_ba24131edaf6fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "493428ac-9f4f-4365-bdc6-10b560a6415f",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
