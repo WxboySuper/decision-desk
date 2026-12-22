@@ -1,0 +1,21 @@
+tests/broadcast-program-chyron.test.tsx
+  s_cbdca71c56ba7e::t_665f813b695d5d 1-30
+tests/suites.json
+  s_cbdca71c56ba7e::t_249993927cd917 147-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1c156a50540b21db29c95fe884734f0412abf865",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
