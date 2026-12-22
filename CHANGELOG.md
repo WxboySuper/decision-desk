@@ -10,10 +10,10 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
-- Local music: files you pick or drop are added to the playlist again.
+- Local music: files you pick or drop are added to the playlist again. (#68)
 
 ### Changed
-- The broadcast control room has a Local music button in its top bar, not only in the Sound menu or behind Ctrl+Alt+M.
+- The broadcast control room has a Local music button in its top bar, not only in the Sound menu or behind Ctrl+Alt+M. (#68)
 
 ### Fixed
 - The broadcast decision desk always keeps at least five uncalled races on its watchlist. (#62)
