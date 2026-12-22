@@ -1,0 +1,43 @@
+src/ui/race-notes.ts
+  s_d88cc4689aed5f::t_55751decdcae71 8,11
+CHANGELOG.md
+  s_d88cc4689aed5f::t_64e64202fa2ad8 13,18
+src/ui/BroadcastBoards.tsx
+  s_d88cc4689aed5f::t_12345ea21cc520 59
+src/ui/BroadcasterDesk.tsx
+  s_d88cc4689aed5f::t_b44035798f734e 287
+src/ui/BroadcasterPrep.tsx
+  s_d88cc4689aed5f::t_c8eb8f409491b5 42-43
+src/ui/broadcast-graphics-types.ts
+  s_d88cc4689aed5f::t_4b40b79651beac 104-105
+src/ui/broadcast-graphics.ts
+  s_d88cc4689aed5f::t_c30248efbe9ca2 10,12,29-45,47-49,51,54,69-73,76,79,97,367,384
+src/ui/desk-marks.ts
+  s_cbdca71c56ba7e::t_dd2e657720032a 33-35,106-132,135,159,179,183,200-211,226
+src/ui/whats-new.ts
+  s_d88cc4689aed5f::t_54abe369e16b7c 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f02e9de7c6a44d629c82f227b8858d45081d342",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_d88cc4689aed5f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "14272013-1463-4d4f-b1f2-38d46a3e980c",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
