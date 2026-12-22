@@ -10,10 +10,12 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
+- Night difficulty and the station's decision desk accept Random. The seed picks them, the night stays hidden until its report, and the same seed replays the same night. (#51)
 - A What's new list on the start screen shows recent highlights for players. (#48)
 - Desktop releases on GitHub and the in-app update prompt list what changed since the previous release. (#44)
 
 ### Fixed
+- Calm, Wild and Chaos nights keep their difficulty when a broadcast opens in the control room or a crew room is created from its link, instead of falling back to Normal. (#51)
 - Multiplayer rooms recover old cached clients whose resume token is rejected by rejoining with a fresh identity, upgrade pre-token rooms to hashed tokens, and keep broadcast rooms from expiring early after viewers disconnect. (#229)
 - Night report and saves dialog close buttons now use the same Close label as the other dialogs. (#229)
 - Account sign-out (`POST /api/auth/logout`) now enforces the same-origin `Origin` and `X-DD-Sync: 1` CSRF check as cloud sync write endpoints, rejecting cross-site logout attempts with HTTP 403 without clearing the session cookie. (#212)
