@@ -1,0 +1,19 @@
+src/ui/bcr-studio-chrome.css
+  s_ca374410269285::t_ae25b1cbe8ef1f 654,656-663
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "44e2946b45bd3f2498783892e48b17a030ce94df",
+  "prompts": {},
+  "sessions": {
+    "s_ca374410269285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f252ea92-6b14-4c81-9584-eb16da94fded",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
