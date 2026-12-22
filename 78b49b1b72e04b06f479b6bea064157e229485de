@@ -1,0 +1,33 @@
+AGENTS.md
+  s_3de11d6077aa5a::t_0b6a0313454e3f 63
+CHANGELOG.md
+  s_3de11d6077aa5a::t_8b02670bd33c6d 13
+src/ui/Setup.tsx
+  s_3de11d6077aa5a::t_1a32da845978e7 13,293
+src/ui/WhatsNew.tsx
+  s_3de11d6077aa5a::t_4d68db2778a998 1-30
+src/ui/sc-setup.css
+  s_3de11d6077aa5a::t_afd80bf39ea024 367
+src/ui/whats-new.ts
+  s_3de11d6077aa5a::t_183e19284843f8 1-26
+tests/suites.json
+  s_3de11d6077aa5a::t_88fd70f8c8bb9d 130-131
+tests/whats-new.test.tsx
+  s_3de11d6077aa5a::t_1650f711aebf58 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "78b49b1b72e04b06f479b6bea064157e229485de",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
