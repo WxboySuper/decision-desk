@@ -53,7 +53,7 @@ import { localMusic } from './local-music';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
 import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
-import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
+import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionedPicture, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
 import type { AirMethod, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
 import { emptyCue, clearCue, cueAction, cueLabels, planTake, takePictureTiming, dropFeedIds, removeShot, removeLowerThird, removeBanner, removeCrawl, removeOverlay, hasGraphics, isEmptyCue } from './broadcaster-cue';
@@ -1657,7 +1657,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
                 </div>
                 <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
               </> : kind === 'preview' ? <ShotPicture board={previewBoard} picture={previewGame} page={previewPage} shot={previewShot} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />
-                : <Fragment key={JSON.stringify(shot)}><ShotPicture board={dataForShot(shot)} picture={air} shot={shot} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} /></Fragment>}
+                : <TransitionedPicture shot={shot} how={playing?.transition ?? autoTx} station={station.name}>{shown => <ShotPicture board={dataForShot(shown)} picture={air} shot={shown} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />}</TransitionedPicture>}
               {kind === 'preview' && !nightOver && previewOverlay && <BroadcasterOverlayPreview key={`${previewOverlay.id}:${previewReplay}:${JSON.stringify(previewOverlay.overlay)}`}
                 game={game} air={previewGame} overlay={previewOverlay.overlay} feed={feed.items} events={nightEvents} station={station} />}
             </main>
