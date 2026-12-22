@@ -1,5 +1,6 @@
 import membership from './house-counties-119.json';
 import type { StateInfo } from './data';
+import type { DistrictPiece } from './district-partition';
 
 export type CountyRow = [string, string, number, number, number, string?, ([number | null, number | null, number | null, number | null] | null)?];
 type CountyPiece = [fips: string, name: string, partial: boolean];
@@ -27,4 +28,25 @@ export function houseCountySpecs(state: StateInfo, districtId: string, rows: Cou
   const totalWeight = specs.reduce((sum, spec) => sum + spec.weight, 0);
   const expectedTotal = Math.round(state.turnout * 1000 / state.house);
   return specs.map(({ row, name, weight }) => ({ row, name, expected: Math.max(50, Math.round(expectedTotal * weight / totalWeight)), minimumExpected: 50 }));
+}
+
+/** District ids for one state, in order (ME-01, ME-02, ...). */
+export function houseDistrictIds(stateAbbr: string): string[] {
+  return Object.keys(districts).filter(id => id.startsWith(`${stateAbbr}-`)).sort();
+}
+
+/**
+ * Where each county's votes go. A county cut between districts gives each piece the same fraction (1 divided
+ * by its number of pieces), which is the weight houseCountySpecs gives those pieces, so the two agree.
+ */
+export function houseCountyPieces(stateAbbr: string): Map<string, DistrictPiece[]> {
+  const pieces = new Map<string, DistrictPiece[]>();
+  for (const district of houseDistrictIds(stateAbbr)) {
+    for (const [fips, name, partial] of districts[district]) {
+      const list = pieces.get(fips) ?? [];
+      list.push({ district, name: name + (partial ? ' (part)' : ''), fraction: 1 / (appearances.get(fips) ?? 1) });
+      pieces.set(fips, list);
+    }
+  }
+  return pieces;
 }

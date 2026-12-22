@@ -55,13 +55,15 @@ function optionsForCreate(value: unknown): RoomOptions | null {
   const modes = input.modes === undefined ? defaults.modes : input.modes;
   const assist = input.assist === undefined ? defaults.assist : input.assist;
   const generationVersion = input.generationVersion === undefined ? (input.cycle !== undefined ? 5 : input.primary !== undefined ? 4 : defaults.generationVersion) : input.generationVersion;
-  const houseGeographyVersion = input.houseGeographyVersion === undefined ? defaults.houseGeographyVersion : input.houseGeographyVersion;
+  // Generation 1-3 rooms and primary rooms keep the county-based version 2 they always defaulted to.
+  const houseGeographyVersion = input.houseGeographyVersion === undefined ? ((generationVersion ?? 5) >= 4 && input.primary === undefined ? defaults.houseGeographyVersion : 2) : input.houseGeographyVersion;
   const collectiveReports = input.collectiveReports === undefined ? defaults.collectiveReports : input.collectiveReports;
   const tooCloseProjections = input.tooCloseProjections === undefined ? defaults.tooCloseProjections : input.tooCloseProjections;
   if (typeof tooCloseProjections !== 'boolean') return null;
   if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5) return null;
   const difficulty = generationVersion >= 4 ? input.difficulty ?? 'normal' : 'normal';
-  if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2) return null;
+  if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2 && houseGeographyVersion !== 3) return null;
+  if (houseGeographyVersion === 3 && (generationVersion ?? 5) < 4) return null;
   if (typeof collectiveReports !== 'boolean') return null;
   if (!['calm', 'normal', 'wild', 'chaos'].includes(difficulty)) return null;
   if (typeof seed !== 'string' || !/^[A-Z0-9]{1,16}$/.test(seed)) return null;

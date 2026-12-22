@@ -14,6 +14,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Desktop releases on GitHub and the in-app update prompt list what changed since the previous release. (#44)
 
 ### Fixed
+- Maine and Nebraska district presidential races use the statewide candidates, and their county votes add up exactly to the statewide votes on new nights. (#50)
 - Multiplayer rooms recover old cached clients whose resume token is rejected by rejoining with a fresh identity, upgrade pre-token rooms to hashed tokens, and keep broadcast rooms from expiring early after viewers disconnect. (#229)
 - Night report and saves dialog close buttons now use the same Close label as the other dialogs. (#229)
 - Account sign-out (`POST /api/auth/logout`) now enforces the same-origin `Origin` and `X-DD-Sync: 1` CSRF check as cloud sync write endpoints, rejecting cross-site logout attempts with HTTP 403 without clearing the session cookie. (#212)
@@ -104,6 +105,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Full election cycles now hold House, Senate and governor primaries for the selected chambers, then carry winning candidate names into the general races. (#37)
 
 ### Sim
+- Maine and Nebraska district presidential races on new nights (House geography 3) use the statewide candidates and votes cut from the statewide counties. Saved games, rooms and cycles keep their existing districts. (#50)
 - Primary seasons, cycle primaries and primary broadcasts run faster with byte-identical results. (#166)
 - Election-night observer nights can now run with a human station desk instead of the AI desk (broadcast rooms with a human decision desk). Nights with the AI desk are unchanged. (#120)
 - Observer replays air individual House projections without a separate alert card. (#116)

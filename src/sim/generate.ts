@@ -5,7 +5,8 @@ import { applyPresidentialNames, normalizePresidentialNames } from './candidate-
 import { generatePrimaryScenario } from './primary';
 import { applyV4SituationModifiers } from './modifiers-v4';
 import { countyReportingParts } from './reporting';
-import { houseCountySpecs } from './house-geography';
+import { houseCountyPieces, houseCountySpecs, houseDistrictIds } from './house-geography';
+import { partitionUnitsByDistrict, type DistrictPiece } from './district-partition';
 import { basisFor, conservedTypeShares, countyTilts, expectedModeTilts, fieldAt, makeModeRegime, makeSwingField, persistModeRegime, type ModeRegime, type SwingField } from './structure';
 import { FIRST_NAMES, GOVERNOR_STATES_2028, ISSUES, LAST_NAMES, POLLSTERS, REGIONS, STATES, pickStation, type StateInfo } from './data';
 import { consumeLegacyV4PollDraws, generateV4DeskInputs, makeV4PollWorld, type V4PollWorld } from './polling-v4';
@@ -382,6 +383,22 @@ function addContestV4(state:StateInfo,kind:'PRES'|'PRES_CD',label:string,title:s
   return {id,kind,state:state.abbr,stateName:state.name,label,title,ev,closeT:(state.close-18)*60,cands,units,unitWord:kind==='PRES_CD'?'precincts':'counties',finalVotes,winner,forecast:{margin:forecastMargin,sd:pollInputs.polls.length?9.5:12,volatility},priorState,shiftHat:expectedShiftHat,preSd:pollInputs.polls.length?.095:.12,polls:pollInputs.polls,pollAvg:pollInputs.pollAvg,exit:pollInputs.exit,rating:pollInputs.rating,ratingParty:pollInputs.ratingParty,preExpect,weight:kind==='PRES'?40+3*ev:40,open:false,incumbentParty:priorR.chance(.6)?priorR.pick(['D','R'] as const):null,votes:Array(cands.length).fill(0),total:0,unitsStarted:0,unitsDone:0,pctIn:0,model:null,hist:[],dirty:false,started:false,rivalCalls:Array(rivals.length).fill(null),rivalPending:Array(rivals.length).fill(null),readyAlerted:false,firstAlerted:false};
 }
 
+/** A district's presidential race cut from its state's statewide units (House geography 3). */
+function derivePresDistrictContest(state:StateInfo,index:number,statewide:Contest,label:string,title:string,indepShare:number,rivals:Rival[],env:Env,pollWorld:V4PollWorld,seed:string):Contest {
+  const districtId=`${state.abbr}-${String(index+1).padStart(2,'0')}`;
+  const rows=COUNTY_DATA[state.abbr]??[[state.name,'County',state.turnout*1000,0,0] as County];
+  // Blocks without a county go to each district in proportion to its expected electorate.
+  const unplaced:DistrictPiece[]=houseDistrictIds(state.abbr).map(id=>({district:id,name:id,fraction:sum(houseCountySpecs(state,id,rows).map(spec=>spec.expected))}));
+  const units=partitionUnitsByDistrict(statewide.units,houseCountyPieces(state.abbr),unplaced).get(districtId)??[];
+  // The district keeps the statewide forecast and moves by how far its counties' priors sit from the state's.
+  const forecastMargin=(statewide.forecast?.margin??0)+unitPriorMargin(units)-unitPriorMargin(statewide.units);
+  // A throwaway stream keeps the district's candidate, incumbency and poll setup off the shared generator streams.
+  return addContestV4(state,'PRES_CD',label,title,1,statewide.cands.map(candidate=>({...candidate})),units,forecastMargin,statewide.shiftHat,indepShare,makeRng(hashSeed(`${seed}:district-pres:${districtId}`)),rivals,env,pollWorld);
+}
+function unitPriorMargin(units:Unit[]):number {
+  const expected=sum(units.map(unit=>unit.expected));
+  return sum(units.map(unit=>unit.expected*(unit.prior[0]-unit.prior[1])*100))/Math.max(1,expected);
+}
 export function generateScenario(opts:SetupOptions):Scenario {
   const steps = generateScenarioSteps(opts);
   let step = steps.next();
@@ -391,7 +408,8 @@ export function generateScenario(opts:SetupOptions):Scenario {
 
 /** The same generation, yielding at safe boundaries so callers can build a scenario off the frame budget. */
 export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenario,void> {
-  if(opts.houseGeographyVersion!==undefined&&opts.houseGeographyVersion!==1&&opts.houseGeographyVersion!==2)throw new Error('Unsupported House geography version');
+  if(opts.houseGeographyVersion!==undefined&&opts.houseGeographyVersion!==1&&opts.houseGeographyVersion!==2&&opts.houseGeographyVersion!==3)throw new Error('Unsupported House geography version');
+  if(opts.houseGeographyVersion===3&&!opts.primary&&(opts.generationVersion??3)<4)throw new Error('House geography version 3 needs generation 4 or later');
   if (opts.primary) {
     const scenario = generatePrimaryScenario(opts);
     const generated = (opts.generationVersion ?? 3) >= 4
@@ -557,6 +575,7 @@ export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenari
     }
     yield;
   }
+  const districtPresRefs:{abbr:string;index:number;label:string;title:string}[]=[];
   if(opts.modes.pres) for(const abbr of ['ME','NE']) {
     const s=STATES.find(x=>x.abbr===abbr)!,seats=s.house,cdMargins:Array<number>=[];
     for(let i=0;i<seats;i++)cdMargins.push(s.lean+r.normal(0,seats<=3?7:12));
@@ -578,6 +597,7 @@ export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenari
         if(storylineEffects.photoFinish.has(abbr))makePhotoFinishLast(units);
         const lateLean=storylineEffects.lateWindow.get(abbr);
         if(lateLean!==undefined)addLateBallotWindow(units,v4Cands,0,s,outEnv,lateLean,(storylineEffects.latePct.get(abbr)??5)/100);
+        districtPresRefs.push({abbr,index:i,label:`${abbr}-${i+1}`,title:`${s.name} ${i+1} — President`});
         contests.push(addContestV4(s,'PRES_CD',`${abbr}-${i+1}`,`${s.name} ${i+1} — President`,1,v4Cands,units,forecastMargin,expectedTypeTilts,0,priorR,rivals,outEnv,priorPollWorld!));
       } else {
         const u=buildUnits(s,c,m,0,env,r);contests.push(addContest(s,'PRES_CD',`${abbr}-${i+1}`,`${s.name} ${i+1} — President`,1,c,u,m,r,rivals,env));
@@ -633,7 +653,7 @@ export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenari
         const seatTruthOffset=districtForecast+incumbentTruth+candidateTruth+ticketSplit+truth.normal(0,2.2);
         const forecastMargin=stateForecast(state)+seatForecastOffset,chunks=prior.int(3,5),unitExpected=state.turnout*1000/seats/chunks;
         const label=`${state.abbr}-${String(district+1).padStart(2,'0')}`;
-        const specs=opts.houseGeographyVersion===2?houseCountySpecs(state,label,rows):Array.from({length:chunks},(_,part)=>{const row=rows[(district*chunks+part)%rows.length];return {row,name:`${row[0]} (part ${part+1})`,expected:Math.max(500,Math.round(unitExpected))};});
+        const specs=opts.houseGeographyVersion!==undefined&&opts.houseGeographyVersion>=2?houseCountySpecs(state,label,rows):Array.from({length:chunks},(_,part)=>{const row=rows[(district*chunks+part)%rows.length];return {row,name:`${row[0]} (part ${part+1})`,expected:Math.max(500,Math.round(unitExpected))};});
         const units=buildDownBallotUnitsV4(state,'HOU',cands,specs,stateForecast(state),stateTruth(state),forecastMargin,seatForecastOffset,seatTruthOffset,independentShare,truthIndependentShare,outEnv,prior,truth,structure,truthField!,fieldStateMeans.get(state.abbr)??0,regime,expectedShift(state),downBallotStory,downBallotSlowCountStates,downBallotSlowCountTailDraws,turnoutPartisan,`HOU-${label}`);
         const volatility=.45+1.35*Math.exp(-((forecastMargin/14)**2));
         const forecastSd=(Math.abs(forecastMargin)<5?9.5:Math.abs(forecastMargin)<15?8.5:7.5)+(incumbent?0:.5);
@@ -713,7 +733,7 @@ export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenari
   if(opts.modes.hou&&!v4DownBallot){for(const s of STATES){const seats=s.house;if(!seats)continue;let ds=Array.from({length:seats},()=>r.normal(0,seats<=3?7:12));const avg=ds.reduce((a,b)=>a+b,0)/seats;ds=ds.map(x=>s.lean+x-avg);if(seats>2&&r.chance(.4)){const disadvantaged=s.lean>=0?'R':'D',sign=disadvantaged==='D'?1:-1;for(let i=0;i<Math.ceil(seats*.25);i++)ds[i]=sign*35+r.normal(0,3);const dmean=ds.reduce((a,b)=>a+b,0)/seats;ds=ds.map(x=>x-dmean+s.lean);}
     const timeline=buildUnits(s,[candidate(r,'D'),candidate(r,'R')],s.lean,0,env,r);
     for(let j=0;j<seats;j++){const margin=.8*(ds[j]+stateMargins.get(s.abbr)!-s.lean)+env.houseDelta+(r.chance(.88)?r.pick([-3,3]):0)+r.normal(0,3.5),incumbent=r.chance(.88)?r.pick(['D','R'] as const):null,c=[candidate(r,'D',{incumbent:incumbent==='D'}),candidate(r,'R',{incumbent:incumbent==='R'})];if(r.chance(.3))c.push(candidate(r,'L'));if(r.chance(.025))c.push(candidate(r,'I'));const chunks=r.int(3,5),rows=COUNTY_DATA[s.abbr]??[[s.name,'County',s.turnout*1000,0,0] as County], units:Unit[]=[];
-      if(opts.houseGeographyVersion===2){
+      if(opts.houseGeographyVersion!==undefined&&opts.houseGeographyVersion>=2){
         const specs=houseCountySpecs(s,`${s.abbr}-${String(j+1).padStart(2,'0')}`,rows);
         const profiles=new Map(timeline.map(unit=>[unit.fips,unit]));
         const countyMean=sum(specs.map(spec=>(spec.row[6]?.[2]??s.lean)*spec.expected))/Math.max(1,sum(specs.map(spec=>spec.expected)));
@@ -760,7 +780,10 @@ export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenari
   yield;
   const presidentialCandidates = opts.modes.pres ? normalizePresidentialNames(opts.presidentialCandidates) : undefined;
   applyPresidentialNames(contests, presidentialCandidates);
-  if(generationVersion>=4&&priorR&&truthR){compressV4BatchTimes(contests,storylineEffects,slowCountTailDraws,downBallotSlowCountTailDraws,downBallotStoryTailIds);yield;}
+  if(generationVersion>=4&&priorR&&truthR){
+    compressV4BatchTimes(contests,storylineEffects,slowCountTailDraws,downBallotSlowCountTailDraws,downBallotStoryTailIds);
+    yield;
+  }
   const scenario: Scenario = {generationVersion,...(shakeup?{shakeup}:{}),...(opts.houseGeographyVersion===undefined?{}:{houseGeographyVersion:opts.houseGeographyVersion}),...(generationVersion>=4&&priorR&&truthR?{lab:{version:4,storylines:[...storylineEffects.details.map(x=>`${x.kind}: ${x.states.join(', ')}`),...(shakeup?[`shakeup: ${shakeup.flavor}`]:[])],storylineDetails:storylineEffects.details,slowCountStates:[...slowCountStates],downBallotSlowCountStates:[...downBallotSlowCountStates],forecastMood,natShock,regionalShocks,truthNat,structureStrength,priorModeRegime:priorModeRegime?.name,modeRegime:modeRegime?.name,regimeSurprise}}:{}),...(presidentialCandidates ? {presidentialCandidates} : {}),...(opts.observer ? {observer:{station:pickStation(hashSeed(opts.seed),opts.observer.station),reckless:opts.observer.reckless??false,stationMode:opts.observer.stationMode??'ai'}}:{}),playMode:opts.playMode??'live',turnMinutes:opts.turnMinutes??2,seed:opts.seed,env:outEnv,contests,rivals,senBase,modes:opts.modes,network:opts.observer?pickStation(hashSeed(opts.seed),opts.observer.station).name:opts.network,assist:opts.assist,endT:Math.max(0,...contests.flatMap(c=>c.units.flatMap(u=>u.batches.map(batch=>batch.t))))};
   const result = generationVersion >= 4
     ? applyV4SituationModifiers(scenario, opts.difficulty ?? 'normal')
@@ -772,6 +795,14 @@ export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenari
       candidateInfo.name=result.contests.find(contest=>contest.kind==='PRES')?.cands[candidateInfo.index]?.name??candidateInfo.name;
     });
     result.shakeup=shakeup;
+  }
+  // House geography 3: district presidential races are cut last, from the final statewide truth (after the
+  // difficulty modifiers and shake-up have rewritten it), so the district votes add back to the statewide votes.
+  // The legacy district draws above still run, so every other race is unchanged.
+  if(opts.houseGeographyVersion===3)for(const ref of districtPresRefs){
+    const index=result.contests.findIndex(c=>c.kind==='PRES_CD'&&c.id===`PRES_CD-${ref.label}`);
+    const statewideContest=result.contests.find(c=>c.kind==='PRES'&&c.state===ref.abbr)!;
+    result.contests[index]=derivePresDistrictContest(STATES.find(state=>state.abbr===ref.abbr)!,ref.index,statewideContest,ref.label,ref.title,priorIndep?.share??.012,rivals,outEnv,priorPollWorld!,opts.seed);
   }
   return result;
 }

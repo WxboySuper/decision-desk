@@ -99,7 +99,7 @@ const player: PlayerInfo = { id: 'county-host', name: 'County host', connected: 
 check('Multiplayer propagates new geography and preserves rooms without a geography version', () => {
   const options = { ...DEFAULT_ROOM_OPTIONS('HOUSE-COUNTY-ROOM'), modes: { pres: false, sen: false, hou: true } };
   const current = buildMpGame(options, player, []);
-  assert.equal(current.scenario.houseGeographyVersion, 2);
+  assert.equal(current.scenario.houseGeographyVersion, 3);
   assertCoverage(current, 'new multiplayer room');
   const { houseGeographyVersion: _newGeography, ...oldOptions } = options;
   const legacy = buildMpGame(oldOptions, player, []);
