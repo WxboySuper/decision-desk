@@ -1,0 +1,23 @@
+src/ui/election-bulletins.ts
+  s_bcbdcf9af87c56::t_b9f3ad5f79d472 101
+  s_bcbdcf9af87c56::t_111c5b1c00bb1b 111,118
+  s_bcbdcf9af87c56::t_258eaaf7849d98 71-77
+tests/election-bulletins.test.tsx
+  s_bcbdcf9af87c56::t_e56c06f1ca0da1 160-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a28325c939db19686e8cbd76db0e68be0f47e114",
+  "prompts": {},
+  "sessions": {
+    "s_bcbdcf9af87c56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5188a242-a7bc-4891-9e95-a78fc522bb12",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
