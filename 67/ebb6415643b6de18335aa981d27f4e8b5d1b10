@@ -1,0 +1,31 @@
+src/shared/protocol.ts
+  s_24dfd0c92fd365::t_38f196825dc72e 17,102,109
+src/sim/engine.ts
+  s_24dfd0c92fd365::t_6f87766d851d78 312
+src/sim/generate.ts
+  s_24dfd0c92fd365::t_0cfd13d0040eb7 394,636,716
+src/sim/types.ts
+  s_24dfd0c92fd365::t_723afb67d52801 238,276
+src/ui/HouseDistrictMap.tsx
+  s_24dfd0c92fd365::t_9bb7e8103e34c8 192
+src/worker/index.ts
+  s_24dfd0c92fd365::t_4dcba9eff9934a 64
+src/worker/room.ts
+  s_24dfd0c92fd365::t_ea7f831115020f 282,313,367,379,1066
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "67ebb6415643b6de18335aa981d27f4e8b5d1b10",
+  "prompts": {},
+  "sessions": {
+    "s_24dfd0c92fd365": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a34f4b1c-efd0-47df-b810-505069099175",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
