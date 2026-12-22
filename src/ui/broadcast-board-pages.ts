@@ -2,6 +2,8 @@ import type { BoardData, Party, TopOfHourData } from './broadcast-graphics-types
 
 export const BOARD_PAGE_SIZE = 10;
 export const BOARD_PAGE_MS = 8_000;
+/** Race cards (state roundup, closest races, watchlist) are two columns of three, so names and figures read from across a room. */
+export const RACE_PAGE_SIZE = 6;
 
 export function paginate<T>(rows: readonly T[], perPage: number): T[][] {
   if (!Number.isInteger(perPage) || perPage < 1) throw new RangeError('Page size must be a positive integer');
@@ -44,6 +46,9 @@ export function boardPageCount(board: BoardData): number {
     case 'comingUp':
     case 'justClosed': rows = board.data?.states.length ?? 0; break;
     case 'topOfHour': rows = new Set([...board.data.calls, ...board.data.pickups].map(row => row.contestId)).size; break;
+    case 'closest':
+    case 'watchlist':
+    case 'stateRoundup': return Math.max(1, Math.ceil(board.data.rows.length / RACE_PAGE_SIZE));
     default: rows = board.data.rows.length;
   }
   return Math.max(1, Math.ceil(rows / BOARD_PAGE_SIZE));

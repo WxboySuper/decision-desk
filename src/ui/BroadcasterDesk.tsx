@@ -53,10 +53,10 @@ import { localMusic } from './local-music';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
 import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
-import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
+import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionedPicture, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
 import type { AirMethod, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
-import { emptyCue, clearCue, cueAction, cueLabels, planTake, dropFeedIds, removeShot, removeLowerThird, removeBanner, removeCrawl, removeOverlay, hasGraphics, isEmptyCue } from './broadcaster-cue';
+import { emptyCue, clearCue, cueAction, cueLabels, planTake, takePictureTiming, dropFeedIds, removeShot, removeLowerThird, removeBanner, removeCrawl, removeOverlay, hasGraphics, isEmptyCue } from './broadcaster-cue';
 import type { Cue, TakeStep, ShelfItem, OverlaySpec } from './broadcaster-types';
 import { addShelfItem, loadShelf, sameEntry, saveShelf, toggleShelfItem } from './broadcaster-shelf';
 import { closingsAt } from './election-bulletins';
@@ -425,11 +425,14 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     const shot = airableShot(requested, game);
     if (!shot) return;
     if (quiet.current) { setProgram(shot); resetProgramPage(page); setShots(s => [...s, { t: game.t, shot }]); return; }
-    const started = transition(how, () => {
+    const apply = () => {
       setProgram(shot);
       resetProgramPage(page);
       setShots(s => [...s, { t: game.t, shot }]);
-    });
+    };
+    let started = true;
+    if (covering.current) apply(); // Already under a take's cover: the picture changes inside that transition.
+    else started = transition(how, apply);
     setQueuedShot(started ? null : { shot, how, page });
   }, [game, resetProgramPage, transition]);
   /** A cut made by hand: program leaves the auto feed. */
@@ -446,7 +449,9 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   queueRef.current = queue;
   /** A shot taken together with graphics lands underneath as the last graphic leaves (graphics first, then the
    *  new picture), instead of cutting to the shot before the graphics. */
-  const afterGraphics = useRef<{ shot: Shot; page: BoardPage } | null>(null);
+  const afterGraphics = useRef<{ shot: Shot; page: BoardPage; how: TransitionKind } | null>(null);
+  /** True while a take's own transition covers the screen: the picture and graphics it carries land inside it. */
+  const covering = useRef(false);
   const txFor = useRef(new Map<string, TransitionKind>());
   /** Calls cued as 'alert first' get the station alert card before the projection; the rest play as cutscenes. */
   const alertCalls = useRef(new Set<string>());
@@ -454,26 +459,36 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const headRef = useRef(head);
   headRef.current = head;
   const [presented, setPresented] = useState<AirGraphic | null>(null);
+  const presentedRef = useRef(presented);
+  presentedRef.current = presented;
   const [leadIn, setLeadIn] = useState(false);
   const finishLeadIn = useCallback(() => setLeadIn(false), []);
-  const pendingTake = useRef<(() => void) | null>(null);
+  /** A take waiting for the stage (or for the graphic on air to leave), with the transition that covers it. */
+  const pendingTake = useRef<{ run: () => void; tx: TransitionKind } | null>(null);
+  /** Puts a graphic on air, its lead-in first where it has one. */
+  const presentFor = (item: AirGraphic) => {
+    setPresented(item);
+    if (item.kind === 'event' || item.kind === 'alert' || item.kind === 'closingCue' || item.kind === 'night' || item.kind === 'nomination') setLeadIn(false);
+    else setLeadIn(needsLeadIn(item) && (item.kind !== 'call' || alertCalls.current.has(item.id)));
+  };
   useEffect(() => {
     if (presented || !head || pendingTake.current || queuedShot) return;
-    transition(txFor.current.get(head.id) ?? 'wipe', () => {
-      setPresented(head);
-      if (head.kind === 'event' || head.kind === 'alert' || head.kind === 'closingCue' || head.kind === 'night' || head.kind === 'nomination') setLeadIn(false);
-      else setLeadIn(needsLeadIn(head) && (head.kind !== 'call' || alertCalls.current.has(head.id)));
-    });
+    transition(txFor.current.get(head.id) ?? 'wipe', () => presentFor(head));
   }, [head?.id, presented, stage.phase, queuedShot]);
+  /** Takes the graphic on air off, inside whatever transition is running. */
+  const graphicOff = () => {
+    const id = headRef.current?.id;
+    setPresented(null); setLeadIn(false); setQueue(q => q.slice(1)); if (id) txFor.current.delete(id); setOverlayHeld(false);
+  };
   const leaving = useRef(false);
   const leave = useCallback(() => {
     if (leaving.current) return;
     leaving.current = true;
-    const id = headRef.current?.id;
-    const started = transition('cut', () => {
-      setPresented(null); setLeadIn(false); setQueue(q => q.slice(1)); if (id) txFor.current.delete(id); setOverlayHeld(false);
-      const landing = afterGraphics.current;
-      if (landing && queueRef.current.length <= 1) {
+    // The picture waiting behind the graphic lands in the same transition that takes the graphic off.
+    const landing = queueRef.current.length <= 1 ? afterGraphics.current : null;
+    const started = transition(landing ? landing.how : 'cut', () => {
+      graphicOff();
+      if (landing) {
         afterGraphics.current = null;
         setProgram(landing.shot); resetProgramPage(landing.page); setShots(s => [...s, { t: game.t, shot: landing.shot }]);
       }
@@ -491,6 +506,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const enqueue = (items: AirGraphic[], tx: TransitionKind) => {
     if (!items.length || quiet.current) return;
     items.forEach((item, i) => txFor.current.set(item.id, i === 0 ? tx : 'wipe'));
+    // Under a take's own cover the first graphic goes on air inside that same transition, not after a second one.
+    if (covering.current && queueRef.current.length <= 1) presentFor(items[0]!);
     setQueue(q => [...q, ...items]);
   };
 
@@ -566,13 +583,20 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     });
   };
 
-  const executeSteps = (steps: TakeStep[], override: TransitionKind | '', page: BoardPage, overlayTx: TransitionKind[] = []) => {
+  const executeSteps = (steps: TakeStep[], override: TransitionKind | '', page: BoardPage, overlayTx: TransitionKind[] = [], auto: { how: TransitionKind; quiet: boolean; page?: BoardPage } | null = null) => {
     const withGraphics = !quiet.current && steps.some(step => step.kind === 'overlay');
+    if (auto) {
+      if (auto.quiet) setSource('auto');
+      // The feed's picture waits behind the graphics in this take, like a shot does.
+      else if (takePictureTiming(steps, true) === 'after-graphics') {
+        if (autoFeed.items.length && feedShot) { setSource('auto'); afterGraphics.current = { shot: feedShot, page: auto.page ?? page, how: auto.how }; }
+      } else goAuto(auto.how, auto.page);
+    }
     let overlayIndex = 0;
     runTakeSteps(steps, step => {
       if (step.kind === 'shot') {
         setSource('manual');
-        if (withGraphics) afterGraphics.current = { shot: step.shot, page };
+        if (withGraphics) afterGraphics.current = { shot: step.shot, page, how: override || cutTx };
         else take(step.shot, override || cutTx, page);
       }
       else if (step.kind === 'lowerThird') setLt(step.spec);
@@ -585,6 +609,13 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   function defaultOverlayTx(overlay: OverlaySpec): TransitionKind {
     if (overlay.kind === 'calls') return overlay.style === 'alert' && callTx === 'cut' ? 'stinger' : callTx;
     return overlay.kind === 'correction' || (overlay.kind === 'closing' && overlay.mode === 'live') ? 'wipe' : callTx;
+  }
+  /** The transition that covers a take: the take's own choice, else its first graphic's, else the picture's. */
+  function takeCoverTx(steps: TakeStep[], auto: boolean, explicit: TransitionKind | '' | undefined): TransitionKind {
+    if (explicit) return explicit;
+    const first = steps.find((step): step is Extract<TakeStep, { kind: 'overlay' }> => step.kind === 'overlay');
+    if (first) return defaultOverlayTx(first.overlay);
+    return auto ? autoTx : cutTx;
   }
   function executeOverlay(overlay: OverlaySpec, override: TransitionKind | '') {
     if (overlay.kind === 'calls') {
@@ -648,9 +679,9 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       }
       return;
     }
-    pendingTake.current = () => {
-      if (takeAuto) goAuto(takeTx || autoTx, page);
-      executeSteps(plan.steps, takeTx, page);
+    pendingTake.current = {
+      run: () => executeSteps(plan.steps, takeTx, page, [], takeAuto ? { how: takeTx || autoTx, quiet: false, page } : null),
+      tx: takeCoverTx(plan.steps, takeAuto, takeTx),
     };
   };
 
@@ -729,17 +760,24 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (queuedShot && !stage.isBusy()) take(queuedShot.shot, queuedShot.how, queuedShot.page);
   }, [queuedShot, stage.phase, stage.isBusy, take]);
   useEffect(() => {
-    const execute = pendingTake.current;
-    if (!execute || stage.isBusy()) return;
+    const pending = pendingTake.current;
+    if (!pending || stage.isBusy()) return;
     pendingTake.current = null;
-    if (presented) leave();
-    execute();
+    if (!presentedRef.current) { pending.run(); return; }
+    // A graphic on air leaves under the take's own transition, so nothing behind it shows before the take lands.
+    transition(pending.tx, () => {
+      covering.current = true;
+      try {
+        graphicOff();
+        pending.run();
+      } finally { covering.current = false; }
+    });
   });
   useEffect(() => {
     const landing = afterGraphics.current;
     if (!landing || queue.length || presented || pendingTake.current || stage.isBusy()) return;
     afterGraphics.current = null;
-    take(landing.shot, cutTx, landing.page);
+    take(landing.shot, landing.how, landing.page);
   });
   const goAuto = (how: TransitionKind, page?: BoardPage) => {
     if (!autoFeed.items.length) return;
@@ -775,13 +813,12 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
         const execute = () => run(() => {
           if (crawl === 'auto') setCrawlAuto(true);
           else if (crawl === 'off') { setCrawlAuto(false); setCrawlLines([]); }
-          if (auto) { if (isQuiet) setSource('auto'); else goAuto(op.transition ?? autoTx); }
-          executeSteps(steps, op.transition ?? '', FIRST_BOARD_PAGE, overlayTx);
+          executeSteps(steps, op.transition ?? '', FIRST_BOARD_PAGE, overlayTx, auto ? { how: op.transition ?? autoTx, quiet: isQuiet } : null);
         });
         // Live takes wait for any transition in progress and take the current graphic off first, as in solo.
         if (isQuiet) { execute(); return; }
         const before = pendingTake.current;
-        pendingTake.current = before ? () => { before(); execute(); } : execute;
+        pendingTake.current = { run: before ? () => { before.run(); execute(); } : execute, tx: before?.tx ?? takeCoverTx(steps, auto, op.transition) };
         return;
       }
       case 'overlay': if (!isQuiet) applyOverlayAction(op.action); return;
@@ -1159,7 +1196,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   useEffect(() => { if (!head) return; observerScore.duck(true); return () => observerScore.duck(false); }, [head?.id]);
   useEffect(() => {
     if (!presented || leadIn) return;
-    observerScore.stinger(presented.kind === 'president' ? 'president' : presented.kind === 'retraction' ? 'retraction' : presented.kind === 'closing' ? 'closing' : 'call');
+    observerScore.stinger(presented.kind === 'retraction' ? 'retraction' : presented.kind === 'closing' ? 'closing' : 'projection');
   }, [presented?.id, leadIn]);
   const calledShare = Math.round((onAir.aired().size / Math.max(1, game.contests.length)) * 20) / 20;
   useEffect(() => { observerScore.setIntensity(0.55 + 0.45 * calledShare); }, [calledShare]);
@@ -1620,7 +1657,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
                 </div>
                 <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
               </> : kind === 'preview' ? <ShotPicture board={previewBoard} picture={previewGame} page={previewPage} shot={previewShot} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />
-                : <Fragment key={JSON.stringify(shot)}><ShotPicture board={dataForShot(shot)} picture={air} shot={shot} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} /></Fragment>}
+                : <TransitionedPicture shot={shot} how={playing?.transition ?? autoTx} station={station.name}>{shown => <ShotPicture board={dataForShot(shown)} picture={air} shot={shown} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />}</TransitionedPicture>}
               {kind === 'preview' && !nightOver && previewOverlay && <BroadcasterOverlayPreview key={`${previewOverlay.id}:${previewReplay}:${JSON.stringify(previewOverlay.overlay)}`}
                 game={game} air={previewGame} overlay={previewOverlay.overlay} feed={feed.items} events={nightEvents} station={station} />}
             </main>
@@ -1702,7 +1739,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   };
   let body: ReactNode;
   if (view === 'prep') {
-    body = <BroadcasterPrep game={game} shelf={shelf} onShelf={editShelf} deskWatch={deskWatch} onHideDeskRace={hideDeskRace} autoFeed={autoFeed} statusFor={statusFor}
+    body = <BroadcasterPrep game={game} shelf={shelf} onShelf={editShelf} deskWatch={deskWatch} onHideDeskRace={hideDeskRace} autoFeed={autoFeed} statusFor={statusFor} marks={deskMarks}
       onAddToFeed={addToFeed} onOpenAutoFeed={() => setView('autofeed')} onToggleWatch={toggleWatch}
       live={link ? link.live : live} roomRole={link ? role : undefined} onRestart={link ? () => { linkRef.current?.send({ kind: 'restart-night' }); } : undefined} onGoLive={() => { if (allowedViews.includes('director')) setView('director'); const l = linkRef.current; if (l) { if (role === 'director' && !l.live) l.send({ kind: 'go-live' }); return; } if (!live) { setLive(true); game.setPlaying(true); } }} />;
   } else if (view === 'director') {
@@ -1712,7 +1749,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       <section className="bcr-area bcr-rail" style={{ gridArea: 'board' }} aria-label="Races">
         <div className="bcr-rail-head"><span>{link && role !== 'director' ? 'Click a race to ready it in Up next' : 'Click a race to cut to it'}</span><TransitionSelect value={cutTx} onChange={setCutTx} label="Cut transition" /></div>
         <ShotContext game={air} shot={program} onSelect={chooseRace}>
-          <LiveSidebar persistKey="bcr:rail" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
+          <LiveSidebar reads persistKey="bcr:rail" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
         </ShotContext>
       </section>
     </>;
@@ -1815,7 +1852,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           <section className="bcr-area bcr-rail bcr-anchor-races" aria-label="Races">
             <BroadcastDeskCall game={air} contestId={deskPick} aired={onAir.isAired} readOnly status={deskPick ? deskStatus(game, game.byId.get(deskPick)!, onAir.isAired).label : undefined} />
             <ShotContext game={air} shot={deskPick ? { kind: 'race', contestId: deskPick } : program} onSelect={setDeskPick}>
-              <LiveSidebar persistKey="bcr:anchor" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
+              <LiveSidebar reads persistKey="bcr:anchor" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
             </ShotContext>
           </section>
         </aside>}
@@ -1831,7 +1868,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           <div className="bcr-rail-head"><span>{humanDesk ? 'Click a race to work it. Your calls go to Graphics; nothing airs until they take it.' : 'The AI desk is making the calls tonight'}</span></div>
           <BroadcastDeskCall key={deskPick} game={game} contestId={deskPick} aired={onAir.isAired} readOnly={!humanDesk} onDecide={decision => link.send({ kind: 'desk', decision })} />
           <ShotContext game={game} shot={deskPick ? { kind: 'race', contestId: deskPick } : program} onSelect={setDeskPick}>
-            <LiveSidebar persistKey="bcr:desk" game={game} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
+            <LiveSidebar reads persistKey="bcr:desk" game={game} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
           </ShotContext>
         </section>}
       </div>

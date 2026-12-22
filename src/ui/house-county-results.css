@@ -71,7 +71,7 @@
 
 /* The redesigned regular board owns the gray/star artwork. Projection and
    alternate chamber surfaces retain their existing navy presentation. */
-.bc-map-results .house-county-view{--house-county-unavailable:#bfbfbf;background:transparent;color:#151b22}
+.bc-map-results .house-county-view{--house-county-unavailable:color-mix(in srgb, var(--sc-surface-raised) 88%, var(--sc-cyan) 12%);background:transparent;color:#151b22}
 .bc-map-results .house-county-view .house-county-map{background:transparent}
 .bc-map-results .house-county-view .house-county-panel{background:#f5f6f7ed;border-left-color:#fff;color:#151b22;scrollbar-color:#798490 #e4e7ea}
 .bc-map-results .house-county-panel .house-county-summary{border-bottom-color:#aeb8c1}
