@@ -1,0 +1,31 @@
+tests/support/scenario-digest.ts
+  s_6a0f5b38d86a30::t_1d4353bbd6a582 1-37
+tests/district-presidential.test.ts
+  s_7613385ffc461c::t_341b823a2bff64 1-139
+tests/suites.json
+  s_7613385ffc461c::t_a97424e3a8b812 130-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1d1b157e1840aff6d19b3172d6615da35d856610",
+  "prompts": {},
+  "sessions": {
+    "s_6a0f5b38d86a30": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9f0d720-873f-4ff7-882d-1501db21b1d4",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_7613385ffc461c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c24827a5-9cda-46e3-a7fa-f811acf99739",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
