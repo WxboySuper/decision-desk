@@ -104,7 +104,7 @@ async function main() {
   {
     const store = memory();
     recordActivity(MODES[0], store);
-    const staged = await stageResumeAfterUpdate(store, (activity) => saveForUpdate(activity, store, () => false));
+    const staged = await stageResumeAfterUpdate(store, (activity) => saveForUpdate(activity, store, () => undefined));
     eq(staged.ok, true, 'a desk activity with no night open does not block the install');
     eq(takeResumeAfterUpdate(store), null, 'a stale desk activity is not resumed');
     eq(loadActivity(store), null, 'a stale desk activity is cleared');
@@ -114,9 +114,9 @@ async function main() {
   {
     const store = memory();
     recordActivity(MODES[2], store);
-    const noSession = await saveForUpdate(MODES[2], store, () => false, () => false);
+    const noSession = await saveForUpdate(MODES[2], store, () => undefined, () => false);
     eq(noSession, false, 'an unmounted control room with no saved session blocks the install');
-    const withSession = await saveForUpdate(MODES[2], store, () => false, () => true);
+    const withSession = await saveForUpdate(MODES[2], store, () => undefined, () => true);
     eq(withSession, true, 'an unmounted control room with a saved session can install');
   }
 
@@ -145,10 +145,11 @@ async function main() {
   eq(stripResumedParam('?broadcaster=CHARLIE3&resumed=1&chambers=ps'), '?broadcaster=CHARLIE3&chambers=ps', 'the marker is stripped and the rest kept');
   eq(stripResumedParam('?broadcaster=CHARLIE3'), '?broadcaster=CHARLIE3', 'no marker, no change');
 
+  const DESK: Extract<Activity, { kind: 'desk' }> = { kind: 'desk', seed: 'ALPHA1', playMode: 'turn' };
   // Save that cannot load: a missing or different night shows a message and the save is kept (never deleted here).
-  ok(deskRestoreProblem(MODES[0], null) !== null, 'a missing save gives a message');
-  ok(deskRestoreProblem(MODES[0], { seed: 'OTHER' }) !== null, 'a save for another night gives a message');
-  eq(deskRestoreProblem(MODES[0], { seed: 'ALPHA1' }), null, 'a matching save restores');
+  ok(deskRestoreProblem(DESK, null) !== null, 'a missing save gives a message');
+  ok(deskRestoreProblem(DESK, { seed: 'OTHER' }) !== null, 'a save for another night gives a message');
+  eq(deskRestoreProblem(DESK, { seed: 'ALPHA1' }), null, 'a matching save restores');
 
   // The reserved save id is what the pre-install save writes to.
   eq(RESUME_SAVE_ID, 'resume-after-update', 'the pre-install save has a fixed id');

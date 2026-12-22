@@ -19,6 +19,11 @@ export type ActivityKind = Activity['kind'];
 /** Storage used here: the updater's key/value shape plus removal. */
 export type ResumeStore = StorageLike & { removeItem(key: string): void };
 
+/** This browser's local storage, or null where there is none. */
+export function browserResumeStore(): ResumeStore | null {
+  try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
+}
+
 export const ACTIVITY_KEY = 'decision-desk:current-activity';
 export const RESUME_KEY = 'decision-desk:resume-after-update';
 /** The pre-install save of a solo night. A fixed id, so it never piles up in the saves list. */

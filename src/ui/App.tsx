@@ -22,12 +22,17 @@ import { Lobby, MpEntry } from './mp/Lobby';
 import { createRoom, MpClient, roomExists } from './mp/client';
 import { crewUrl, parseInvite, roomOptionsFor, type FriendsWay } from './friends';
 import { clearSession, loadSession, saveSession } from './mp/session';
+import { loadSession as loadBroadcasterSession } from './broadcaster-session';
 import { TurnStatusBar } from './mp/TurnStatus';
 import { UpdateBanner } from './UpdateBanner';
 import { TopBar } from './TopBar';
 import { TurnReportModal } from './TurnReport';
 import { SharedTurnReportModal } from './mp/SharedTurnReport';
-import { makeRecord, putSave, type SaveRecord } from './saves';
+import { getSave, makeRecord, putSave, type SaveRecord } from './saves';
+import {
+  browserResumeStore, clearActivity, deskRestoreProblem, loadActivity, recordActivity, registerSaver, RESUME_SAVE_ID,
+  restoreUrl, takeResumeAfterUpdate,
+} from './resume-after-update';
 import { Wire } from './Wire';
 import { Broadcast } from './Broadcast';
 import {
@@ -58,6 +63,8 @@ import './broadcaster-finale.css';
 import './broadcast-output.css';
 
 const soloPreview = import.meta.env.VITE_SOLO_PREVIEW === 'true';
+// Set only by an in-app update: the activity to reopen on this launch. Taken once, so a reload does not repeat it.
+const bootResume = takeResumeAfterUpdate(browserResumeStore());
 
 export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announcedCalls }: { game: Game; onNew: () => void; mp?: MpCtx | null; onLoadSave?: (rec: SaveRecord) => void; onTutorial?: () => void; announcedCalls?: readonly string[] }) {
   const gameVersion = useGameVersion(game);
@@ -175,6 +182,8 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
     putSave(record).then(() => maybePushAutosave(record)).catch(console.error);
   }, [game.turn, mp, sc.playMode, game]);
   useEffect(() => { if (!mp) void refreshMe(); }, [mp]);
+  // A finished night is not something to resume after an update.
+  useEffect(() => { if (!mp && game.isFinished()) clearActivity('desk', browserResumeStore()); }, [game, gameVersion, mp]);
   useEffect(() => {
     if (mp || sc.playMode !== 'live') return;
     const h = setInterval(() => {
@@ -358,11 +367,14 @@ function AppInner() {
     return s && (!urlRoom || urlRoom === s.code) ? s : null;
   }, [urlRoom]);
   const [checking, setChecking] = useState(!!resumable);
+  const [resumeNotice, setResumeNotice] = useState('');
+  const [restoring, setRestoring] = useState(bootResume?.kind === 'desk' || bootResume?.kind === 'control-room');
   const adopt = (c: MpClient) => {
     saveSession({ code: c.code, name: c.name });
+    recordActivity({ kind: 'room', code: c.code, name: c.name }, browserResumeStore());
     setClient(c);
   };
-  const resume = async () => {
+  const resume = async (fromUpdate = false) => {
     const s = loadSession();
     if (!s) return setChecking(false);
     setChecking(true);
@@ -370,6 +382,8 @@ function AppInner() {
       const info = await roomExists(s.code);
       if (!info.exists) {
         clearSession(); // the room is gone for good (expired or never existed)
+        clearActivity('room', browserResumeStore());
+        if (fromUpdate) setResumeNotice('That room is gone (it may have expired), so your game could not be reopened after the update.');
       } else {
         const c = new MpClient(s.code, s.name);
         c.connect();
@@ -381,13 +395,13 @@ function AppInner() {
     setChecking(false);
   };
   useEffect(() => {
-    if (resumable) resume();
+    if (resumable) void resume(bootResume?.kind === 'room');
     // run once on load
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [gen, setGen] = useState(0);
   const [loadOpen, setLoadOpen] = useState(false);
-  const loadSave = (rec: SaveRecord) => {
+  const loadSave = (rec: SaveRecord): boolean => {
     try {
       if (rec.cycle) {
         const restored = CycleGame.restore(rec.setup, rec.snapshot as unknown as CycleSnapshot);
@@ -395,21 +409,62 @@ function AppInner() {
         setGame(null);
         setCycle(restored);
         setGen((n) => n + 1);
-        return;
+        return true;
       }
       const g = Game.restore(generateScenario(rec.setup), rec.snapshot);
       setLoadOpen(false);
       setCycle(null);
       setGame(g);
       setGen((n) => n + 1);
+      return true;
     } catch (e) {
       console.error(e);
       setErr('Could not load that save: ' + String((e as Error).message ?? e));
+      return false;
     }
   };
+  // Keep the current activity and its pre-install save in step with the night on screen. The activity only changes
+  // when the night does; the saver always reads the live game, so it is never stale.
+  useEffect(() => {
+    const store = browserResumeStore();
+    if (cycle) {
+      recordActivity({ kind: 'desk', seed: cycle.setup.seed, playMode: cycle.season.playMode }, store);
+      return registerSaver('desk', () => putSave(makeRecord(cycle.general ?? cycle.primary, 'Update save', true, RESUME_SAVE_ID)).then(() => true));
+    }
+    if (game && !game.isFinished()) {
+      recordActivity({ kind: 'desk', seed: game.scenario.seed, playMode: game.scenario.playMode }, store);
+      return registerSaver('desk', () => putSave(makeRecord(game, 'Update save', true, RESUME_SAVE_ID)).then(() => true));
+    }
+    clearActivity('desk', store);
+    return undefined;
+  }, [game, cycle]);
+  const finishRestore = (notice: string) => { if (notice) setResumeNotice(notice); setRestoring(false); };
+  // Reopen what the update interrupted. Runs once per launch, and only when an update set the flag.
+  useEffect(() => {
+    const a = bootResume;
+    if (!a) return;
+    if (a.kind === 'desk') {
+      getSave(RESUME_SAVE_ID).then((rec) => {
+        const problem = deskRestoreProblem(a, rec);
+        if (!rec || problem) return finishRestore(problem ?? 'Couldn’t reopen your game after the update.');
+        finishRestore(loadSave(rec) ? '' : 'Couldn’t reopen your game after the update: the save could not be loaded. It is kept.');
+      }).catch(() => finishRestore('Couldn’t read your saved game after the update. It is kept.'));
+      return;
+    }
+    if (a.kind === 'control-room') {
+      if (loadBroadcasterSession(a.seed)) { location.replace(restoreUrl(a.url)); return; }
+      finishRestore('Couldn’t reopen your control room after the update: its saved night is not in this browser. Your other saves are kept.');
+      return;
+    }
+    if (a.kind === 'broadcast-room') { location.replace(`${location.pathname}?bcast=${encodeURIComponent(a.code)}`); return; }
+    setRestoring(false); // a multiplayer room is rejoined by the resume above
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const start = (o: SetupOptions) => {
     setBusy(true);
     setErr('');
+    setResumeNotice('');
     // let the "building" label paint before the CPU-heavy generation
     setTimeout(() => {
       try {
@@ -467,6 +522,7 @@ function AppInner() {
   };
   const leaveMp = () => {
     clearSession();
+    clearActivity('room', browserResumeStore());
     setClient(null);
     setMpEntry(false);
     if (urlRoom) history.replaceState(null, '', location.pathname);
@@ -474,6 +530,7 @@ function AppInner() {
   const openTutorial = () => { game?.setPlaying(false); setTutorialOpen(true); };
   if (tutorialOpen) return <LazyBoundary label="Loading tutorial…"><LazyTutorial onExit={() => setTutorialOpen(false)} returningToGame={!!game} /></LazyBoundary>;
   if (client) return <MpRoot client={client} onLeave={leaveMp} />;
+  if (restoring) return <div className="geoload">Reopening your game after the update…</div>;
   if (checking) return <div className="geoload">Rejoining your multiplayer game…</div>;
   if (mpEntry) return <MpEntry initialCode={urlRoom} onClient={adopt} onBack={leaveMp} />;
   if (cycle) return <LazyBoundary label="Loading election cycle…"><LazyCycleDesk key={cycle.setup.seed + gen} cycle={cycle} onNew={() => setCycle(null)} onLoadSave={loadSave} renderGeneral={(g, onNew) => cycle.setup.observer?.producing
@@ -484,12 +541,13 @@ function AppInner() {
   if (!game)
     return (
       <>
+        {resumeNotice && <p className="bad center" role="status">{resumeNotice}</p>}
         {resumable && (
           <div className="rejoinbar">
             <span>
               You have a multiplayer game in progress in room <b>{resumable.code}</b>.
             </span>
-            <button className="btn primary" onClick={resume}>
+            <button className="btn primary" onClick={() => void resume()}>
               ↩ Rejoin
             </button>
             <button
