@@ -183,7 +183,11 @@ jobs:
     name: Deploy to Cloudflare
     needs: [summary, build]
     # Never runs on pull requests (and never sees secrets on them): only main pushes (and manual runs on main) deploy.
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # The status function is required: the changelog job is skipped on main pushes, and a plain condition
+    # would skip the deploy along with it.
+    if: >-
+      !cancelled() && needs.summary.result == 'success' && needs.build.result == 'success' &&
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Never run two deployments at once, and never cancel one halfway.
