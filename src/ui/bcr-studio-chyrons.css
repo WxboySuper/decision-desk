@@ -75,6 +75,12 @@
 .bcr-frame .obr-clock i,
 .bcr-frame .obr-clock em { font-family: var(--sc-font-mono); font-weight: 600; }
 .bcr-frame .obr-clock em { border-left-color: color-mix(in srgb, var(--sc-ink-on-gold) 40%, transparent); }
+/* Long state names (NEW HAMPSHIRE) truncate inside the box instead of spilling out of it. */
+.bcr-frame .obr-clock { min-width: 0; overflow: hidden; }
+.bcr-frame .obr-clock b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bcr-frame .obr-clock span { min-width: 0; }
+.bcr-frame .obr-clock i { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bcr-frame .obr-clock em { flex-shrink: 0; white-space: nowrap; }
 
 /* ── Ticker ───────────────────────────────────────────────────────────────────────────────────────────────── */
 .bcr-frame .observer-ticker {
