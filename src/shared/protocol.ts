@@ -14,7 +14,7 @@ export interface RoomOptions {
   /** Missing on original persisted general rooms: those use generator 1. Missing on legacy primary rooms: generator 3. */
   generationVersion?: 1 | 2 | 3 | 4 | 5;
   /** Missing/1 preserves older House units. Fixed for the life of a room. */
-  houseGeographyVersion?: 1 | 2;
+  houseGeographyVersion?: 1 | 2 | 3;
   /** New rooms pause between turns for every network to finish the shared call report. */
   collectiveReports?: boolean;
   /** Explicit status projections require clients that understand the -1 decision token. */
@@ -99,14 +99,14 @@ export const MAX_PLAYERS = 4;
 /** Protocol 11 supports v4 general rooms, 12 adds v4 primaries, 13 adds district-based House counties, 14 adds v4 difficulty, 15 adds v5 shake-ups, 16 adds cycle rooms, 17 adds broadcaster rooms. */
 export const MP_PROTOCOL_VERSION = 17;
 export const generationForRoom = (options: RoomOptions): 1 | 2 | 3 | 4 | 5 => options.generationVersion ?? (options.cycle ? 5 : options.primary ? 3 : 1);
-export const houseGeographyForRoom = (options: RoomOptions): 1 | 2 => options.houseGeographyVersion === undefined ? 1 : options.houseGeographyVersion;
+export const houseGeographyForRoom = (options: RoomOptions): 1 | 2 | 3 => options.houseGeographyVersion === undefined ? 1 : options.houseGeographyVersion;
 export function canJoinRoom(options: RoomOptions, protocolVersion: unknown): boolean {
   if (readBroadcastOptions(options) === null) return false;
   const generation = generationForRoom(options);
   const houseGeography = houseGeographyForRoom(options);
   const difficulty = options.difficulty ?? 'normal';
   if (!['calm', 'normal', 'wild', 'chaos'].includes(difficulty)) return false;
-  if (houseGeography !== 1 && houseGeography !== 2) return false;
+  if (houseGeography !== 1 && houseGeography !== 2 && houseGeography !== 3) return false;
   if (options.primary && options.primary.version !== 1 && options.primary.version !== 2 && options.primary.version !== 3) return false;
   if (options.primary && ((generation !== 3 && generation !== 4) || !options.collectiveReports)) return false;
   if (options.cycle && (!readCycleOptions(options.cycle) || generation !== 5 || !options.collectiveReports || options.primary)) return false;

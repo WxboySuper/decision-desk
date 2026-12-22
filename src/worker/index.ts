@@ -61,7 +61,7 @@ function optionsForCreate(value: unknown): RoomOptions | null {
   if (typeof tooCloseProjections !== 'boolean') return null;
   if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5) return null;
   const difficulty = generationVersion >= 4 ? input.difficulty ?? 'normal' : 'normal';
-  if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2) return null;
+  if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2 && houseGeographyVersion !== 3) return null;
   if (typeof collectiveReports !== 'boolean') return null;
   if (!['calm', 'normal', 'wild', 'chaos'].includes(difficulty)) return null;
   if (typeof seed !== 'string' || !/^[A-Z0-9]{1,16}$/.test(seed)) return null;

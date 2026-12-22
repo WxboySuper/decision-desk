@@ -391,7 +391,7 @@ export function generateScenario(opts:SetupOptions):Scenario {
 
 /** The same generation, yielding at safe boundaries so callers can build a scenario off the frame budget. */
 export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenario,void> {
-  if(opts.houseGeographyVersion!==undefined&&opts.houseGeographyVersion!==1&&opts.houseGeographyVersion!==2)throw new Error('Unsupported House geography version');
+  if(opts.houseGeographyVersion!==undefined&&opts.houseGeographyVersion!==1&&opts.houseGeographyVersion!==2&&opts.houseGeographyVersion!==3)throw new Error('Unsupported House geography version');
   if (opts.primary) {
     const scenario = generatePrimaryScenario(opts);
     const generated = (opts.generationVersion ?? 3) >= 4
@@ -633,7 +633,7 @@ export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenari
         const seatTruthOffset=districtForecast+incumbentTruth+candidateTruth+ticketSplit+truth.normal(0,2.2);
         const forecastMargin=stateForecast(state)+seatForecastOffset,chunks=prior.int(3,5),unitExpected=state.turnout*1000/seats/chunks;
         const label=`${state.abbr}-${String(district+1).padStart(2,'0')}`;
-        const specs=opts.houseGeographyVersion===2?houseCountySpecs(state,label,rows):Array.from({length:chunks},(_,part)=>{const row=rows[(district*chunks+part)%rows.length];return {row,name:`${row[0]} (part ${part+1})`,expected:Math.max(500,Math.round(unitExpected))};});
+        const specs=opts.houseGeographyVersion!==undefined&&opts.houseGeographyVersion>=2?houseCountySpecs(state,label,rows):Array.from({length:chunks},(_,part)=>{const row=rows[(district*chunks+part)%rows.length];return {row,name:`${row[0]} (part ${part+1})`,expected:Math.max(500,Math.round(unitExpected))};});
         const units=buildDownBallotUnitsV4(state,'HOU',cands,specs,stateForecast(state),stateTruth(state),forecastMargin,seatForecastOffset,seatTruthOffset,independentShare,truthIndependentShare,outEnv,prior,truth,structure,truthField!,fieldStateMeans.get(state.abbr)??0,regime,expectedShift(state),downBallotStory,downBallotSlowCountStates,downBallotSlowCountTailDraws,turnoutPartisan,`HOU-${label}`);
         const volatility=.45+1.35*Math.exp(-((forecastMargin/14)**2));
         const forecastSd=(Math.abs(forecastMargin)<5?9.5:Math.abs(forecastMargin)<15?8.5:7.5)+(incumbent?0:.5);
@@ -713,7 +713,7 @@ export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenari
   if(opts.modes.hou&&!v4DownBallot){for(const s of STATES){const seats=s.house;if(!seats)continue;let ds=Array.from({length:seats},()=>r.normal(0,seats<=3?7:12));const avg=ds.reduce((a,b)=>a+b,0)/seats;ds=ds.map(x=>s.lean+x-avg);if(seats>2&&r.chance(.4)){const disadvantaged=s.lean>=0?'R':'D',sign=disadvantaged==='D'?1:-1;for(let i=0;i<Math.ceil(seats*.25);i++)ds[i]=sign*35+r.normal(0,3);const dmean=ds.reduce((a,b)=>a+b,0)/seats;ds=ds.map(x=>x-dmean+s.lean);}
     const timeline=buildUnits(s,[candidate(r,'D'),candidate(r,'R')],s.lean,0,env,r);
     for(let j=0;j<seats;j++){const margin=.8*(ds[j]+stateMargins.get(s.abbr)!-s.lean)+env.houseDelta+(r.chance(.88)?r.pick([-3,3]):0)+r.normal(0,3.5),incumbent=r.chance(.88)?r.pick(['D','R'] as const):null,c=[candidate(r,'D',{incumbent:incumbent==='D'}),candidate(r,'R',{incumbent:incumbent==='R'})];if(r.chance(.3))c.push(candidate(r,'L'));if(r.chance(.025))c.push(candidate(r,'I'));const chunks=r.int(3,5),rows=COUNTY_DATA[s.abbr]??[[s.name,'County',s.turnout*1000,0,0] as County], units:Unit[]=[];
-      if(opts.houseGeographyVersion===2){
+      if(opts.houseGeographyVersion!==undefined&&opts.houseGeographyVersion>=2){
         const specs=houseCountySpecs(s,`${s.abbr}-${String(j+1).padStart(2,'0')}`,rows);
         const profiles=new Map(timeline.map(unit=>[unit.fips,unit]));
         const countyMean=sum(specs.map(spec=>(spec.row[6]?.[2]??s.lean)*spec.expected))/Math.max(1,sum(specs.map(spec=>spec.expected)));
