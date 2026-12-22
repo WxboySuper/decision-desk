@@ -3,8 +3,15 @@ import {
   defaultChannel,
   DEV_RELEASES_URL,
   STABLE_MANIFEST_URL,
+  changeGroupsFor,
   checkForUpdate,
+  fetchReleaseList,
+  mergeChangeNotes,
   offlineMessage,
+  parseReleaseBody,
+  releaseChangesBetween,
+  releaseVersion,
+  releasesPageUrl,
   compareVersions,
   installUpdate,
   isBroadcastRoute,
@@ -93,10 +100,10 @@ eq(selectDevRelease(releases)?.tag, 'dev-0.1.0-dev.10', 'returns the release tag
 eq(selectDevRelease([]), null, 'no releases means no dev update');
 eq(manifestUrlForTag('dev-0.1.0-dev.10'), 'https://github.com/WxboySuper/decision-desk/releases/download/dev-0.1.0-dev.10/latest.json', 'dev manifest URL uses the release tag');
 
-// Stable checks use the latest full release manifest and never call the releases API.
+// Stable checks use the latest full release manifest. The release list is read only to show what changed.
 const stableCalls: { command: string; args?: Record<string, unknown> }[] = [];
 const stableResult = await checkForUpdate('stable', {
-  fetch: async () => { throw new Error('stable must not fetch the release list'); },
+  fetch: async () => { throw new Error('offline'); },
   invoke: async (command, args) => {
     stableCalls.push({ command, args });
     return { currentVersion: '0.1.0-dev.42', version: '0.2.0', notes: 'Stable notes', date: null };
@@ -180,6 +187,111 @@ eq(installCalls[0]?.args?.endpoint, 'https://github.com/example/latest.json', 'i
 ok(!(await installUpdate('https://github.com/example/latest.json', {
   invoke: async () => { throw new Error('offline'); },
 })), 'install failure reports false');
+
+// What changed since the installed version: release bodies in the (installed, target] range on one channel.
+const notesBody = (...lines: string[]) => `${lines.join('\n')}\n\n---\nDevelopment pre-release for the Dev channel, built by CI run #1 from commit abc.\n`;
+const rangeReleases: ReleaseInfo[] = [
+  release('dev-0.1.0-dev.8', { body: notesBody('### Added', '- Before the install. (#8)') }),
+  release('dev-0.1.0-dev.9', { body: notesBody('### Fixed', '- Already installed. (#9)') }),
+  release('dev-0.1.0-dev.12', { body: notesBody('### Fixed', '- Twelve fixed. (#12)', '### Sim', '- A sim change. (#12)') }),
+  release('dev-0.1.0-dev.10', { body: notesBody('### Added', '- Ten added. (#10)') }),
+  release('dev-0.1.0-dev.13', { body: '### Added\n- Ten added. (#10)\n' }),
+  release('dev-0.1.0-dev.11', { body: notesBody('### Added', '- Eleven added. (#11)') }),
+  release('dev-0.1.0-dev.14', { body: 'No player-facing changes since the last release.\n' }),
+  release('dev-0.1.0-dev.15', { body: notesBody('### Changed', '- A long entry', '  wrapped onto a second line. (#15)') }),
+  release('dev-0.1.0-dev.16', { draft: true, body: notesBody('### Added', '- Draft only. (#16)') }),
+  release('v0.1.0', { prerelease: false, body: notesBody('### Added', '- A stable release. (#99)') }),
+];
+const rangeDevGroups = [
+  { section: 'Added', items: ['Ten added. (#10)', 'Eleven added. (#11)'] },
+  { section: 'Changed', items: ['A long entry wrapped onto a second line. (#15)'] },
+  { section: 'Fixed', items: ['Twelve fixed. (#12)'] },
+  { section: 'Sim', items: ['A sim change. (#12)'] },
+];
+
+eq(releaseVersion(release('dev-0.1.0-dev.10'), 'dev'), '0.1.0-dev.10', 'a dev tag is its version on Dev');
+eq(releaseVersion(release('v0.1.0', { prerelease: false }), 'dev'), null, 'a stable release is not a Dev release');
+eq(releaseVersion(release('dev-0.1.0-dev.10'), 'stable'), null, 'a Dev pre-release is not a Stable release');
+eq(releaseVersion(release('v0.2.0', { prerelease: false }), 'stable'), '0.2.0', 'a v tag is its version on Stable');
+eq(releaseVersion(release('windows-installer'), 'stable'), null, 'the installer-only release is ignored');
+eq(releaseVersion(release('dev-0.1.0-dev.11', { draft: true }), 'dev'), null, 'drafts are ignored');
+
+const between = releaseChangesBetween(rangeReleases, 'dev', '0.1.0-dev.9', '0.1.0-dev.15') ?? [];
+eq(between.map((change) => change.version).join(' '), '0.1.0-dev.15 0.1.0-dev.14 0.1.0-dev.13 0.1.0-dev.12 0.1.0-dev.11 0.1.0-dev.10', 'range is newer than installed, up to the target, newest first, compared numerically');
+eq(releaseChangesBetween(rangeReleases, 'stable', '0.1.0-dev.9', '0.1.0')?.map((change) => change.version).join(' '), '0.1.0', 'Stable range holds only full releases');
+eq(releaseChangesBetween(rangeReleases, 'dev', '0.1.0-dev.9', '0.1.0-dev.99'), null, 'a target missing from the channel means the range is unknown');
+eq(releaseChangesBetween(rangeReleases, 'dev', 'not-a-version', '0.1.0-dev.15'), null, 'an invalid installed version means the range is unknown');
+eq(releaseChangesBetween(rangeReleases, 'dev', '0.1.0-dev.15', '0.1.0-dev.15')?.length, 0, 'installing the same build has nothing new');
+
+eq(parseReleaseBody('### Added\n- One. (#1)\n  two. (#1)\n### Fixed\n- Three. (#3)\nfooter text\n').map((e) => `${e.section}:${e.text}`).join('|'), 'Added:One. (#1) two. (#1)|Fixed:Three. (#3)', 'wrapped lines join their entry and footer text is ignored');
+eq(parseReleaseBody('### Added\n- <img src=x onerror=alert(1)> stays text\n')[0]?.text, '<img src=x onerror=alert(1)> stays text', 'release text is kept as plain text, never as HTML');
+
+const merged = mergeChangeNotes(between.map((change) => change.body));
+eq(JSON.stringify(merged), JSON.stringify(rangeDevGroups), 'ranged notes merge by section, newest first, each line once');
+eq(JSON.stringify(mergeChangeNotes([notesBody('### Sim', '- Later sim. (#2)'), notesBody('### Added', '- Earlier. (#1)')]).map((g) => g.section)), '["Added","Sim"]', 'sections come out in Added, Changed, Fixed, Sim order');
+eq(mergeChangeNotes([notesBody()]).length, 0, 'release bodies with no entries add no groups');
+
+// The release list pages through GitHub; a list that is cut short is not a complete range.
+eq(releasesPageUrl(1), DEV_RELEASES_URL, 'page one is the releases URL');
+eq(releasesPageUrl(2), `${DEV_RELEASES_URL}&page=2`, 'later pages add the page number');
+const pageRequests: string[] = [];
+const paged = await fetchReleaseList({
+  fetch: async (input) => {
+    const url = String(input);
+    pageRequests.push(url);
+    const page = url.includes('&page=2') ? rangeReleases.slice(0, 3) : Array.from({ length: 100 }, (_, i) => release(`dev-0.1.0-dev.${200 - i}`));
+    return new Response(JSON.stringify(page), { status: 200 });
+  },
+});
+eq(paged?.releases.length, 103, 'every page is read until a short page');
+eq(paged?.complete, true, 'a short last page makes the listing complete');
+eq(pageRequests.length, 2, 'two pages are requested');
+const endless = await fetchReleaseList({
+  fetch: async () => new Response(JSON.stringify(Array.from({ length: 100 }, (_, i) => release(`dev-0.1.0-dev.${i + 1}`))), { status: 200 }),
+});
+eq(endless?.complete, false, 'a list longer than the page cap is incomplete');
+eq((await fetchReleaseList({ fetch: async () => new Response('nope', { status: 500 }) })), null, 'a failing first page gives no listing');
+eq(changeGroupsFor(endless, 'dev', '0.1.0-dev.1', '0.1.0-dev.100'), null, 'an incomplete listing gives no change list');
+
+// Full list in the panel: a Dev install gets every build since the installed one, merged once.
+const devFull = await checkForUpdate('dev', {
+  fetch: async () => new Response(JSON.stringify(rangeReleases), { status: 200 }),
+  invoke: async () => ({ currentVersion: '0.1.0-dev.9', version: '0.1.0-dev.15', notes: 'Newest only', date: null }),
+});
+eq(devFull.status, 'available', 'the dev update is still offered');
+eq(devFull.changesLoaded, true, 'the full list loaded');
+eq(JSON.stringify(devFull.changes), JSON.stringify(rangeDevGroups), 'the panel gets every change in the range');
+eq(devFull.notes, 'Newest only', 'the manifest notes are kept too');
+
+// A Stable install gets Stable notes only.
+const stableFull = await checkForUpdate('stable', {
+  fetch: async () => new Response(JSON.stringify(rangeReleases), { status: 200 }),
+  invoke: async () => ({ currentVersion: '0.1.0-dev.9', version: '0.1.0', notes: 'Stable notes', date: null }),
+});
+eq(stableFull.changesLoaded, true, 'stable loads the list too');
+eq(JSON.stringify(stableFull.changes), JSON.stringify([{ section: 'Added', items: ['A stable release. (#99)'] }]), 'stable shows stable notes only');
+
+// Failure fallback: the update is still offered with the newest notes, and the panel says the full list is missing.
+for (const [label, fetchImpl] of [
+  ['network error', async () => { throw new Error('offline'); }],
+  ['rate limit', async () => new Response('rate limited', { status: 403 })],
+  ['malformed body', async () => new Response('{}', { status: 200 })],
+] as const) {
+  const fallback = await checkForUpdate('stable', {
+    fetch: fetchImpl as typeof fetch,
+    invoke: async () => ({ currentVersion: '0.1.0-dev.9', version: '0.1.0', notes: 'Newest only', date: null }),
+  });
+  eq(fallback.status, 'available', `${label}: the install is still offered`);
+  eq(fallback.notes, 'Newest only', `${label}: falls back to the manifest notes`);
+  eq(fallback.changes, undefined, `${label}: no full list`);
+  eq(fallback.changesLoaded, false, `${label}: says the full list could not be loaded`);
+}
+const missingTarget = await checkForUpdate('stable', {
+  fetch: async () => new Response(JSON.stringify(rangeReleases.slice(0, 2)), { status: 200 }),
+  invoke: async () => ({ currentVersion: '0.1.0-dev.9', version: '0.1.0', notes: 'Newest only', date: null }),
+});
+eq(missingTarget.changesLoaded, false, 'a list without the installed target falls back');
+eq(changeGroupsFor(null, 'dev', '0.1.0-dev.9', '0.1.0-dev.15'), null, 'no listing means no change list');
 
 // Broadcast routes never show an update prompt.
 ok(isBroadcastRoute('?broadcaster=SEED'), 'control room is a broadcast route');
