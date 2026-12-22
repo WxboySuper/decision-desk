@@ -22,6 +22,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Fixed
 - Presidential primaries say "presidential" in race lists, lower thirds and graphics, like "Iowa Democratic presidential primary", so they are no longer mistaken for down-ballot races. (#74)
+- Leaving a control room or a produced cycle keeps its night in Saves instead of deleting it. A broadcast that fails to resume is kept, not deleted. (#66)
+- An update no longer fails with "Couldn’t reopen your control room after the update" for a control room that never went on air, and a stale control-room record no longer blocks an update. (#66, #60)
 - In a primary season the broadcast decision desk labels primary races and lists them on its watchlist, pre-night summary and starred-race board. (#70)
 - Local music: files you pick or drop are added to the playlist again. (#68)
 - An in-app update now saves a broadcast that has not gone on air yet, including its auto feed and other prep, and reopens it. (#71)
@@ -33,6 +35,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The broadcast control room has a Local music button in its top bar, not only in the Sound menu or behind Ctrl+Alt+M. (#68)
 
 ### Added
+- Broadcast saves: the control room has a Save button (Ctrl+S) and a Saves list. Every broadcast night and full election cycle is autosaved as it plays and listed in Saves, where you can resume, rename or delete it. The start screen offers to resume your latest broadcast. (#66)
 - The broadcaster's auto feed loop has a Random races item: set how long each race shows and how long the period runs, and it cuts between closed races without repeating one until the others have had a turn. Crew rooms share it. (#61)
 - A state roundup with no state picked is Random: it shows an eligible state (on a primary night, a state with a race; on election night, a state with a closed poll), never repeats until every eligible state has had a turn, and can run as a loop item with its own period and seconds per state. (#65)
 
