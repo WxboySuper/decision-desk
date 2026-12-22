@@ -3,16 +3,26 @@ import type { Contest } from '../sim/types';
 import { pickSpotlight } from './observer-rundown';
 import type { AutoFeedItem, AutoFeedSource, AutoFeedState, FeedSlot, Shot, TransitionKind } from './broadcaster-types';
 
+/** Random races: seconds per race (the cut) and the period length (the item's own `seconds`). */
+export const RANDOM_RACE_SECONDS = 15;
+export const RANDOM_PERIOD_SECONDS = 60;
+const RANDOM_RACE_LIMITS = { min: 3, max: 120 } as const;
+
 /** Start an empty looping playlist. */
 export function emptyAutoFeed(): AutoFeedState { return { items: [], index: 0, seq: 1 }; }
 
+/** Whether an item is the random races period (its source is the `random` slot). */
+export const isRandomItem = (item: AutoFeedItem | null | undefined): boolean => item?.source.kind === 'slot' && item.source.slot === 'random';
+
 /** Append a source with the next stable id. */
-export function addFeedItem(state: AutoFeedState, source: AutoFeedSource, opts: { seconds?: number; transition?: TransitionKind } = {}): AutoFeedState {
+export function addFeedItem(state: AutoFeedState, source: AutoFeedSource, opts: { seconds?: number; transition?: TransitionKind; raceSeconds?: number } = {}): AutoFeedState {
+  const random = source.kind === 'slot' && source.slot === 'random';
   const item: AutoFeedItem = {
     id: `feed-${state.seq}`,
     source: source.kind === 'shot' ? { kind: 'shot', shot: { ...source.shot } } : { ...source },
-    seconds: opts.seconds ?? 15,
+    seconds: opts.seconds ?? (random ? RANDOM_PERIOD_SECONDS : 15),
     transition: opts.transition ?? 'dissolve',
+    ...(random ? { raceSeconds: clampRaceSeconds(opts.raceSeconds ?? RANDOM_RACE_SECONDS) } : {}),
   };
   return { ...state, items: [...state.items, item], seq: state.seq + 1 };
 }
@@ -37,13 +47,16 @@ export function moveFeedItem(state: AutoFeedState, id: string, delta: -1 | 1): A
   return { ...state, items, index };
 }
 
-/** Change an item's dwell or transition. */
-export function updateFeedItem(state: AutoFeedState, id: string, patch: Partial<Pick<AutoFeedItem, 'seconds' | 'transition'>>): AutoFeedState {
+function clampRaceSeconds(seconds: number): number { return Math.max(RANDOM_RACE_LIMITS.min, Math.min(RANDOM_RACE_LIMITS.max, seconds)); }
+
+/** Change an item's dwell or transition; `raceSeconds` only applies to the random races item. */
+export function updateFeedItem(state: AutoFeedState, id: string, patch: Partial<Pick<AutoFeedItem, 'seconds' | 'transition' | 'raceSeconds'>>): AutoFeedState {
   if (!state.items.some(item => item.id === id)) return state;
   const items = state.items.map(item => item.id !== id ? item : {
     ...item,
     ...(patch.seconds === undefined ? {} : { seconds: Math.max(3, Math.min(600, patch.seconds)) }),
     ...(patch.transition === undefined ? {} : { transition: patch.transition }),
+    ...(patch.raceSeconds === undefined || !isRandomItem(item) ? {} : { raceSeconds: clampRaceSeconds(patch.raceSeconds) }),
   });
   return { ...state, items };
 }
@@ -97,6 +110,8 @@ export function resolveSource(game: Game, source: AutoFeedSource, avoid?: Shot |
     const pick = pickSpotlight(game, exclude, 2)[0];
     return pick ? { kind: 'race', contestId: pick.contestId } : null;
   }
+  // Random races picks with a per-period history and a seed, so it is not a pure lookup: see nextRandomRace.
+  if (source.slot === 'random') return null;
   if (source.slot === 'latestCall') {
     const call = [...game.calls.values()]
       .filter(item => item.verdict !== 'retracted')
@@ -116,5 +131,67 @@ export function slotLabel(slot: FeedSlot): string {
     case 'closest': return 'Closest race';
     case 'latestCall': return 'Latest call';
     case 'justClosed': return 'Race that just closed';
+    case 'random': return 'Random races';
   }
+}
+
+// ── Random races ─────────────────────────────────────────────────────────────────────────────────────────────────
+// Randomness here is UI-only: it never touches the sim's RNG, so a replayed night is unchanged. The picks are
+// seeded from the scenario seed, the item and the period start, so every crew browser that starts the period at
+// the same sim minute shows the same races.
+
+/** Closed races the random cut may show, by id. Same primary/general split and "something to show" rule as the
+ *  other smart slots. */
+export function randomRaceCandidates(game: Game): string[] {
+  const primaryNight = game.contests.some(contest => contest.primary);
+  return game.contests
+    .filter(contest => contest.closeT <= game.t && (primaryNight ? contest.primary : !contest.primary)
+      && (contest.total > 0 || game.t - contest.closeT <= 120))
+    .map(contest => contest.id)
+    .sort();
+}
+
+/** The state of one run of the random races item. `played` holds this period's races (nobody repeats until all
+ *  have had a turn); `last` survives period boundaries so the same race never follows itself. */
+export type RandomRun = { itemId: string; startT: number; picks: number; played: string[]; last: string | null };
+
+/** Start a fresh period for an item. `last` carries over from the previous period. */
+export function startRandomRun(previous: RandomRun | null, itemId: string, t: number): RandomRun {
+  return { itemId, startT: Math.floor(t), picks: 0, played: [], last: previous?.last ?? null };
+}
+
+/** Choose the next race. Pure: `rand` returns a number in [0, 1). Returns null when nothing is eligible. */
+export function pickRandomRace(eligible: readonly string[], run: RandomRun, rand: () => number): { contestId: string; run: RandomRun } | null {
+  if (!eligible.length) return null;
+  // Races that have not had a turn this round, and never the race that just aired.
+  let played = run.played;
+  let pool = eligible.filter(id => !played.includes(id) && id !== run.last);
+  if (!pool.length) { played = []; pool = eligible.filter(id => id !== run.last); } // everyone has had a turn: new round
+  if (!pool.length) pool = [...eligible]; // a single race: it repeats, and the cut is a no-op
+  const contestId = pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))]!;
+  return { contestId, run: { ...run, picks: run.picks + 1, played: [...played, contestId], last: contestId } };
+}
+
+/** The seed for the next pick of a run. */
+export function randomSeed(gameSeed: string, run: RandomRun): string {
+  return `${gameSeed}|random-races|${run.itemId}|${run.startT}|${run.picks}`;
+}
+
+/** A small deterministic generator (FNV-1a hash feeding mulberry32). Not the sim's RNG. */
+export function seededRandom(seed: string): () => number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Next race for the running period: the race to cut to plus the advanced run, or null when none is eligible. */
+export function nextRandomRace(game: Game, run: RandomRun): { contestId: string; run: RandomRun } | null {
+  return pickRandomRace(randomRaceCandidates(game), run, seededRandom(randomSeed(game.scenario.seed, run)));
 }

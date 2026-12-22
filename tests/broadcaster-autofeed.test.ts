@@ -1,6 +1,6 @@
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
-import { addFeedItem, currentFeedItem, emptyAutoFeed, jumpTo, moveFeedItem, removeFeedItem, resolveSource, slotLabel, stepFeed, updateFeedItem } from '../src/ui/broadcaster-autofeed';
+import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, jumpTo, moveFeedItem, nextRandomRace, pickRandomRace, randomRaceCandidates, randomSeed, removeFeedItem, resolveSource, seededRandom, slotLabel, startRandomRun, stepFeed, updateFeedItem } from '../src/ui/broadcaster-autofeed';
 import type { AutoFeedState, AutoFeedSource, Shot } from '../src/ui/broadcaster-types';
 
 let checks = 0;
@@ -69,4 +69,63 @@ if (justClosed?.kind === 'race') {
 }
 const direct: Shot = { kind: 'chamber', view: 'senate' };
 ok(resolveSource(game, { kind: 'shot', shot: direct }) === direct, 'fixed shot sources resolve unchanged');
+
+// ── Random races ────────────────────────────────────────────────────────────────────────────────────────────────
+const randomSlot: AutoFeedSource = { kind: 'slot', slot: 'random' };
+let loop = addFeedItem(emptyAutoFeed(), randomSlot);
+ok(loop.items[0]?.seconds === 60 && loop.items[0]?.raceSeconds === 15, 'random races defaults to a 60s period with 15s races');
+ok(isRandomItem(loop.items[0]) && !isRandomItem({ id: 'x', source: slots[0]!, seconds: 15, transition: 'cut' }), 'only the random slot is a random item');
+loop = updateFeedItem(freeze(loop), 'feed-1', { raceSeconds: 1 });
+ok(loop.items[0]?.raceSeconds === 3, 'race length clamps to the lower limit');
+loop = updateFeedItem(freeze(loop), 'feed-1', { raceSeconds: 500 });
+ok(loop.items[0]?.raceSeconds === 120, 'race length clamps to the upper limit');
+loop = updateFeedItem(freeze(loop), 'feed-1', { seconds: 180, transition: 'wipe' });
+ok(loop.items[0]?.seconds === 180 && loop.items[0]?.transition === 'wipe' && loop.items[0]?.raceSeconds === 120, 'period and transition update without touching race length');
+const plain = addFeedItem(emptyAutoFeed(), source('race-a'));
+ok(plain.items[0]?.raceSeconds === undefined, 'race length is only set on random items');
+ok(resolveSource(game, randomSlot) === null, 'the random slot is not a plain lookup');
+ok(slotLabel('random') === 'Random races', 'random races has a readable label');
+
+const emptyRun = startRandomRun(null, 'feed-1', 0.4);
+ok(emptyRun.startT === 0 && emptyRun.picks === 0 && emptyRun.played.length === 0 && emptyRun.last === null, 'a new period starts empty');
+ok(pickRandomRace([], emptyRun, () => 0) === null, 'nothing eligible picks nothing');
+const eligible = ['race-a', 'race-b', 'race-c'];
+let run = emptyRun;
+const drawn: string[] = [];
+for (let i = 0; i < eligible.length; i++) {
+  const next = pickRandomRace(eligible, run, () => 0)!;
+  drawn.push(next.contestId);
+  run = next.run;
+}
+ok(new Set(drawn).size === eligible.length, 'every eligible race has a turn before any repeats');
+ok(run.played.length === 3 && run.picks === 3, 'the run counts its picks and turns');
+const second = pickRandomRace(eligible, run, () => 0)!;
+ok(eligible.includes(second.contestId) && second.run.played.length === 1, 'a new round starts once everyone has had a turn');
+ok(second.contestId !== run.last, 'a new round never repeats the race that just aired');
+
+const lastOnly = pickRandomRace(['race-a', 'race-b'], { ...emptyRun, played: ['race-b'], last: 'race-a' }, () => 0)!;
+ok(lastOnly.contestId === 'race-b', 'the race that just aired is not picked while another is free');
+const oneRace = pickRandomRace(['race-a'], { ...emptyRun, played: ['race-a'], last: 'race-a' }, () => 0)!;
+ok(oneRace.contestId === 'race-a', 'a single eligible race is the only choice, so it holds');
+for (let guard = 0; guard < 200; guard++) {
+  const pick = pickRandomRace(eligible, run, seededRandom(`guard-${guard}`))!;
+  ok(pick.contestId !== run.last, 'random picks never repeat the race just on air');
+  run = pick.run;
+}
+const carried = startRandomRun({ ...run, last: 'race-q' }, 'feed-2', 900.9);
+ok(carried.last === 'race-q' && carried.startT === 900 && carried.played.length === 0, 'a new period keeps the last race but clears the round');
+ok(seededRandom('same')() === seededRandom('same')() && seededRandom('same')() !== seededRandom('other')(), 'seeded picks repeat for one seed and differ across seeds');
+ok(randomSeed('S', { ...emptyRun, picks: 2 }) !== randomSeed('S', { ...emptyRun, picks: 3 }), 'each pick of a period has its own seed');
+ok(randomSeed('S', emptyRun) !== randomSeed('T', emptyRun), 'picks depend on the scenario seed');
+
+const pre = randomRaceCandidates(game);
+ok(pre.every(id => game.byId.get(id)?.closeT! <= game.t), 'random races only show closed races');
+ok(pre.length > 0 && pre.every(id => game.byId.has(id)), 'the candidate list holds real races once polls close');
+const again = randomRaceCandidates(game);
+ok(JSON.stringify(pre) === JSON.stringify(again), 'the candidate list is stable');
+const closedNow = randomRaceCandidates(game);
+const first = nextRandomRace(game, startRandomRun(null, 'feed-9', game.t));
+ok(first !== null && closedNow.includes(first.contestId), 'the random cut picks an eligible closed race');
+const repeat = nextRandomRace(game, startRandomRun(null, 'feed-9', game.t));
+ok(repeat?.contestId === first?.contestId, 'the same scenario, item and period start pick the same race');
 console.log(`broadcaster autofeed tests passed (${checks} checks)`);
