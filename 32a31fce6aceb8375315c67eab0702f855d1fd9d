@@ -1,0 +1,23 @@
+src/ui/BroadcasterDesk.tsx
+  s_12df3916dbf4b3::t_0da62eecbd3f4d 50,424-425,677-679,682,688-689,691,703-704,706,1209,1221-1223,1648
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_12df3916dbf4b3::t_c636db7bc10aec 89-90,208
+src/ui/BroadcasterPrep.tsx
+  s_12df3916dbf4b3::t_58ef15ecb7b298 74-75,94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "32a31fce6aceb8375315c67eab0702f855d1fd9d",
+  "prompts": {},
+  "sessions": {
+    "s_12df3916dbf4b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3760969-2463-41dd-bd4f-20bdda7561a2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
