@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
-- "Unread only" in the broadcast notifications stays checked when you switch views.
+- "Unread only" in the broadcast notifications stays checked when you switch views. (#78)
 
 ### Fixed
 - The broadcaster control room holds the clock at each primary night's poll closings, runs the countdown and closing graphic for each one, and names the party primary, the same as a general election. Play at a hold lets the night run on. (#75)
