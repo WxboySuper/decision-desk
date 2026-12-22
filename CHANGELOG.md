@@ -1,4 +1,4 @@
-# Changel- On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#PENDING)
+# Changel- On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
 og
 
 All notable changes to Decision Desk Simulator. Newest first. Every pull request that changes behavior, the
