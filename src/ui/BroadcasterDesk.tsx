@@ -1000,6 +1000,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (!game.playing) {
       releaseHoldForPlay(game, released.current, releasedNights.current);
       heldClosing.current = null;
+      heldNight.current = null;
     }
     if (!live) setLive(true);
     game.setPlaying(!game.playing);
