@@ -9,7 +9,11 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Added
+- Random races in the control room's auto feed take filters on each item: offices, close races (within 2, 5 or 10 points) and a minimum vote in (5, 10, 25 or 50 percent). When nothing matches, the pick widens and the producer sees a note. (#89)
+
 ### Changed
+- Random races favour races nobody has called: a called race gets a check-in about 1 pick in 5 by default, and never airs back to back while an uncalled race is ready. (#89)
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed
