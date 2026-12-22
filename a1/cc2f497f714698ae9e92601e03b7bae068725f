@@ -1,0 +1,35 @@
+.github/workflows/ci.yml
+  s_3de11d6077aa5a::t_ccdf858dd6ddb0 6,8-9,12-13,15-16,25,105,208-244,343,353,359,364,372-376,380,476-585,587-588,615,626-640
+AGENTS.md
+  s_3de11d6077aa5a::t_fb55620ea93ded 10-15
+README.md
+  s_e21f514b158b36::t_a529481df5fa7e 59-60
+docs/releases.md
+  s_e21f514b158b36::t_1636599ddf2f86 18,21,99-104
+tests/ci-workflows.test.mjs
+  s_3de11d6077aa5a::t_bcdd8156c7e2c0 15,34,39-41,43-48,50,53-54,56-59,62-64,72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1cc2f497f714698ae9e92601e03b7bae068725f",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_e21f514b158b36": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d63efe94cffeUKHGo6LKwzDwrc",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
