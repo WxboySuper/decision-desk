@@ -186,9 +186,13 @@ export function inboxActions(e: InboxEntry, props: Pick<InboxProps, 'game' | 'on
   return actions;
 }
 
+const UNREAD_KEY = 'decision-desk:broadcaster:unread-only';
+
 export function BroadcasterInbox(props: InboxProps): ReactElement {
   const [channel, setChannel] = useState<FeedChannel | 'all'>('all');
-  const [unreadOnly, setUnreadOnly] = useState(false);
+  // The inbox is rebuilt on every view switch, so the choice is kept outside it.
+  const [unreadOnly, setUnreadOnly] = useState(() => { try { return localStorage.getItem(UNREAD_KEY) === 'on'; } catch { return false; } });
+  const toggleUnread = (on: boolean) => { setUnreadOnly(on); try { localStorage.setItem(UNREAD_KEY, on ? 'on' : 'off'); } catch { /* session only */ } };
   const [expanded, setExpanded] = useState<string | null>(null);
   const [batchIds, setBatchIds] = useState<Set<string>>(new Set());
   const [menu, setMenu] = useState<{ id: string; top?: number; bottom?: number; left: number } | null>(null);
@@ -254,7 +258,7 @@ export function BroadcasterInbox(props: InboxProps): ReactElement {
   const label = (c: FeedChannel | 'all') => c === 'all' ? 'All' : c[0].toUpperCase() + c.slice(1);
   return <section className={'bix-inbox' + (props.compact ? ' bix-compact' : '')} aria-label="What's happening">
     {!props.compact && <header className="bix-header"><h2>What's happening</h2>{props.headerControls}<button type="button" onClick={() => props.onRead(ordered.map(entryId), true)}>Mark all read</button></header>}
-    {!props.compact && <><nav className="bix-tabs" aria-label="Notification channels">{channels.map(ch => <button key={ch} type="button" aria-pressed={channel === ch} onClick={() => setChannel(ch)}>{label(ch)} <span>{counts(ch)}</span></button>)}</nav><label className="bix-unread"><input type="checkbox" checked={unreadOnly} onChange={e => setUnreadOnly(e.target.checked)} />Unread only</label></>}
+    {!props.compact && <><nav className="bix-tabs" aria-label="Notification channels">{channels.map(ch => <button key={ch} type="button" aria-pressed={channel === ch} onClick={() => setChannel(ch)}>{label(ch)} <span>{counts(ch)}</span></button>)}</nav><label className="bix-unread"><input type="checkbox" checked={unreadOnly} onChange={e => toggleUnread(e.target.checked)} />Unread only</label></>}
     <ul className="bix-list" onScroll={() => { if (menu) setMenu(null); }}>{entries.map(e => {
       const ch = channelOf(e);
       const id = entryId(e);
