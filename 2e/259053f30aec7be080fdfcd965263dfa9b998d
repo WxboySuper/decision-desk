@@ -1,0 +1,1221 @@
+.env.lab
+  s_e21f514b158b36::t_b1d4bb6bb2a62c 1
+.github/pull_request_template.md
+  s_e21f514b158b36::t_4d3ed6ad413bd8 1-55
+.github/workflows/ci.yml
+  s_e21f514b158b36::t_80259787eaf4d7 1-259
+.github/workflows/desktop.yml
+  s_e21f514b158b36::t_99e5e2ebb803af 1-65
+.github/workflows/release.yml
+  s_e21f514b158b36::t_89d41c9519af0d 1-290
+.gitignore
+  s_e21f514b158b36::t_fb9e0fd64715db 1-7
+AGENTS.md
+  s_e21f514b158b36::t_8d722917608978 1-74
+CHANGELOG.md
+  s_e21f514b158b36::t_74f780b96735e9 1-253
+CLAUDE.md
+  s_e21f514b158b36::t_4fb22ae9e07cf4 1
+DESIGN.md
+  s_e21f514b158b36::t_9e223489aa0102 1-167
+LICENSE
+  s_e21f514b158b36::t_8ec12c6eb05a43 1-661
+README.md
+  s_e21f514b158b36::t_545a57a0a585b7 1-149
+THIRD_PARTY_NOTICES.md
+  s_21d25da67040be::t_7e5017e81d5921 1-61
+assets/icon.svg
+  s_e21f514b158b36::t_051a395666bb7a 1-12
+desktop/README.md
+  s_21d25da67040be::t_327c3e307fb815 1-98
+desktop/package-lock.json
+  s_e21f514b158b36::t_c960963a537a7d 1-232
+desktop/package.json
+  s_e21f514b158b36::t_dc83f89db086e7 1-15
+desktop/scripts/build-web.mjs
+  s_e21f514b158b36::t_9ff2e9c6e4c56d 1-15
+desktop/src-tauri/Cargo.lock
+  s_21d25da67040be::t_c081ee3c7769ef 1-5075
+desktop/src-tauri/Cargo.toml
+  s_21d25da67040be::t_2c88a8fe01311c 1-23
+desktop/src-tauri/build.rs
+  s_e21f514b158b36::t_77baa89dccf563 1-3
+desktop/src-tauri/capabilities/default.json
+  s_21d25da67040be::t_aa7fa3b3ed94ed 1-7
+desktop/src-tauri/src/lib.rs
+  s_21d25da67040be::t_4b9c35326cf54f 1-210
+desktop/src-tauri/src/main.rs
+  s_e21f514b158b36::t_b4cecaf87a249f 1-5
+desktop/src-tauri/src/window_state.rs
+  s_e21f514b158b36::t_e7ec8b86190e19 1-221
+desktop/src-tauri/tauri.conf.json
+  s_e21f514b158b36::t_6aeee8b1055a9f 1-51
+docs/ASSETS.md
+  s_e21f514b158b36::t_a3bc1a1234d877 1-77
+docs/accounts.md
+  s_e21f514b158b36::t_19bbaa8ac30c17 1-51
+docs/broadcaster-mode.md
+  s_e21f514b158b36::t_6d757af40d527d 1-312
+docs/broadcaster-multiplayer.md
+  s_e21f514b158b36::t_786d5f6f2a4fa6 1-151
+docs/data-model-v4.md
+  s_e21f514b158b36::t_e5cb8b3070447f 1-333
+docs/election-cycle.md
+  s_e21f514b158b36::t_6a60c8a7f6cc66 1-50
+docs/legal/privacy.md
+  s_21d25da67040be::t_2e9fc956b46340 1-142
+docs/legal/terms.md
+  s_e21f514b158b36::t_cfc8afa8571578 1-136
+docs/primary-presentation.md
+  s_e21f514b158b36::t_a9cbd8729877d6 1-29
+docs/releases.md
+  s_e21f514b158b36::t_9adeb9eb7f2f83 1-90
+docs/scenario-generation.md
+  s_e21f514b158b36::t_54a697cd48fc00 1-111
+docs/studio-command.md
+  s_e21f514b158b36::t_7ec3e08f937dff 1-342
+docs/telemetry.md
+  s_e21f514b158b36::t_cbb13d79134226 1-73
+index.html
+  s_e21f514b158b36::t_d58212b18796b9 1-13
+package-lock.json
+  s_e21f514b158b36::t_57bd31a6c8930d 1-3714
+package.json
+  s_e21f514b158b36::t_f775b570108d64 1-42
+public/audio/music/CREDITS.md
+  s_e21f514b158b36::t_ec2028e29527f6 1-11
+public/audio/orchestra/CREDITS.md
+  s_e21f514b158b36::t_01441437525787 1-12
+public/broadcast/anton-license.txt
+  s_e21f514b158b36::t_1ba8be27b67e98 1-93
+public/broadcast/broadcast-font-license.txt
+  s_e21f514b158b36::t_ed0cd839e924d4 1-93
+public/broadcast/counties-geographic.json
+  s_e21f514b158b36::t_013fbf318a7085 1
+public/broadcast/decision-desk-mark.svg
+  s_e21f514b158b36::t_4ca1a0f10bf3dc 1-12
+public/broadcast/house-cities.SOURCE.md
+  s_e21f514b158b36::t_11a913431ee366 1-11
+public/broadcast/house-counties-119.SOURCE.md
+  s_e21f514b158b36::t_af43f3cc617c5b 1-18
+public/broadcast/house-counties-119/AK.json
+  s_e21f514b158b36::t_dc69462eb8f1da 1
+public/broadcast/house-counties-119/AL.json
+  s_e21f514b158b36::t_fe2ff8710170cb 1
+public/broadcast/house-counties-119/AR.json
+  s_e21f514b158b36::t_3570a2e240e94e 1
+public/broadcast/house-counties-119/AZ.json
+  s_e21f514b158b36::t_13fb8dd9c0b011 1
+public/broadcast/house-counties-119/CA.json
+  s_e21f514b158b36::t_be5b5a9e712b72 1
+public/broadcast/house-counties-119/CO.json
+  s_e21f514b158b36::t_8c9b4d2b799082 1
+public/broadcast/house-counties-119/CT.json
+  s_e21f514b158b36::t_e906a2f212b2e9 1
+public/broadcast/house-counties-119/DE.json
+  s_e21f514b158b36::t_c75676f81bb46e 1
+public/broadcast/house-counties-119/FL.json
+  s_e21f514b158b36::t_db660e6198c064 1
+public/broadcast/house-counties-119/GA.json
+  s_e21f514b158b36::t_ba7b6f13016738 1
+public/broadcast/house-counties-119/HI.json
+  s_e21f514b158b36::t_1545eca7c5dd9d 1
+public/broadcast/house-counties-119/IA.json
+  s_e21f514b158b36::t_602a70973210aa 1
+public/broadcast/house-counties-119/ID.json
+  s_e21f514b158b36::t_6d37ae2892432e 1
+public/broadcast/house-counties-119/IL.json
+  s_e21f514b158b36::t_70ba4c68918cc4 1
+public/broadcast/house-counties-119/IN.json
+  s_e21f514b158b36::t_156af582610dc9 1
+public/broadcast/house-counties-119/KS.json
+  s_e21f514b158b36::t_19b49b79bd5d01 1
+public/broadcast/house-counties-119/KY.json
+  s_e21f514b158b36::t_61dbcbdc2767bc 1
+public/broadcast/house-counties-119/LA.json
+  s_e21f514b158b36::t_564a0e1b2f080c 1
+public/broadcast/house-counties-119/MA.json
+  s_e21f514b158b36::t_6755341cef1b6d 1
+public/broadcast/house-counties-119/MD.json
+  s_e21f514b158b36::t_f456032b2794c2 1
+public/broadcast/house-counties-119/ME.json
+  s_e21f514b158b36::t_38f58bf1667fb6 1
+public/broadcast/house-counties-119/MI.json
+  s_e21f514b158b36::t_a137189f0f3fc1 1
+public/broadcast/house-counties-119/MN.json
+  s_e21f514b158b36::t_be6aad7f85038a 1
+public/broadcast/house-counties-119/MO.json
+  s_e21f514b158b36::t_76439735c02f2c 1
+public/broadcast/house-counties-119/MS.json
+  s_e21f514b158b36::t_0d5ed574997d62 1
+public/broadcast/house-counties-119/MT.json
+  s_e21f514b158b36::t_c9a2ff90acf431 1
+public/broadcast/house-counties-119/NC.json
+  s_e21f514b158b36::t_af411e92d28aba 1
+public/broadcast/house-counties-119/ND.json
+  s_e21f514b158b36::t_62030ba4d6e4d5 1
+public/broadcast/house-counties-119/NE.json
+  s_e21f514b158b36::t_491f041a368b46 1
+public/broadcast/house-counties-119/NH.json
+  s_e21f514b158b36::t_354605e104f58f 1
+public/broadcast/house-counties-119/NJ.json
+  s_e21f514b158b36::t_e6d80a63b9ac5b 1
+public/broadcast/house-counties-119/NM.json
+  s_e21f514b158b36::t_6bae464fdbf538 1
+public/broadcast/house-counties-119/NV.json
+  s_e21f514b158b36::t_546ac31effe919 1
+public/broadcast/house-counties-119/NY.json
+  s_e21f514b158b36::t_60eebc25ae870a 1
+public/broadcast/house-counties-119/OH.json
+  s_e21f514b158b36::t_11b0c016fbbe2a 1
+public/broadcast/house-counties-119/OK.json
+  s_e21f514b158b36::t_98388786e7723e 1
+public/broadcast/house-counties-119/OR.json
+  s_e21f514b158b36::t_d4e6e7c03b5207 1
+public/broadcast/house-counties-119/PA.json
+  s_e21f514b158b36::t_e4a3388ffaa5a6 1
+public/broadcast/house-counties-119/RI.json
+  s_e21f514b158b36::t_fe14e354624dc9 1
+public/broadcast/house-counties-119/SC.json
+  s_e21f514b158b36::t_9246b53d79bd6d 1
+public/broadcast/house-counties-119/SD.json
+  s_e21f514b158b36::t_747605d9cef468 1
+public/broadcast/house-counties-119/TN.json
+  s_e21f514b158b36::t_00dbca2d9bf2a4 1
+public/broadcast/house-counties-119/TX.json
+  s_e21f514b158b36::t_288e079c5cf4da 1
+public/broadcast/house-counties-119/UT.json
+  s_e21f514b158b36::t_6581e5560997ba 1
+public/broadcast/house-counties-119/VA.json
+  s_e21f514b158b36::t_ad99a4606d76fb 1
+public/broadcast/house-counties-119/VT.json
+  s_e21f514b158b36::t_3bd26a7f6eb96d 1
+public/broadcast/house-counties-119/WA.json
+  s_e21f514b158b36::t_cb30a49f684d0f 1
+public/broadcast/house-counties-119/WI.json
+  s_e21f514b158b36::t_b7e61ed8d39f09 1
+public/broadcast/house-counties-119/WV.json
+  s_e21f514b158b36::t_50e7c210bb8316 1
+public/broadcast/house-counties-119/WY.json
+  s_e21f514b158b36::t_9c28c83851c634 1
+public/broadcast/house-districts-119.SOURCE.md
+  s_e21f514b158b36::t_698c0ee2ae108a 1-11
+public/broadcast/house-districts-119.json
+  s_e21f514b158b36::t_c24ec920a63052 1
+public/broadcast/presidential-font-license.txt
+  s_e21f514b158b36::t_00a11156e09e1f 1-93
+public/fonts/ibm-plex-mono-license.txt
+  s_e21f514b158b36::t_5f420237a780b0 1-93
+public/fonts/inter-license.txt
+  s_e21f514b158b36::t_34ddc0ed26e102 1-93
+public/icon.svg
+  s_e21f514b158b36::t_e5d59fa4f6c707 1-12
+public/portrait-model/LICENSE-MODNet.txt
+  s_e21f514b158b36::t_13a8195b6fd73e 1-201
+public/portrait-model/LICENSE-ONNX-RUNTIME.txt
+  s_e21f514b158b36::t_8d19e8df572e5e 1-21
+public/portrait-model/SOURCE.md
+  s_e21f514b158b36::t_b5d2e74aee31f0 1-38
+public/privacy/index.html
+  s_e21f514b158b36::t_c684417c7e543d 1-112
+public/terms/index.html
+  s_e21f514b158b36::t_614dc9b9cdb8bd 1-85
+scripts/analyze-telemetry.ts
+  s_e21f514b158b36::t_364f8c174e432b 1-759
+scripts/broadcast-smoke.ts
+  s_e21f514b158b36::t_479b8aa6e3f4b1 1-57
+scripts/build-counties.mjs
+  s_e21f514b158b36::t_2a4625ad60a4f3 1-141
+scripts/build-county-basis.py
+  s_e21f514b158b36::t_d08b3f59a894a0 1-81
+scripts/build-house-cities.py
+  s_e21f514b158b36::t_c933c549ef22fe 1-81
+scripts/build-house-counties.py
+  s_e21f514b158b36::t_fe372703b8a96f 1-96
+scripts/build-house-county-index.mjs
+  s_e21f514b158b36::t_2fbef550af21c7 1-13
+scripts/build-house-districts.py
+  s_e21f514b158b36::t_935ce1562d5f77 1-55
+scripts/build-legal.mjs
+  s_e21f514b158b36::t_ecd38e88a6b5f4 1-51
+scripts/deploy-guard.mjs
+  s_e21f514b158b36::t_d912b6f79ddd64 1-15
+scripts/deploy-survival.ts
+  s_e21f514b158b36::t_a759d7019fdfff 1-80
+scripts/make-telemetry-sample.ts
+  s_e21f514b158b36::t_20c8c78cc6f109 1-140
+scripts/mp-smoke.mjs
+  s_e21f514b158b36::t_fe1047aa1b8af9 1-292
+scripts/observer-timeline.ts
+  s_e21f514b158b36::t_634046a971b041 1-28
+scripts/primary-mp-smoke.mjs
+  s_e21f514b158b36::t_ecaa249805c796 1-171
+scripts/release-meta.mjs
+  s_e21f514b158b36::t_2c6ac16630848f 1-157
+scripts/run-suite.mjs
+  s_e21f514b158b36::t_e58878d7297701 1-96
+scripts/shard.mjs
+  s_e21f514b158b36::t_dc6421e3b3c2df 1-40
+src/globals.d.ts
+  s_e21f514b158b36::t_db10b9dd27b5a0 1-7
+src/main.tsx
+  s_21d25da67040be::t_fe52928aae5475 1-67
+src/shared/broadcast-clock.ts
+  s_e21f514b158b36::t_3bcc55f7616e6e 1-133
+src/shared/broadcast-scenario.ts
+  s_e21f514b158b36::t_ab11fff08c05e3 1-76
+src/shared/broadcast.ts
+  s_e21f514b158b36::t_f594da1640e4e5 1-304
+src/shared/desktop-cors.ts
+  s_e21f514b158b36::t_7b31a7ff16b9c3 1-33
+src/shared/primary-schedule.ts
+  s_e21f514b158b36::t_6b9f6d7ebe87cc 1-56
+src/shared/protocol.ts
+  s_e21f514b158b36::t_505510941d4cfa 1-152
+src/shared/sync.ts
+  s_e21f514b158b36::t_9674efde388958 1-33
+src/shared/watch.ts
+  s_e21f514b158b36::t_9f11dc6de4c261 1-21
+src/sim/candidate-names.ts
+  s_e21f514b158b36::t_84a36eafe166cb 1-34
+src/sim/contingent.ts
+  s_e21f514b158b36::t_64c73fd02f96df 1-139
+src/sim/counties.json
+  s_e21f514b158b36::t_36af1440f38324 1
+src/sim/county-basis.json
+  s_e21f514b158b36::t_5c907a5795ac23 1
+src/sim/cycle-calendar.ts
+  s_e21f514b158b36::t_51722e488f55e8 1-107
+src/sim/cycle-convention.ts
+  s_e21f514b158b36::t_f4a6cb25e123fd 1-86
+src/sim/cycle-downballot.ts
+  s_e21f514b158b36::t_19d7af1e038bdc 1-158
+src/sim/cycle-dynamics.ts
+  s_e21f514b158b36::t_27f9d39c6607b6 1-159
+src/sim/cycle-game.ts
+  s_e21f514b158b36::t_2157cf015cab21 1-184
+src/sim/cycle-handoff.ts
+  s_e21f514b158b36::t_86b157177ee436 1-163
+src/sim/cycle-rules.ts
+  s_e21f514b158b36::t_673b4700adab99 1-195
+src/sim/cycle-timeline.ts
+  s_e21f514b158b36::t_f0c7df0d85075c 1-81
+src/sim/data.ts
+  s_e21f514b158b36::t_f9f2fd4d819bd4 1-69
+src/sim/desk-status.ts
+  s_e21f514b158b36::t_3d02ba586b115c 1-10
+src/sim/engine.ts
+  s_e21f514b158b36::t_2bd4acbed4a58c 1-1102
+src/sim/generate.ts
+  s_e21f514b158b36::t_c47320e04c121e 1-777
+src/sim/house-counties-119.json
+  s_e21f514b158b36::t_8d1581988242b3 1
+src/sim/house-desk.ts
+  s_e21f514b158b36::t_54f0af95e2a4fe 1-79
+src/sim/house-geography.ts
+  s_e21f514b158b36::t_c781536492733f 1-30
+src/sim/model-v4.ts
+  s_e21f514b158b36::t_b62825c0185192 1-409
+src/sim/modifiers-v4.ts
+  s_e21f514b158b36::t_fd31aa5d7c9951 1-190
+src/sim/observer-events.ts
+  s_e21f514b158b36::t_570d09594085cd 1-96
+src/sim/observer-types.ts
+  s_e21f514b158b36::t_f6998a9886222e 1-32
+src/sim/polling-v4.ts
+  s_e21f514b158b36::t_d867d4232dfa0f 1-287
+src/sim/primary-colors.ts
+  s_e21f514b158b36::t_213e8aedc3b357 1-2
+src/sim/primary-v2.ts
+  s_e21f514b158b36::t_df3d136f03094d 1-208
+src/sim/primary-v4.ts
+  s_e21f514b158b36::t_15606a2b9a8847 1-383
+src/sim/primary-v5.ts
+  s_e21f514b158b36::t_69166a243774fe 1-351
+src/sim/primary.ts
+  s_e21f514b158b36::t_4bca82daa3b132 1-383
+src/sim/reporting.ts
+  s_e21f514b158b36::t_6a0ccdf198a564 1-36
+src/sim/rng.ts
+  s_e21f514b158b36::t_566b669ec4835e 1-73
+src/sim/shakeup-v5.ts
+  s_e21f514b158b36::t_051fd973d3b5f4 1-235
+src/sim/structure.ts
+  s_e21f514b158b36::t_3c35a669693eaf 1-130
+src/sim/telemetry.ts
+  s_e21f514b158b36::t_000c2c1b663819 1-405
+src/sim/types.ts
+  s_e21f514b158b36::t_495f54f3179b83 1-361
+src/ui/AccessibleDialog.tsx
+  s_e21f514b158b36::t_d4e6abf508070d 1-72
+src/ui/AccountChip.tsx
+  s_e21f514b158b36::t_ed086bb46d4213 1-50
+src/ui/App.tsx
+  s_e21f514b158b36::t_7f6783e175eb01 1-533
+src/ui/Broadcast.tsx
+  s_e21f514b158b36::t_4c0d83148104a7 1-106
+src/ui/BroadcastBoards.tsx
+  s_e21f514b158b36::t_60b3fcde401890 1-207
+src/ui/BroadcastDeskCall.tsx
+  s_e21f514b158b36::t_e740c52bc57782 1-53
+src/ui/BroadcastOutput.tsx
+  s_e21f514b158b36::t_60b811e1d496f2 1-134
+src/ui/BroadcastRoom.tsx
+  s_21d25da67040be::t_0735a676ca3feb 1-365
+src/ui/BroadcasterCycle.tsx
+  s_e21f514b158b36::t_25b1d5b517f7f4 1-57
+src/ui/BroadcasterDesk.tsx
+  s_e21f514b158b36::t_ef2c3b4a51072f 1-1793
+src/ui/BroadcasterFinale.tsx
+  s_e21f514b158b36::t_d89b0c78f01040 1-63
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_e21f514b158b36::t_f19fc8b315b559 1-251
+src/ui/BroadcasterInbox.tsx
+  s_e21f514b158b36::t_dc5dbfcce1e348 1-287
+src/ui/BroadcasterNightSettings.tsx
+  s_e21f514b158b36::t_e58a575b30a1ff 1-52
+src/ui/BroadcasterOverlayPreview.tsx
+  s_e21f514b158b36::t_27108f4509c620 1-96
+src/ui/BroadcasterParts.tsx
+  s_e21f514b158b36::t_13b588ed7ed937 1-205
+src/ui/BroadcasterPitchTray.tsx
+  s_e21f514b158b36::t_66d073f00f51d5 1-23
+src/ui/BroadcasterPrep.tsx
+  s_e21f514b158b36::t_6409f0607d897b 1-179
+src/ui/BroadcasterShortcuts.tsx
+  s_e21f514b158b36::t_e61cac1dbc3efe 1-43
+src/ui/CallGraphic.tsx
+  s_e21f514b158b36::t_dc88e0af65b501 1-154
+src/ui/ChamberGraphic.tsx
+  s_e21f514b158b36::t_da2d102ba3669c 1-113
+src/ui/ContingentElection.tsx
+  s_e21f514b158b36::t_116fb8927a744d 1-66
+src/ui/ConventionBroadcast.tsx
+  s_e21f514b158b36::t_4fa646fa8e1345 1-92
+src/ui/CycleDesk.tsx
+  s_e21f514b158b36::t_c1ee0fd4788f4d 1-151
+src/ui/CycleSetupFields.tsx
+  s_e21f514b158b36::t_0f490fdea19135 1-23
+src/ui/DeskMark.tsx
+  s_e21f514b158b36::t_350b0ef534bccc 1-5
+src/ui/DesktopInviteLink.tsx
+  s_e21f514b158b36::t_15775d4de8503b 1-16
+src/ui/DesktopUpdates.tsx
+  s_e21f514b158b36::t_5c391be88ac304 1-198
+src/ui/ElectionBulletinGraphic.tsx
+  s_e21f514b158b36::t_bae102bbea6dbe 1-106
+src/ui/EventCards.tsx
+  s_e21f514b158b36::t_b2aac7ae110960 1-152
+src/ui/GeoMap.tsx
+  s_e21f514b158b36::t_f6a0a7f04bdb7e 1-519
+src/ui/GovernorGraphic.tsx
+  s_e21f514b158b36::t_7c0b964ddf9606 1-29
+src/ui/HouseCallProjection.tsx
+  s_e21f514b158b36::t_25dbf98629e555 1-129
+src/ui/HouseDistrictMap.tsx
+  s_e21f514b158b36::t_6f34c5d463d70e 1-334
+src/ui/HouseGrid.tsx
+  s_e21f514b158b36::t_50543d21a074d4 1-121
+src/ui/HouseSeatsMap.tsx
+  s_e21f514b158b36::t_34e36fe7d06c05 1-118
+src/ui/LabPanel.tsx
+  s_e21f514b158b36::t_08488539267c9d 1-65
+src/ui/LegacyTutorial.tsx
+  s_e21f514b158b36::t_8b68d4389418f9 1-578
+src/ui/LegalGate.tsx
+  s_21d25da67040be::t_557aa6af3ed599 1-47
+src/ui/LiveSidebar.tsx
+  s_e21f514b158b36::t_f64d748803e805 1-192
+src/ui/LocalMusicPanel.tsx
+  s_e21f514b158b36::t_31312e86e7b799 1-10
+src/ui/MapPanel.tsx
+  s_e21f514b158b36::t_7e1cd63b38f4e5 1-89
+src/ui/MapResults.tsx
+  s_e21f514b158b36::t_8a0f4e4e6e1c65 1-98
+src/ui/ObserverAudioHarness.tsx
+  s_e21f514b158b36::t_088bca11b670d6 1-59
+src/ui/ObserverBatchCard.tsx
+  s_e21f514b158b36::t_9ccd7480ba06a3 1-22
+src/ui/ObserverChyron.tsx
+  s_e21f514b158b36::t_d19aad995d8de7 1-22
+src/ui/ObserverClosing.tsx
+  s_e21f514b158b36::t_008d1ae72c4f0b 1-25
+src/ui/ObserverCredits.tsx
+  s_e21f514b158b36::t_ea9beb8dc90d9f 1-20
+src/ui/ObserverDesk.tsx
+  s_e21f514b158b36::t_9eba454dfeaec5 1-228
+src/ui/ObserverHarness.tsx
+  s_e21f514b158b36::t_1dce9ecbf5f634 1-24
+src/ui/ObserverLeadIn.tsx
+  s_e21f514b158b36::t_5cdfef215b78f5 1-36
+src/ui/ObserverPrimaryDesk.tsx
+  s_e21f514b158b36::t_c0f242d76b4b30 1-241
+src/ui/ObserverPrimaryExplore.tsx
+  s_e21f514b158b36::t_4061ed5f68b369 1-69
+src/ui/ObserverPrimaryRundown.tsx
+  s_e21f514b158b36::t_5cb3db655ca413 1-112
+src/ui/ObserverRundown.tsx
+  s_e21f514b158b36::t_a2bc9bc4a136be 1-83
+src/ui/ObserverShell.tsx
+  s_e21f514b158b36::t_bfe43b4471ce8c 1-129
+src/ui/ObserverTicker.tsx
+  s_e21f514b158b36::t_efd523f1de25d3 1-29
+src/ui/Overview.tsx
+  s_e21f514b158b36::t_b7414ad736db5b 1-207
+src/ui/PollClosingGraphic.tsx
+  s_e21f514b158b36::t_41b30dae957191 1-96
+src/ui/PollClosingNotice.tsx
+  s_e21f514b158b36::t_e397927b6ef68a 1-23
+src/ui/PollClosingsPanel.tsx
+  s_e21f514b158b36::t_d8fda1a98c51d6 1-69
+src/ui/PortraitEditor.tsx
+  s_e21f514b158b36::t_b7d0b70818b3b4 1-93
+src/ui/PresidentialProjection.tsx
+  s_21d25da67040be::t_fdf22346f5506b 1-146
+src/ui/PresidentialStateResults.tsx
+  s_e21f514b158b36::t_06b2fa5a0a6701 1-60
+src/ui/PresidentialTotals.tsx
+  s_e21f514b158b36::t_cd79d16bea8740 1-69
+src/ui/PrimaryBroadcast.tsx
+  s_e21f514b158b36::t_a6757ef02e6d24 1-165
+src/ui/PrimaryControls.tsx
+  s_e21f514b158b36::t_26eb89af7535de 1-49
+src/ui/PrimaryDesk.tsx
+  s_e21f514b158b36::t_c994cc213e8fda 1-181
+src/ui/PrimaryNightOpen.tsx
+  s_e21f514b158b36::t_13bb9ca756b8af 1-63
+src/ui/PrimaryProjection.tsx
+  s_21d25da67040be::t_c9b6f6d37fa9b7 1-171
+src/ui/RaceBoard.tsx
+  s_e21f514b158b36::t_76dbda76fa69b0 1-191
+src/ui/RaceDetail.tsx
+  s_e21f514b158b36::t_390297fe68920b 1-455
+src/ui/RaceListStatus.tsx
+  s_e21f514b158b36::t_3b0f86766bb959 1-17
+src/ui/RaceNotes.tsx
+  s_e21f514b158b36::t_07decdb9e21e52 1-49
+src/ui/Report.tsx
+  s_e21f514b158b36::t_59fdb76bb2c5f1 1-132
+src/ui/RoadTo270Mark.tsx
+  s_e21f514b158b36::t_4fbe66fdb43f47 1-8
+src/ui/SavesDialog.tsx
+  s_e21f514b158b36::t_d8c4b8542c07f7 1-187
+src/ui/Scoreboard.tsx
+  s_e21f514b158b36::t_0628d59163968d 1-145
+src/ui/Setup.tsx
+  s_e21f514b158b36::t_10a50117306773 1-295
+src/ui/SetupControls.tsx
+  s_e21f514b158b36::t_e2428312058bdd 1-6
+src/ui/StateCallProjection.tsx
+  s_e21f514b158b36::t_92409f4dfdaf26 1-109
+src/ui/StateMap.tsx
+  s_e21f514b158b36::t_39f5629619dec6 1-85
+src/ui/ThemeToggle.tsx
+  s_e21f514b158b36::t_14ad859ce861f0 1-57
+src/ui/TooCloseGraphic.tsx
+  s_e21f514b158b36::t_6fb3de1697db5a 1-64
+src/ui/TopBar.tsx
+  s_21d25da67040be::t_5d77409b7a1ddb 1-75
+src/ui/TurnReport.tsx
+  s_e21f514b158b36::t_36a0612c3c3953 1-261
+src/ui/Tutorial.tsx
+  s_e21f514b158b36::t_f81a90bb5d91bb 1-206
+src/ui/UpdateBanner.tsx
+  s_e21f514b158b36::t_9705fdf3444581 1-46
+src/ui/VoteFlow.tsx
+  s_e21f514b158b36::t_3fed6e5f3ffdc0 1-141
+src/ui/Wire.tsx
+  s_e21f514b158b36::t_38d9c592f9f47a 1-48
+src/ui/bcr-graphics-library.css
+  s_e21f514b158b36::t_05d23c1b2a3120 1-40
+src/ui/bcr-inbox.css
+  s_e21f514b158b36::t_05e18080293336 1-46
+src/ui/bcr-poll-closings-panel.css
+  s_e21f514b158b36::t_1272a06627dae8 1-24
+src/ui/bcr-prep-view.css
+  s_e21f514b158b36::t_a9abb6d2671046 1-53
+src/ui/bcr-shortcuts.css
+  s_e21f514b158b36::t_5a1e95a208838d 1-5
+src/ui/bcr-studio-chrome.css
+  s_e21f514b158b36::t_86ac511c7fb143 1-998
+src/ui/bcr-studio-chyrons.css
+  s_e21f514b158b36::t_c4ce61f02d414c 1-282
+src/ui/bcr-studio-delegates.css
+  s_e21f514b158b36::t_a64f676631533a 1-266
+src/ui/bcr-studio-maps.css
+  s_e21f514b158b36::t_2e977eb67e4c67 1-960
+src/ui/bcr-studio-projections.css
+  s_21d25da67040be::t_f51786ab963255 1-490
+src/ui/broadcast-board-pages.ts
+  s_e21f514b158b36::t_78661b7b90c26c 1-48
+src/ui/broadcast-boards.css
+  s_e21f514b158b36::t_8276688f11729f 1-296
+src/ui/broadcast-graphics-types.ts
+  s_e21f514b158b36::t_dadde8e0a43ce5 1-145
+src/ui/broadcast-graphics.ts
+  s_e21f514b158b36::t_4eef00ebb78b10 1-375
+src/ui/broadcast-output.css
+  s_e21f514b158b36::t_53e92c4e9b5032 1-5
+src/ui/broadcast.css
+  s_e21f514b158b36::t_a6e5edf994bb12 1-50
+src/ui/broadcaster-autofeed.ts
+  s_e21f514b158b36::t_3f2694b3359aee 1-120
+src/ui/broadcaster-clock.ts
+  s_e21f514b158b36::t_58ccec7cf1fcea 1-68
+src/ui/broadcaster-cue.ts
+  s_e21f514b158b36::t_a6fd85fec64c49 1-168
+src/ui/broadcaster-feed.ts
+  s_e21f514b158b36::t_91b1bd81e23f2c 1-98
+src/ui/broadcaster-finale.css
+  s_e21f514b158b36::t_c3c3082445cf04 1-28
+src/ui/broadcaster-finale.ts
+  s_e21f514b158b36::t_6a50b85c663751 1-72
+src/ui/broadcaster-keys.ts
+  s_e21f514b158b36::t_0079a12e5c79a3 1-30
+src/ui/broadcaster-link-catchup.ts
+  s_e21f514b158b36::t_28222782fd41d3 1-123
+src/ui/broadcaster-link.ts
+  s_e21f514b158b36::t_928860d45401b3 1-110
+src/ui/broadcaster-night.ts
+  s_e21f514b158b36::t_815044274ede30 1-28
+src/ui/broadcaster-onair.ts
+  s_e21f514b158b36::t_802ea683907eaa 1-111
+src/ui/broadcaster-output.ts
+  s_e21f514b158b36::t_526aaad443f254 1-157
+src/ui/broadcaster-primary.ts
+  s_e21f514b158b36::t_a98fdb14c7299f 1-83
+src/ui/broadcaster-program.tsx
+  s_e21f514b158b36::t_209df8fa7142cc 1-132
+src/ui/broadcaster-race-tag.ts
+  s_e21f514b158b36::t_95dceb04a6803c 1-10
+src/ui/broadcaster-session.ts
+  s_e21f514b158b36::t_3ac55500b8d8c4 1-66
+src/ui/broadcaster-shelf.ts
+  s_e21f514b158b36::t_1132489adf7139 1-78
+src/ui/broadcaster-types.ts
+  s_e21f514b158b36::t_ff114a3016ee25 1-129
+src/ui/broadcaster.css
+  s_e21f514b158b36::t_365e391f7aecbe 1-372
+src/ui/build-info.ts
+  s_e21f514b158b36::t_084d2c1fd036d6 1-6
+src/ui/call-graphic-timing.ts
+  s_e21f514b158b36::t_99987da3531e6f 1-22
+src/ui/call-graphic.css
+  s_e21f514b158b36::t_3291328ff6b847 1-16
+src/ui/chamber.css
+  s_e21f514b158b36::t_c2536d02024803 1-19
+src/ui/cloud.ts
+  s_e21f514b158b36::t_eabc77a455cbc3 1-212
+src/ui/common.tsx
+  s_e21f514b158b36::t_e9d27cbb37cebf 1-146
+src/ui/contingent.css
+  s_e21f514b158b36::t_57f1932a755896 1-15
+src/ui/contingent.ts
+  s_e21f514b158b36::t_222c3b78792dae 1-79
+src/ui/crew-feedback.ts
+  s_e21f514b158b36::t_e906d7ab8cc4ca 1-6
+src/ui/cycle-room.ts
+  s_e21f514b158b36::t_60dceedb709d30 1-72
+src/ui/cycle.css
+  s_e21f514b158b36::t_1cc7c6ae10c5e6 1-59
+src/ui/dark-mode.css
+  s_21d25da67040be::t_4fca1b8271569c 1-158
+src/ui/desk-marks.ts
+  s_e21f514b158b36::t_00e362d1726122 1-184
+src/ui/desk-theme.css
+  s_e21f514b158b36::t_2257b0e4eb5f93 1-75
+src/ui/desktop-deep-link.ts
+  s_e21f514b158b36::t_4e1ad41b8a8c8d 1-75
+src/ui/desktop-invite.ts
+  s_e21f514b158b36::t_5dfe51c8baa6cf 1-116
+src/ui/desktop-updater.ts
+  s_e21f514b158b36::t_df59c15d3d13c8 1-233
+src/ui/desktop-updates.css
+  s_e21f514b158b36::t_35513d4b894594 1-98
+src/ui/desktop.ts
+  s_e21f514b158b36::t_d6e14538a62787 1-140
+src/ui/election-bulletins.css
+  s_e21f514b158b36::t_7b5c2c1a885b58 1-14
+src/ui/election-bulletins.ts
+  s_e21f514b158b36::t_acaa898889e789 1-123
+src/ui/event-cards.css
+  s_e21f514b158b36::t_1a9dba5f255a20 1-246
+src/ui/format.ts
+  s_e21f514b158b36::t_321abbb8839da8 1-138
+src/ui/friends.ts
+  s_e21f514b158b36::t_c52aaeafaa1fad 1-68
+src/ui/geo.json
+  s_e21f514b158b36::t_84363ad1a8298f 1
+src/ui/governor.css
+  s_e21f514b158b36::t_a1562b4fcc525b 1
+src/ui/house-call-projection.css
+  s_e21f514b158b36::t_fc853723306182 1-112
+src/ui/house-cities.json
+  s_e21f514b158b36::t_c3311236c8ff18 1
+src/ui/house-county-results.css
+  s_e21f514b158b36::t_6b2148ff39411f 1-97
+src/ui/house-results-view.ts
+  s_e21f514b158b36::t_3800ac3b51ae8d 1-26
+src/ui/house-tiles.css
+  s_e21f514b158b36::t_5472ffcb5d246d 1-36
+src/ui/houseCityLabels.ts
+  s_e21f514b158b36::t_84cdbfabbfcb15 1-51
+src/ui/houseCountyResults.ts
+  s_e21f514b158b36::t_4755b040a69a58 1-89
+src/ui/lab-telemetry.ts
+  s_e21f514b158b36::t_35a26bdd56b309 1-7
+src/ui/lab.css
+  s_e21f514b158b36::t_b6a01d8f09fda6 1-106
+src/ui/lab.ts
+  s_e21f514b158b36::t_98418f9e8e82ab 1-20
+src/ui/lazy-screens.tsx
+  s_e21f514b158b36::t_6299bab712f68d 1-32
+src/ui/live-zoom.ts
+  s_e21f514b158b36::t_d19cc90d990e1e 1-23
+src/ui/local-music.css
+  s_e21f514b158b36::t_3416bdfed8aca6 1
+src/ui/local-music.ts
+  s_e21f514b158b36::t_0b7b9496dc308d 1-30
+src/ui/map-results.css
+  s_e21f514b158b36::t_c5634c0665bd12 1-169
+src/ui/mapGeometry.ts
+  s_e21f514b158b36::t_986f60b123d80a 1-285
+src/ui/maps.css
+  s_e21f514b158b36::t_6c3b99e753e649 1-9
+src/ui/mp/Lobby.tsx
+  s_21d25da67040be::t_ba629d9faef627 1-266
+src/ui/mp/MpGame.tsx
+  s_e21f514b158b36::t_bad68dbcc896ed 1-168
+src/ui/mp/SharedTurnReport.tsx
+  s_e21f514b158b36::t_321c6faf8f753a 1-73
+src/ui/mp/TurnStatus.tsx
+  s_e21f514b158b36::t_321c63d7b8d336 1-124
+src/ui/mp/WatchCycleGame.tsx
+  s_e21f514b158b36::t_16fb264bfda230 1-121
+src/ui/mp/WatchGame.tsx
+  s_e21f514b158b36::t_3ec3426f3c4efd 1-60
+src/ui/mp/broadcast-client.ts
+  s_e21f514b158b36::t_e3a8c38f6ce573 1-91
+src/ui/mp/client.ts
+  s_e21f514b158b36::t_1c98a8902f0f4d 1-267
+src/ui/mp/replay.ts
+  s_e21f514b158b36::t_92666ef3d4ad1f 1-94
+src/ui/mp/session.ts
+  s_e21f514b158b36::t_3f1d601a3b78b2 1-67
+src/ui/mp/shared-report.css
+  s_e21f514b158b36::t_1b09d5518376fc 1-3
+src/ui/mp/shared-report.ts
+  s_e21f514b158b36::t_0f5fbcd12ef0be 1-198
+src/ui/name-fit.ts
+  s_e21f514b158b36::t_c03bed2ea8fe79 1-20
+src/ui/observer-audio.ts
+  s_e21f514b158b36::t_5003d3802519fc 1-592
+src/ui/observer-broadcast-types.ts
+  s_e21f514b158b36::t_f958d89cced0f6 1-11
+src/ui/observer-director.ts
+  s_e21f514b158b36::t_72067024b3aa54 1-189
+src/ui/observer-hooks.ts
+  s_e21f514b158b36::t_cefa50970e6d71 1-120
+src/ui/observer-party.ts
+  s_e21f514b158b36::t_15414c32ddec7e 1-57
+src/ui/observer-pieces.ts
+  s_e21f514b158b36::t_bc39dd4308d0f5 1-81
+src/ui/observer-rundown-slides.ts
+  s_e21f514b158b36::t_710b45aeb0b43a 1-46
+src/ui/observer-rundown.ts
+  s_e21f514b158b36::t_c7fdd72908b3e2 1-60
+src/ui/observer-stage.ts
+  s_e21f514b158b36::t_43c9523c04c5c2 1-58
+src/ui/observer-ticker.ts
+  s_e21f514b158b36::t_83ce5026370d05 1-157
+src/ui/observer.css
+  s_e21f514b158b36::t_df5cee4955605a 1-136
+src/ui/persisted-state.ts
+  s_e21f514b158b36::t_70da72b6cd82b2 1-20
+src/ui/polls-closing-graphic.css
+  s_e21f514b158b36::t_82536b065367c7 1-31
+src/ui/portrait-cutout.ts
+  s_e21f514b158b36::t_0332d30a19baa2 1-83
+src/ui/portrait-cutout.worker.ts
+  s_e21f514b158b36::t_9b8fb167446c62 1-41
+src/ui/portrait-matte.ts
+  s_e21f514b158b36::t_897b351ee7a525 1-83
+src/ui/portrait-store.ts
+  s_e21f514b158b36::t_b9c6ead2deedd7 1-209
+src/ui/presidential-projection.css
+  s_21d25da67040be::t_ddd5d4cbc24825 1-64
+src/ui/presidential-projection.ts
+  s_e21f514b158b36::t_6ada7cceba563a 1-105
+src/ui/presidential-totals.css
+  s_e21f514b158b36::t_728fdda434d860 1-11
+src/ui/primary-guidance.ts
+  s_e21f514b158b36::t_05772a58373cb9 1-45
+src/ui/primary-party.ts
+  s_e21f514b158b36::t_69d6134e833cfe 1-16
+src/ui/primary-projection.css
+  s_e21f514b158b36::t_adee83aabb5bdc 1-41
+src/ui/primary-projection.ts
+  s_e21f514b158b36::t_6b4a59838a9d44 1-44
+src/ui/primary-schedule.ts
+  s_e21f514b158b36::t_a2d24b07731bfb 1-4
+src/ui/primary-standings.ts
+  s_e21f514b158b36::t_ef9ebe4851b859 1-34
+src/ui/primary.css
+  s_e21f514b158b36::t_a7a555d45a3a81 1-128
+src/ui/race-notes.ts
+  s_e21f514b158b36::t_b98045e8fb00ff 1-104
+src/ui/race-seen.ts
+  s_e21f514b158b36::t_b3cd329e6758f1 1-50
+src/ui/saves.ts
+  s_e21f514b158b36::t_1c96457cd7a0f8 1-163
+src/ui/sc-dialogs.css
+  s_e21f514b158b36::t_6db3514c8fd1db 1-559
+src/ui/sc-lobby.css
+  s_e21f514b158b36::t_8a801333ad05b8 1-185
+src/ui/sc-menus-common.css
+  s_e21f514b158b36::t_fd3a1c1eac857e 1-110
+src/ui/sc-rooms.css
+  s_21d25da67040be::t_3d729301c6db01 1-204
+src/ui/sc-settings.css
+  s_e21f514b158b36::t_acdc2a4b4a411f 1-201
+src/ui/sc-setup.css
+  s_e21f514b158b36::t_37089736f2cfd9 1-366
+src/ui/sc-tutorial.css
+  s_e21f514b158b36::t_39b780568d8882 1-828
+src/ui/sliced-task.ts
+  s_e21f514b158b36::t_2467a947d37bc2 1-30
+src/ui/state-call-projection.css
+  s_e21f514b158b36::t_1a41b83655c42d 1-72
+src/ui/state-call-results.ts
+  s_e21f514b158b36::t_017bf54f7ca0a5 1-22
+src/ui/station-color.ts
+  s_e21f514b158b36::t_d9b1bc63fb7c5b 1-22
+src/ui/store.tsx
+  s_e21f514b158b36::t_987c2c829c0eb6 1-85
+src/ui/studio-boards-base.css
+  s_e21f514b158b36::t_a674d8e4cd0e24 1-1077
+src/ui/studio-boards-calls.css
+  s_e21f514b158b36::t_2a94fbf8756295 1-402
+src/ui/studio-boards-primary.css
+  s_e21f514b158b36::t_028ec1e77e1036 1-287
+src/ui/studio-boards-projections.css
+  s_21d25da67040be::t_50b053466d23fc 1-449
+src/ui/studio-command.css
+  s_e21f514b158b36::t_ccf975a1577c53 1-104
+src/ui/studio.css
+  s_e21f514b158b36::t_ca5f336581e1f6 1-13
+src/ui/styles.css
+  s_e21f514b158b36::t_ccab8b3893f3b2 1-417
+src/ui/too-close-graphic.css
+  s_e21f514b158b36::t_4921542e9ab96c 1-49
+src/ui/turn-recap.ts
+  s_e21f514b158b36::t_8e51b89d4c4329 1-33
+src/ui/tutorial.css
+  s_e21f514b158b36::t_0b97637326a0dc 1-16
+src/ui/use-board-page-clock.ts
+  s_e21f514b158b36::t_eb1e6adfe1e914 1-32
+src/ui/useDialogFocusTrap.ts
+  s_e21f514b158b36::t_b32bff3865d120 1-200
+src/ui/useElectionBulletins.ts
+  s_e21f514b158b36::t_a84e9df212f92f 1-86
+src/worker/auth.ts
+  s_e21f514b158b36::t_46e66d7038d50a 1-108
+src/worker/broadcast-room.ts
+  s_e21f514b158b36::t_d64e434ac1b5b8 1-497
+src/worker/broadcast-validation.ts
+  s_e21f514b158b36::t_43f23ca99a942e 1-199
+src/worker/index.ts
+  s_e21f514b158b36::t_14c1e355b59985 1-190
+src/worker/room.ts
+  s_e21f514b158b36::t_b04b1aa0381c98 1-1174
+src/worker/user-store.ts
+  s_e21f514b158b36::t_eac06e4d85da86 1-110
+src/worker/watch-clock.ts
+  s_e21f514b158b36::t_502ee30fe778ce 1-212
+tests/a11y-controls.test.tsx
+  s_e21f514b158b36::t_f2ae9d86e8e71d 1-191
+tests/a11y-native-controls.test.tsx
+  s_e21f514b158b36::t_dbabb0572e89a4 1-104
+tests/accessible-dialog.test.tsx
+  s_e21f514b158b36::t_53ec5136fa26bd 1-133
+tests/account-chip.test.tsx
+  s_e21f514b158b36::t_0025466a6012b0 1-7
+tests/accounts.test.mjs
+  s_e21f514b158b36::t_36b0748d9c6079 1-174
+tests/broadcast-boards.test.tsx
+  s_e21f514b158b36::t_296942d7a9c8d8 1-137
+tests/broadcast-client.test.ts
+  s_e21f514b158b36::t_b19a4491f8b5b3 1-138
+tests/broadcast-clock.test.ts
+  s_e21f514b158b36::t_0733cc57b14b7e 1-88
+tests/broadcast-cycle-room-ui.test.tsx
+  s_e21f514b158b36::t_91462687ddf5ec 1-110
+tests/broadcast-cycle-room.test.mjs
+  s_e21f514b158b36::t_8dcc1c3e95933a 1-490
+tests/broadcast-cycle-stage-ui.test.tsx
+  s_e21f514b158b36::t_94ad59a9ad2b14 1-37
+tests/broadcast-cycle-validation.test.ts
+  s_e21f514b158b36::t_eab3fd3963b994 1-99
+tests/broadcast-graphics-preview.html
+  s_e21f514b158b36::t_3a66026c9f9e93 1-25
+tests/broadcast-graphics-preview.tsx
+  s_e21f514b158b36::t_673e1f1018fd00 1-123
+tests/broadcast-graphics.test.ts
+  s_e21f514b158b36::t_f938bd8c2a4cff 1-226
+tests/broadcast-human-desk.test.ts
+  s_e21f514b158b36::t_9967c435b0ee4d 1-74
+tests/broadcast-output.test.tsx
+  s_e21f514b158b36::t_566d5921bf044e 1-176
+tests/broadcast-room-ui.test.tsx
+  s_e21f514b158b36::t_0954d42e5f6fcb 1-62
+tests/broadcast-room.test.mjs
+  s_e21f514b158b36::t_982527596a44b1 1-706
+tests/broadcast-views-harness.tsx
+  s_e21f514b158b36::t_76d07ba16f49bd 1-17
+tests/broadcast-views.html
+  s_e21f514b158b36::t_8395ad5e90ff81 1
+tests/broadcaster-autofeed.test.ts
+  s_e21f514b158b36::t_5017b4eb669a30 1-72
+tests/broadcaster-clock.test.ts
+  s_e21f514b158b36::t_6de7fcd8eef7f0 1-180
+tests/broadcaster-cue.test.ts
+  s_e21f514b158b36::t_cfceb9dbfc1f9e 1-120
+tests/broadcaster-feed.test.ts
+  s_e21f514b158b36::t_050cfbcf8417b8 1-85
+tests/broadcaster-finale.test.tsx
+  s_e21f514b158b36::t_e8f9f1d5bdadbc 1-62
+tests/broadcaster-graphics-library.test.tsx
+  s_e21f514b158b36::t_ea2df0e43911df 1-68
+tests/broadcaster-inbox.test.tsx
+  s_e21f514b158b36::t_14e465c188b588 1-94
+tests/broadcaster-keys.test.tsx
+  s_e21f514b158b36::t_90942148c1503f 1-20
+tests/broadcaster-link-catchup.test.ts
+  s_e21f514b158b36::t_934c9ba793ca89 1-131
+tests/broadcaster-link-stage.test.ts
+  s_e21f514b158b36::t_e444072c23928a 1-65
+tests/broadcaster-night.test.ts
+  s_e21f514b158b36::t_69fd5ff87a64d6 1-18
+tests/broadcaster-onair.test.ts
+  s_e21f514b158b36::t_13689f821c9d46 1-61
+tests/broadcaster-prep.test.tsx
+  s_e21f514b158b36::t_9a2c8a4c094344 1-52
+tests/broadcaster-primary-desk.test.tsx
+  s_e21f514b158b36::t_5f7b6520c5bbad 1-31
+tests/broadcaster-primary-ui.test.tsx
+  s_e21f514b158b36::t_2ca263b6291fc0 1-142
+tests/broadcaster-primary.test.ts
+  s_e21f514b158b36::t_07df021a2b4845 1-108
+tests/broadcaster-session.test.ts
+  s_e21f514b158b36::t_deb1f7824ecae1 1-56
+tests/broadcaster-ui.test.tsx
+  s_e21f514b158b36::t_0600dd2ee46395 1-99
+tests/call-graphic-harness.tsx
+  s_e21f514b158b36::t_9551d00f84f4e1 1-137
+tests/call-graphic-timing.test.tsx
+  s_e21f514b158b36::t_41f4887beddf9e 1-81
+tests/call-graphic.html
+  s_e21f514b158b36::t_bae46b1f2dbbb0 1
+tests/candidate-names.test.ts
+  s_e21f514b158b36::t_d5a03a9cf1cbc1 1-78
+tests/ci-sharding.test.mjs
+  s_e21f514b158b36::t_da576b4949879d 1-34
+tests/ci-workflows.test.mjs
+  s_e21f514b158b36::t_d7b5b832e545e3 1-57
+tests/cloud-sync.test.ts
+  s_e21f514b158b36::t_6e94391c08a992 1-59
+tests/contingent-ui.test.tsx
+  s_e21f514b158b36::t_6d4e9c198b0a71 1-34
+tests/contingent.test.ts
+  s_e21f514b158b36::t_90fc244dc03a5d 1-65
+tests/crew-controls.test.tsx
+  s_e21f514b158b36::t_dfc529474642d7 1-77
+tests/crew-invite.test.tsx
+  s_e21f514b158b36::t_facf84a5ced46f 1-72
+tests/cycle-calendar.test.ts
+  s_e21f514b158b36::t_4051fb23059357 1-54
+tests/cycle-convention.test.ts
+  s_e21f514b158b36::t_3097d44129cdc7 1-49
+tests/cycle-downballot.test.ts
+  s_e21f514b158b36::t_3ed2f3491d7926 1-92
+tests/cycle-dynamics.test.ts
+  s_e21f514b158b36::t_c7848562d65764 1-89
+tests/cycle-game.test.ts
+  s_e21f514b158b36::t_1a1f8855f0359b 1-138
+tests/cycle-handoff.test.ts
+  s_e21f514b158b36::t_988c40cc0196f6 1-62
+tests/cycle-multiplayer.test.ts
+  s_e21f514b158b36::t_2c0b9de0fd616a 1-67
+tests/cycle-observer.test.ts
+  s_e21f514b158b36::t_a0ab2872967835 1-83
+tests/cycle-producer.test.tsx
+  s_e21f514b158b36::t_ba083215d923d0 1-37
+tests/cycle-room-stage.test.ts
+  s_e21f514b158b36::t_dc6f81f44e0d38 1-101
+tests/cycle-rules.test.ts
+  s_e21f514b158b36::t_2e6fbcd84f0bf0 1-93
+tests/cycle-season.test.ts
+  s_e21f514b158b36::t_187d8130ab4a94 1-102
+tests/cycle-timeline.test.ts
+  s_e21f514b158b36::t_79d14b5477f620 1-41
+tests/cycle-ui.test.tsx
+  s_e21f514b158b36::t_b9adc525b12142 1-85
+tests/desk-marks.test.ts
+  s_e21f514b158b36::t_7e7df037ae889e 1-65
+tests/desktop-cors.test.ts
+  s_e21f514b158b36::t_cc2f1e10a2e2bf 1-39
+tests/desktop-fullscreen.test.ts
+  s_e21f514b158b36::t_861891f4a4ddb8 1-96
+tests/desktop-invites.test.tsx
+  s_e21f514b158b36::t_c588f0f5323008 1-211
+tests/desktop-networking.test.ts
+  s_e21f514b158b36::t_cfa344d42faddf 1-39
+tests/desktop-updater.test.ts
+  s_e21f514b158b36::t_4340ee6cc84929 1-194
+tests/difficulty-calibration-v4.test.ts
+  s_e21f514b158b36::t_741f38618bcdd5 1-108
+tests/difficulty-ui.test.tsx
+  s_e21f514b158b36::t_1d15915fdf12d9 1-26
+tests/difficulty-v4.test.ts
+  s_e21f514b158b36::t_bedd6f9fbd8ac7 1-121
+tests/election-bulletin-queue.test.ts
+  s_e21f514b158b36::t_4c0f2ada30a461 1-81
+tests/election-bulletins-harness.tsx
+  s_e21f514b158b36::t_8aa66545ff7e58 1-64
+tests/election-bulletins.html
+  s_e21f514b158b36::t_1b0dc0022e6b2f 1
+tests/election-bulletins.test.tsx
+  s_e21f514b158b36::t_6473517d1c9130 1-161
+tests/event-cards.test.tsx
+  s_e21f514b158b36::t_e3821b8263b374 1-52
+tests/fixtures/generation-v1/README.md
+  s_e21f514b158b36::t_74e4c606e1061c 1-11
+tests/fixtures/generation-v1/counties.json
+  s_e21f514b158b36::t_f54b20adfc95c6 1
+tests/fixtures/generation-v1/data.ts
+  s_e21f514b158b36::t_3c60c465edfcba 1-36
+tests/fixtures/generation-v1/generate.ts
+  s_e21f514b158b36::t_85e5b1a12d0634 1-129
+tests/fixtures/generation-v1/rng.ts
+  s_e21f514b158b36::t_296dba8ce6ec3d 1-73
+tests/fixtures/generation-v1/types.ts
+  s_e21f514b158b36::t_8e2cae895b53e4 1-234
+tests/fixtures/primary-engine-golden.json
+  s_e21f514b158b36::t_e31afafe6a368f 1-777
+tests/fixtures/primary-v1.ts
+  s_e21f514b158b36::t_6be0619070812b 1-167
+tests/fixtures/primary-v2.ts
+  s_e21f514b158b36::t_1241b7ecaa9f56 1-195
+tests/fixtures/telemetry-sample.json
+  s_e21f514b158b36::t_28ed2fb9955b04 1-41879
+tests/fixtures/v3-hashes.json
+  s_e21f514b158b36::t_6737c913b39260 1-185
+tests/flow.test.tsx
+  s_e21f514b158b36::t_34605c878913c0 1-126
+tests/generator-v4.test.ts
+  s_e21f514b158b36::t_e05ebdc7694f8d 1-514
+tests/geomap-perf.test.tsx
+  s_e21f514b158b36::t_741afe8838d76f 1-197
+tests/governor-ui.test.tsx
+  s_e21f514b158b36::t_8de196f6a12495 1-106
+tests/governor.test.ts
+  s_e21f514b158b36::t_6e729251d50d1d 1-100
+tests/governors-preview.html
+  s_e21f514b158b36::t_bfe4c26f16c6a2 1
+tests/governors-preview.tsx
+  s_e21f514b158b36::t_e36865edca09b7 1-31
+tests/house-call-results.test.tsx
+  s_e21f514b158b36::t_ddcda10efcab09 1-69
+tests/house-county-generation.test.ts
+  s_e21f514b158b36::t_1c1bf0577dd4f3 1-113
+tests/house-county-results.test.ts
+  s_e21f514b158b36::t_daccc08c57ed0e 1-177
+tests/house-county-zoom-harness.tsx
+  s_e21f514b158b36::t_0d89069af03653 1-41
+tests/house-county-zoom.html
+  s_e21f514b158b36::t_a669c82ed6865f 1
+tests/house-desk.test.ts
+  s_e21f514b158b36::t_d239f353a34321 1-32
+tests/house-districts.test.ts
+  s_e21f514b158b36::t_c267a2dec399e7 1-34
+tests/house-map-navigation-harness.tsx
+  s_e21f514b158b36::t_7dd53e54b7c8e0 1-22
+tests/house-map-navigation.html
+  s_e21f514b158b36::t_5a63137491f04f 1
+tests/lab-pipeline.test.ts
+  s_e21f514b158b36::t_bae3d436e231bd 1-59
+tests/lab.test.tsx
+  s_e21f514b158b36::t_d8067ec16bf556 1-140
+tests/lazy-loading.test.tsx
+  s_e21f514b158b36::t_f9bf02cafd58d3 1-115
+tests/legal-gate.test.tsx
+  s_e21f514b158b36::t_c0cafab93c24cf 1-23
+tests/local-music.test.ts
+  s_e21f514b158b36::t_1e12cd16837e6d 1-7
+tests/map-reference-data.ts
+  s_e21f514b158b36::t_7291232265724b 1-70
+tests/map-results-harness.tsx
+  s_e21f514b158b36::t_00a8b8ba6e7ad1 1-96
+tests/map-results-layout.test.tsx
+  s_e21f514b158b36::t_7c4f2c6b5c366b 1-125
+tests/map-results.html
+  s_e21f514b158b36::t_f241c7a3f48224 1
+tests/model-v4.test.ts
+  s_e21f514b158b36::t_13a3dda16d4a5e 1-1041
+tests/multiplayer-v4.test.ts
+  s_e21f514b158b36::t_83db8dd8427914 1-113
+tests/national-county-map.test.tsx
+  s_e21f514b158b36::t_36218c610951d6 1-69
+tests/observer-audio-controls.test.ts
+  s_e21f514b158b36::t_99d35e3f254592 1-263
+tests/observer-engine.test.ts
+  s_e21f514b158b36::t_2ab5b29416b4f8 1-79
+tests/observer-events.test.ts
+  s_e21f514b158b36::t_e4c2ba8f859c8c 1-27
+tests/observer-graphics.test.tsx
+  s_e21f514b158b36::t_58cf2a574df40b 1-84
+tests/observer-rundown-slides.test.tsx
+  s_e21f514b158b36::t_36eaaeb618323d 1-48
+tests/observer-rundown.test.ts
+  s_e21f514b158b36::t_078b1530b0c62f 1-61
+tests/observer-runto.test.ts
+  s_e21f514b158b36::t_7f7ba0b73bb4ca 1-69
+tests/observer-slow-speed.test.ts
+  s_e21f514b158b36::t_b2c43b17146d34 1-46
+tests/observer-station.test.ts
+  s_e21f514b158b36::t_658e78cf359cdb 1-38
+tests/observer-ticker.test.ts
+  s_e21f514b158b36::t_f5064cca0f4ba0 1-63
+tests/observer-ui.test.tsx
+  s_e21f514b158b36::t_9a1d1d21a7aecf 1-171
+tests/original-boards-fixes.test.tsx
+  s_e21f514b158b36::t_6a4fe3f431df41 1-130
+tests/poll-closings-panel.test.tsx
+  s_e21f514b158b36::t_9fedaa6ac169c9 1-36
+tests/portrait-editor-harness.tsx
+  s_e21f514b158b36::t_416ebab63b9a42 1-26
+tests/portrait-editor.html
+  s_e21f514b158b36::t_fec9a8020da500 1
+tests/portrait-matte.test.ts
+  s_e21f514b158b36::t_8327c88f284fb3 1-97
+tests/portrait-store.test.ts
+  s_e21f514b158b36::t_f39c2aaaa63512 1-136
+tests/presidential-projection-harness.tsx
+  s_21d25da67040be::t_38c35208ad9324 1-146
+tests/presidential-projection.html
+  s_e21f514b158b36::t_aae475a0687d49 1
+tests/presidential-projection.test.ts
+  s_e21f514b158b36::t_3277102e991333 1-162
+tests/presidential-state-results.test.tsx
+  s_e21f514b158b36::t_05bf20e1f98a71 1-114
+tests/primary-desk-harness.tsx
+  s_e21f514b158b36::t_601930d42fdfd8 1-25
+tests/primary-desk.html
+  s_e21f514b158b36::t_758d1df48a4a4a 1
+tests/primary-engine-golden.test.ts
+  s_e21f514b158b36::t_4b378883ee23c6 1-330
+tests/primary-guidance.test.tsx
+  s_e21f514b158b36::t_ba21eff101623b 1-51
+tests/primary-map.test.ts
+  s_e21f514b158b36::t_7e2743d83c1ddb 1-37
+tests/primary-multiplayer.test.ts
+  s_e21f514b158b36::t_b0b39b2a4f5275 1-210
+tests/primary-projection-harness.tsx
+  s_e21f514b158b36::t_d71f8350abd7c6 1-41
+tests/primary-projection.html
+  s_e21f514b158b36::t_96056303a9b9e6 1
+tests/primary-projection.test.tsx
+  s_e21f514b158b36::t_0f323d04e3702a 1-78
+tests/primary-standings-cache.test.ts
+  s_e21f514b158b36::t_fec886472e6f66 1-41
+tests/primary-ui.test.tsx
+  s_e21f514b158b36::t_f02c5fa8d6a578 1-94
+tests/primary-v4.test.ts
+  s_e21f514b158b36::t_954862cd8a1242 1-198
+tests/primary.test.ts
+  s_e21f514b158b36::t_97b3a16c2e09ad 1-300
+tests/race-lists-marks.test.tsx
+  s_e21f514b158b36::t_b217c2c04da7f0 1-64
+tests/rejoin.test.tsx
+  s_e21f514b158b36::t_a8b4499320c22b 1-175
+tests/release-meta.test.mjs
+  s_e21f514b158b36::t_e94db7c72aa0bb 1-78
+tests/room-reconnect-auth.test.mjs
+  s_e21f514b158b36::t_d6e5785632f34d 1-378
+tests/room-report.test.mjs
+  s_e21f514b158b36::t_03a40a8b3fafc5 1-600
+tests/seed-quality.test.ts
+  s_e21f514b158b36::t_c011fb52da6774 1-40
+tests/setup-ui.test.tsx
+  s_e21f514b158b36::t_be3c8f4b4db185 1-64
+tests/shakeup-v5.test.ts
+  s_e21f514b158b36::t_d39935b19152a2 1-108
+tests/shared-report.test.tsx
+  s_e21f514b158b36::t_a31641146332aa 1-235
+tests/sim.test.ts
+  s_e21f514b158b36::t_793888a7e7e7b0 1-584
+tests/spectator-room.test.mjs
+  s_e21f514b158b36::t_6aafbf1de543d5 1-143
+tests/spectator-ui.test.tsx
+  s_e21f514b158b36::t_7d7209eefb0fef 1-28
+tests/state-results-export.html
+  s_e21f514b158b36::t_f57dce4fc8eff3 1-18
+tests/studio-command-tokens.test.ts
+  s_e21f514b158b36::t_b9b48a6a7d9edf 1-351
+tests/suites.json
+  s_21d25da67040be::t_309514686a5789 1-175
+tests/telemetry.test.ts
+  s_e21f514b158b36::t_8c882fdc014c98 1-440
+tests/too-close-map.test.tsx
+  s_e21f514b158b36::t_1d88b21f878328 1-130
+tests/too-close-projections.test.ts
+  s_e21f514b158b36::t_58418645ace2f0 1-142
+tests/turnstatus.test.tsx
+  s_e21f514b158b36::t_809048bb15262b 1-105
+tests/tutorial.test.ts
+  s_e21f514b158b36::t_8447ed3581943e 1-76
+tests/tutorial.test.tsx
+  s_e21f514b158b36::t_1b7eb805ae6a14 1-257
+tests/ui-smoke.tsx
+  s_e21f514b158b36::t_b5f3d4d2b851cf 1-76
+tests/uncertainty-scoring.test.ts
+  s_e21f514b158b36::t_2fc3c1bf380794 1-204
+tests/watch-client.test.ts
+  s_e21f514b158b36::t_7a2bd1ece41994 1-43
+tests/watch-clock.test.ts
+  s_e21f514b158b36::t_fda35844da058f 1-154
+tests/watch-room.test.mjs
+  s_e21f514b158b36::t_34bac246c86732 1-161
+tsconfig.json
+  s_e21f514b158b36::t_f88459e2b694c0 1-18
+tsconfig.worker.json
+  s_e21f514b158b36::t_ed632dd631f59b 1-10
+vite.config.ts
+  s_e21f514b158b36::t_3643aa1269ac3e 1-29
+wrangler.jsonc
+  s_e21f514b158b36::t_362c0c414aee6a 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2e259053f30aec7be080fdfcd965263dfa9b998d",
+  "prompts": {},
+  "sessions": {
+    "s_21d25da67040be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73d4a581-bd37-448e-b817-223a14310f66",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_e21f514b158b36": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d63efe94cffeUKHGo6LKwzDwrc",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
