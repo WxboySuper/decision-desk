@@ -34,13 +34,24 @@ export function preShowWatch(game: Game): { contestId: string; rating: string }[
     .map(({ contest, rating }) => ({ contestId: contest.id, rating }));
 }
 
+/** The desk never leaves its watchlist emptier than this while races remain uncalled. */
+const DESK_WATCH_MINIMUM = 5;
+/** Points between the top two: the count once enough is in, otherwise the pre-night expectation. */
+function closeness(c: Contest) {
+  if (c.total > 0 && c.pctIn >= .3) return marginPoints(c);
+  const [first = 0, second = 0] = [...c.preExpect].sort((a, b) => b - a);
+  return (first - second) * 100;
+}
+
 export function deskWatchIds(marks: DeskMarks, onAir: Game, opts: { preShow?: readonly string[]; game?: Game; hidden?: ReadonlySet<string> } = {}): string[] {
   const preShow = new Set(opts.preShow);
-  return (opts.game ?? onAir).contests.filter(c => {
-    if (!eligible(c) || callFor(onAir, c) || opts.hidden?.has(c.id)) return false;
-    if (topWatchMark(marks[c.id])) return true;
-    return preShow.has(c.id) && (c.pctIn < .3 || marginPoints(c) < 10);
-  }).sort(watchOrder).map(c => c.id);
+  const open = (opts.game ?? onAir).contests.filter(c => eligible(c) && !callFor(onAir, c) && !opts.hidden?.has(c.id));
+  const picks = open.filter(c => topWatchMark(marks[c.id]) || (preShow.has(c.id) && (c.pctIn < .3 || marginPoints(c) < 10)));
+  if (opts.preShow && picks.length < DESK_WATCH_MINIMUM) {
+    const rest = open.filter(c => c.kind !== 'PRES_CD' && !picks.includes(c)).sort((a, b) => closeness(a) - closeness(b) || watchOrder(a, b));
+    picks.push(...rest.slice(0, DESK_WATCH_MINIMUM - picks.length));
+  }
+  return picks.sort(watchOrder).map(c => c.id);
 }
 
 export function preShowSummaryEvent(game: Game, ids: readonly string[]): NightEvent {

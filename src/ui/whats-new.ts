@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Broadcast desk',
+    items: [
+      'The decision desk always has races to watch on your broadcast.',
+    ],
+  },
+  {
     title: 'Surprise nights',
     items: [
       'Pick Random for the night\'s difficulty or the station\'s desk and the seed decides, with the surprise kept until the report.',
