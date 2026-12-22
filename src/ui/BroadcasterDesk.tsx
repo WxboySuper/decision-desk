@@ -47,7 +47,7 @@ import { localMusic } from './local-music';
 import { closingAt, nextClosingStop, speedAfterFastForward, stepClock, fastForwardStop, FAST_FORWARD_SPEED } from './broadcaster-clock';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
-import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, jumpTo, moveFeedItem, nextRandomRace, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, removeFeedItem, resolveSource, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
+import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
 import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
 import type { AirMethod, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
@@ -421,7 +421,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     setQueuedShot(started ? null : { shot, how, page });
   }, [game, resetProgramPage, transition]);
   /** A cut made by hand: program leaves the auto feed. */
-  const cut = (shot: Shot, how: TransitionKind) => {
+  const cut = (picked: Shot, how: TransitionKind) => {
+    const shot = resolveRoundupShot(air, picked);
     const l = linkRef.current;
     if (l) { l.send({ kind: 'take', picture: { kind: 'manual', shot }, transition: how }); return; }
     setSource('manual'); take(shot, how);
@@ -673,20 +674,21 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   airRef.current = air;
   /** The running random races period (see broadcaster-autofeed.ts). Local to this browser; it restarts on resume. */
   const randomRun = useRef<RandomRun | null>(null);
-  /** Cut to the next random race for the running period, or null while none is eligible. */
-  const nextRandomShot = (): Shot | null => {
-    const next = randomRun.current && nextRandomRace(airRef.current, randomRun.current);
+  /** Cut to the next random pick (a race or a state) for the running period, or null while none is eligible. */
+  const nextRandomShot = (kind: RandomKind): Shot | null => {
+    const next = randomRun.current && nextRandomPick(airRef.current, kind, randomRun.current);
     if (!next) return null;
     randomRun.current = next.run;
-    return { kind: 'race', contestId: next.contestId };
+    return randomPickShot(kind, next.id);
   };
   const playing = currentFeedItem(autoFeed);
   useEffect(() => {
     if (!playing) { setFeedShot(null); return; }
     let shot: Shot | null;
-    if (isRandomItem(playing)) {
+    const kind = playing && randomKindOf(playing.source);
+    if (playing && kind) {
       randomRun.current = startRandomRun(randomRun.current, playing.id, air.t);
-      shot = nextRandomShot();
+      shot = nextRandomShot(kind);
     } else shot = resolveSource(air, playing.source, feedShotRef.current);
     setFeedSince(Date.now());
     if (shot) setFeedShot(shot);
@@ -698,9 +700,10 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   }, [playing?.id, playing?.seconds, feedCycle]);
   useEffect(() => {
     // Random races cut to a new race every raceSeconds until the period (the item's length) ends.
-    if (!isRandomItem(playing)) return;
+    const kind = playing && randomKindOf(playing.source);
+    if (!kind) return;
     const cut = window.setInterval(() => {
-      const shot = nextRandomShot();
+      const shot = nextRandomShot(kind);
       if (shot) setFeedShot(shot);
     }, (playing?.raceSeconds ?? RANDOM_RACE_SECONDS) * 1000);
     return () => window.clearInterval(cut);
@@ -1203,7 +1206,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     const c = game.byId.get(shot.contestId);
     return c ? broadcasterRaceTag(c) : 'Race';
   };
-  const sourceLabel = (src: AutoFeedSource) => src.kind === 'slot' ? slotLabel(src.slot) : shotLabel(src.shot);
+  const sourceLabel = (src: AutoFeedSource) => src.kind === 'slot' ? slotLabel(src.slot) : shotLabel(src.shot) + (isRandomSource(src) ? ' · random' : '');
   const graphicLabel = presented ? presented.kind === 'event' ? presented.event.headline : presented.kind === 'alert' ? 'RACE ALERT' : presented.kind === 'closingCue' ? `POLLS CLOSING · ${presented.mode.toUpperCase()}` : presented.kind === 'closing' ? 'POLLS CLOSING' : presented.kind === 'president' ? '270 PROJECTION' : presented.kind === 'batch' ? `${presented.contestIds.length} PROJECTIONS` : presented.kind === 'retraction' ? 'CORRECTION' : 'PROJECTION' : null;
   const raceName = (contestId: string) => { const c = game.byId.get(contestId); return c ? broadcasterRaceTag(c) : contestId; };
   const [previewBase, setPreviewBase] = useState<{
@@ -1215,7 +1218,9 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     game: snapshotOnAir(air), shot: program, boardPage: programPages.index, deskWatch, deskMarks, airedTimes,
     lt, banners, crawlAuto, crawlLines, headline: headlineOnAir, at: Date.now(),
   });
-  const putCue = (action: Parameters<typeof cueAction>[1]) => {
+  const putCue = (picked: Parameters<typeof cueAction>[1]) => {
+    // A state roundup with no state picked goes on the cue as one random state, so the room sees the same state.
+    const action = picked.kind === 'shot' ? { ...picked, shot: resolveRoundupShot(air, picked.shot) } : picked;
     if (action.kind === 'shot') {
       setAutoReady(false);
       freezePreview();
@@ -1640,7 +1645,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
                 <b>{sourceLabel(item.source)}{item.source.kind === 'slot' && <small> · smart</small>}</b>
                 <div className="bcr-seg-opts">
                   <select aria-label={isRandomItem(item) ? 'Period length' : 'Length'} value={item.seconds} onChange={e => editFeed(a => updateFeedItem(a, item.id, { seconds: Number(e.target.value) }))}>{[...new Set([...(isRandomItem(item) ? RANDOM_PERIOD_OPTIONS : FEED_SECONDS), item.seconds])].sort((x, y) => x - y).map(s => <option key={s} value={s}>{s}s</option>)}</select>
-                  {isRandomItem(item) && <select aria-label="Seconds per race" value={item.raceSeconds ?? RANDOM_RACE_SECONDS} onChange={e => editFeed(a => updateFeedItem(a, item.id, { raceSeconds: Number(e.target.value) }))}>{[...new Set([...FEED_SECONDS, item.raceSeconds ?? RANDOM_RACE_SECONDS])].sort((x, y) => x - y).map(s => <option key={s} value={s}>{s}s a race</option>)}</select>}
+                  {isRandomItem(item) && <select aria-label={randomKindOf(item.source) === 'state' ? 'Seconds per state' : 'Seconds per race'} value={item.raceSeconds ?? RANDOM_RACE_SECONDS} onChange={e => editFeed(a => updateFeedItem(a, item.id, { raceSeconds: Number(e.target.value) }))}>{[...new Set([...FEED_SECONDS, item.raceSeconds ?? RANDOM_RACE_SECONDS])].sort((x, y) => x - y).map(s => <option key={s} value={s}>{s}s a {randomKindOf(item.source) === 'state' ? 'state' : 'race'}</option>)}</select>}
                   <select aria-label="Transition in" value={item.transition} onChange={e => editFeed(a => updateFeedItem(a, item.id, { transition: e.target.value as TransitionKind }))}>{TRANSITIONS.map(t => <option key={t.kind} value={t.kind}>{t.label}</option>)}</select>
                 </div>
               </div>

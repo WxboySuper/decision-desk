@@ -101,5 +101,10 @@ ok(!valid({ kind: 'playlist', items: [{ ...randomItem, raceSeconds: 500 }] } as 
 ok(!valid({ kind: 'playlist', items: [{ id: 'feed-8', source: { kind: 'slot', slot: 'closest' }, seconds: 15, transition: 'cut', raceSeconds: 15 }] } as BroadcastOp), 'only the random races item may carry a race length');
 ok(valid({ kind: 'playlist', items: [{ id: 'feed-9', source: { kind: 'slot', slot: 'justClosed' }, seconds: 15, transition: 'cut' }] } as BroadcastOp), 'the other smart slots still validate without a race length');
 
+const stateRandom = { id: 'feed-10', source: { kind: 'shot', shot: { kind: 'board', board: 'stateRoundup' } }, seconds: 180, transition: 'wipe', raceSeconds: 20 };
+ok(valid({ kind: 'playlist', items: [stateRandom] } as BroadcastOp), 'a shared loop accepts a state roundup with no state as a random state period');
+ok(!valid({ kind: 'playlist', items: [{ ...stateRandom, source: { kind: 'shot', shot: { kind: 'board', board: 'stateRoundup', state: 'OH' } } }] } as BroadcastOp), 'a state roundup with a picked state cannot carry a race length');
+ok(valid({ kind: 'playlist', items: [{ id: 'feed-11', source: { kind: 'shot', shot: { kind: 'board', board: 'stateRoundup', state: 'OH' } }, seconds: 15, transition: 'cut' }] } as BroadcastOp), 'a picked state roundup still validates as a plain item');
+
 console.log(`broadcast cycle validation: ${checks} checks passed`);
 

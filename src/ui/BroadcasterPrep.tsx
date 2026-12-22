@@ -71,7 +71,8 @@ export function BroadcasterPrep(props: {
   const views = rotationViews(props.game);
   const chambers = CHAMBERS.filter(c => views.includes(c.view));
   const states = [...new Map(races.map(c => [c.state, c.stateName]))].sort((a, b) => a[1].localeCompare(b[1]));
-  const roundup = state || states[0]?.[0];
+  // No state picked means Random: the roundup picks a state when it is cut (see resolveRoundupShot).
+  const roundup = state || undefined;
   const shots = [
     ...chambers.map(c => ({ kind: 'chamber', view: c.view }) as const),
     ...BOARD_KINDS.map(board => ({ kind: 'board', board, ...(board === 'stateRoundup' && roundup ? { state: roundup } : {}) }) as const),
@@ -90,7 +91,7 @@ export function BroadcasterPrep(props: {
   ];
   const selectedPin = pins.find(entry => choiceKey(entry) === pinChoice);
   const selectedFeed = feedChoices.find(entry => choiceKey(entry) === feedChoice);
-  const statePicker = <label>State roundup<select value={roundup ?? ''} onChange={e => setState(e.target.value)}>{states.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label>;
+  const statePicker = <label>State roundup<select value={roundup ?? ''} onChange={e => setState(e.target.value)}><option value="">Random state</option>{states.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label>;
   const group = (name: string, list: Contest[]) => {
     const visible = list.filter(matches);
     return visible.length > 0 && <section className="bpr-office">
