@@ -9,6 +9,12 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Fixed
+- Local music: files you pick or drop are added to the playlist again. (#68)
+
+### Changed
+- The broadcast control room has a Local music button in its top bar, not only in the Sound menu or behind Ctrl+Alt+M. (#68)
+
 ### Added
 - The broadcaster's auto feed loop has a Random races item: set how long each race shows and how long the period runs, and it cuts between closed races without repeating one until the others have had a turn. Crew rooms share it. (#61)
 - A state roundup with no state picked is Random: it shows an eligible state (on a primary night, a state with a race; on election night, a state with a closed poll), never repeats until every eligible state has had a turn, and can run as a loop item with its own period and seconds per state. (#65)

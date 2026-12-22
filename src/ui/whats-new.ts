@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Your own music',
+    items: [
+      'Adding music files works again, and the broadcast control room has a Local music button.',
+    ],
+  },
+  {
     title: 'Random races',
     items: [
       'The control room\'s auto feed can cut between random closed races for a set period, with a length you pick for each race.',
