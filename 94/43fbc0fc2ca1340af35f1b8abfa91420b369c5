@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_67fde2ab8bc187::t_ef1eae56fa63c5 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9443fbc0fc2ca1340af35f1b8abfa91420b369c5",
+  "prompts": {},
+  "sessions": {
+    "s_67fde2ab8bc187": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_67fde2ab8bc187",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
