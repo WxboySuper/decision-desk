@@ -11,6 +11,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Fixed
 - Local music: files you pick or drop are added to the playlist again. (#68)
+- Play in the broadcast control room gets past a primary night's poll-closing hold instead of pausing again at once. (#67)
 
 ### Changed
 - The broadcast control room has a Local music button in its top bar, not only in the Sound menu or behind Ctrl+Alt+M. (#68)
