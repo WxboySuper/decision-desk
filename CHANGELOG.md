@@ -10,10 +10,12 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- In a primary season the broadcast decision desk labels primary races and lists them on its watchlist, pre-night summary and starred-race board. (#70)
 - The broadcast decision desk always keeps at least five uncalled races on its watchlist. (#62)
 - A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 
 ### Added
+- Primary races get a Surprise label when the leader is not the pre-night favourite, or the favourite is well under expectation. The watchlist row says which candidates. (#70)
 - The desktop update panel lists every change since your installed version on the Dev or Stable channel, newest first, not only the newest release's notes. If the full list cannot be loaded, it says so and shows the newest notes. (#64)
 - An in-app desktop update saves your night first and brings you back to it after the restart: the desk, station view, cycle, broadcaster control room, crew room or multiplayer room. A failed save blocks the update. Broadcast screens show the update as a small corner notice, and the on-air output window stays clean. (#60)
 - The website's Get the Windows app link downloads the installer directly. (#52)

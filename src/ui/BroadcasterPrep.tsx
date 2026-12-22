@@ -38,8 +38,9 @@ export function BroadcasterPrep(props: {
   const [pinChoice, setPinChoice] = useState('');
   const [feedChoice, setFeedChoice] = useState('');
   const [state, setState] = useState('');
-  const races = props.game.contests.filter(c => !c.primary);
   const isPrimarySeason = props.game.contests.some(c => c.primary);
+  // Primary seasons list their primaries; general seasons list the general races, as before.
+  const races = props.game.contests.filter(c => isPrimarySeason || !c.primary);
   const primaryPartyShots: Shot[] = isPrimarySeason ? [
     { kind: 'primary', view: 'delegates' },
     ...(props.game.scenario.cycleSeason?.parties ?? []).map(party => ({ kind: 'primary', view: 'delegates', party }) as const),

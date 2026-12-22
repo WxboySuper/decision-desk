@@ -56,7 +56,7 @@ function RaceTable({ rows, empty }: { rows: RaceRow[]; empty: string }) {
         {row.leader.votes > 0 && row.runnerUp && <span>{marginText(row.marginPct)} GAP</span>}
       </div>
       {row.deskStatus
-        ? <span className="bb-status bb-desk-status" title={row.deskStatus.detail} style={{ backgroundColor: row.deskStatus.tone }}>{row.deskStatus.label}</span>
+        ? <span className="bb-status bb-desk-status" title={row.deskReason ?? row.deskStatus.detail} style={{ backgroundColor: row.deskStatus.tone }}>{row.deskStatus.label}</span>
         : <span className={`bb-status${row.called ? ' bb-called' : ''}`}>{row.called ? 'CALLED' : 'UNDECIDED'}</span>}
     </article>)}
   </div>;
