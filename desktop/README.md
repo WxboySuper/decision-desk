@@ -28,8 +28,8 @@ desktop\src-tauri\target\release\bundle\nsis\Decision Desk_0.1.0_x64-setup.exe
 ```
 
 Local builds do not sign updater artifacts and do not publish anything. The executable and unsigned
-installer are uploaded as CI artifacts by `.github/workflows/desktop.yml`. Signed installers and
-updater metadata are published only from the public repository by `.github/workflows/release.yml`;
+installer are built and checked by the `Desktop check` job in `.github/workflows/ci.yml`. Signed installers and
+updater metadata are published only from the public repository by the release stage of `.github/workflows/ci.yml`;
 see [docs/releases.md](../docs/releases.md) for channels, one-time signing setup and the updater.
 
 ## What works offline and online
@@ -91,7 +91,6 @@ repository secret and an offline backup. Setup, release channels and secrets are
 
 Run `cargo check` inside `desktop/src-tauri` to check the Rust shell. To test room creation
 against a local Worker, set `DESKTOP_API_ORIGIN=http://127.0.0.1:8787` before the desktop build.
-The regular web CI does not need Rust. `.github/workflows/desktop.yml` builds this shell on Windows
-when files under `desktop/` change, or when run manually, and uploads the executable and unsigned
-installer as artifacts. Releases use the same build with `desktop/src-tauri/tauri.release.conf.json`
+The regular web CI does not need Rust. The `Desktop check` job in `.github/workflows/ci.yml` builds this shell on Windows
+on pull requests that change files under `desktop/`. Releases use the same build with `desktop/src-tauri/tauri.release.conf.json`
 generated in CI; see [docs/releases.md](../docs/releases.md).

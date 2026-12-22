@@ -1,28 +1,141 @@
-name: CI and deploy
+name: CI
 
-# Every push and pull request is type-checked, built and tested.
-# A push to main that passes is then deployed to Cloudflare and verified.
-# All jobs use GitHub-hosted runners. Secrets are only passed to the deploy job, which never runs on pull requests.
+# The one workflow, in five stages. "Plan" looks at the situation and decides what the later stages do.
+#
+#   1 Plan      what changed, which channel, which build number
+#   2 Checks    build, tests, engine calibration, changelog, desktop app
+#   3 Gate      CI summary (the one required check)
+#   4 Deploy    the website
+#   5 Release   the Windows app
+#
+#   pull request                    stages 1-3
+#   push to main                    stages 1-5, DEV pre-release
+#   v* tag, or manual with version  stages 1-3 and 5, STABLE release
+#   manual without version          stages 1-4, redeploy main
+#
+# All jobs use GitHub-hosted runners. Secrets only reach the deploy and release jobs, never pull requests.
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Stable release version such as 0.2.0. Leave empty to redeploy main."
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') }}
 
 env:
   # The public URL of the deployed Worker (used to verify a deployment).
   SITE_URL: https://decision-desk-simulator.alex-miller-6464.workers.dev
 
 jobs:
+  # ---------------------------------------------------------------- 1. Plan
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      engine: ${{ steps.areas.outputs.engine }}
+      desktop: ${{ steps.areas.outputs.desktop }}
+      channel: ${{ steps.release.outputs.channel }}
+      version: ${{ steps.release.outputs.version }}
+      tag: ${{ steps.release.outputs.tag }}
+      build_number: ${{ steps.release.outputs.build_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: What changed?
+        id: areas
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          engine=false
+          desktop=false
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            engine=true
+          else
+            if [ "$EVENT" = "pull_request" ]; then range="origin/$BASE...HEAD"; else range="$BEFORE HEAD"; fi
+            if changed=$(git diff --name-only $range 2>/dev/null); then
+              echo "$changed"
+              if echo "$changed" | grep -Eq '^(src/sim/|tests/(generator-v4|difficulty-v4|difficulty-calibration-v4|model-v4|telemetry))'; then engine=true; fi
+              if [ "$EVENT" = "pull_request" ] && echo "$changed" | grep -q '^desktop/'; then desktop=true; fi
+            else
+              echo "Could not diff $range; running the engine checks to be safe."
+              engine=true
+            fi
+          fi
+          echo "engine=$engine" >> "$GITHUB_OUTPUT"
+          echo "desktop=$desktop" >> "$GITHUB_OUTPUT"
+
+      # Releases only happen in the public repository.
+      - name: What gets released?
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC: ${{ github.repository == 'WxboySuper/decision-desk' && github.event.repository.private == false }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+          REQUESTED_VERSION: ${{ inputs.version }}
+          RUN_NUMBER: ${{ github.run_number }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          channel=none
+          version=
+          tag=
+          build_number="$RUN_NUMBER"
+          if [ "$PUBLIC" = "true" ]; then
+            if [ "$EVENT" = "push" ] && [ "$REF" = "refs/heads/main" ]; then
+              channel=dev
+            elif [ "$EVENT" = "push" ] && [[ "$REF" == refs/tags/v* ]]; then
+              channel=stable
+            elif [ "$EVENT" = "workflow_dispatch" ] && [ -n "$REQUESTED_VERSION" ]; then
+              channel=stable
+            fi
+          fi
+          if [ "$channel" = "dev" ]; then
+            version=$(node scripts/release-meta.mjs dev-version "$build_number")
+          elif [ "$channel" = "stable" ]; then
+            if [ "$EVENT" = "workflow_dispatch" ]; then raw="$REQUESTED_VERSION"; else raw="$REF_NAME"; fi
+            version=$(node scripts/release-meta.mjs stable-version "$raw")
+            # Reuse the number the deployed web build of this commit has.
+            build_number=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$HEAD_SHA&status=success&per_page=30" \
+              --jq '[.workflow_runs[] | select(.event == "push" and .head_branch == "main" and .conclusion == "success")][0].run_number // empty')
+            if [ -z "$build_number" ]; then
+              echo "::error title=No successful main CI run::Commit $HEAD_SHA has no successful CI run on main. Merge it and let CI pass before publishing a stable release."
+              exit 1
+            fi
+          fi
+          if [ "$channel" != "none" ]; then tag=$(node scripts/release-meta.mjs tag "$channel" "$version"); fi
+          {
+            echo "channel=$channel"
+            echo "version=$version"
+            echo "tag=$tag"
+            echo "build_number=$build_number"
+          } >> "$GITHUB_OUTPUT"
+          echo "channel=$channel version=$version build=$build_number"
+
+  # ---------------------------------------------------------------- 2. Checks
   build:
     name: Type-check and build
+    needs: [plan]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -41,7 +154,7 @@ jobs:
         run: npm run build
         env:
           # The visible build number is owned by CI; nobody (human or agent) sets it by hand.
-          BUILD_NUMBER: ${{ github.run_number }}
+          BUILD_NUMBER: ${{ needs.plan.outputs.build_number }}
           BUILD_SHA: ${{ github.sha }}
 
       # The deploy job ships exactly the build that was tested here.
@@ -49,6 +162,22 @@ jobs:
         with:
           name: dist
           path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+      # The desktop app's copy of the web build, made once and used by the desktop check or the release.
+      - name: Build the desktop web bundle
+        if: needs.plan.outputs.desktop == 'true' || needs.plan.outputs.channel != 'none'
+        run: npm --prefix desktop run build:web
+        env:
+          BUILD_NUMBER: ${{ needs.plan.outputs.build_number }}
+          BUILD_SHA: ${{ github.sha }}
+
+      - if: needs.plan.outputs.desktop == 'true' || needs.plan.outputs.channel != 'none'
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-dist
+          path: desktop/dist
           if-no-files-found: error
           retention-days: 7
 
@@ -108,6 +237,9 @@ jobs:
   # stays well under ten minutes.
   engine:
     name: Engine calibration shard ${{ matrix.shard }} of 5
+    needs: [plan]
+    # Skipped as a whole, so an unrelated change does not queue five idle runners.
+    if: needs.plan.outputs.engine == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -116,62 +248,81 @@ jobs:
         shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Did the engine change?
-        id: paths
-        env:
-          EVENT: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.ref }}
-          BEFORE: ${{ github.event.before }}
-        run: |
-          pattern='^(src/sim/|tests/(generator-v4|difficulty-v4|difficulty-calibration-v4|model-v4|telemetry))'
-          if [ "$EVENT" = "workflow_dispatch" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [ "$EVENT" = "pull_request" ]; then range="origin/$BASE...HEAD"; else range="$BEFORE HEAD"; fi
-          if ! changed=$(git diff --name-only $range 2>/dev/null); then
-            echo "Could not diff $range; running the engine checks to be safe."; echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          echo "$changed"
-          if echo "$changed" | grep -Eq "$pattern"; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "No engine files changed; skipping calibration."; echo "run=false" >> "$GITHUB_OUTPUT"; fi
-
-      - if: steps.paths.outputs.run == 'true'
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - if: steps.paths.outputs.run == 'true'
-        name: Install
+      - name: Install
         run: npm ci
 
-      - if: steps.paths.outputs.run == 'true'
-        name: Engine calibration tests
+      - name: Engine calibration tests
         run: npm run test:engine -- --shard ${{ matrix.shard }}/5
 
-  # Single required check for branch protection. It passes only when every job above passed or was
-  # legitimately skipped (`engine` and `changelog` are filter jobs), and fails on failures or cancellations.
+  desktop:
+    name: Desktop check
+    needs: [plan, build]
+    if: needs.plan.outputs.desktop == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri -> target
+          # The desktop check and the release share one cache.
+          shared-key: desktop
+
+      - name: Install desktop CLI
+        run: npm ci --prefix desktop
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop-dist
+          path: desktop/dist
+
+      - name: Build desktop app
+        run: npm --prefix desktop run tauri -- build
+
+      - name: Test Rust shell
+        working-directory: desktop/src-tauri
+        run: cargo test
+
+  # ---------------------------------------------------------------- 3. Gate
+  # The single required check for branch protection. Plan, build and tests must succeed; the filtered jobs
+  # may also be skipped.
   summary:
     name: CI summary
-    needs: [build, test, engine, changelog]
+    needs: [plan, build, test, engine, changelog, desktop]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Check required jobs
         env:
+          PLAN: ${{ needs.plan.result }}
           BUILD: ${{ needs.build.result }}
           TEST: ${{ needs.test.result }}
           ENGINE: ${{ needs.engine.result }}
           CHANGELOG: ${{ needs.changelog.result }}
+          DESKTOP: ${{ needs.desktop.result }}
         run: |
           ok=true
-          for pair in "build:$BUILD" "test:$TEST" "engine:$ENGINE" "changelog:$CHANGELOG"; do
+          for pair in "plan:$PLAN" "build:$BUILD" "test:$TEST" "engine:$ENGINE" "changelog:$CHANGELOG" "desktop:$DESKTOP"; do
             name=${pair%%:*}
             result=${pair#*:}
             echo "$name: $result"
             if [ "$result" != "success" ] && [ "$result" != "skipped" ]; then ok=false; fi
-            if { [ "$name" = "build" ] || [ "$name" = "test" ]; } && [ "$result" != "success" ]; then ok=false; fi
+            case "$name" in plan|build|test) if [ "$result" != "success" ]; then ok=false; fi ;; esac
           done
           if [ "$ok" != "true" ]; then
             echo "::error title=Required checks failed::One or more required CI jobs failed or were cancelled."
@@ -179,15 +330,15 @@ jobs:
           fi
           echo "All required CI jobs passed."
 
+  # ---------------------------------------------------------------- 4. Deploy
   deploy:
     name: Deploy to Cloudflare
     needs: [summary, build]
-    # Never runs on pull requests (and never sees secrets on them): only main pushes (and manual runs on main) deploy.
-    # The status function is required: the changelog job is skipped on main pushes, and a plain condition
-    # would skip the deploy along with it.
+    # Only main pushes, and manual runs on main without a version. The status function is required: some
+    # upstream jobs are skipped, and a plain condition would skip the deploy along with them.
     if: >-
       !cancelled() && needs.summary.result == 'success' && needs.build.result == 'success' &&
-      github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.version
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Never run two deployments at once, and never cancel one halfway.
@@ -261,3 +412,125 @@ jobs:
         run: npm run mp:primary-smoke
         env:
           MP_BASE_URL: ${{ env.SITE_URL }}
+
+  # ---------------------------------------------------------------- 5. Release
+  release:
+    name: Publish desktop release
+    needs: [plan, summary, deploy]
+    # A DEV release only follows a successful deploy. A STABLE run does not deploy.
+    if: >-
+      !cancelled() && needs.summary.result == 'success' &&
+      (needs.plan.outputs.channel == 'stable' ||
+       (needs.plan.outputs.channel == 'dev' && needs.deploy.result == 'success'))
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri -> target
+          # The desktop check and the release share one cache.
+          shared-key: desktop
+
+      - name: Install desktop CLI
+        run: npm ci --prefix desktop
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop-dist
+          path: desktop/dist
+
+      - name: Set the release version
+        shell: bash
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: node scripts/release-meta.mjs tauri-config "$VERSION" desktop/src-tauri/tauri.release.conf.json
+
+      - name: Build Windows installer and updater artifacts
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+            echo "::error title=Missing signing key::Add the TAURI_SIGNING_PRIVATE_KEY repository secret. The one-time setup is in docs/releases.md."
+            exit 1
+          fi
+          npm --prefix desktop run tauri -- build --config src-tauri/tauri.release.conf.json
+
+      - name: Stage installer, signature and updater manifest
+        shell: bash
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          BUILD_NUMBER: ${{ needs.plan.outputs.build_number }}
+          BUILD_SHA: ${{ github.sha }}
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+        run: |
+          set -euo pipefail
+          installer=$(find desktop/src-tauri/target/release/bundle/nsis -maxdepth 1 -name '*-setup.exe' | head -n 1)
+          if [ -z "$installer" ]; then
+            echo "::error title=Installer missing::Tauri did not produce an NSIS installer."
+            exit 1
+          fi
+          if [ ! -f "$installer.sig" ]; then
+            echo "::error title=Updater signature missing::Tauri did not produce the .sig file next to the installer. Check TAURI_SIGNING_PRIVATE_KEY and the createUpdaterArtifacts override."
+            exit 1
+          fi
+          if [ "$CHANNEL" = "dev" ]; then
+            notes="Development build from CI run #$BUILD_NUMBER (commit ${BUILD_SHA:0:7})."
+          else
+            notes="Stable release $VERSION from commit ${BUILD_SHA:0:7} (build $BUILD_NUMBER)."
+          fi
+          asset=$(node scripts/release-meta.mjs installer-name "$VERSION")
+          mkdir -p release-assets
+          cp "$installer" "release-assets/$asset"
+          cp "$installer.sig" "release-assets/$asset.sig"
+          node scripts/release-meta.mjs manifest \
+            --version "$VERSION" \
+            --tag "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --installer "$asset" \
+            --signature-file "release-assets/$asset.sig" \
+            --notes "$notes" \
+            --out release-assets/latest.json
+          ls -l release-assets
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          BUILD_NUMBER: ${{ needs.plan.outputs.build_number }}
+          BUILD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [ "$CHANNEL" = "stable" ]; then
+              echo "::error title=Release already exists::Release $TAG already exists. Bump the version instead of reusing a published stable release."
+              exit 1
+            fi
+            gh release delete "$TAG" --yes --cleanup-tag
+          fi
+          if [ "$CHANNEL" = "dev" ]; then
+            gh release create "$TAG" release-assets/* --target "$BUILD_SHA" --prerelease \
+              --title "Decision Desk $VERSION (dev build $BUILD_NUMBER)" \
+              --notes "Development pre-release built from main by CI run #$BUILD_NUMBER (commit ${BUILD_SHA:0:7}). Includes the Windows installer, updater signature and latest.json manifest for the Dev channel."
+          else
+            gh release create "$TAG" release-assets/* --target "$BUILD_SHA" --latest \
+              --title "Decision Desk $VERSION" \
+              --notes "Stable release v$VERSION from commit ${BUILD_SHA:0:7} (build $BUILD_NUMBER). Includes the Windows installer, updater signature and latest.json manifest for the Stable channel."
+          fi
