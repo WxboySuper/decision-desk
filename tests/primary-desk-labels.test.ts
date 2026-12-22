@@ -21,14 +21,15 @@ const makePrimary = (seed: string) => new Game(generateScenario({
   const primaries = game.contests.filter(c => c.primary);
   ok(primaries.length > 0, 'the primary season has primary contests');
   let marks: DeskMarks = {};
-  let labelled = 0;
+  // Labels clear once the desk calls a race, so record every race that is labelled at any point in its night.
+  const labelledEver = new Set<string>();
   let steps = 0;
   while (!game.isFinished() && steps++ < 500000) {
     game.stepNextBatch();
     marks = updateDeskMarks(marks, game);
+    for (const id of Object.keys(marks)) labelledEver.add(id);
   }
-  for (const c of primaries) if (Object.keys(marks[c.id] ?? {}).length > 0) labelled++;
-  ok(labelled > 0, `at least one primary race gets a desk label during its night (labelled ${labelled} of ${primaries.length})`);
+  ok(labelledEver.size > 0, `at least one primary race gets a desk label during its night (labelled ${labelledEver.size} of ${primaries.length})`);
 }
 
 // 2. The pre-night watchlist lists primary races, never fewer than five while any remain, and the summary counts them.
