@@ -10,6 +10,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Changed
+- State roundup, closest races and watchlist boards show six larger race cards a page, with bigger names and figures that use the whole card.
+
+### Changed
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed
