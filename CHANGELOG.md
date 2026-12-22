@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- Presidential primaries say "presidential" in race lists, lower thirds and graphics, like "Iowa Democratic presidential primary", so they are no longer mistaken for down-ballot races. (#74)
 - In a primary season the broadcast decision desk labels primary races and lists them on its watchlist, pre-night summary and starred-race board. (#70)
 - Local music: files you pick or drop are added to the playlist again. (#68)
 - An in-app update now saves a broadcast that has not gone on air yet, including its auto feed and other prep, and reopens it. (#71)
