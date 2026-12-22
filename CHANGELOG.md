@@ -23,8 +23,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The on-air delegate count fits the broadcast screen: awarded delegates are solid, estimates are striped and labelled, and it drops its footer under the lower scroll bar. (#73)
 
 ### Added
-- The broadcaster control room's race lists and prep list show up to three plain facts per race in place of the generic tags: margin (Close, Competitive, Running away), how the counted areas compare with their pre-night expectation ("D running ahead of expected by 4 pts" or "On expected"), counting pace against the night's typical pace (fast, slow or stalled), a lead change in the last 30 minutes, a flip from the previous holder, an upset against a Safe or Likely rating, and call confidence. Hover a chip for its reason. (#NNN)
-- The control room's race list filters to races whose lead changed, flipped, upset or near a call, and sorts by the biggest gap from expectation. Waiting labels (Election Day, more counties, a large batch) show only when the missing vote holds up a close race or a near call. (#NNN)
+- The broadcaster control room's race lists and prep list show up to three plain facts per race in place of the generic tags: margin (Close, Competitive, Running away), how the counted areas compare with their pre-night expectation ("D running ahead of expected by 4 pts" or "On expected"), counting pace against the night's typical pace (fast, slow or stalled), a lead change in the last 30 minutes, a flip from the previous holder, an upset against a Safe or Likely rating, and call confidence. Hover a chip for its reason. (#83)
+- The control room's race list filters to races whose lead changed, flipped, upset or near a call, and sorts by the biggest gap from expectation. Waiting labels (Election Day, more counties, a large batch) show only when the missing vote holds up a close race or a near call. (#83)
 - Primary season broadcasts air a Primary night board in place of As we stand: each party’s delegates against the number to win, and tonight’s states (called, leading, still to close). (#63)
 
 ### Fixed
