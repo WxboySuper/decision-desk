@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_54cab281c5c78c::t_a94986608069a3 1,13,32,37,132,136,139,177-178,183,190-191,197,202,204,206,208,211,214,236,275,303-304
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "308bb7dd8f15e2ce2b9c25a84466737cc92978d9",
+  "prompts": {},
+  "sessions": {
+    "s_54cab281c5c78c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29fe6-67a3-7db0-a0fe-ac13f78cf6a2",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
