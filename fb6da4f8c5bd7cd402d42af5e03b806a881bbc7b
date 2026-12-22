@@ -1,0 +1,79 @@
+src/ui/broadcaster-autofeed.ts
+  s_cbdca71c56ba7e::t_e6b21d0f247b6e 4
+  s_cbdca71c56ba7e::t_96ed571e6bba39 80
+tests/broadcast-stand-layout.test.tsx
+  s_cbdca71c56ba7e::t_21627cccf9f173 1-112
+src/ui/observer-director.ts
+  s_cbdca71c56ba7e::t_3fffa27b2e8eff 4
+  s_cbdca71c56ba7e::t_3c261ddca19252 77
+  s_cbdca71c56ba7e::t_464c6d8c2a7a16 69
+  s_cbdca71c56ba7e::t_f0b31abd33faa2 68,70
+src/ui/ObserverDesk.tsx
+  s_cbdca71c56ba7e::t_35e7f7dd2a8a9f 200
+  s_cbdca71c56ba7e::t_48a85690ccafa8 4
+src/ui/BroadcasterPrep.tsx
+  s_cbdca71c56ba7e::t_5b048d699a1e9c 10
+  s_cbdca71c56ba7e::t_cd4e448545ca9f 78
+tests/broadcaster-graphics-library.test.tsx
+  s_cbdca71c56ba7e::t_8d5d35a19563e0 31-33
+src/ui/broadcast-graphics.ts
+  s_cbdca71c56ba7e::t_1a8adc26654786 230,234-243,245-251,254-265
+  s_cbdca71c56ba7e::t_dfaf6a75b5e415 252-253
+  s_cbdca71c56ba7e::t_55eff682f16145 4-8
+  s_cbdca71c56ba7e::t_c7e799e2c1d755 403
+tests/broadcast-primary-seats.test.ts
+  s_cbdca71c56ba7e::t_8549c3c38f2a78 4
+  s_cbdca71c56ba7e::t_b4ec52e4c252c5 62-63
+  s_cbdca71c56ba7e::t_7600c5d08c8d3d 45,48,52-53
+  s_cbdca71c56ba7e::t_fcbea780eaaf27 8-10
+src/ui/BroadcasterDesk.tsx
+  s_cbdca71c56ba7e::t_7e5191a31d8979 362-364,366
+  s_cbdca71c56ba7e::t_07a481e5685831 9
+  s_cbdca71c56ba7e::t_c596928c5bb6af 59
+  s_cbdca71c56ba7e::t_3cf37ebf2814df 1311
+  s_cbdca71c56ba7e::t_3b59a478f32bfb 1760
+  s_cbdca71c56ba7e::t_a0735dd7e774fd 400-403
+src/ui/balance-layout.ts
+  s_cbdca71c56ba7e::t_dcadcd78115fd0 1-38
+src/ui/broadcast-board-pages.ts
+  s_cbdca71c56ba7e::t_08e2ff3b4bf833 41-42
+src/ui/broadcast-graphics-types.ts
+  s_cbdca71c56ba7e::t_7501faa72c8fe7 147
+  s_cbdca71c56ba7e::t_c4dfbd1fdc481c 96-102
+  s_cbdca71c56ba7e::t_8da3722896dd9d 136
+  s_cbdca71c56ba7e::t_ce3bc8ccd7361b 73
+src/worker/broadcast-validation.ts
+  s_cbdca71c56ba7e::t_ccf80606cb7625 57
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_cbdca71c56ba7e::t_6d99843b18bcb5 143
+  s_cbdca71c56ba7e::t_3a660445d6495f 9
+  s_cbdca71c56ba7e::t_ab6add38491e5c 72
+src/ui/BroadcastBoards.tsx
+  s_cbdca71c56ba7e::t_54faf10bef7b57 272
+  s_cbdca71c56ba7e::t_7dccaf566fa4ae 2
+  s_cbdca71c56ba7e::t_fa370810dc0e4c 79-171,174-179
+  s_cbdca71c56ba7e::t_eea5db5153c132 6,10,173
+  s_cbdca71c56ba7e::t_6e8a80a6960b6b 275
+  s_cbdca71c56ba7e::t_6a102c4ffb4535 249-251,258
+  s_cbdca71c56ba7e::t_d9b793af7028a4 285-292
+src/ui/broadcast-boards.css
+  s_cbdca71c56ba7e::t_f00b16f63ef1ef 297-429
+tests/suites.json
+  s_cbdca71c56ba7e::t_82de459c5fb6b7 119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb6da4f8c5bd7cd402d42af5e03b806a881bbc7b",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

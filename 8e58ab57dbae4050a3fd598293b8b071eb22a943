@@ -1,0 +1,47 @@
+CHANGELOG.md
+  s_cbdca71c56ba7e::t_c1a2139cd5cab0 14,22
+src/ui/App.tsx
+  s_cbdca71c56ba7e::t_c9f6b48963d723 25,31-35,66-67,185-186,370-371,374,377,385-386,398,404,412,419,423,426-467,471,529,537,548,554
+src/ui/BroadcasterCycle.tsx
+  s_cbdca71c56ba7e::t_ebf7d4c41529c2 1,7,11-12,16-25,27,53,63
+src/ui/BroadcasterDesk.tsx
+  s_cbdca71c56ba7e::t_cb75ff49f30fdb 45,164-177,179,198,1138-1145,1147-1148
+src/ui/DesktopUpdates.tsx
+  s_cbdca71c56ba7e::t_a11297e12e654a 8,14,26-28,31-33,68,77,106-112,115,125,132,134,181
+src/ui/broadcast-graphics.ts
+  s_cbdca71c56ba7e::t_4d2a9fee07ff2e 41-49,52-58
+src/ui/desktop-updater.ts
+  s_cbdca71c56ba7e::t_c9f9f9b4b11af2 233,238-242
+src/ui/desktop-updates.css
+  s_cbdca71c56ba7e::t_2b31d326257bad 11-21
+src/ui/resume-after-update.ts
+  s_cbdca71c56ba7e::t_eedc47ca1ed454 1-187
+src/ui/saves.ts
+  s_cbdca71c56ba7e::t_16ca31e02484a9 5,131-132
+src/ui/whats-new.ts
+  s_cbdca71c56ba7e::t_62c816e4bb16d6 3-8,20
+tests/broadcast-graphics.test.ts
+  s_cbdca71c56ba7e::t_3881050c822853 166-170
+tests/desktop-updater.test.ts
+  s_cbdca71c56ba7e::t_c2095defa0c63a 11,199-204
+tests/resume-after-update.test.ts
+  s_cbdca71c56ba7e::t_2d12864fc5f5f4 1-206
+tests/suites.json
+  s_cbdca71c56ba7e::t_e51a06c5d4395a 124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8e58ab57dbae4050a3fd598293b8b071eb22a943",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

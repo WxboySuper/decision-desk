@@ -1,0 +1,32 @@
+tests/desktop-updater.test.ts
+  s_4c69402241b126::t_994ddfffe97cfe 103,106
+  s_4c69402241b126::t_b8d54869aed6ed 6,8-9,11-14
+  s_4c69402241b126::t_bafff6e5e56d6e 191-280,282-295
+  s_4c69402241b126::t_5eb30e82db9205 281
+src/ui/desktop-updater.ts
+  s_4c69402241b126::t_22f3816d01f0cd 325,327-329
+  s_4c69402241b126::t_061f829a7f2770 39-46
+  s_4c69402241b126::t_43dc66182478db 15-22,298,306-307
+  s_4c69402241b126::t_3236e30875b557 309,311-314,317
+  s_4c69402241b126::t_124c6a6f201360 308,310,315-316
+  s_4c69402241b126::t_e12048b7614b4a 190-194,196-197,203,205,207
+  s_4c69402241b126::t_06ec795e04fa07 60,62-64
+  s_4c69402241b126::t_2fb4ce1e3195b9 199-202,204,206,208-212,214-217,219-280,282-297,299-305,330-331,344,353-354
+  s_4c69402241b126::t_73826dfdc56276 345
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2912b90d8858f8a922422b6d42d6344e1e069e5d",
+  "prompts": {},
+  "sessions": {
+    "s_4c69402241b126": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "958237c5-48b8-46f8-875d-a48bb507fc15",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_cbdca71c56ba7e::t_acfc6f7755090a 143
+  s_cbdca71c56ba7e::t_932238d796f6ef 72
+  s_cbdca71c56ba7e::t_23dc46c897f999 9
+src/ui/broadcast-graphics.ts
+  s_cbdca71c56ba7e::t_ae2128c0858985 10
+  s_cbdca71c56ba7e::t_2e1b39f29214d1 227-238
+src/ui/observer-director.ts
+  s_cbdca71c56ba7e::t_6127ce6906e832 68-69
+  s_cbdca71c56ba7e::t_36d99f834966c1 4
+src/ui/BroadcasterPrep.tsx
+  s_cbdca71c56ba7e::t_e98822d1cbb87e 78
+  s_cbdca71c56ba7e::t_f9ec13a3574132 10
+src/ui/broadcaster-autofeed.ts
+  s_cbdca71c56ba7e::t_62bb2e7d8ec8e5 4
+  s_cbdca71c56ba7e::t_c756c7ce0a05f9 80
+src/ui/BroadcasterDesk.tsx
+  s_cbdca71c56ba7e::t_e9be87f4bcffef 399-400
+  s_cbdca71c56ba7e::t_ae391bea712f9d 361
+  s_cbdca71c56ba7e::t_7013e539fac8d8 9
+  s_cbdca71c56ba7e::t_5c19217e9310b6 1308
+tests/broadcast-primary-seats.test.ts
+  s_cbdca71c56ba7e::t_e1fed619e4ee24 6,36,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "68ee716856015ed1b9e880ef4d59e3023c44b0d3",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
