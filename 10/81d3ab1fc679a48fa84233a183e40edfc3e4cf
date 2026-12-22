@@ -1,0 +1,43 @@
+src/ui/SavesDialog.tsx
+  s_e45fe0606084a3::t_a10094de56a611 6-10,12-37,40,50-51,86-92,109-141,147,163,192,200-248,251
+src/ui/broadcast-resume.ts
+  s_e45fe0606084a3::t_dec64e14e7d606 1-76
+  s_e45fe0606084a3::t_4bdacee7dd8b0c 77-83
+src/ui/broadcast-saves.ts
+  s_e45fe0606084a3::t_bcfd798d98c4dd 1-129
+  s_e45fe0606084a3::t_6935cc34656939 130-134
+CHANGELOG.md
+  s_e45fe0606084a3::t_69ec8e26789e93 13-14,19
+src/ui/App.tsx
+  s_e45fe0606084a3::t_2919cf5a4fcf19 36-37,428-455,457-460,463,465,501-502,582,585-586,590,592-593,617,621-622,625
+src/ui/BroadcasterCycle.tsx
+  s_e45fe0606084a3::t_581810cf8bb54b 33,55,65
+src/ui/BroadcasterDesk.tsx
+  s_e45fe0606084a3::t_412f8b14360659 44,46-49,182-183,186,202,205,208,1140-1146,1160-1182,1184,1190-1192,1194-1197,1203-1217,1224,1837-1838,1876-1877,1897
+src/ui/Setup.tsx
+  s_e45fe0606084a3::t_b4b4d21a5aabb4 286
+src/ui/broadcaster-session.ts
+  s_e45fe0606084a3::t_348466f636eedd 38-48
+src/ui/saves.ts
+  s_e45fe0606084a3::t_3a5c351ab8fce8 4,23-34,38-39,45,136,139-140,145,147,160-164,166-167,175-186
+src/ui/whats-new.ts
+  s_e45fe0606084a3::t_ac40607deae949 7
+tests/broadcast-saves.test.ts
+  s_e45fe0606084a3::t_5979c2f798448d 5,7,115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1081d3ab1fc679a48fa84233a183e40edfc3e4cf",
+  "prompts": {},
+  "sessions": {
+    "s_e45fe0606084a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49fb6d14-811c-4c78-90ad-b54aafb606bd",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

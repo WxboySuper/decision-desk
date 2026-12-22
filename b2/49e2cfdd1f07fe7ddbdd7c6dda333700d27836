@@ -1,0 +1,19 @@
+src/ui/resume-after-update.ts
+  s_e45fe0606084a3::t_b5f5434ff34899 113-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b249e2cfdd1f07fe7ddbdd7c6dda333700d27836",
+  "prompts": {},
+  "sessions": {
+    "s_e45fe0606084a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49fb6d14-811c-4c78-90ad-b54aafb606bd",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

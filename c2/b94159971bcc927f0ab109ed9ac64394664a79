@@ -1,0 +1,28 @@
+src/ui/broadcaster-primary.ts
+  s_bcbdcf9af87c56::t_f0a9c99d65d54c 4
+  s_bcbdcf9af87c56::t_305e95a24ff85d 65-68,74-75,77,80-82
+src/ui/broadcaster-clock.ts
+  s_bcbdcf9af87c56::t_cc238b8aeed1f1 8-14,16-17,21
+src/ui/BroadcasterDesk.tsx
+  s_bcbdcf9af87c56::t_ebf55565d5428a 48
+  s_bcbdcf9af87c56::t_e9ddac6afd9603 968-970
+  s_bcbdcf9af87c56::t_e8aa14826625cd 978
+src/ui/election-bulletins.ts
+  s_bcbdcf9af87c56::t_c6b5c871230c28 70-75,100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c2b94159971bcc927f0ab109ed9ac64394664a79",
+  "prompts": {},
+  "sessions": {
+    "s_bcbdcf9af87c56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5188a242-a7bc-4891-9e95-a78fc522bb12",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
