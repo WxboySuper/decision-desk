@@ -6,7 +6,9 @@ import { PollClosingGraphic, POLLS_CLOSING_COUNTDOWN_MS, POLLS_CLOSING_DURATION_
 /** The polls-closing graphic, played inside the broadcast stage. It starts five sim seconds before the polls close:
  *  the sim is held at that moment while the on-screen countdown runs, and the instant it reaches :00 the sim moves
  *  on to the closing, so the results revealed behind the graphic are the real ones. */
-export function ObserverClosing({ game, closeT, states, onDone, advanceClock = true, startedAt }: { game: Game; closeT: number; states: PollClosing[]; onDone?: () => void; advanceClock?: boolean; startedAt?: number | null }) {
+export function ObserverClosing({ game, closeT, states, onDone, advanceClock = true, startedAt, delayMs = 0 }: { game: Game; closeT: number; states: PollClosing[]; onDone?: () => void; advanceClock?: boolean; startedAt?: number | null; delayMs?: number }) {
+  // Fixed when the graphic goes on: the transition ending must not restart the countdown.
+  const [delay] = useState(delayMs);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let cancelled = false;
@@ -15,11 +17,11 @@ export function ObserverClosing({ game, closeT, states, onDone, advanceClock = t
   }, []);
   useEffect(() => {
     if (!ready) return;
-    const close = advanceClock ? window.setTimeout(() => { game.runTo(closeT); }, POLLS_CLOSING_COUNTDOWN_MS) : undefined;
-    const done = onDone ? window.setTimeout(onDone, POLLS_CLOSING_DURATION_MS) : undefined;
+    const close = advanceClock ? window.setTimeout(() => { game.runTo(closeT); }, delay + POLLS_CLOSING_COUNTDOWN_MS) : undefined;
+    const done = onDone ? window.setTimeout(onDone, delay + POLLS_CLOSING_DURATION_MS) : undefined;
     return () => { if (close !== undefined) window.clearTimeout(close); window.clearTimeout(done); };
-  }, [ready, game, closeT, onDone, advanceClock]);
+  }, [ready, game, closeT, onDone, advanceClock, delay]);
   return <div className="observer-closing" role="status" aria-live="polite">
-    <div className="observer-closing-frame"><PollClosingGraphic states={states} year={game.scenario.env.year} ready={ready} startedAt={startedAt} /></div>
+    <div className="observer-closing-frame"><PollClosingGraphic states={states} year={game.scenario.env.year} ready={ready} startedAt={startedAt} delayMs={delay} /></div>
   </div>;
 }
