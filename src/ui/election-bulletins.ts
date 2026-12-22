@@ -74,13 +74,6 @@ function closingOffice(game: Game, contest: Contest): string {
   return party === 'D' ? 'Democratic primary' : party === 'R' ? 'Republican primary' : 'Primary';
 }
 
-/** What a closing state is voting for. A primary season names the party's primary instead of a general-election office. */
-function closingOffice(game: Game, contest: Contest): string {
-  if (!game.scenario.primary) return officeLabel(contest.kind);
-  const party = contest.primary?.cycle?.party ?? contest.primary?.downBallotParty ?? game.scenario.primary.config.party;
-  return party === 'D' ? 'Democratic primary' : party === 'R' ? 'Republican primary' : 'Primary';
-}
-
 /** Store the status before a turn/tick. Reconstructing old history may build the
  * same snapshots, but presentation callers decide which live interval to play. */
 export function captureElectionBulletinStart(game: Game): ElectionBulletinStart {
