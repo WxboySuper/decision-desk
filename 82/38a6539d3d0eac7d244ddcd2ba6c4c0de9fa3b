@@ -1,0 +1,23 @@
+src/ui/BroadcasterDesk.tsx
+  s_3de11d6077aa5a::t_6eb699905ed64a 45,1135,1139
+src/ui/resume-after-update.ts
+  s_3de11d6077aa5a::t_9d19d71e5da6bd 159-163
+tests/resume-after-update.test.ts
+  s_3de11d6077aa5a::t_cd592cad703fc3 23,201-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8238a6539d3d0eac7d244ddcd2ba6c4c0de9fa3b",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
