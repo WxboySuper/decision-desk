@@ -1461,6 +1461,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const outputButton = desktopShell
     ? <button type="button" className="btn" title="Open a clean on-air picture window for OBS capture" onClick={() => { void openBroadcastOutput().catch(error => console.error('Could not open the output window', error)); }}>Output window</button>
     : null;
+  const musicButton = <button type="button" className="btn" title="Play your own music files as a looping playlist" onClick={() => localMusic.open()}>♫ Local music</button>;
   const toggleProgramFull = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void programRef.current?.requestFullscreen?.(); };
   const programMonitor = (hidden: boolean) => <section ref={programRef} className="bcr-area bcr-program" hidden={hidden} aria-label="On air monitor">
     <div className="bcr-monitor-label">
@@ -1671,7 +1672,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
         <div className="brand" aria-label={`${station.name} ${role}`}><span className="observer-bug-mark" aria-hidden="true" /><b>{station.name}</b></div>
         <div className="desk-timeline">
           <div className="clock"><b>{clock.time}</b><small>{finished ? 'Count complete' : link.live ? (clockPlaying ? `${clock.day} · ET · ${displayedClockRate(clockSpeed)}` : 'Paused') : 'Not on air yet'}</small>{catchingUp && <span className="bcr-catching-up" role="status">Catching up</span>}</div>
-          <div className="controls observer-controls">{roomBar}{outputButton}</div>
+          <div className="controls observer-controls">{roomBar}{outputButton}{musicButton}</div>
         </div>
       </header>}
       {role === 'viewer' && roomBar}
@@ -1754,6 +1755,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           </Popover>}
           {roomBar}
           {outputButton}
+          {musicButton}
           <nav className="observer-mode bcr-views" aria-label="View">
             {viewChoices.length > 1 && viewChoices.map(v => <button key={v.id} type="button" aria-pressed={view === v.id} className={view === v.id ? 'on' : ''} onClick={() => setView(v.id)} title={v.hint}>{link && role === 'producer' && v.id === 'director' ? 'Stories' : v.label}{' '}{role === 'director' && v.id === 'director' && unreadPitchCount > 0 && <><span className="bcr-unread-badge is-unread" aria-label={`${unreadPitchCount} new pitches`}>{unreadPitchCount} new</span>{' '}</>}<KeyBadge combo={keymap[v.shortcut]} /></button>)}
           </nav>
@@ -1781,7 +1783,6 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
                 <label className="bcr-sound"><input type="checkbox" checked={musicOn} onChange={e => { setMusicOn(e.target.checked); observerScore.setMusicMuted(!e.target.checked); }} /> Built-in music</label>
                 <label className="bcr-sound"><input type="checkbox" checked={soundsOn} onChange={e => { setSoundsOn(e.target.checked); observerScore.setSfxMuted(!e.target.checked); }} /> Sound effects</label>
                 <label className="bcr-sound"><input type="checkbox" checked={chimeOn} onChange={e => setChimeOn(e.target.checked)} /> Notification chime</label>
-                <button type="button" className="btn ghost" onClick={() => localMusic.open()} title="Your own music files as a looping playlist (also Ctrl+Alt+M)">Local music…</button>
               </details>
               {!link && !noCrew && <button type="button" className="btn" title="Start this night as a shared broadcast: invite a crew (graphics, producer, anchor, desk) and viewers" onClick={() => {
                 const m = game.scenario.modes as { pres?: boolean; sen?: boolean; gov?: boolean; hou?: boolean };
