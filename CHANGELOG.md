@@ -13,9 +13,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Candidate names on a state projection's results card are no longer cut off by the vote count. (#80)
 
 ### Fixed
+- A countdown, call or card taken while the auto feed runs no longer shows the feed's picture first: the graphic comes in from the take and the picture waits behind it. A graphic leaving for the next take, or for the picture behind it, changes in one transition instead of a hard cut. (#79)
 - "Unread only" in the broadcast notifications stays checked when you switch views. (#78)
-
-### Fixed
 - The broadcaster control room holds the clock at each primary night's poll closings, runs the countdown and closing graphic for each one, and names the party primary, the same as a general election. Play at a hold lets the night run on. (#75)
 - Primary nights show the polls-closing graphic and its notice on the playing desk and in turn reports, labelled by each party's primary instead of President. (#72)
 - As we stand stays off air during a primary, where it read delegate counts as seats and showed zeros and "1990 D NEEDED". It is not offered in the control room, auto feed or observer rotation. (#59)
