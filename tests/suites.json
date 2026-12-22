@@ -144,7 +144,8 @@
     "tsx tests/a11y-controls.test.tsx",
     "tsx tests/whats-new.test.tsx",
     "tsx tests/district-presidential.test.ts",
-    "tsx tests/district-partition.test.ts"
+    "tsx tests/district-partition.test.ts",
+    "tsx tests/broadcast-program-chyron.test.tsx"
   ],
   "engine": [
     "tsx tests/generator-v4.test.ts",
