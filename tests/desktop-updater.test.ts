@@ -8,6 +8,7 @@ import {
   compareVersions,
   installUpdate,
   isBroadcastRoute,
+  isOutputRoute,
   isNewerVersion,
   loadChannel,
   manifestUrlForTag,
@@ -194,5 +195,11 @@ const failed = await checkForUpdate('stable', {
 const said = offlineMessage(failed, true) ?? '';
 ok(said.includes('github.com') && said.includes('error sending request'), 'manual check names the server and the error');
 ok(offlineMessage(failed, false) === null, 'automatic check stays quiet');
+
+// Broadcast screens get a corner notice; only the native output window is silent.
+ok(isOutputRoute('?output=1'), 'output window never shows update UI');
+ok(!isOutputRoute('?broadcaster=SEED'), 'control room is not the output window');
+ok(!isOutputRoute('?bcast=ABCDE'), 'broadcast room is not the output window');
+ok(!isOutputRoute(''), 'home is not the output window');
 
 console.log(`desktop updater: ${checks} checks passed`);
