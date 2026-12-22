@@ -1,0 +1,37 @@
+CHANGELOG.md
+  s_cbdca71c56ba7e::t_331f13efd2d8f6 17
+src/ui/Broadcast.tsx
+  s_cbdca71c56ba7e::t_99d72d71aee029 80,104
+src/ui/ChamberGraphic.tsx
+  s_98a3622b5c8ce3::t_5f832b62630229 93
+src/ui/GovernorGraphic.tsx
+  s_cbdca71c56ba7e::t_439c23b9cbc8b3 7,24
+src/ui/HouseSeatsMap.tsx
+  s_cbdca71c56ba7e::t_a17c78b05c6b47 34,85,114-115
+src/ui/PrimaryBroadcast.tsx
+  s_98a3622b5c8ce3::t_efdae0e524ea98 99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "970b24a6e64dcdbb34ca7d8c1cdefd7041cb122b",
+  "prompts": {},
+  "sessions": {
+    "s_98a3622b5c8ce3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97c8db32-0dda-484c-b96c-d0f9289cc3d5",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

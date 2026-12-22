@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_789d55b3ee325c::t_693723aeb090f5 16
+src/ui/BroadcasterDesk.tsx
+  s_789d55b3ee325c::t_80781aa4b79bdf 59,428,432-435,452-454,462-463,466-473,476,478-482,487-491,509-510,586,588-594,599,613-619,682-684,763-764,766-774,780,816,821
+src/ui/broadcaster-cue.ts
+  s_789d55b3ee325c::t_96e7efde4f2439 169-175
+src/ui/whats-new.ts
+  s_789d55b3ee325c::t_5aa182c150c27b 21
+tests/broadcaster-take-order.test.ts
+  s_789d55b3ee325c::t_cb489cd7e346f3 1-20
+tests/suites.json
+  s_789d55b3ee325c::t_eaca5e3bd09516 109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca9d40a51c9ec43a7d316d923fbccf014d750656",
+  "prompts": {},
+  "sessions": {
+    "s_789d55b3ee325c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc80fb19-cc23-49b9-9861-7257059bbf36",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

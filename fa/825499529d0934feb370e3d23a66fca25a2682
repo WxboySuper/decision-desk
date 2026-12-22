@@ -1,0 +1,37 @@
+CHANGELOG.md
+  s_cbdca71c56ba7e::t_9890128af6add9 17-18
+src/ui/BroadcasterDesk.tsx
+  s_cbdca71c56ba7e::t_09e65e669e2d94 47,979-981,989
+src/ui/broadcaster-clock.ts
+  s_cbdca71c56ba7e::t_406113c1a86928 8-14,16-17,21
+src/ui/broadcaster-primary.ts
+  s_cbdca71c56ba7e::t_8bcb9616b18e85 4,65-68,74-75,77,80-82
+src/ui/election-bulletins.ts
+  s_cbdca71c56ba7e::t_03eb42f923ce90 70-75,100,110,117
+src/ui/whats-new.ts
+  s_cbdca71c56ba7e::t_465e73b2e8fbf1 20,22
+tests/broadcaster-primary-closings.test.ts
+  s_cbdca71c56ba7e::t_daedbf094f16bb 1-100
+tests/election-bulletins.test.tsx
+  s_cbdca71c56ba7e::t_2bd42f3986418b 160-162
+tests/primary-poll-closings.test.ts
+  s_cbdca71c56ba7e::t_cc3a251621dcad 1-32
+tests/suites.json
+  s_cbdca71c56ba7e::t_c6afa6eb3fcc50 52,66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fa825499529d0934feb370e3d23a66fca25a2682",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

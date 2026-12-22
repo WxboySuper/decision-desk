@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_3de11d6077aa5a::t_2fdc0fa639d2b5 12-14
+public/audio/CREDITS.md
+  s_cbdca71c56ba7e::t_2f246da8d6d540 1-4
+src/ui/BroadcasterDesk.tsx
+  s_cbdca71c56ba7e::t_e8d6139c16a3e7 1162
+src/ui/observer-audio.ts
+  s_cbdca71c56ba7e::t_74ee5c300b3aaa 13,27-29,110-111,147,180-210,314,330,545
+tests/observer-audio-controls.test.ts
+  s_cbdca71c56ba7e::t_749675b276ef6e 255-264
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0709cfcd030b3ba1e8eda4fb5b0b80a04d99b170",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

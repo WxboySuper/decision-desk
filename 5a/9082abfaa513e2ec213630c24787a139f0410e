@@ -1,0 +1,31 @@
+src/ui/broadcaster-cue.ts
+  s_ba24131edaf6fd::t_197b8c52a83864 169-177
+tests/broadcaster-take-order.test.ts
+  s_cbdca71c56ba7e::t_b3c239d58bbb12 1-20
+tests/suites.json
+  s_ba24131edaf6fd::t_23bd91c3df3ddc 108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5a9082abfaa513e2ec213630c24787a139f0410e",
+  "prompts": {},
+  "sessions": {
+    "s_ba24131edaf6fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "493428ac-9f4f-4365-bdc6-10b560a6415f",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
