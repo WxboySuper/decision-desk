@@ -1,0 +1,23 @@
+tests/house-county-fills.test.ts
+  s_cbdca71c56ba7e::t_3005007007fa6c 1-12
+tests/house-map-cities.test.ts
+  s_cbdca71c56ba7e::t_cff752fa078cd8 1-21
+tests/suites.json
+  s_cbdca71c56ba7e::t_5e1e50817d22de 144-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0d792be638ce835497b393d5c058e97180094fcf",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
