@@ -4,6 +4,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     title: 'Random races',
     items: [
       'The control room\'s auto feed can cut between random closed races for a set period, with a length you pick for each race.',
+    ],
   },
   {
     title: 'Broadcast desk',
