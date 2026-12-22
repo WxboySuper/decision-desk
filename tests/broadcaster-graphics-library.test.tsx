@@ -28,7 +28,11 @@ const races = renderToStaticMarkup(<BroadcasterGraphicsLibrary {...shared} mode=
 const polls = renderToStaticMarkup(<BroadcasterGraphicsLibrary {...shared} mode="cue" initialFilter="Poll closings" onCue={noop} heldCloseT={null} />);
 
 for (const html of [cue, feed]) {
-  for (const label of Object.values(BOARD_LABEL)) assert.ok(html.includes(`>${label}<`), `lists ${label}`);
+  // The primary night board is only offered during a primary season.
+  const primaryOnly = ['Primary night', 'Delegate count'];
+  for (const label of Object.values(BOARD_LABEL).filter(label => !primaryOnly.includes(label))) assert.ok(html.includes(`>${label}<`), `lists ${label}`);
+  assert.ok(!html.includes('>Primary night<'), 'an election night does not offer the primary night board');
+  assert.ok(!html.includes('>Delegate count<'), 'an election night does not offer the delegate count');
   for (const label of ['Search graphics', 'State roundup state', 'Races to watch office', 'Closest races office', 'Pickups office', 'Pin As we stand', '★ Pinned']) assert.ok(html.includes(label), label);
   assert.match(html, /aria-pressed="true">Full screen/, 'starts on Full screen');
   assert.doesNotMatch(html, /aria-pressed="[^"]+">All<|Georgia results|Race status|Banner tag|Senate balance/, 'only the active category shows its contents');

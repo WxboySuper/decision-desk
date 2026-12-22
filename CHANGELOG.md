@@ -10,6 +10,17 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- As we stand stays off air during a primary, where it read delegate counts as seats and showed zeros and "1990 D NEEDED". It is not offered in the control room, auto feed or observer rotation. (#59)
+
+### Changed
+- As we stand comes in two layouts, race bars (default) or President first, chosen with the Balance graphic setting in the control room and the observer broadcast. (#63)
+- Primary night bars show only delegates won, candidates rank by delegates, then states won, then votes, and the board names primary season, not election night. Boards drop their station footer while the lower scroll bar is on air. (#63)
+- The on-air delegate count fits the broadcast screen: awarded delegates are solid, estimates are striped and labelled, and it drops its footer under the lower scroll bar. (#73)
+
+### Added
+- Primary season broadcasts air a Primary night board in place of As we stand: each party’s delegates against the number to win, and tonight’s states (called, leading, still to close). (#63)
+
+### Fixed
 - Presidential primaries say "presidential" in race lists, lower thirds and graphics, like "Iowa Democratic presidential primary", so they are no longer mistaken for down-ballot races. (#74)
 - In a primary season the broadcast decision desk labels primary races and lists them on its watchlist, pre-night summary and starred-race board. (#70)
 - Local music: files you pick or drop are added to the playlist again. (#68)
