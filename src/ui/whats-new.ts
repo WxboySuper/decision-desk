@@ -24,6 +24,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'Primary nights get the polls-closing graphic too, naming each party\'s primary.',
       'As we stand comes in race bars or President first, and a primary season airs a primary night board in its place.',
       'The delegate count fits the broadcast screen, with estimates labelled and no scrolling.',
+      'The on-air race picture fills the screen with no map zoom controls, and a finished primary night stays up until the next one opens.',
       'Presidential primaries say "presidential" in race lists and graphics, like "Iowa Democratic presidential primary".',
       'In a primary season the desk labels primary races and flags a Surprise when the leader was not the pre-night favourite.',
     ],

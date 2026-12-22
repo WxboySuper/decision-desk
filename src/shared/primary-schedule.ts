@@ -20,6 +20,8 @@ export interface PrimaryNight {
   /** Votes are being counted right now (polls closed, a count unfinished). */
   live: boolean;
   done: boolean;
+  /** The opening card has started: the night is the next one on air, polls not yet closed. */
+  opened: boolean;
 }
 
 /** The season's calendar, grouped by voting date, in order. Down-ballot primaries share their state's date. */
@@ -39,13 +41,19 @@ export function primaryNights(game: { contests: Contest[]; t: number }, party?: 
       states: [...new Set(contests.map(contest => contest.state))].sort(),
       live: closed.some(contest => contest.pctIn < 1),
       done: closed.length === contests.length && contests.every(contest => contest.pctIn >= 1),
+      opened: game.t >= closeT - NIGHT_OPEN_LEAD_MIN,
     };
   }).sort((a, b) => a.closeT - b.closeT || a.date.localeCompare(b.date));
 }
 
-/** The night the broadcast is about: the one counting now, else the next to vote, else the last. */
+/** The night the broadcast is about: the one counting now, else the next night once it opens, else the last
+ *  finished night until the next one opens, else the first night still to come. */
 export function currentPrimaryNight(nights: PrimaryNight[]): PrimaryNight | undefined {
-  return nights.find(night => night.live) ?? nights.find(night => !night.done) ?? nights.at(-1);
+  return nights.find(night => night.live)
+    ?? nights.find(night => night.opened && !night.done)
+    ?? [...nights].reverse().find(night => night.done)
+    ?? nights.find(night => !night.done)
+    ?? nights.at(-1);
 }
 
 /** The sim minute each primary night opens at, in order: its first polls closing minus the lead. The same
