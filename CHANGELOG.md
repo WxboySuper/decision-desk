@@ -10,6 +10,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- An in-app update now saves a broadcast that has not gone on air yet, including its auto feed and other prep, and reopens it. (#71)
+
+### Fixed
 - Play in the broadcast control room gets past a primary night's poll-closing hold instead of pausing again at once. (#67)
 
 ### Fixed
