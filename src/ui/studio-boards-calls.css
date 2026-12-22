@@ -174,7 +174,7 @@
   z-index: 10;
   background: var(--sb-field) !important;
   background-size: var(--sb-field-size) !important;
-  color: var(--sc-text);
+  color: var(--sc-text) !important;
   overflow: hidden;
   pointer-events: none;
   animation: projection-hard-out 1ms var(--beat-slam,1.97s) both;
@@ -192,9 +192,7 @@
 #root .state-call-intro-network { position: absolute; bottom: 9%; left: 7%; display: flex; align-items: center; gap: 0.8cqw; color: var(--sc-text); font: 600 1.25cqw/1 var(--sc-font-mono); }
 #root .state-call-intro-network > span { color: var(--sc-text-secondary); border-left: 1px solid var(--sc-line-strong); padding-left: 0.8cqw; font-size: 0.95cqw; letter-spacing: 0.15em; }
 #root .state-call-stripes { position: absolute; inset: 0; overflow: hidden; }
-#root .state-call-stripes i { position: absolute; inset: 10% 0 auto; height: 8%; background: #34465a !important; animation: state-call-stripe var(--beat-stripe,.62s) cubic-bezier(.22,.61,.36,1) var(--beat-riser,1.35s) both; }
-#root .state-call-stripes i:nth-child(2) { top: 20%; background: #34465a !important; animation-delay: calc(var(--beat-riser,1.35s) + .055s); }
-#root .state-call-stripes i:nth-child(3) { top: 30%; background: #34465a !important; animation-delay: calc(var(--beat-riser,1.35s) + .11s); }
+#root .state-call-stripes { display: none; }
 #root .state-call-check {
   position: absolute;
   inset: auto;

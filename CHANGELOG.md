@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Changed
+- Broadcast call animations reveal on the alert beats, keep projection text readable, and leave the called race on air with its current results. (#87)
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed

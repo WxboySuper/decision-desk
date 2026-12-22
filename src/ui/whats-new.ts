@@ -10,6 +10,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     title: 'Random races',
     items: [
       'The control room\'s auto feed can cut between random closed races for a set period, with a length you pick for each race.',
+      'Projection graphics reveal the winner on the alert hit, then leave the called race and its current results on air.',
       'A state roundup with no state picked shows a random state, and the loop can run random states for a set period.',
     ],
   },
