@@ -1,0 +1,69 @@
+.github/workflows/ci.yml
+  s_cbdca71c56ba7e::t_c9e6153a7dc1c5 569
+CHANGELOG.md
+  s_3de11d6077aa5a::t_eea5a77af1c4da 13-14,35-36
+src/ui/BroadcasterDesk.tsx
+  s_cbdca71c56ba7e::t_82f8a1663e6657 56,1660,1742,1752,1855,1871
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_cbdca71c56ba7e::t_6677241cbe06ef 246
+src/ui/BroadcasterParts.tsx
+  s_cbdca71c56ba7e::t_293f10516336a7 1,122-136
+src/ui/BroadcasterPrep.tsx
+  s_cbdca71c56ba7e::t_809d655f05a920 1,16-20,37-38,45-49,116-118,122-123
+src/ui/LiveSidebar.tsx
+  s_cbdca71c56ba7e::t_d885b8421f0603 15-17,22-23,44-45,74-75,78,82-87,109-110,116,123,128,151,156,170-172,178,192,197-198
+src/ui/RaceReadChips.tsx
+  s_cbdca71c56ba7e::t_6cd8888c292eff 1-9
+src/ui/bcr-studio-chrome.css
+  s_cbdca71c56ba7e::t_0c35e62ae3cd18 654-663
+src/ui/broadcaster.css
+  s_cbdca71c56ba7e::t_9807fe47d5e40f 82
+src/ui/race-read.ts
+  s_cbdca71c56ba7e::t_16cfde727a59a2 1-294
+src/ui/whats-new.ts
+  s_cbdca71c56ba7e::t_0e74abc593a325 20
+tests/broadcast-boards.test.tsx
+  s_f3f5710dadde57::t_8b2510a1302d03 72-77,79,102,105
+tests/ci-workflows.test.mjs
+  s_cbdca71c56ba7e::t_55cc0babbec2c0 75-77
+tests/feed-monitor-transition.test.tsx
+  s_cbdca71c56ba7e::t_d6c19a4a477548 1-11
+tests/race-read-ui.test.tsx
+  s_cbdca71c56ba7e::t_ece373e9dbb46e 1-42
+tests/race-read.test.ts
+  s_cbdca71c56ba7e::t_7aea7ef324b3af 1-239
+tests/suites.json
+  s_cbdca71c56ba7e::t_632b5a07e0ea55 8,99-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6372a6b38c0e5a7386b7c5fcde3250fd3fbea65d",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_f3f5710dadde57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a878e2bb-ae82-401c-b557-c42aeb8889c8",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

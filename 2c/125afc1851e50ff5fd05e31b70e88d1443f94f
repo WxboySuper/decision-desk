@@ -1,0 +1,19 @@
+tests/broadcaster-autofeed.test.ts
+  s_f3f5710dadde57::t_5ba85ddd69d284 168-189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c125afc1851e50ff5fd05e31b70e88d1443f94f",
+  "prompts": {},
+  "sessions": {
+    "s_f3f5710dadde57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a878e2bb-ae82-401c-b557-c42aeb8889c8",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}

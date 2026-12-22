@@ -1,0 +1,31 @@
+src/ui/projection-beats.ts
+  s_ba24131edaf6fd::t_d5c67edb48fa8e 1-50
+tests/projection-beats.test.ts
+  s_ba24131edaf6fd::t_d3d16da78d4b67 1-32
+tests/suites.json
+  s_789d55b3ee325c::t_ef77e8e6cf89b9 109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e49cd17b825890a228ae6b63ce79d9a3c1bdc252",
+  "prompts": {},
+  "sessions": {
+    "s_789d55b3ee325c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc80fb19-cc23-49b9-9861-7257059bbf36",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_ba24131edaf6fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "493428ac-9f4f-4365-bdc6-10b560a6415f",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
