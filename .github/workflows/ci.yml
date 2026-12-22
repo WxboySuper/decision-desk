@@ -566,7 +566,7 @@ jobs:
         if: needs.plan.outputs.channel != 'none' && steps.guard.outputs.superseded != 'true'
         with:
           name: release-assets
-          path: .
+          path: release-assets
 
       # Written here, one release at a time, so the notes compare against the release that really came before.
       - name: Write change notes and the updater manifest

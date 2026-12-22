@@ -72,6 +72,9 @@ for (const name of ['Deploy', 'Publish release', 'Write change notes and the upd
 }
 assert.doesNotMatch(pack, /release-meta\.mjs (notes|manifest)/, 'notes are written where releases are serialized');
 
+// upload-artifact drops the folder name when it uploads a single directory, so the release must name it again.
+assert.match(release, /name: release-assets\s+path: release-assets\r?\n/, 'the installer lands where the release looks for it');
+
 // The base Tauri config carries the updater public key (never the private one).
 const tauri = JSON.parse(read('desktop/src-tauri/tauri.conf.json'));
 assert.match(Buffer.from(tauri.plugins.updater.pubkey, 'base64').toString('utf8'), /^untrusted comment: minisign public key: /, 'updater has a real public key');
