@@ -1,5 +1,6 @@
 import {
   DEFAULT_UPDATE_CHANNEL,
+  defaultChannel,
   DEV_RELEASES_URL,
   STABLE_MANIFEST_URL,
   checkForUpdate,
@@ -29,6 +30,9 @@ const throws = (fn: () => unknown, message: string) => {
 // Channel setting: Stable is the default; only explicit "dev" selects Dev; storage failures are harmless.
 eq(DEFAULT_UPDATE_CHANNEL, 'stable', 'Stable is the default channel');
 eq(parseChannel(null), 'stable', 'unset channel is Stable');
+eq(defaultChannel('dev'), 'dev', 'a dev build follows Dev until the player chooses');
+eq(defaultChannel('stable'), 'stable', 'a stable build follows Stable');
+eq(defaultChannel(undefined), 'stable', 'a local build follows Stable');
 eq(parseChannel('dev'), 'dev', 'dev is Dev');
 eq(parseChannel('stable'), 'stable', 'stable is Stable');
 eq(parseChannel('DEV'), 'stable', 'unknown case falls back to Stable');

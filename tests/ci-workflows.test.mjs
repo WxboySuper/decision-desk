@@ -65,4 +65,6 @@ const tauri = JSON.parse(read('desktop/src-tauri/tauri.conf.json'));
 assert.match(Buffer.from(tauri.plugins.updater.pubkey, 'base64').toString('utf8'), /^untrusted comment: minisign public key: /, 'updater has a real public key');
 assert.ok(tauri.plugins.updater.endpoints[0].startsWith('https://github.com/'));
 
+assert.match(ci, /VITE_UPDATE_CHANNEL: \$\{\{ needs\.plan\.outputs\.channel \}\}/, 'the desktop bundle knows which channel it is built for');
+
 console.log('CI and release workflows: passed');
