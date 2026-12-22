@@ -1,0 +1,57 @@
+CHANGELOG.md
+  s_54cab281c5c78c::t_3300031c60d306 14-15,20-22
+src/ui/BroadcasterParts.tsx
+  s_54cab281c5c78c::t_3300031c60d306 88
+src/ui/Broadcast.tsx
+  s_54cab281c5c78c::t_3300031c60d306 105
+src/ui/broadcaster-program.tsx
+  s_54cab281c5c78c::t_3300031c60d306 28,75,78,88,129
+tests/broadcast-boards.test.tsx
+  s_54cab281c5c78c::t_3300031c60d306 72-77,79,102,105
+tests/broadcast-on-air-map-tools.test.ts
+  s_54cab281c5c78c::t_3300031c60d306 1-13
+tests/house-county-fills.test.ts
+  s_54cab281c5c78c::t_3300031c60d306 1-12
+src/ui/studio-boards-base.css
+  s_54cab281c5c78c::t_3300031c60d306 1078-1099
+tests/suites.json
+  s_54cab281c5c78c::t_3300031c60d306 150-153
+src/ui/houseCityLabels.ts
+  s_54cab281c5c78c::t_3300031c60d306 52-81
+tests/house-map-cities.test.ts
+  s_54cab281c5c78c::t_3300031c60d306 1-21
+src/ui/BroadcastBoards.tsx
+  s_54cab281c5c78c::t_3300031c60d306 4,40-41,215,217,271
+src/ui/BroadcasterDesk.tsx
+  s_54cab281c5c78c::t_3300031c60d306 56,274-284,1047,1397,1555-1568,1604,1695,1967
+src/ui/HouseDistrictMap.tsx
+  s_54cab281c5c78c::t_3300031c60d306 8,273
+src/ui/MapResults.tsx
+  s_54cab281c5c78c::t_3300031c60d306 93
+tsconfig.tsbuildinfo
+  s_54cab281c5c78c::t_3300031c60d306 1
+src/ui/house-county-results.css
+  s_54cab281c5c78c::t_3300031c60d306 74
+src/ui/broadcast-board-pages.ts
+  s_54cab281c5c78c::t_3300031c60d306 5-6,49-51
+src/ui/PollClosingGraphic.tsx
+  s_54cab281c5c78c::t_3300031c60d306 20,27-28,43-44,69
+src/ui/ObserverClosing.tsx
+  s_54cab281c5c78c::t_3300031c60d306 9-11,20-21,23,25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0d1c0149eba86fbb6ee851a4f73d4b142139ae5d",
+  "prompts": {},
+  "sessions": {
+    "s_54cab281c5c78c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29fe6-67a3-7db0-a0fe-ac13f78cf6a2",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
