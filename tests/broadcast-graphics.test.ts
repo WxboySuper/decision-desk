@@ -163,6 +163,11 @@ const discovered = new Map<NightEventKind, number>();
   const marks: DeskMarks = { [watched.id]: { long: 0 } };
   ok(deskWatchIds(marks, air.game, { preShow: ids }).includes(watched.id), 'a live desk flag keeps a pre-show pick');
   ok(!deskWatchIds(marks, air.game, { preShow: ids, hidden: new Set([watched.id]) }).includes(watched.id), 'producer hide overrides the desk');
+  // A night with no squeakers: every race counted and lopsided, and no live flags.
+  for (const c of air.game.contests) { c.total = 100; c.votes = c.cands.map((_, index) => index === 0 ? 70 : index === 1 ? 30 : 0); c.pctIn = .6; }
+  const quiet = deskWatchIds({}, air.game, { preShow: ids });
+  ok(quiet.length === 5, 'the desk always watches the five closest uncalled races');
+  ok(!deskWatchIds({}, air.game, { preShow: ids, hidden: new Set([quiet[0]]) }).includes(quiet[0]), 'a hidden race is not topped back up');
 
   const closings = [...new Set(game.contests.map(c => c.closeT))].sort((a, b) => a - b);
   const [first, second] = closings;

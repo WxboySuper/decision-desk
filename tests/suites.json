@@ -121,6 +121,7 @@
     "tsx tests/desktop-networking.test.ts",
     "tsx tests/desktop-cors.test.ts",
     "tsx tests/desktop-updater.test.ts",
+    "tsx tests/resume-after-update.test.ts",
     "tsx tests/desktop-invites.test.tsx",
     "tsx tests/desktop-fullscreen.test.ts",
     "tsx tests/broadcast-output.test.tsx",

@@ -42,6 +42,7 @@ import { makeOnAir, snapshotOnAir } from './broadcaster-onair';
 import type { SetupOptions, GameSnapshot } from '../sim/types';
 import { difficultyParam, recklessParam } from './broadcaster-night';
 import { clearSession, loadSession, saveSession, type BroadcasterSessionState } from './broadcaster-session';
+import { browserResumeStore, clearActivity, recordActivity, registerSaver, stripResumedParam } from './resume-after-update';
 import { localMusic } from './local-music';
 import { closingAt, nextClosingStop, speedAfterFastForward, stepClock, fastForwardStop, FAST_FORWARD_SPEED } from './broadcaster-clock';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
@@ -160,9 +161,22 @@ export function BroadcasterRoute({ query }: { query: URLSearchParams }) {
   }, [seed]);
   // A saved night for this seed is offered for resuming before anything starts.
   const [saved] = useState(() => loadSession(seed));
-  const [started, setStarted] = useState<{ game: Game; state?: BroadcasterSessionState } | null>(() => saved ? null : { game: new Game(generateScenario(options)) });
+  // Reopened after an in-app update (see resume-after-update.ts): resume the saved night without asking again.
+  const autoResume = query.get('resumed') === '1';
+  const [started, setStarted] = useState<{ game: Game; state?: BroadcasterSessionState } | null>(() => {
+    if (saved && autoResume) {
+      try { return { game: Game.restore(generateScenario(options), saved.snapshot), state: saved.state }; } catch { return null; }
+    }
+    return saved ? null : { game: new Game(generateScenario(options)) };
+  });
+  // This control room is now what an update should bring back. The marker is removed from the address once read.
+  useEffect(() => {
+    const search = stripResumedParam(location.search);
+    if (search !== location.search) history.replaceState(null, '', `${location.pathname}${search}`);
+    recordActivity({ kind: 'control-room', seed, url: `${location.pathname}${search}` }, browserResumeStore());
+  }, [seed]);
   const [resumeError, setResumeError] = useState('');
-  const fresh = () => { clearSession(seed); setStarted({ game: new Game(generateScenario(options)) }); };
+  const fresh = () => { clearSession(seed); clearActivity('control-room', browserResumeStore()); setStarted({ game: new Game(generateScenario(options)) }); };
   const resume = () => {
     try { setStarted({ game: Game.restore(generateScenario(options), saved!.snapshot), state: saved!.state }); }
     catch { clearSession(seed); setResumeError("Couldn't resume this night (the app changed since it was saved). Start it over."); }
@@ -181,7 +195,7 @@ export function BroadcasterRoute({ query }: { query: URLSearchParams }) {
       </div>
     </div>;
   }
-  return <BroadcasterDesk key={seed} game={started.game} initialState={started.state} initialView={readView(query)} onNew={() => { clearSession(seed); location.assign(location.pathname); }} />;
+  return <BroadcasterDesk key={seed} game={started.game} initialState={started.state} initialView={readView(query)} onNew={() => { clearSession(seed); clearActivity('control-room', browserResumeStore()); location.assign(location.pathname); }} />;
 }
 
 export function BroadcasterDesk({ game, onNew, initialView, initialState, link, roomBar, noCrew, onFinished }: {
@@ -1121,12 +1135,17 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const sessionRef = useRef(sessionState);
   sessionRef.current = sessionState;
   useEffect(() => {
-    const save = () => { if (game.t >= 0 && !linkRef.current) saveSession({ seed: game.scenario.seed, clock: (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time, snapshot: game.snapshot(), state: sessionRef.current() }); };
-    const timer = window.setInterval(save, SESSION_SAVE_MS);
-    window.addEventListener('pagehide', save);
-    return () => { window.clearInterval(timer); window.removeEventListener('pagehide', save); };
-  }, [game]);
+    // Returns whether the session was written. An update waits on this: a failed write blocks the install.
+    const save = (): boolean => (game.t >= 0 && !link ? saveSession({ seed: game.scenario.seed, clock: (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time, snapshot: game.snapshot(), state: sessionRef.current() }) : true);
+    const timer = window.setInterval(() => { save(); }, SESSION_SAVE_MS);
+    const onHide = () => { save(); };
+    window.addEventListener('pagehide', onHide);
+    const unregister = link ? () => undefined : registerSaver('control-room', save);
+    return () => { window.clearInterval(timer); window.removeEventListener('pagehide', onHide); unregister(); };
+  }, [game, link]);
   const finished = game.isFinished();
+  // A night that is over is not something to resume after an update.
+  useEffect(() => { if (finished && !link) clearActivity('control-room', browserResumeStore()); }, [finished, link]);
   const nightOver = nightOverState(game);
   const [recapOpen, setRecapOpen] = useState(false);
   const [keymap, setKeymap] = useState(loadKeymap);
