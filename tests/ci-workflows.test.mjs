@@ -20,7 +20,13 @@ assert.match(ci, /--shard \$\{\{ matrix\.shard \}\}\/8/, 'shards use the shard r
 assert.match(ci, /matrix:\s*\n\s*shard:\s*\[1, 2, 3, 4, 5\][\s\S]*?npm run test:engine -- --shard \$\{\{ matrix\.shard \}\}\/5/, 'engine calibration also runs in parallel shards');
 assert.match(ci, /summary:\s*\n\s*name: CI summary\s*\n\s*needs:\s*\[build, test, engine, changelog\]\s*\n\s*if: always\(\)/, 'summary job runs after all required jobs');
 assert.match(ci, /deploy:\s*\n\s*name: Deploy to Cloudflare\s*\n\s*needs:\s*\[summary, build\]/, 'deploy waits for the summary job');
-assert.match(ci, /if: github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'/, 'deploy only runs on main, never on pull requests');
+const deploy = ci.split(/^  deploy:$/m)[1];
+const deployIf = deploy.split(/^    runs-on:/m)[0];
+assert.match(deployIf, /github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'/, 'deploy only runs on main, never on pull requests');
+// A skipped job anywhere upstream (changelog on main pushes) skips dependants unless they use a status function.
+assert.match(deployIf, /!cancelled\(\)/, 'deploy is not skipped just because a filter job was skipped');
+assert.match(deployIf, /needs\.summary\.result == 'success'/, 'deploy still requires the CI summary to pass');
+assert.match(deployIf, /needs\.build\.result == 'success'/, 'deploy still requires the build to pass');
 assert.match(ci, /CLOUDFLARE_API_TOKEN: \$\{\{ secrets\.CLOUDFLARE_API_TOKEN \}\}/, 'deploy keeps Cloudflare credentials');
 assert.match(ci, /Verify the deployment is live/, 'deploy still verifies /version.json');
 assert.match(ci, /Smoke-test multiplayer on the live site/, 'deploy still smoke-tests multiplayer');
