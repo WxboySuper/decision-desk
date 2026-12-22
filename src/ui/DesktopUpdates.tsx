@@ -9,6 +9,7 @@ import {
   loadChannel,
   offlineMessage,
   saveChannel,
+  type ChangeGroup,
   type UpdateChannel,
 } from './desktop-updater';
 import { browserResumeStore, cancelResumeAfterUpdate, stageResumeAfterUpdate } from './resume-after-update';
@@ -17,7 +18,15 @@ type UpdateStatus =
   | { kind: 'idle' }
   | { kind: 'checking' }
   | { kind: 'current'; currentVersion?: string }
-  | { kind: 'available'; endpoint: string; version: string; notes?: string; currentVersion?: string }
+  | {
+      kind: 'available';
+      endpoint: string;
+      version: string;
+      notes?: string;
+      changes?: ChangeGroup[];
+      changesLoaded?: boolean;
+      currentVersion?: string;
+    }
   | { kind: 'installing'; version: string }
   | { kind: 'failed'; message: string };
 
@@ -57,6 +66,8 @@ export function DesktopUpdates() {
         endpoint: result.endpoint,
         version: result.version,
         notes: result.notes,
+        changes: result.changes,
+        changesLoaded: result.changesLoaded,
         currentVersion: result.currentVersion,
       });
     } else {
@@ -173,7 +184,23 @@ export function DesktopUpdates() {
           {status.kind === 'available' && (
             <div className="du-available">
               <b>Version {status.version} is available.</b>
-              {status.notes && <p className="small muted" style={{ whiteSpace: 'pre-line', maxHeight: '12rem', overflowY: 'auto' }} tabIndex={0}>{status.notes}</p>}
+              {status.changes && status.changes.length > 0 ? (
+                <div className="small du-changes" role="region" aria-label={`Changes in version ${status.version}`} tabIndex={0}>
+                  {status.changes.map((group) => (
+                    <section key={group.section}>
+                      <h4>{group.section}</h4>
+                      <ul>
+                        {group.items.map((item, index) => <li key={index}>{item}</li>)}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                status.notes && <p className="small muted" style={{ whiteSpace: 'pre-line', maxHeight: '12rem', overflowY: 'auto' }} tabIndex={0}>{status.notes}</p>
+              )}
+              {status.changesLoaded === false && (
+                <p className="small muted" role="note">Couldn’t load the full list of changes. Showing the newest release’s notes only.</p>
+              )}
               <div className="du-actions">
                 <button type="button" className="btn primary" onClick={() => void install()}>Download &amp; install</button>
                 <button type="button" className="btn ghost" onClick={() => later(status.version)}>Later</button>

@@ -25,6 +25,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'A new Studio Command look across the menus, the broadcast boards and the on-air graphics.',
       'A Windows app (beta) with fullscreen, remembered window size, invite links that open the game and in-app updates.',
       'An in-app update saves your game first and brings you back to the same night, control room or room after the restart.',
+      'The update panel lists every change since your version, not only the newest release.',
       'Election maps stay smoother during live counting.',
     ],
   },
