@@ -230,8 +230,13 @@ export async function installUpdate(endpoint: string, deps: UpdaterDeps = {}): P
   }
 }
 
-/** Broadcaster control room, shared broadcast rooms and the on-air output window never prompt. */
+/** Broadcaster control room and shared broadcast rooms: an update is offered as a small notice, never a modal. */
 export function isBroadcastRoute(search: string): boolean {
   const params = new URLSearchParams(search);
   return params.has('broadcaster') || params.has('bcast') || params.has('output');
+}
+
+/** The native on-air output window shows only the program picture: it never shows update UI. */
+export function isOutputRoute(search: string): boolean {
+  return new URLSearchParams(search).has('output');
 }

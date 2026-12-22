@@ -1,20 +1,30 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { CycleGame } from '../sim/cycle-game';
 import { Game } from '../sim/engine';
 import { AccessibleDialog } from './AccessibleDialog';
 import { BroadcasterDesk } from './BroadcasterDesk';
 import { clearSession, loadSession, type BroadcasterSession, type BroadcasterSessionState } from './broadcaster-session';
+import { consumeStageResume, isStageResumeArmed, stageSessionAgrees } from './resume-after-update';
 
 /** One stage of a full cycle run from the control room. The stage saves itself like any broadcaster night, keyed by
  *  its game's seed, and a refresh offers to resume it. `restore` swaps the saved game in before the desk opens. */
-function ProducedStage({ seed, label, fresh, restore, children }: {
-  seed: string; label: string; fresh: boolean;
+function ProducedStage({ seed, cycleSeed, currentT, label, fresh, restore, children }: {
+  seed: string; cycleSeed: string; currentT: number; label: string; fresh: boolean;
   restore: (saved: BroadcasterSession) => void;
   children: (state: BroadcasterSessionState | undefined) => ReactNode;
 }) {
-  const [saved] = useState(() => fresh ? loadSession(seed) : null);
+  // After an update, the open stage resumes its own session without asking, if the session was saved at the same sim
+  // minute as the restored cycle. Otherwise the cycle save stands alone, as on any other load.
+  const [auto] = useState<BroadcasterSessionState | undefined>(() => {
+    if (!isStageResumeArmed(cycleSeed)) return undefined;
+    const session = loadSession(seed);
+    if (!session || !stageSessionAgrees(session.snapshot, currentT)) return undefined;
+    try { restore(session); return session.state; } catch { return undefined; }
+  });
+  useEffect(() => { consumeStageResume(cycleSeed); }, [cycleSeed]);
+  const [saved] = useState(() => !auto && fresh ? loadSession(seed) : null);
   const [choice, setChoice] = useState<'asking' | 'ready'>(saved ? 'asking' : 'ready');
-  const [state, setState] = useState<BroadcasterSessionState | undefined>();
+  const [state, setState] = useState<BroadcasterSessionState | undefined>(auto);
   const [error, setError] = useState('');
   if (choice === 'asking' && saved) {
     const minutes = Math.max(0, Math.round((Date.now() - saved.savedAt) / 60_000));
@@ -40,7 +50,7 @@ function ProducedStage({ seed, label, fresh, restore, children }: {
 /** The primaries of a full cycle, run from the control room. */
 export function ProducedPrimaries({ cycle, onNew, onSeasonDone }: { cycle: CycleGame; onNew: () => void; onSeasonDone: () => void }) {
   const seed = cycle.primary.scenario.seed;
-  return <ProducedStage seed={seed} label="PRIMARIES OF YOUR CYCLE" fresh={cycle.primary.t < 0}
+  return <ProducedStage seed={seed} cycleSeed={cycle.setup.seed} currentT={cycle.primary.t} label="PRIMARIES OF YOUR CYCLE" fresh={cycle.primary.t < 0}
     restore={saved => { cycle.primary = Game.restore(cycle.season, saved.snapshot); }}>
     {state => <BroadcasterDesk key={seed} game={cycle.primary} initialState={state} noCrew onNew={() => { clearSession(seed); onNew(); }} onFinished={{ label: 'On to the conventions →', run: () => { clearSession(seed); onSeasonDone(); } }}/>}
   </ProducedStage>;
@@ -50,7 +60,7 @@ export function ProducedPrimaries({ cycle, onNew, onSeasonDone }: { cycle: Cycle
 export function ProducedGeneral({ cycle, onNew }: { cycle: CycleGame; onNew: () => void }) {
   const general = cycle.general!;
   const seed = general.scenario.seed;
-  return <ProducedStage seed={seed} label="ELECTION NIGHT OF YOUR CYCLE" fresh={general.t < 0}
+  return <ProducedStage seed={seed} cycleSeed={cycle.setup.seed} currentT={general.t} label="ELECTION NIGHT OF YOUR CYCLE" fresh={general.t < 0}
     restore={saved => { cycle.general = Game.restore(general.scenario, saved.snapshot); }}>
     {state => <BroadcasterDesk key={seed} game={cycle.general!} initialState={state} noCrew onNew={() => { clearSession(seed); onNew(); }}/>}
   </ProducedStage>;

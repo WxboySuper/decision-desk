@@ -8,6 +8,17 @@
   align-items: flex-end;
   gap: 8px;
 }
+/* On a broadcast screen the notice sits bottom-left, away from the program and preview monitors on the right. */
+.du-root.du-on-air {
+  right: auto;
+  left: 10px;
+  bottom: 10px;
+  align-items: flex-start;
+}
+.du-banner-on-air {
+  position: static;
+  max-width: min(420px, calc(100vw - 28px));
+}
 .du-toggle {
   font-size: 12px;
   padding: 5px 10px;
