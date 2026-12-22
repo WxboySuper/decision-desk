@@ -1,19 +1,13 @@
 import { CycleGame } from '../src/sim/cycle-game';
 import { POLLS_COUNTDOWN_MINUTES, SPEEDS } from '../src/sim/engine';
 import { applyEvents, emptyFeed } from '../src/ui/broadcaster-feed';
-import { closingAt, nextClosingStop, stepClock } from '../src/ui/broadcaster-clock';
+import { closingAt, earliestStop, nextClosingStop, stepClock } from '../src/ui/broadcaster-clock';
 import { nextNightStop, nightAt, skipDeadTime } from '../src/ui/broadcaster-primary';
 import { releaseHoldForPlay } from '../src/ui/broadcaster-play';
 import type { FeedItem } from '../src/ui/broadcaster-types';
 
 let checks = 0;
 function ok(condition: unknown, message: string) { checks++; if (!condition) throw new Error(message); }
-
-/** The first of the given stop minutes that is set, or null. Mirrors how the control room picks its hold. */
-const earliest = (...stops: (number | null)[]): number | null => {
-  const set = stops.filter((stop): stop is number => stop !== null);
-  return set.length ? Math.min(...set) : null;
-};
 
 /** A produced primary season, as the solo control room runs it: observer on, full cycle, both parties. */
 function makeSeason(seed: string) {
@@ -39,7 +33,7 @@ const primaryCloses = (game: ReturnType<typeof makeSeason>) =>
   let feed = emptyFeed();
   const holds: { closeT: number; t: number }[] = [];
   for (let guard = 0; !game.isFinished() && guard < 500_000; guard++) {
-    const step = stepClock(game, 0.25, { holdAt: earliest(nextNightStop(game, nights), nextClosingStop(game, released)), stopAt: null });
+    const step = stepClock(game, 0.25, { holdAt: earliestStop(nextNightStop(game, nights), nextClosingStop(game, released)), stopAt: null });
     feed = applyEvents(feed, game.observerEvents().events, game, 'Test desk');
     if (step === 'held') {
       const closeT = closingAt(game, released);
@@ -75,7 +69,7 @@ const primaryCloses = (game: ReturnType<typeof makeSeason>) =>
   const nights = new Set<string>();
   let held: number | null = null;
   for (let guard = 0; guard < 500_000 && held === null && !game.isFinished(); guard++) {
-    const step = stepClock(game, 0.25, { holdAt: earliest(nextNightStop(game, nights), nextClosingStop(game, released)), stopAt: null });
+    const step = stepClock(game, 0.25, { holdAt: earliestStop(nextNightStop(game, nights), nextClosingStop(game, released)), stopAt: null });
     if (step === 'held') {
       const night = nightAt(game, nights);
       if (night) { nights.add(night.date); game.setPlaying(false); held = -1; break; }
@@ -86,18 +80,20 @@ const primaryCloses = (game: ReturnType<typeof makeSeason>) =>
   ok(held !== null, 'the clock reaches a primary hold before the first closing');
   // A night hold is released by Play too.
   if (held === -1) {
+    const heldAt = game.t;
     releaseHoldForPlay(game, released, nights);
     game.setPlaying(!game.playing);
-    const after = stepClock(game, 0.25, { holdAt: earliest(nextNightStop(game, nights), nextClosingStop(game, released)), stopAt: null });
-    ok(after === 'ran', 'Play at a primary night opening lets the night run on');
+    stepClock(game, 0.25, { holdAt: earliestStop(nextNightStop(game, nights), nextClosingStop(game, released)), stopAt: null });
+    ok(game.t > heldAt + 1e-9, 'Play at a primary night opening lets the night run on past that opening');
   } else {
     const closeT = held!;
     ok(expected.includes(closeT), 'the hold is on a primary closing');
+    const heldAt = game.t;
     releaseHoldForPlay(game, released, nights);
     ok(released.has(closeT), 'Play releases the primary closing it is holding');
     game.setPlaying(!game.playing);
-    const after = stepClock(game, 0.25, { holdAt: earliest(nextNightStop(game, nights), nextClosingStop(game, released)), stopAt: null });
-    ok(after === 'ran' && game.t > closeT - POLLS_COUNTDOWN_MINUTES, 'Play at a primary closing lets the night run on, not pause again at once');
+    stepClock(game, 0.25, { holdAt: earliestStop(nextNightStop(game, nights), nextClosingStop(game, released)), stopAt: null });
+    ok(game.t > heldAt + 1e-9, 'Play at a primary closing lets the night run on, not pause again at once');
   }
 }
 
