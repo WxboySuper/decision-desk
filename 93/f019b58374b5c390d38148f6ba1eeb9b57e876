@@ -1,0 +1,41 @@
+tests/random-night.test.ts
+  s_354a4d9c206aec::t_083f30f963483d 1-79
+src/shared/broadcast.ts
+  s_354a4d9c206aec::t_52acd21a7eca5b 31
+src/shared/protocol.ts
+  s_354a4d9c206aec::t_34dc8a1d8a89d5 4,22-23,99-100,108,115-117
+src/worker/index.ts
+  s_354a4d9c206aec::t_083faa546547ee 66
+src/worker/room.ts
+  s_354a4d9c206aec::t_8d11bab25bd45b 1068,1082
+tests/broadcast-room.test.mjs
+  s_354a4d9c206aec::t_1152577a8d586b 98
+tests/primary-multiplayer.test.ts
+  s_8decbdff6a1f97::t_31876bebc42453 141
+tests/room-report.test.mjs
+  s_354a4d9c206aec::t_380f9a4c414281 134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "93f019b58374b5c390d38148f6ba1eeb9b57e876",
+  "prompts": {},
+  "sessions": {
+    "s_354a4d9c206aec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fadc4af8-2e77-48ec-a625-3e4a48cf0e03",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_8decbdff6a1f97": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d618c0a36ffeRwKd0TFcCzwxQV",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
