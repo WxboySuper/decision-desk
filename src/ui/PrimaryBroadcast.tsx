@@ -96,7 +96,7 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
         portrait: <Portrait key={cands[index].name} candidate={cands[index]} editable={false}/>,
         called: projection.index === index, hold: true, lastWon: false,
       }))}
-      map={contest.kind === 'HOU' ? <DistrictResults contest={contest}/> : <GeoMap game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer reportedOnly isolatedState initialZoomState={contest.state}/>}
+      map={contest.kind === 'HOU' ? <DistrictResults contest={contest}/> : <GeoMap game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls reportedOnly isolatedState initialZoomState={contest.state}/>}
       modes={null} onNational={() => {}}/>;
   }
   return <section className={`bc-stage primary-broadcast${onAir ? ' bc-clean' : ''}`} aria-label="Primary election broadcast">

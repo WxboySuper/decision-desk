@@ -4,7 +4,7 @@ import { GeoMap } from './GeoMap';
 import { Ctx, useGameVersion, useUi } from './store';
 
 /** Governorships up this year, not a chamber with a majority threshold. */
-export function GovernorGraphic({ game }: { game: Game }) {
+export function GovernorGraphic({ game, clean = false }: { game: Game; clean?: boolean }) {
   useGameVersion(game);
   const parent = useUi();
   const [selected, select] = useState<string | null>(null);
@@ -21,7 +21,7 @@ export function GovernorGraphic({ game }: { game: Game }) {
       {tally.called[2] > 0 && <div className="governor-total governor-other"><b>{tally.called[2]}</b><span>OTHER<small>PROJECTED WINNERS</small></span></div>}
       <div className="governor-total governor-rep"><b>{tally.called[1]}</b><span>REPUBLICANS<small>PROJECTED WINNERS</small></span></div>
     </div>
-    <div className="governor-map"><Ctx.Provider value={context}><GeoMap game={game} kind="GOV" broadcast fillContainer/>
+    <div className="governor-map"><Ctx.Provider value={context}><GeoMap game={game} kind="GOV" broadcast fillContainer hideControls={clean}/>
       {selectedRace?.kind === 'GOV' && <button type="button" className="chamber-map-inspect" onClick={() => parent.select(selectedRace.id)}>Review {selectedRace.stateName} governor race →</button>}
     </Ctx.Provider></div>
     <footer className="governor-footer"><b>{tally.total} GOVERNOR RACES</b><p>{races.map(contest => contest.state).sort().join(' · ')}</p><span>Only this election’s races are shown. Double-click a state for counties.</span></footer>
