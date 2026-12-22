@@ -3,6 +3,7 @@ import type { CycleGame } from '../sim/cycle-game';
 import type { GameSnapshot, SetupOptions } from '../sim/types';
 import { fmtClock } from './format';
 import { RESUME_SAVE_ID } from './resume-after-update';
+import { MANUAL_SAVE_ID } from './broadcast-manual-save';
 
 export interface SaveMeta {
   id: string;
@@ -124,12 +125,16 @@ export async function putSave(rec: SaveRecord): Promise<void> {
   db.close();
 }
 
+/** Internal slots are not saves the player made: the pre-install save and the broadcast manual save. */
+export function isInternalSave(id: string): boolean {
+  return id === RESUME_SAVE_ID || id === MANUAL_SAVE_ID;
+}
+
 export async function listSaves(): Promise<SaveMeta[]> {
   const db = await open();
   const all = await get(db.transaction(META).objectStore(META).getAll() as IDBRequest<SaveMeta[]>);
   db.close();
-  // The pre-install save is an internal slot, not a save the player made.
-  return all.filter((m) => m.id !== RESUME_SAVE_ID).sort((a, b) => b.savedAt - a.savedAt);
+  return all.filter((m) => !isInternalSave(m.id)).sort((a, b) => b.savedAt - a.savedAt);
 }
 
 export async function getSave(id: string): Promise<SaveRecord | null> {
