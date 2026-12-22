@@ -170,8 +170,6 @@ export const dropFeedIds = (cue: Cue, ids: readonly string[]): Cue => {
 /** When a take's picture changes relative to the graphics in the same take: `now` (before them), `after-graphics`
  *  (only once they are off) or `none` (the take has no picture change). */
 export function takePictureTiming(steps: readonly TakeStep[], auto: boolean): 'none' | 'now' | 'after-graphics' {
-  // Today an auto-feed take changes the picture straight away, ahead of its graphics.
-  if (auto) return 'now';
-  if (!steps.some(step => step.kind === 'shot')) return 'none';
+  if (!auto && !steps.some(step => step.kind === 'shot')) return 'none';
   return steps.some(step => step.kind === 'overlay') ? 'after-graphics' : 'now';
 }
