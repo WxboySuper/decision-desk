@@ -5,12 +5,20 @@ import { POLLS_COUNTDOWN_MINUTES, speedValue, type Game } from '../sim/engine';
 
 const EPS = 1e-9;
 
+/** The earliest of the stop minutes that are set, or null. A primary night holds at its opening card and at each
+ *  closing's countdown moment; the clock stops at whichever comes first. */
+export function earliestStop(...stops: (number | null)[]): number | null {
+  const set = stops.filter((stop): stop is number => stop !== null);
+  return set.length ? Math.min(...set) : null;
+}
+
 /** The countdown moment (5 sim seconds before the polls close) of the next closing the clock must stop at,
- *  skipping closings the producer has released (countdown run, skipped, or played through). Null if none left. */
+ *  skipping closings the producer has released (countdown run, skipped, or played through). Null if none left.
+ *  Primary closings count too: each primary closing airs its countdown just like a general-election closing. */
 export function nextClosingStop(game: Game, released: ReadonlySet<number>): number | null {
   let best: number | null = null;
   for (const c of game.contests) {
-    if (c.primary || released.has(c.closeT) || c.closeT <= game.t + EPS) continue;
+    if (released.has(c.closeT) || c.closeT <= game.t + EPS) continue;
     const stop = c.closeT - POLLS_COUNTDOWN_MINUTES;
     if (stop < game.t - EPS) continue;
     if (best === null || stop < best) best = stop;

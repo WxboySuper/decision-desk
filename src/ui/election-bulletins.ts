@@ -67,6 +67,12 @@ export interface ElectionBulletin {
 export interface ElectionBulletinStart { t: number; tooClose: Set<string> }
 
 const officeLabel = (kind: Kind) => kind === 'PRES' || kind === 'PRES_CD' ? 'President' : kind === 'SEN' ? 'Senate' : kind === 'GOV' ? 'Governor' : 'House';
+/** What a closing state is voting for. A primary season names the party's primary instead of a general-election office. */
+function closingOffice(game: Game, contest: Contest): string {
+  if (!game.scenario.primary) return officeLabel(contest.kind);
+  const party = contest.primary?.cycle?.party ?? contest.primary?.downBallotParty ?? game.scenario.primary.config.party;
+  return party === 'D' ? 'Democratic primary' : party === 'R' ? 'Republican primary' : 'Primary';
+}
 
 /** Store the status before a turn/tick. Reconstructing old history may build the
  * same snapshots, but presentation callers decide which live interval to play. */
@@ -91,7 +97,7 @@ export function closingsAt(game: Game, closeT: number): PollClosing[] {
     if (contest.closeT !== closeT) continue;
     let state = grouped.get(contest.state);
     if (!state) { state = { state: contest.state, stateName: contest.stateName, closeT, offices: [], races: 0 }; grouped.set(contest.state, state); }
-    const office = officeLabel(contest.kind);
+    const office = closingOffice(game, contest);
     if (!state.offices.includes(office)) state.offices.push(office);
     if (contest.kind !== 'PRES_CD') state.races++;
   }
