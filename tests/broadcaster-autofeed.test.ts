@@ -165,4 +165,26 @@ ok(!seenStates.some((code, i) => i > 0 && code === seenStates[i - 1]), 'a state 
 const primaryGame = new Game(generateScenario({ seed: 'BCR-STATE-PRIMARY', network: 'x', modes: { pres: true, sen: true, hou: true, gov: true }, assist: 'analyst', observer: {}, primary: defaultPrimaryOptions() }));
 const primaryStates = [...new Set(primaryGame.contests.filter(c => c.primary).map(c => c.state))].sort();
 ok(JSON.stringify(randomStateCandidates(primaryGame)) === JSON.stringify(primaryStates) && primaryStates.length > 0, 'primary night: states with a race that night, whether or not their polls closed');
+// Called races: a race the desk has called gets only an occasional check-in. It never airs back to back while an
+// uncalled race is ready, so with one uncalled race among several the called ones share the rest of the picks.
+const callable = randomRaceCandidates(game);
+ok(callable.length >= 3, 'the called-race check has several closed races to choose from');
+const [uncalledRace, ...calledRaces] = callable;
+for (const id of calledRaces) game.calls.set(id, { contestId: id, cand: 0, t: game.t, pctIn: 1, verdict: 'confirmed', points: 0 });
+let callRun = startRandomRun(null, 'feed-called', game.t);
+let calledShown = 0;
+let previousCalled = false;
+let calledBackToBack = false;
+const CALL_PICKS = 2000;
+for (let i = 0; i < CALL_PICKS; i++) {
+  const pick = nextRandomRace(game, callRun)!;
+  const called = pick.contestId !== uncalledRace;
+  if (called) calledShown++;
+  if (called && previousCalled) calledBackToBack = true;
+  previousCalled = called;
+  callRun = pick.run;
+}
+ok(!calledBackToBack, 'a called race never airs back to back while an uncalled race is ready');
+const calledShare = calledShown / CALL_PICKS;
+ok(calledShare > 0.1 && calledShare < 0.3, `about one pick in five is a called race by default (got ${calledShare.toFixed(3)})`);
 console.log(`broadcaster autofeed tests passed (${checks} checks)`);
