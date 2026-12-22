@@ -3,7 +3,7 @@ import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
 import { mostRecentClosing } from '../src/ui/broadcast-graphics';
 import { resolveSource } from '../src/ui/broadcaster-autofeed';
-import { emptyObserverBoardRotation, pickObserverBoard } from '../src/ui/observer-director';
+import { emptyObserverBoardRotation, pickObserverBoard, type ObserverBoardRotation } from '../src/ui/observer-director';
 
 // As we stand counts seats. During a primary, game.tally() returns delegates, so the board
 // must never be offered, auto-aired or picked by the observer rotation.
@@ -33,7 +33,7 @@ function generalNight(): Game {
 // Observer rotation: over a full cycle of boards, As we stand must never come up during primaries.
 {
   const game = primaryNight();
-  let rotation = { ...emptyObserverBoardRotation(), lastClosingShown: mostRecentClosing(game) };
+  let rotation: ObserverBoardRotation = { ...emptyObserverBoardRotation(), lastClosingShown: mostRecentClosing(game) };
   const kinds: (string | null)[] = [];
   for (let i = 0; i < 12; i++) {
     const picked = pickObserverBoard(game, rotation);
@@ -53,7 +53,7 @@ function generalNight(): Game {
 // General election: As we stand is still offered and airs.
 {
   const game = generalNight();
-  const rotation = { ...emptyObserverBoardRotation(), lastClosingShown: mostRecentClosing(game) };
+  const rotation: ObserverBoardRotation = { ...emptyObserverBoardRotation(), lastClosingShown: mostRecentClosing(game) };
   ok(pickObserverBoard(game, rotation).kind === 'asWeStand', 'general-election observer rotation still airs As we stand first');
   ok(resolveSource(game, { kind: 'shot', shot: { kind: 'board', board: 'asWeStand' } })?.kind === 'board', 'general-election autofeed keeps As we stand');
 }

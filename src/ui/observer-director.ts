@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from '../sim/engine';
 import type { ObserverEvent, ObserverTier } from '../sim/observer-types';
-import { emptyTracker, pickups, scanEvents } from './broadcast-graphics';
+import { boardAvailable, emptyTracker, pickups, scanEvents } from './broadcast-graphics';
 import { mostRecentClosing } from './broadcast-graphics';
 import type { BoardKind, ContestKind, EventTracker, NightEvent } from './broadcast-graphics-types';
 import { closingsAt, type PollClosing } from './election-bulletins';
@@ -65,7 +65,8 @@ export function pickObserverBoard(game: Game, state: ObserverBoardRotation): { k
   }
   const lastClosing = Math.max(...game.contests.map(contest => contest.closeT), Number.NEGATIVE_INFINITY);
   if (!game.contests.some(contest => contest.closeT <= game.t)) return { kind: null, state };
-  const allowed = new Set<BoardKind>(['asWeStand', 'closest', 'stillCounting']);
+  const allowed = new Set<BoardKind>(['closest', 'stillCounting']);
+  if (boardAvailable('asWeStand', game)) allowed.add('asWeStand');
   if (pickups(game).rows.length) allowed.add('pickups');
   if (game.t < lastClosing) allowed.add('comingUp');
   const minuteOfHour = ((game.t % 60) + 60) % 60;

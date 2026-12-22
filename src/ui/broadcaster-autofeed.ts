@@ -1,6 +1,7 @@
 import type { Game } from '../sim/engine';
 import type { Contest } from '../sim/types';
 import { pickSpotlight } from './observer-rundown';
+import { shotAvailable } from './broadcast-graphics';
 import type { AutoFeedItem, AutoFeedSource, AutoFeedState, FeedSlot, Shot, TransitionKind } from './broadcaster-types';
 
 /** Start an empty looping playlist. */
@@ -76,7 +77,7 @@ function importance(game: Game, contestId: string): number {
 
 /** Resolve a smart slot against the current game state. */
 export function resolveSource(game: Game, source: AutoFeedSource, avoid?: Shot | null): Shot | null {
-  if (source.kind === 'shot') return source.shot;
+  if (source.kind === 'shot') return shotAvailable(source.shot, game) ? source.shot : null;
   const avoidId = avoid?.kind === 'race' ? avoid.contestId : null;
   if (source.slot === 'closest') {
     if (game.contests.some(contest => contest.primary)) {

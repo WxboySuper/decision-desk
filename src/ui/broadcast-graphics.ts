@@ -7,6 +7,7 @@ import { MARKS } from './race-notes';
 import { broadcasterRaceTag } from './broadcaster-race-tag';
 import { gameRaceDeskStatus, closingsAt } from './election-bulletins';
 import { ratingLabel } from './format';
+import type { Shot } from './broadcaster-types';
 
 export const DESK_WATCH_MARKS = ['close', 'long', 'flip', 'doubt'] as const;
 const HOUSE_FLAG_MAX_MARGIN_POINTS = 2;
@@ -221,6 +222,18 @@ export function scanEvents(previous: EventTracker, game: GameView, onAir: GameVi
   }
   events.sort((a,b) => a.t-b.t || a.id.localeCompare(b.id));
   return { tracker, events };
+}
+
+/** A primary night's `tally` counts delegates, not seats, so the seat boards must stay off air. */
+export function isPrimaryNight(game: Game): boolean {
+  return Boolean(game.scenario.primary || game.scenario.cycleSeason || game.contests.some(c => c.primary));
+}
+/** Boards that count seats are never offered during a primary. */
+export function boardAvailable(kind: BoardKind, game: Game): boolean {
+  return kind !== 'asWeStand' || !isPrimaryNight(game);
+}
+export function shotAvailable(shot: Shot, game: Game): boolean {
+  return shot.kind !== 'board' || boardAvailable(shot.board, game);
 }
 
 export function asWeStand(onAir: GameView) {

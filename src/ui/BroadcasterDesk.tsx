@@ -6,7 +6,7 @@ import { AccessibleDialog } from './AccessibleDialog';
 import { Broadcast } from './Broadcast';
 import { boardPageCount, FIRST_BOARD_PAGE, type BoardPage } from './broadcast-board-pages';
 import { useBoardPageClock } from './use-board-page-clock';
-import { boardData, deskFlagEvents, deskWatchIds, preShowWatch, preShowSummaryEvent, emptyTracker, eventChannel, scanEvents } from './broadcast-graphics';
+import { boardData, deskFlagEvents, deskWatchIds, preShowWatch, preShowSummaryEvent, emptyTracker, eventChannel, scanEvents, shotAvailable } from './broadcast-graphics';
 import type { EventTracker, NightEvent } from './broadcast-graphics-types';
 import { CallGraphic } from './CallGraphic';
 import { PrimaryBroadcast, primaryClock } from './PrimaryBroadcast';
@@ -357,8 +357,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   // ── What's on screen ───────────────────────────────────────────────────────────────────────────────────────
   const [program, setProgram] = useState<Shot>(() => init?.program ?? (primarySeason ? { kind: 'primary', view: 'delegates' } : { kind: 'chamber', view: views[0] ?? 'president' }));
   const dataForShot = (shot: Shot | null, snapshot?: { game: Game; deskWatch: string[]; deskMarks: DeskMarks; airedTimes: ReadonlyMap<string, number> } | null) => {
-    if (shot?.kind !== 'board') return null;
     const picture = snapshot?.game ?? air;
+    if (shot?.kind !== 'board' || !shotAvailable(shot, picture)) return null;
     return boardData(shot.board, picture, picture, {
       watchlist: [...picture.starred], deskWatch: snapshot?.deskWatch ?? deskWatch, deskMarks: snapshot?.deskMarks ?? deskMarks,
       state: shot.state, closeT: shot.closeT, office: shot.office, airedTimes: snapshot?.airedTimes ?? airedTimes,
@@ -396,6 +396,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   }, [feed.closedHeadlines.length]);
 
   const take = useCallback((shot: Shot, how: TransitionKind, page = FIRST_BOARD_PAGE) => {
+    // Seat boards never air during a primary (see shotAvailable); a stale cue or pin just does nothing.
+    if (!shotAvailable(shot, game)) return;
     if (quiet.current) { setProgram(shot); resetProgramPage(page); setShots(s => [...s, { t: game.t, shot }]); return; }
     const started = transition(how, () => {
       setProgram(shot);
@@ -1303,7 +1305,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const chooseRace = (id: string) => link && role !== 'director' ? putCue({ kind: 'shot', shot: { kind: 'race', contestId: id } }) : cut({ kind: 'race', contestId: id }, cutTx);
 
   const cuedCloseTs = cue.overlays.flatMap(item => item.overlay.kind === 'closing' ? [item.overlay.closeT] : []);
-  const quickPins = shelf.filter(item => item.entry.kind !== 'slot').slice(0, 9);
+  const quickPins = shelf.filter(item => item.entry.kind !== 'slot' && (item.entry.kind !== 'shot' || shotAvailable(item.entry.shot, game))).slice(0, 9);
   const pinIsReady = ({ entry }: ShelfItem) => {
     if (entry.kind === 'shot') return !autoReady && !!cue.shot && sameEntry(entry, { kind: 'shot', shot: cue.shot });
     if (entry.kind === 'lowerThird') return !!cue.lowerThird && sameEntry(entry, { kind: 'lowerThird', spec: cue.lowerThird });
