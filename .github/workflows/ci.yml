@@ -170,6 +170,7 @@ jobs:
         if: needs.plan.outputs.desktop == 'true' || needs.plan.outputs.channel != 'none'
         run: npm --prefix desktop run build:web
         env:
+          VITE_UPDATE_CHANNEL: ${{ needs.plan.outputs.channel }}
           BUILD_NUMBER: ${{ needs.plan.outputs.build_number }}
           BUILD_SHA: ${{ github.sha }}
 
