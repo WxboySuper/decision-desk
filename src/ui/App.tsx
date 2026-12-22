@@ -30,8 +30,8 @@ import { TurnReportModal } from './TurnReport';
 import { SharedTurnReportModal } from './mp/SharedTurnReport';
 import { getSave, makeRecord, putSave, type SaveRecord } from './saves';
 import {
-  browserResumeStore, clearActivity, deskRestoreProblem, loadActivity, recordActivity, registerSaver, RESUME_SAVE_ID,
-  restoreUrl, takeResumeAfterUpdate,
+  armStageResume, browserResumeStore, clearActivity, consumeStageResume, deskRestoreProblem, loadActivity, recordActivity, registerSaver,
+  RESUME_SAVE_ID, restoreUrl, takeResumeAfterUpdate,
 } from './resume-after-update';
 import { Wire } from './Wire';
 import { Broadcast } from './Broadcast';
@@ -447,7 +447,11 @@ function AppInner() {
       getSave(RESUME_SAVE_ID).then((rec) => {
         const problem = deskRestoreProblem(a, rec);
         if (!rec || problem) return finishRestore(problem ?? 'Couldn’t reopen your game after the update.');
-        finishRestore(loadSave(rec) ? '' : 'Couldn’t reopen your game after the update: the save could not be loaded. It is kept.');
+        // A produced cycle also resumes its open stage's session (see ProducedStage); only this restore arms it.
+        if (rec.cycle && rec.setup.observer?.producing) armStageResume(rec.setup.seed);
+        const loaded = loadSave(rec);
+        if (!loaded && rec.cycle) consumeStageResume(rec.setup.seed);
+        finishRestore(loaded ? '' : 'Couldn’t reopen your game after the update: the save could not be loaded. It is kept.');
       }).catch(() => finishRestore('Couldn’t read your saved game after the update. It is kept.'));
       return;
     }

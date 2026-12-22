@@ -4,6 +4,7 @@
 // a browser or Tauri.
 import type { StorageLike } from './desktop-updater';
 import { loadSession } from './broadcaster-session';
+import type { GameSnapshot } from '../sim/types';
 
 export type Activity =
   /** Solo night, station view, primary or full cycle: reopened from the pre-install save. */
@@ -92,17 +93,21 @@ export function registerSaver(kind: ActivityKind, saver: Saver): () => void {
 
 const browserHasSession = (seed: string) => loadSession(seed) !== null;
 
-/** Saves the activity before an install. A mounted saver is used; otherwise the activity is checked against what this
- *  browser still holds. Returns false when the save could not be written. */
+/** Saves the activity before an install. Every mounted saver for it runs, and all must succeed. A produced cycle is a
+ *  cycle activity whose open stage also has a control-room session, so that session is saved with the cycle. With no
+ *  saver mounted, the activity is checked against what this browser still holds. Returns false when a save failed. */
 export async function saveForUpdate(
   activity: Activity,
   store: ResumeStore | null,
-  saver: (kind: ActivityKind) => Saver | undefined = (kind) => savers.get(kind),
+  saver: (kind: string) => Saver | undefined = (kind) => savers.get(kind as ActivityKind),
   hasSession: (seed: string) => boolean = browserHasSession,
 ): Promise<boolean> {
-  const mounted = saver(activity.kind);
-  if (mounted) {
-    try { return (await mounted()) !== false; } catch { return false; }
+  const runners = [saver(activity.kind), activity.kind === 'desk' ? saver('control-room') : undefined].filter((run): run is Saver => !!run);
+  if (runners.length) {
+    for (const run of runners) {
+      try { if ((await run()) === false) return false; } catch { return false; }
+    }
+    return true;
   }
   if (activity.kind === 'desk') { clearActivity('desk', store); return true; } // no night in memory: stale
   // An unmounted control room can only be checked: if its night is not in this browser, installing would lose it.
@@ -141,6 +146,20 @@ export function takeResumeAfterUpdate(store: ResumeStore | null): Activity | nul
   cancelResumeAfterUpdate(store);
   if (!raw || raw.version !== VERSION) return null;
   return parseActivity(raw.activity);
+}
+
+// Produced stages: after an update restore, the cycle's open stage resumes its own broadcaster session without asking.
+// Armed only by that restore (keyed by the cycle's seed) and consumed by the first produced stage that mounts, so a
+// normal load of an old cycle never picks up a session.
+const armedCycles = new Set<string>();
+export function armStageResume(cycleSeed: string): void { armedCycles.add(cycleSeed); }
+export function isStageResumeArmed(cycleSeed: string): boolean { return armedCycles.has(cycleSeed); }
+export function consumeStageResume(cycleSeed: string): void { armedCycles.delete(cycleSeed); }
+
+/** A session can be used only if it was saved at the same sim minute as the restored cycle's game. */
+export function stageSessionAgrees(snapshot: GameSnapshot, gameT: number): boolean {
+  const t = (snapshot as { t?: unknown }).t;
+  return typeof t === 'number' && t === gameT;
 }
 
 /** The control-room URL to reopen, marked so the route resumes its saved session without asking again. */
