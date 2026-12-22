@@ -52,10 +52,11 @@ import { LazyBoundary, LazySavesDialog } from './lazy-screens';
 import { localMusic } from './local-music';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
-import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
+import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, officeOf, RANDOM_OFFICES, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, randomRaceOptionsOf, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
+import { RandomRaceFilters } from './broadcaster-random-filters';
 import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
-import type { AirMethod, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
+import type { AirMethod, AutoFeedItem, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
 import { emptyCue, clearCue, cueAction, cueLabels, planTake, takePictureTiming, dropFeedIds, removeShot, removeLowerThird, removeBanner, removeCrawl, removeOverlay, hasGraphics, isEmptyCue } from './broadcaster-cue';
 import type { Cue, TakeStep, ShelfItem, OverlaySpec } from './broadcaster-types';
 import { addShelfItem, loadShelf, sameEntry, saveShelf, toggleShelfItem } from './broadcaster-shelf';
@@ -713,15 +714,22 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const [feedSince, setFeedSince] = useState(() => Date.now());
   const feedShotRef = useRef(feedShot);
   feedShotRef.current = feedShot;
-  const airRef = useRef(air);
-  airRef.current = air;
+  /** The desk's full game. Called races are read from it: the on-air view only holds the calls that aired. */
+  const deskGameRef = useRef(game);
+  deskGameRef.current = game;
   /** The running random races period (see broadcaster-autofeed.ts). Local to this browser; it restarts on resume. */
   const randomRun = useRef<RandomRun | null>(null);
+  /** The producer's note on a random races item: why its last pick widened past the filters, or that nothing was ready. */
+  const [randomNote, setRandomNote] = useState<{ itemId: string; text: string } | null>(null);
+  /** Random periods in a row that found nothing to show. The feed skips them at once until it has been round once. */
+  const emptyRandomRuns = useRef(0);
+  const gameOffices = useMemo(() => new Set(game.contests.map(contest => officeOf(contest.kind))), [game]);
   /** Cut to the next random pick (a race or a state) for the running period, or null while none is eligible. */
-  const nextRandomShot = (kind: RandomKind): Shot | null => {
-    const next = randomRun.current && nextRandomPick(airRef.current, kind, randomRun.current);
+  const nextRandomShot = (kind: RandomKind, item: AutoFeedItem): Shot | null => {
+    const next = randomRun.current && nextRandomPick(deskGameRef.current, kind, randomRun.current, randomRaceOptionsOf(item));
     if (!next) return null;
     randomRun.current = next.run;
+    setRandomNote(next.note ? { itemId: item.id, text: next.note } : null);
     return randomPickShot(kind, next.id);
   };
   const playing = currentFeedItem(autoFeed);
@@ -731,26 +739,35 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     const kind = playing && randomKindOf(playing.source);
     if (playing && kind) {
       randomRun.current = startRandomRun(randomRun.current, playing.id, air.t);
-      shot = nextRandomShot(kind);
+      shot = nextRandomShot(kind, playing);
     } else shot = resolveSource(air, playing.source, feedShotRef.current);
     setFeedSince(Date.now());
     if (shot) setFeedShot(shot);
+    // A random period with nothing to show moves on at once, with a note. After one full loop of them the feed waits
+    // a beat per period instead, so a playlist with nothing ready does not spin.
+    if (shot) emptyRandomRuns.current = 0;
+    else if (kind) {
+      emptyRandomRuns.current++;
+      setRandomNote({ itemId: playing.id, text: 'Nothing to show yet: no closed race is ready for this period, so the feed moved on.' });
+    }
+    const moveOn = !!kind && !shot && emptyRandomRuns.current <= autoFeedRef.current.items.length;
     const timer = window.setTimeout(() => {
       setAutoFeed(stepFeed);
       setFeedCycle(cycle => cycle + 1);
-    }, shot ? playing.seconds * 1000 : EMPTY_SLOT_MS);
+    }, shot ? playing.seconds * 1000 : moveOn ? 0 : EMPTY_SLOT_MS);
     return () => window.clearTimeout(timer);
   }, [playing?.id, playing?.seconds, feedCycle]);
   useEffect(() => {
     // Random races cut to a new race every raceSeconds until the period (the item's length) ends.
-    const kind = playing && randomKindOf(playing.source);
+    if (!playing) return;
+    const kind = randomKindOf(playing.source);
     if (!kind) return;
     const cut = window.setInterval(() => {
-      const shot = nextRandomShot(kind);
+      const shot = nextRandomShot(kind, playing);
       if (shot) setFeedShot(shot);
-    }, (playing?.raceSeconds ?? RANDOM_RACE_SECONDS) * 1000);
+    }, (playing.raceSeconds ?? RANDOM_RACE_SECONDS) * 1000);
     return () => window.clearInterval(cut);
-  }, [playing?.id, playing?.raceSeconds, feedCycle]);
+  }, [playing?.id, playing?.raceSeconds, playing?.randomRaces, feedCycle]);
   useEffect(() => {
     // The auto feed waits while a graphic is up, so it never transitions underneath (or over) an animation.
     if (source !== 'auto' || !feedShot || busy || pendingTake.current || queuedShot || stage.isBusy() || sameShot(feedShot, program)) return;
@@ -1774,6 +1791,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
                   {isRandomItem(item) && <select aria-label={randomKindOf(item.source) === 'state' ? 'Seconds per state' : 'Seconds per race'} value={item.raceSeconds ?? RANDOM_RACE_SECONDS} onChange={e => editFeed(a => updateFeedItem(a, item.id, { raceSeconds: Number(e.target.value) }))}>{[...new Set([...FEED_SECONDS, item.raceSeconds ?? RANDOM_RACE_SECONDS])].sort((x, y) => x - y).map(s => <option key={s} value={s}>{s}s a {randomKindOf(item.source) === 'state' ? 'state' : 'race'}</option>)}</select>}
                   <select aria-label="Transition in" value={item.transition} onChange={e => editFeed(a => updateFeedItem(a, item.id, { transition: e.target.value as TransitionKind }))}>{TRANSITIONS.map(t => <option key={t.kind} value={t.kind}>{t.label}</option>)}</select>
                 </div>
+                {randomKindOf(item.source) === 'race' && <RandomRaceFilters options={randomRaceOptionsOf(item)} offices={RANDOM_OFFICES.filter(office => gameOffices.has(office.id))} onChange={patch => editFeed(a => updateFeedItem(a, item.id, { randomRaces: patch }))} />}
+                {randomNote?.itemId === item.id && <small className="bcr-seg-note" role="status">{randomNote.text}</small>}
               </div>
               <span className="bcr-seg-tag">{now ? `${feedLeft}s` : ''}</span>
               <span className="bcr-seg-move">
