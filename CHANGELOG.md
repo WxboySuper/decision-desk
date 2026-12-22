@@ -11,9 +11,11 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Fixed
 - As we stand stays off air during a primary, where it read delegate counts as seats and showed zeros and "1990 D NEEDED". It is not offered in the control room, auto feed or observer rotation. (#59)
+- The broadcast decision desk always keeps at least five uncalled races on its watchlist. (#62)
 - A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 
 ### Added
+- An in-app desktop update saves your night first and brings you back to it after the restart: the desk, station view, cycle, broadcaster control room, crew room or multiplayer room. A failed save blocks the update. Broadcast screens show the update as a small corner notice, and the on-air output window stays clean. (#60)
 - The website's Get the Windows app link downloads the installer directly. (#52)
 - Night difficulty and the station's decision desk accept Random. The seed picks them, the night stays hidden until its report, and the same seed replays the same night. (#51)
 - A What's new list on the start screen shows recent highlights for players. (#48)

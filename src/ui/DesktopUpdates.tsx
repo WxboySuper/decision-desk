@@ -5,11 +5,13 @@ import {
   checkForUpdate,
   installUpdate,
   isBroadcastRoute,
+  isOutputRoute,
   loadChannel,
   offlineMessage,
   saveChannel,
   type UpdateChannel,
 } from './desktop-updater';
+import { browserResumeStore, cancelResumeAfterUpdate, stageResumeAfterUpdate } from './resume-after-update';
 
 type UpdateStatus =
   | { kind: 'idle' }
@@ -21,11 +23,14 @@ type UpdateStatus =
 
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
-/** Desktop-only update panel and banner. Checks are silent when offline, installs only when asked,
- *  and nothing is shown on broadcast routes so an update never interrupts a show. */
+/** Desktop-only update panel and banner. Checks are silent when offline and installs only when asked. On a broadcast
+ *  screen the update is a small notice in the corner (never a modal), and the native output window shows nothing at all.
+ *  Before any install the current night is saved and a flag is set, so the restart brings the player back to it. */
 export function DesktopUpdates() {
   const supported = useMemo(() => hasTauriShell(), []);
-  const broadcast = isBroadcastRoute(typeof location !== 'undefined' ? location.search : '');
+  const search = typeof location !== 'undefined' ? location.search : '';
+  const broadcast = isBroadcastRoute(search);
+  const output = isOutputRoute(search);
   const [channel, setChannel] = useState<UpdateChannel>(() => loadChannel());
   const [fullscreen, setFullscreen] = useState(false);
   const [open, setOpen] = useState(false);
@@ -60,7 +65,7 @@ export function DesktopUpdates() {
   }, []);
 
   useEffect(() => {
-    if (!supported || broadcast) return;
+    if (!supported || output) return;
     void runCheck(channel, false);
     const timer = setInterval(() => {
       if (document.visibilityState === 'visible') void runCheck(channel, false);
@@ -69,7 +74,7 @@ export function DesktopUpdates() {
       clearInterval(timer);
       checkSeq.current++;
     };
-  }, [supported, broadcast, channel, runCheck]);
+  }, [supported, output, channel, runCheck]);
 
   useEffect(() => {
     if (!supported) return;
@@ -98,8 +103,16 @@ export function DesktopUpdates() {
     if (status.kind !== 'available') return;
     const { endpoint, version } = status;
     setStatus({ kind: 'installing', version });
+    // Save the night first. If that fails, nothing is installed and the player keeps playing.
+    const store = browserResumeStore();
+    const staged = await stageResumeAfterUpdate(store);
+    if (!staged.ok) {
+      setStatus({ kind: 'failed', message: staged.reason });
+      return;
+    }
     const installed = await installUpdate(endpoint);
     if (!installed) {
+      cancelResumeAfterUpdate(store);
       setStatus({ kind: 'failed', message: 'Could not install the update. Your current build is still running.' });
     }
   };
@@ -109,16 +122,16 @@ export function DesktopUpdates() {
     setOpen(false);
   };
 
-  if (!supported || broadcast) return null;
+  if (!supported || output) return null;
 
   const info = buildInfo();
   const channelLabel = channel === 'dev' ? 'Dev' : 'Stable';
   const showBanner = status.kind === 'available' && dismissed !== status.version && !open;
 
   return (
-    <div className="du-root">
+    <div className={'du-root' + (broadcast ? ' du-on-air' : '')}>
       {showBanner && (
-        <div className="du-banner" role="status">
+        <div className={'du-banner' + (broadcast ? ' du-banner-on-air' : '')} role="status">
           <span>
             <b>Desktop update available.</b> Version {status.version} is on the {channelLabel} channel.
           </span>
@@ -165,7 +178,7 @@ export function DesktopUpdates() {
                 <button type="button" className="btn primary" onClick={() => void install()}>Download &amp; install</button>
                 <button type="button" className="btn ghost" onClick={() => later(status.version)}>Later</button>
               </div>
-              <p className="small muted">The app restarts after installing. Updates are hidden during broadcasts.</p>
+              <p className="small muted">The app saves your game first, then restarts and brings you back to it. Nothing installs until you choose.</p>
             </div>
           )}
           {status.kind === 'installing' && (
