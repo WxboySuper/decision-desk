@@ -1,0 +1,71 @@
+CHANGELOG.md
+  s_3de11d6077aa5a::t_54b4bbc7dbac57 19,110
+src/shared/protocol.ts
+  s_3de11d6077aa5a::t_6006f1aa87e3e0 17,99-100,102,109,117,145
+src/sim/cycle-game.ts
+  s_3de11d6077aa5a::t_a2e9f732973824 56-57
+src/sim/district-partition.ts
+  s_3de11d6077aa5a::t_14557240018a5e 1-70
+src/sim/engine.ts
+  s_3de11d6077aa5a::t_1370d3c653f6f3 312
+src/sim/generate.ts
+  s_3de11d6077aa5a::t_3bf44911c8a883 9-10,387-402,420-421,587,609,665,745,792-795,808-815
+src/sim/house-geography.ts
+  s_3de11d6077aa5a::t_bae2798a22829d 3,32-52
+src/sim/types.ts
+  s_3de11d6077aa5a::t_01ddaee897e714 242,280
+src/ui/App.tsx
+  s_3de11d6077aa5a::t_cc45854f174dee 416-417
+src/ui/BroadcasterDesk.tsx
+  s_3de11d6077aa5a::t_481a5e378adf6a 157
+src/ui/HouseDistrictMap.tsx
+  s_3de11d6077aa5a::t_4f4fdc15fda454 192
+src/ui/mp/WatchCycleGame.tsx
+  s_3de11d6077aa5a::t_ac78c631c04eb5 50
+src/ui/mp/replay.ts
+  s_3de11d6077aa5a::t_2de9afb5893808 31
+src/worker/index.ts
+  s_3de11d6077aa5a::t_d55e518f2c55ab 58-59,65-66
+src/worker/room.ts
+  s_3de11d6077aa5a::t_c8975e2a435746 282,313,367,379,1049,1066-1067
+tests/broadcast-cycle-room.test.mjs
+  s_3de11d6077aa5a::t_f531a4e0f603f2 87,151
+tests/broadcast-room.test.mjs
+  s_3de11d6077aa5a::t_729281f5eb34b3 77,98-101,130,180,579-580,694
+tests/cycle-multiplayer.test.ts
+  s_3de11d6077aa5a::t_b98c9808c46800 26-28
+tests/district-partition.test.ts
+  s_3de11d6077aa5a::t_285253c14861c7 1-72
+tests/district-presidential.test.ts
+  s_3de11d6077aa5a::t_26cc12a4aad313 1-155
+tests/house-county-generation.test.ts
+  s_3de11d6077aa5a::t_be0c6ff78b7da6 102
+tests/primary-multiplayer.test.ts
+  s_3de11d6077aa5a::t_9b958fa7d19870 141
+tests/random-night.test.ts
+  s_3de11d6077aa5a::t_267156cae9f8e6 68,70-72,74-75
+tests/room-report.test.mjs
+  s_3de11d6077aa5a::t_3fa8d72c44070c 73,115-116,128-131,137,201
+tests/sim.test.ts
+  s_3de11d6077aa5a::t_2400cdc1c2c121 28,30-32
+tests/suites.json
+  s_3de11d6077aa5a::t_7afaf9eeffeb36 133-135
+tests/support/scenario-digest.ts
+  s_3de11d6077aa5a::t_261dcd32c5a174 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "efc12b20e04a4b4849fa24bc5d361b809b8e10ec",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
