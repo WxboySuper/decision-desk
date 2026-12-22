@@ -69,14 +69,14 @@ const makeRows = <T,>(row: T, count = 12) => Array.from({ length: count }, (_, i
 const longWatchlist: BoardData = { kind: 'watchlist', office: 'SEN', data: { rows: makeRows(race, 39) } };
 const firstPage = renders(longWatchlist);
 includes(firstPage, 'Races to watch · Senate', 'the board names its office');
-includes(firstPage, '>1 / 4<', 'the first page shows the total page count');
-includes(firstPage, '>Race #10<', 'ten races fit on page one');
-assert.doesNotMatch(firstPage, />Race #11<|MORE RACES/); checks++;
-const lastPage = renders(longWatchlist, 3);
-includes(lastPage, '>4 / 4<', 'the last page shows its position');
-includes(lastPage, '>Race #31<', 'the last page starts at row 31');
+includes(firstPage, '>1 / 7<', 'the first page shows the total page count');
+includes(firstPage, '>Race #6<', 'six races fit on page one');
+assert.doesNotMatch(firstPage, />Race #7<|MORE RACES/); checks++;
+const lastPage = renders(longWatchlist, 6);
+includes(lastPage, '>7 / 7<', 'the last page shows its position');
+includes(lastPage, '>Race #37<', 'the last page starts at row 37');
 includes(lastPage, '>Race #39<', 'the last page shows the final race');
-assert.doesNotMatch(lastPage, />Race #30</); checks++;
+assert.doesNotMatch(lastPage, />Race #36</); checks++;
 
 const overflowingBoards: BoardData[] = [
   { kind: 'closest', data: { rows: makeRows(race) } },
@@ -99,9 +99,10 @@ const overflowingBoards: BoardData[] = [
 ];
 for (const board of overflowingBoards) {
   const pageTwo = renders(board, 1);
+  const raceCards = board.kind === 'closest' || board.kind === 'stateRoundup';
   includes(pageTwo, '>2 / 2<', `${board.kind} shows the second page`);
   includes(pageTwo, `>Race #${board.kind === 'topOfHour' ? 1 : 12}<`, `${board.kind} shows its later rows`);
-  assert.doesNotMatch(pageTwo, />Race #10</, `${board.kind} does not repeat a row from page one`); checks++;
+  assert.doesNotMatch(pageTwo, raceCards ? />Race #6</ : />Race #10</, `${board.kind} does not repeat a row from page one`); checks++;
   if (board.kind === 'topOfHour') {
     includes(pageTwo, '>Pickup winner<', 'the last-hour pickups page with the calls');
     includes(pageTwo, 'class="bb-arrow">→', 'a pickup shows both parties');

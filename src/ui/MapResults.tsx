@@ -90,7 +90,7 @@ export function MapResults({ contest, kind, year, time, candidates, counted, tot
     <section className="mr-map" aria-label={primaryOffice ? 'Primary state and county map' : kind === 'HOU' ? 'House races' : 'Interactive state and county map'}>
       {!national && <h3 className="mr-map-heading">{detailView === 'tiles' ? 'HOUSE DISTRICTS' : kind === 'HOU' ? 'LEADING IN DISTRICT' : 'LEADING IN COUNTY'}</h3>}
       {map}
-      <div className="mr-map-tools">{!national && <button type="button" onClick={onNational}>← National results</button>}{displaySwitch}</div>
+      {clean ? null : <div className="mr-map-tools">{!national && <button type="button" onClick={onNational}>← National results</button>}{displaySwitch}</div>}
       {modes}
     </section>
     <footer className="mr-footer"><span>{footerLabel ?? (national ? `${needed} TO WIN${otherTally ? ` · OTHER ${otherTally}` : ''}` : contest.ev ? `${contest.ev} ELECTORAL VOTES` : contest.title)}</span><span>{national ? `${percentIn.toFixed(1)}% COUNTED · ` : ''}{fmtVotes(total)} VOTES REPORTED</span><time>{time} ET</time></footer>

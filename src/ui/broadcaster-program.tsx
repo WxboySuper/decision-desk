@@ -25,7 +25,7 @@ import { ObserverChyron } from './ObserverChyron';
 import { Balance, ObserverRundown, Race } from './ObserverRundown';
 import { PresidentialProjection } from './PresidentialProjection';
 import { EventCard } from './EventCards';
-import { Ticker, ShotContext, TransitionOverlays } from './BroadcasterParts';
+import { Ticker, ShotContext, TransitionOverlays, REVEAL_MS } from './BroadcasterParts';
 import { BroadcasterFinale } from './BroadcasterFinale';
 import { nextClosing } from './observer-rundown-slides';
 import { readableInk } from './station-color';
@@ -72,10 +72,10 @@ export function LowerThirdView({ which, shot, picture, still, primarySeason }: {
 }
 
 /** A graphic playing over the picture. `duplicate` previews the host's picture with no live callbacks. */
-export function OnAirGraphicView({ presented, game, air, station, primarySeason, leadIn, overlayHeld = false, duplicate = false, animationStartedAt = null, onLeadInDone, onClosingDone, onGraphicDone }: {
+export function OnAirGraphicView({ presented, game, air, station, primarySeason, leadIn, overlayHeld = false, duplicate = false, animationStartedAt = null, closingDelayMs = 0, onLeadInDone, onClosingDone, onGraphicDone }: {
   presented: AirGraphic | null; game: Game; air: Game; station: StationSpec; primarySeason: boolean;
   leadIn: boolean; overlayHeld?: boolean; duplicate?: boolean; animationStartedAt?: number | null;
-  onLeadInDone?: () => void; onClosingDone?: () => void; onGraphicDone?: () => void;
+  closingDelayMs?: number; onLeadInDone?: () => void; onClosingDone?: () => void; onGraphicDone?: () => void;
 }): ReactNode {
   if (!presented) return null;
   const finish = duplicate ? undefined : onGraphicDone;
@@ -85,7 +85,7 @@ export function OnAirGraphicView({ presented, game, air, station, primarySeason,
   }
   switch (presented.kind) {
     case 'closing': case 'closingCue':
-      return <ObserverClosing key={presented.id} game={game} closeT={presented.closeT} states={presented.states} advanceClock={presented.kind === 'closing' && advance} onDone={duplicate ? undefined : onClosingDone} startedAt={animationStartedAt} />;
+      return <ObserverClosing key={presented.id} game={game} closeT={presented.closeT} states={presented.states} advanceClock={presented.kind === 'closing' && advance} onDone={duplicate ? undefined : onClosingDone} startedAt={animationStartedAt} delayMs={closingDelayMs} />;
     case 'president':
       return <PresidentialProjection embedded game={air} announcement={presented.announcement} network={station.name} autoAdvance={advance} continueLabel="Continue →" onContinue={finish ?? (() => {})} />;
     case 'night':
@@ -126,7 +126,7 @@ export function ProgramPicture({ game, air, station, year, primarySeason, primar
       <main className={`main broadcast-main observer-main bcr-stage tx-${stage.kind} is-${stage.phase}`}>
         <div className="bcr-layer">
           <ShotPicture board={programBoard} picture={air} page={page} shot={program} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />
-          <OnAirGraphicView presented={presented} game={game} air={air} station={station} primarySeason={primarySeason} leadIn={leadIn} overlayHeld={overlayHeld} animationStartedAt={animationStartedAt} onLeadInDone={onLeadInDone} onClosingDone={onClosingDone} onGraphicDone={onGraphicDone} />
+          <OnAirGraphicView presented={presented} game={game} air={air} station={station} primarySeason={primarySeason} leadIn={leadIn} overlayHeld={overlayHeld} animationStartedAt={animationStartedAt} closingDelayMs={stage.phase === 'idle' ? 0 : REVEAL_MS[stage.kind]} onLeadInDone={onLeadInDone} onClosingDone={onClosingDone} onGraphicDone={onGraphicDone} />
         </div>
         <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
       </main>

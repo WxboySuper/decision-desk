@@ -11,10 +11,15 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Changed
 - Broadcast call animations reveal on the alert beats, keep projection text readable, and leave the called race on air with its current results. (#91)
+- The control room starts each polls-closing countdown by itself, and all five seconds show after the transition clears. Turn it off with "Start poll countdowns automatically". (#88)
+- State roundup, closest races and watchlist boards show six larger race cards a page, with bigger names and figures that use the whole card. (#87)
 - The auto feed monitor shows each cut with its transition, instead of jumping to the next picture. (#84)
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed
+- On air, the map frame drops its ← National results, map or tiles, and President / Senate / House controls. (#85)
+- On a House district map, city names appear only inside the district shown, so Louisville and Lexington no longer float outside a district. (#85)
+- On air, not-yet-reporting counties on the House county map use the same dark fill as the statewide map. (#85)
 - Candidate names on a state projection's results card are no longer cut off by the vote count. (#80)
 
 ### Fixed
