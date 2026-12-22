@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- As we stand stays off air during a primary, where it read delegate counts as seats and showed zeros and "1990 D NEEDED". It is not offered in the control room, auto feed or observer rotation. (#59)
 - A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 
 ### Added
