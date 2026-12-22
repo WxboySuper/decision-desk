@@ -101,6 +101,15 @@ export function releaseNotes(current, previous) {
   return [...sections].map(([section, lines]) => `### ${section}\n${lines.join('\n')}`).join('\n\n');
 }
 
+/** True when the live site's version.json is from a later CI run than this one. Unreadable means no. */
+export function isSuperseded(buildNumber, liveVersionJson) {
+  try {
+    return Number(JSON.parse(liveVersionJson).number) > Number(buildNumber);
+  } catch {
+    return false;
+  }
+}
+
 /** Minimal tauri build --config override: version and whether to sign updater artifacts. */
 export function tauriConfigOverride(version, { updater = true } = {}) {
   if (!isValidSemver(version)) throw new Error(`Tauri config version "${version}" is not valid semver.`);
@@ -160,6 +169,10 @@ function main(argv) {
     process.stdout.write(`${installerName(rest.join(' '))}\n`);
     return;
   }
+  if (command === 'superseded') {
+    process.stdout.write(`${isSuperseded(rest[0], rest[1] ?? '')}\n`);
+    return;
+  }
   if (command === 'tauri-config') {
     const [version, out, ...flags] = rest;
     if (!version || !out) throw new Error('Usage: release-meta.mjs tauri-config <version> <out-file> [--no-updater]');
@@ -190,7 +203,7 @@ function main(argv) {
     else process.stdout.write(`${JSON.stringify(manifest, null, 2)}\n`);
     return;
   }
-  throw new Error('Usage: release-meta.mjs <dev-version|stable-version|tag|installer-name|tauri-config|notes|manifest> ...');
+  throw new Error('Usage: release-meta.mjs <dev-version|stable-version|tag|installer-name|tauri-config|superseded|notes|manifest> ...');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

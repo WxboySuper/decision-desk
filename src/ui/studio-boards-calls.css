@@ -337,13 +337,13 @@
 #root .pres-state-photo .bc-portrait > img { position: absolute; width: 100%; left: 0; height: 100%; object-fit: cover; object-position: center 12%; }
 #root .pres-state-photo .bc-silhouette { inset: 8% 0 0; width: 100%; height: 100%; }
 #root .pres-state-photo .bc-initials { bottom: 0.7cqw; font-family: var(--sc-font-mono); font-size: 1.2cqw; color: var(--sc-text); }
-#root .pres-state-winner-label { position: absolute; inset: auto; left: 0.8cqw; bottom: 6.2cqw; right: auto; top: auto; z-index: 2; display: flex; align-items: center; height: auto; padding: 0.28cqw 0.6cqw; background: var(--sc-gold); color: var(--sc-ink-on-gold); border-radius: 6px; font: 700 1.05cqw/1.2 var(--sc-font-ui); letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
-#root .pres-state-stat { position: static; inset: auto; display: flex; align-items: stretch; height: 5.2cqw; background: linear-gradient(105deg, color-mix(in srgb, var(--result-color) 78%, var(--sc-canvas)), color-mix(in srgb, var(--result-color) 52%, var(--sc-canvas))); }
+#root .pres-state-winner-label { position: absolute; inset: auto; left: 0.8cqw; bottom: 7.6cqw; right: auto; top: auto; z-index: 2; display: flex; align-items: center; height: auto; padding: 0.28cqw 0.6cqw; background: var(--sc-gold); color: var(--sc-ink-on-gold); border-radius: 6px; font: 700 1.05cqw/1.2 var(--sc-font-ui); letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
+#root .pres-state-stat { position: static; inset: auto; display: flex; align-items: stretch; height: 6.6cqw; background: linear-gradient(105deg, color-mix(in srgb, var(--result-color) 78%, var(--sc-canvas)), color-mix(in srgb, var(--result-color) 52%, var(--sc-canvas))); }
 #root .pres-state-person.is-winner .pres-state-stat { padding-left: 0; }
 #root .pres-state-percent { display: flex; align-items: center; width: 26%; flex: none; padding: 0.2cqw 0.35cqw; background: var(--sc-surface-raised); color: var(--result-dark); overflow: hidden; }
 #root .pres-state-percent svg { display: block; width: 100%; height: 100%; overflow: hidden; fill: currentColor; }
 #root .pres-state-name { display: flex; flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 0.15cqw; padding: 0.35cqw 0.7cqw; color: var(--sc-ink-on-blue); line-height: 1; overflow: hidden; }
-#root .pres-state-name strong { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; font-family: var(--sc-font-display); font-weight: 700; letter-spacing: -0.01em; }
+#root .pres-state-name strong { flex-shrink: 0; display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; font-family: var(--sc-font-display); font-weight: 700; letter-spacing: -0.01em; }
 #root .pres-state-name > span { color: inherit; font-family: var(--sc-font-mono); font-size: 1.5cqw; font-weight: 500; }
 #root .pres-state-person[data-party=I] .pres-state-name,
 #root .pres-state-person[data-party=L] .pres-state-name,
