@@ -110,8 +110,10 @@ export async function saveForUpdate(
     return true;
   }
   if (activity.kind === 'desk') { clearActivity('desk', store); return true; } // no night in memory: stale
-  // An unmounted control room can only be checked: if its night is not in this browser, installing would lose it.
-  if (activity.kind === 'control-room') return hasSession(activity.seed);
+  // An unmounted control room has nothing to write. Its night, if it has one, is already in the session slot that the
+  // restore reads. A control room that never went on air has no session, and the restore reopens it from its URL, so
+  // a missing session never blocks the install (#60). The check stays in the signature for callers that pass it.
+  if (activity.kind === 'control-room') { void hasSession; return true; }
   return true; // rooms keep their state on the server; only the local session matters
 }
 
