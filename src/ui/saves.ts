@@ -1,9 +1,9 @@
 import type { Game } from '../sim/engine';
 import type { CycleGame } from '../sim/cycle-game';
 import type { GameSnapshot, SetupOptions } from '../sim/types';
+import type { BroadcasterSessionState } from './broadcaster-session';
 import { fmtClock } from './format';
 import { RESUME_SAVE_ID } from './resume-after-update';
-import { MANUAL_SAVE_ID } from './broadcast-manual-save';
 
 export interface SaveMeta {
   id: string;
@@ -20,14 +20,29 @@ export interface SaveMeta {
   setup: SetupOptions;
   /** A full election cycle save: `snapshot` is a CycleSnapshot, not a single game's snapshot. */
   cycle?: boolean;
+  /** A broadcaster night (standalone or a produced cycle): what the control room needs to reopen it as it was. */
+  broadcast?: BroadcastMeta;
+}
+/** What a broadcaster save adds: the control-room state, and where it reopens. */
+export interface BroadcastMeta {
+  state: BroadcasterSessionState;
+  /** A standalone night reopens at this control-room URL (its options), without the resume marker. */
+  url?: string;
+  /** A produced cycle: the open stage's seed and clock. Its game is `SaveRecord.stage`. */
+  stage?: { seed: string; clock: string; label: string };
+  /** A primary season (the type column), otherwise election night. */
+  primaries: boolean;
 }
 export interface SaveRecord extends SaveMeta {
   snapshot: GameSnapshot;
+  /** The open stage's game of a produced cycle save (a cycle's `snapshot` is the whole cycle). */
+  stage?: GameSnapshot;
 }
 
 const DB = 'decision-desk';
 const META = 'meta';
 const SNAP = 'snapshots';
+const stageKey = (id: string) => `${id}#stage`;
 
 function open(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -118,16 +133,18 @@ export function makeRecord(game: Game, name: string, auto = false, id?: string):
 export async function putSave(rec: SaveRecord): Promise<void> {
   const db = await open();
   const tx = db.transaction([META, SNAP], 'readwrite');
-  const { snapshot, ...meta } = rec;
+  const { snapshot, stage, ...meta } = rec;
   tx.objectStore(META).put(meta);
   tx.objectStore(SNAP).put(snapshot, rec.id);
+  if (stage) tx.objectStore(SNAP).put(stage, stageKey(rec.id));
+  else tx.objectStore(SNAP).delete(stageKey(rec.id));
   await done(tx);
   db.close();
 }
 
-/** Internal slots are not saves the player made: the pre-install save and the broadcast manual save. */
+/** The pre-install save is an internal slot, not a save the player made. Broadcast saves are listed like any other. */
 export function isInternalSave(id: string): boolean {
-  return id === RESUME_SAVE_ID || id === MANUAL_SAVE_ID;
+  return id === RESUME_SAVE_ID;
 }
 
 export async function listSaves(): Promise<SaveMeta[]> {
@@ -140,9 +157,14 @@ export async function listSaves(): Promise<SaveMeta[]> {
 export async function getSave(id: string): Promise<SaveRecord | null> {
   const db = await open();
   const tx = db.transaction([META, SNAP]);
-  const [meta, snapshot] = await Promise.all([get(tx.objectStore(META).get(id) as IDBRequest<SaveMeta | undefined>), get(tx.objectStore(SNAP).get(id) as IDBRequest<GameSnapshot | undefined>)]);
+  const [meta, snapshot, stage] = await Promise.all([
+    get(tx.objectStore(META).get(id) as IDBRequest<SaveMeta | undefined>),
+    get(tx.objectStore(SNAP).get(id) as IDBRequest<GameSnapshot | undefined>),
+    get(tx.objectStore(SNAP).get(stageKey(id)) as IDBRequest<GameSnapshot | undefined>),
+  ]);
   db.close();
-  return meta && snapshot ? { ...meta, snapshot } : null;
+  if (!meta || !snapshot) return null;
+  return stage ? { ...meta, snapshot, stage } : { ...meta, snapshot };
 }
 
 export async function deleteSave(id: string): Promise<void> {
@@ -150,6 +172,18 @@ export async function deleteSave(id: string): Promise<void> {
   const tx = db.transaction([META, SNAP], 'readwrite');
   tx.objectStore(META).delete(id);
   tx.objectStore(SNAP).delete(id);
+  tx.objectStore(SNAP).delete(stageKey(id));
+  await done(tx);
+  db.close();
+}
+
+/** Renames a save in place. The snapshot is not read or rewritten. */
+export async function renameSave(id: string, name: string): Promise<void> {
+  const db = await open();
+  const tx = db.transaction(META, 'readwrite');
+  const store = tx.objectStore(META);
+  const req = store.get(id);
+  req.onsuccess = () => { if (req.result) store.put({ ...(req.result as SaveMeta), name }); };
   await done(tx);
   db.close();
 }

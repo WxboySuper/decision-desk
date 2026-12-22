@@ -41,10 +41,12 @@ import { SOLO_GENERATION_VERSION } from './lab';
 import { makeOnAir, snapshotOnAir } from './broadcaster-onair';
 import type { SetupOptions, GameSnapshot } from '../sim/types';
 import { difficultyParam, recklessParam } from './broadcaster-night';
-import { clearSession, loadSession, saveSession, SESSION_VERSION, type BroadcasterSessionState } from './broadcaster-session';
+import { loadSession, saveSession, type BroadcasterSessionState } from './broadcaster-session';
 import { browserResumeStore, clearActivity, recordActivity, registerSaver, stripResumedParam } from './resume-after-update';
-import { buildManualSave, MANUAL_SAVE_ID, savedAtText, writeManualSave } from './broadcast-manual-save';
-import { makeRecord, putSave } from './saves';
+import { autoCycleId, buildBroadcastRecord, defaultBroadcastName, leaveControlRoom, namedSaveId, newNamedSaveId, savedAtText, startOverControlRoom } from './broadcast-saves';
+import { resumeBroadcastRecord, setPendingResume } from './broadcast-resume';
+import { getSave, makeRecord, putSave, type BroadcastMeta, type SaveRecord } from './saves';
+import { LazyBoundary, LazySavesDialog } from './lazy-screens';
 import { localMusic } from './local-music';
 import { closingAt, nextClosingStop, speedAfterFastForward, stepClock, fastForwardStop, FAST_FORWARD_SPEED } from './broadcaster-clock';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
@@ -177,10 +179,11 @@ export function BroadcasterRoute({ query }: { query: URLSearchParams }) {
     recordActivity({ kind: 'control-room', seed, url: `${location.pathname}${search}` }, browserResumeStore());
   }, [seed]);
   const [resumeError, setResumeError] = useState('');
-  const fresh = () => { clearSession(seed); clearActivity('control-room', browserResumeStore()); setStarted({ game: new Game(generateScenario(options)) }); };
+  // Start over is the explicit way to remove this night (its session and its open-activity pointer).
+  const fresh = () => { startOverControlRoom(seed, browserResumeStore()); setStarted({ game: new Game(generateScenario(options)) }); };
   const resume = () => {
     try { setStarted({ game: Game.restore(generateScenario(options), saved!.snapshot), state: saved!.state }); }
-    catch { clearSession(seed); setResumeError("Couldn't resume this night (the app changed since it was saved). Start it over."); }
+    catch { setResumeError("Couldn't resume this night (the app changed since it was saved). It is kept in Saves until you delete it."); }
   };
   if (!started) {
     const minutes = saved ? Math.max(0, Math.round((Date.now() - saved.savedAt) / 60_000)) : 0;
@@ -196,12 +199,13 @@ export function BroadcasterRoute({ query }: { query: URLSearchParams }) {
       </div>
     </div>;
   }
-  return <BroadcasterDesk key={seed} game={started.game} initialState={started.state} initialView={readView(query)} onNew={() => { clearSession(seed); clearActivity('control-room', browserResumeStore()); location.assign(location.pathname); }} />;
+  return <BroadcasterDesk key={seed} game={started.game} initialState={started.state} initialView={readView(query)} onNew={() => { leaveControlRoom(seed, browserResumeStore()); location.assign(location.pathname); }} />;
 }
 
-export function BroadcasterDesk({ game, onNew, initialView, initialState, link, roomBar, noCrew, onFinished }: {
+export function BroadcasterDesk({ game, onNew, initialView, initialState, link, roomBar, noCrew, produced, onFinished }: {
   game: Game; onNew: () => void; initialView?: JobView;
   /** Hide "Run with a crew…" (a full cycle can't become a room yet). */ noCrew?: boolean;
+  /** A stage of a produced full cycle: its cycle is autosaved as it plays. */ produced?: { cycleSeed: string };
   /** Shown when the season's count is complete (a full cycle moves on to the conventions). */ onFinished?: { label: string; run: () => void };
   /** A saved session to resume (see broadcaster-session.ts). */ initialState?: BroadcasterSessionState;
   /** A shared broadcast room. Actions go to the room and come back as ops that every browser applies together. */
@@ -1133,7 +1137,13 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   sessionRef.current = sessionState;
   useEffect(() => {
     // Returns whether the session was written. An update waits on this: a failed write blocks the install.
-    const save = (): boolean => (game.t >= 0 && !link ? saveSession({ seed: game.scenario.seed, clock: (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time, snapshot: game.snapshot(), state: sessionRef.current() }) : true);
+    const save = (): boolean => {
+      if (game.t < 0 || link) return true;
+      const clock = (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time;
+      const ok = saveSession({ seed: game.scenario.seed, clock, snapshot: game.snapshot(), state: sessionRef.current(), url: controlUrl(), primaries: primarySeason, ...(produced ? { cycleSeed: produced.cycleSeed } : {}) });
+      void autosaveCycle(false);
+      return ok;
+    };
     const timer = window.setInterval(() => { save(); }, SESSION_SAVE_MS);
     const onHide = () => { save(); };
     window.addEventListener('pagehide', onHide);
@@ -1147,42 +1157,71 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const [recapOpen, setRecapOpen] = useState(false);
   const [keymap, setKeymap] = useState(loadKeymap);
   const [keyboardPanel, setKeyboardPanel] = useState<'help' | 'settings' | null>(null);
-  // ── Manual save: its own slot (broadcast-manual-save.ts), reopened from the start screen. Rooms are not saved here:
-  // the server holds them, so the button and Ctrl+S exist only in a solo control room.
+  // ── Saves (broadcast-saves.ts). A named save of this night is made by Save (or Save as new copy). Every night is also
+  // autosaved as it plays: a standalone night in its session slot, a produced cycle as one autosave entry. Rooms are not
+  // saved here: the server holds them, so the save controls exist only in a solo control room.
+  const controlUrl = () => `${location.pathname}${stripResumedParam(location.search)}`;
+  const stageLabel = primarySeason ? 'Primaries' : 'Election night';
+  const captureNight = (name: string, auto: boolean, idFor: (rootSeed: string) => string, now: number): SaveRecord => {
+    const base = makeRecord(game, name, auto);
+    const clockNow = (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time;
+    const broadcast: BroadcastMeta = base.cycle
+      ? { state: sessionRef.current(), primaries: primarySeason, stage: { seed: game.scenario.seed, clock: clockNow, label: stageLabel } }
+      : { state: sessionRef.current(), primaries: primarySeason, url: controlUrl() };
+    return buildBroadcastRecord({ ...base, id: idFor(base.seed), savedAt: now, name }, broadcast, base.cycle ? game.snapshot() : undefined);
+  };
+  const lastCycleAuto = useRef(-1);
+  const autosaveCycle = async (force: boolean): Promise<void> => {
+    if (!produced || link || game.t < 0 || (!force && lastCycleAuto.current === game.t)) return;
+    lastCycleAuto.current = game.t;
+    try {
+      await putSave(captureNight('Autosave', true, () => autoCycleId(produced.cycleSeed), Date.now()));
+    } catch (e) {
+      console.error(e);
+    }
+  };
   const savingRef = useRef(false);
-  const saveNow = async (): Promise<void> => {
+  const saveNamed = async (asNew: boolean): Promise<void> => {
     if (link || savingRef.current) return;
     if (game.t < 0) { notify('Nothing to save yet: the night has not started.'); return; }
     savingRef.current = true;
     try {
       const now = Date.now();
+      const rootSeed = makeRecord(game, '').seed;
+      const id = asNew ? newNamedSaveId(rootSeed, now) : namedSaveId(rootSeed);
+      const existing = asNew ? null : await getSave(id);
       const clockNow = (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time;
-      // A produced cycle saves the whole cycle (saves store, hidden from the list); a standalone night keeps its URL.
-      const record = makeRecord(game, 'Broadcast save', false, MANUAL_SAVE_ID);
-      if (record.cycle) await putSave(record);
-      const stage = primarySeason ? 'Primaries' : 'Election night';
-      const save = buildManualSave({
-        label: record.cycle ? `${stage} of your cycle` : `${station.name} · ${stage}`,
-        target: record.cycle ? { kind: 'cycle' } : { kind: 'control-room', url: `${location.pathname}${stripResumedParam(location.search)}` },
-        session: { version: SESSION_VERSION, seed: game.scenario.seed, savedAt: now, clock: clockNow, snapshot: game.snapshot(), state: sessionRef.current() },
-      });
-      if (!writeManualSave(save, browserResumeStore())) throw new Error('the manual save could not be written');
-      notify(`Saved at ${savedAtText(now)}. You can resume it from the start screen.`);
-    } catch {
+      await putSave(captureNight(existing?.name || defaultBroadcastName({ stage: stageLabel, clock: clockNow, cycle: !!produced }), false, () => id, now));
+      notify(asNew ? `Saved a new copy at ${savedAtText(now)}.` : `Saved at ${savedAtText(now)}. Resume it from Saves.`);
+    } catch (e) {
+      console.error(e);
       notify('Couldn’t save. Your browser’s storage may be full or blocked. The night is still on screen.');
     } finally {
       savingRef.current = false;
     }
   };
-  const saveRef = useRef(saveNow);
-  saveRef.current = saveNow;
+  const saveRef = useRef(saveNamed);
+  saveRef.current = saveNamed;
+  const [savesOpen, setSavesOpen] = useState(false);
+  // Resuming from the control room's Saves: a standalone night reopens here; a produced cycle is loaded by the start
+  // screen, which the control room asks to do.
+  const openFromControlRoom = (rec: SaveRecord) => {
+    if (rec.cycle) { setPendingResume(rec.id); location.assign(location.pathname); return; }
+    void resumeBroadcastRecord(rec, () => false).then((problem) => { if (problem) notify(problem); });
+  };
+  // Leave keeps the night: a produced cycle is saved as its autosave first, since the cycle leaves memory with it.
+  const leaveNight = async (): Promise<void> => {
+    await autosaveCycle(true);
+    leaveControlRoom(game.scenario.seed, browserResumeStore());
+    onNew();
+  };
   useEffect(() => {
     if (link || keyboardPanel === 'settings') return undefined;
     // Ctrl+S saves the night here and never opens the browser's save dialog.
     const onKey = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.code !== 'KeyS') return;
       event.preventDefault();
-      if (!event.repeat) void saveRef.current();
+      if (!event.repeat) void saveRef.current(false);
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
@@ -1795,7 +1834,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
             </>}
           </Popover>}
           {roomBar}
-          {!link && <button type="button" className="btn ghost bcr-save" onClick={() => void saveNow()} title="Save this night now (Ctrl+S). Resume it from the start screen.">Save</button>}
+          {!link && <button type="button" className="btn ghost bcr-save" onClick={() => void saveNamed(false)} title="Save this night now (Ctrl+S). Resume it from Saves.">Save</button>}
+          {!link && <button type="button" className="btn ghost" onClick={() => setSavesOpen(true)} title="Every saved game in this browser">Saves</button>}
           {outputButton}
           <nav className="observer-mode bcr-views" aria-label="View">
             {viewChoices.length > 1 && viewChoices.map(v => <button key={v.id} type="button" aria-pressed={view === v.id} className={view === v.id ? 'on' : ''} onClick={() => setView(v.id)} title={v.hint}>{link && role === 'producer' && v.id === 'director' ? 'Stories' : v.label}{' '}{role === 'director' && v.id === 'director' && unreadPitchCount > 0 && <><span className="bcr-unread-badge is-unread" aria-label={`${unreadPitchCount} new pitches`}>{unreadPitchCount} new</span>{' '}</>}<KeyBadge combo={keymap[v.shortcut]} /></button>)}
@@ -1833,7 +1873,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
                 if (confirm('Start this night over as a shared broadcast with a crew? (Your solo run stays saved.)')) location.assign(`${location.pathname}?${q}`);
               }}>Run with a crew…</button>}
               {role === 'director' && <button type="button" className="btn" onClick={() => { close(); setRecapOpen(true); }}>Recap</button>}
-              <button type="button" className="btn" onClick={() => { if (confirm('Leave the control room?')) onNew(); }}>Leave</button>
+              {!link && <button type="button" className="btn" title="Save this night as another named save" onClick={() => { close(); void saveNamed(true); }}>Save as new copy</button>}
+              <button type="button" className="btn" onClick={() => { if (confirm('Leave the control room? The night is kept in Saves.')) void leaveNight(); }}>Leave</button>
               <ObserverCredits />
             </>}
           </Popover>
@@ -1853,6 +1894,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     {finished && onFinished && !presented && <div className="bcr-finale" role="status"><b>{station.name} · season complete</b>{!link || role === 'director' ? <button type="button" className="btn primary" onClick={onFinished.run}>{onFinished.label}</button> : <span>{onFinished.label === 'On to the conventions →' ? 'Waiting for the director to go on to the conventions' : 'Waiting for the director to go on to election night'}</span>}</div>}
     {nightOverBanner}
     {recapDialog}
+    {savesOpen && <LazyBoundary label="Loading saves…"><LazySavesDialog game={null} only="broadcast" onLoad={openFromControlRoom} onClose={() => setSavesOpen(false)} /></LazyBoundary>}
     {toast && <div className="bcr-toast" role="status" aria-live="polite">{toast.text}</div>}
   </div>;
 }

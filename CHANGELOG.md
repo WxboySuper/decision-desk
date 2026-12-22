@@ -10,10 +10,13 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- Leaving a control room or a produced cycle keeps its night in Saves instead of deleting it. A broadcast that fails to resume is kept, not deleted. (#66)
+- An update no longer fails with "Couldn’t reopen your control room after the update" for a control room that never went on air, and a stale control-room record no longer blocks an update. (#66, #60)
 - The broadcast decision desk always keeps at least five uncalled races on its watchlist. (#62)
 - A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 
 ### Added
+- Broadcast saves: the control room has a Save button (Ctrl+S) and a Saves list. Every broadcast night and full election cycle is autosaved as it plays and listed in Saves, where you can resume, rename or delete it. The start screen offers to resume your latest broadcast. (#66)
 - The desktop update panel lists every change since your installed version on the Dev or Stable channel, newest first, not only the newest release's notes. If the full list cannot be loaded, it says so and shows the newest notes. (#64)
 - An in-app desktop update saves your night first and brings you back to it after the restart: the desk, station view, cycle, broadcaster control room, crew room or multiplayer room. A failed save blocks the update. Broadcast screens show the update as a small corner notice, and the on-air output window stays clean. (#60)
 - The website's Get the Windows app link downloads the installer directly. (#52)

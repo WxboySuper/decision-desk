@@ -2,9 +2,9 @@
 // in progress. Runs without a browser: storage is a plain Map that also lists its keys, as localStorage does.
 import type { GameSnapshot, SetupOptions } from '../src/sim/types';
 import { SESSION_VERSION, clearSession, loadSession, saveSession, type BroadcasterSessionState } from '../src/ui/broadcaster-session';
-import { ACTIVITY_KEY, loadActivity, recordActivity, type ResumeStore } from '../src/ui/resume-after-update';
+import { loadActivity, RESUME_SAVE_ID, recordActivity, type ResumeStore } from '../src/ui/resume-after-update';
 import type { BroadcastMeta, SaveRecord } from '../src/ui/saves';
-import { isInternalSave, RESUME_SAVE_ID } from '../src/ui/saves';
+import { isInternalSave } from '../src/ui/saves';
 import {
   archiveSaveId, autoCycleId, broadcastTypeLabel, buildBroadcastRecord, defaultBroadcastName, leaveControlRoom, namedSaveId, newNamedSaveId,
   renameSessionIn, sessionAsRecord, sessionRows, SESSION_PREFIX, startOverControlRoom, workingSessionFor,
@@ -112,8 +112,7 @@ async function main() {
   recordActivity({ kind: 'control-room', seed: 'BCR-A', url: standaloneMeta.url! }, store);
   startOverControlRoom('BCR-A', store);
   eq(loadSession('BCR-A'), null, 'start over removes the night');
-  eq(loadActivity(store)?.kind, 'desk', 'start over drops only its own control-room activity');
-  eq(ACTIVITY_KEY.length > 0, true, 'the activity key is the shared one');
+  eq(loadActivity(store), null, 'start over drops its control-room activity');
   clearSession('BCR-B');
 
   console.log(`broadcast saves: ${checks} checks passed`);

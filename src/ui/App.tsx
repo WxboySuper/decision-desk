@@ -33,7 +33,8 @@ import {
   armStageResume, browserResumeStore, clearActivity, consumeStageResume, deskRestoreProblem, loadActivity, recordActivity, registerSaver,
   RESUME_SAVE_ID, restoreUrl, takeResumeAfterUpdate,
 } from './resume-after-update';
-import { clearManualSave, loadManualSave, manualSaveLine, MANUAL_SAVE_ID, restoreStageSession, type ManualSave } from './broadcast-manual-save';
+import { latestBroadcast, resumeBroadcastRecord, takePendingResume, type LatestBroadcast } from './broadcast-resume';
+import { savedAgo } from './broadcast-saves';
 import { Wire } from './Wire';
 import { Broadcast } from './Broadcast';
 import {
@@ -424,38 +425,45 @@ function AppInner() {
       return false;
     }
   };
-  // The broadcast saved from the control room (broadcast-manual-save.ts), offered on the start screen until it is forgotten.
-  const [manualTick, setManualTick] = useState(0);
-  const manualSave = useMemo(() => (game || cycle ? null : loadManualSave(browserResumeStore())), [game, cycle, manualTick]);
-  const [resumingManual, setResumingManual] = useState(false);
-  const resumeBroadcast = async (save: ManualSave) => {
-    setResumeNotice('');
-    setResumingManual(true);
+  // Every broadcaster save goes through one router, so the start screen, the playing desk and the control room all resume
+  // a broadcast the same way. A produced cycle is loaded here; a standalone night reopens in its control room.
+  const openSave = (rec: SaveRecord): boolean => {
+    if (rec.broadcast) {
+      void resumeBroadcastRecord(rec, loadSave).then((problem) => { if (problem) setResumeNotice(problem); });
+      return true;
+    }
+    return loadSave(rec);
+  };
+  // The newest broadcast in this browser, offered on the start screen. Refreshed when a game is left.
+  const [latest, setLatest] = useState<LatestBroadcast | null>(null);
+  const [resumingLatest, setResumingLatest] = useState(false);
+  useEffect(() => {
+    if (game || cycle) return;
+    let live = true;
+    void latestBroadcast().then((entry) => { if (live) setLatest(entry); }).catch(() => { if (live) setLatest(null); });
+    return () => { live = false; };
+  }, [game, cycle]);
+  // A save asked for from the control room (a produced cycle, which only this screen can load) resumes once it opens.
+  useEffect(() => {
+    const id = takePendingResume();
+    if (!id) return;
+    void getSave(id).then((rec) => { if (rec) openSave(rec); else setResumeNotice('That saved broadcast is missing.'); }).catch(() => setResumeNotice('Couldn’t read that saved broadcast.'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const resumeLatest = async () => {
+    if (!latest) return;
+    setResumingLatest(true);
     try {
-      if (save.target.kind === 'control-room') {
-        // A standalone night reopens at its control-room URL, which resumes the session just written for it.
-        if (!restoreStageSession(save)) { setResumeNotice('Couldn’t reopen your broadcast: this browser’s storage is full or blocked.'); return; }
-        location.assign(restoreUrl(save.target.url));
+      if (latest.id) {
+        const rec = await getSave(latest.id);
+        if (!rec) { setResumeNotice('That saved broadcast is missing.'); return; }
+        openSave(rec);
         return;
       }
-      // A produced cycle reopens from its whole-cycle save. Its open stage resumes its own session, as after an update.
-      const rec = await getSave(MANUAL_SAVE_ID).catch(() => null);
-      if (!rec?.cycle) { setResumeNotice('Couldn’t reopen your broadcast: the saved cycle is missing. Your other saves are kept.'); return; }
-      if (!restoreStageSession(save)) { setResumeNotice('Couldn’t reopen your broadcast: this browser’s storage is full or blocked.'); return; }
-      armStageResume(rec.setup.seed);
-      if (!loadSave(rec)) {
-        consumeStageResume(rec.setup.seed);
-        setResumeNotice('Couldn’t reopen your broadcast: the saved cycle could not be loaded. It is kept.');
-      }
+      location.assign(restoreUrl(latest.url ?? `${location.pathname}?broadcaster=${latest.seed}`));
     } finally {
-      setResumingManual(false);
+      setResumingLatest(false);
     }
-  };
-  const forgetBroadcast = () => {
-    if (!confirm('Forget the saved broadcast? It can no longer be resumed.')) return;
-    clearManualSave(browserResumeStore());
-    void deleteSave(MANUAL_SAVE_ID).catch(() => undefined);
-    setManualTick((n) => n + 1);
   };
   // Keep the current activity and its pre-install save in step with the night on screen. The activity only changes
   // when the night does; the saver always reads the live game, so it is never stale.
@@ -490,8 +498,8 @@ function AppInner() {
       return;
     }
     if (a.kind === 'control-room') {
-      if (loadBroadcasterSession(a.seed)) { location.replace(restoreUrl(a.url)); return; }
-      finishRestore('Couldn’t reopen your control room after the update: its saved night is not in this browser. Your other saves are kept.');
+      // Reopened even without a session: a control room that never went on air has none, and starts from its URL (#60).
+      location.replace(restoreUrl(a.url));
       return;
     }
     if (a.kind === 'broadcast-room') { location.replace(`${location.pathname}?bcast=${encodeURIComponent(a.code)}`); return; }
@@ -571,19 +579,18 @@ function AppInner() {
   if (restoring) return <div className="geoload">Reopening your game after the update…</div>;
   if (checking) return <div className="geoload">Rejoining your multiplayer game…</div>;
   if (mpEntry) return <MpEntry initialCode={urlRoom} onClient={adopt} onBack={leaveMp} />;
-  if (cycle) return <LazyBoundary label="Loading election cycle…"><LazyCycleDesk key={cycle.setup.seed + gen} cycle={cycle} onNew={() => setCycle(null)} onLoadSave={loadSave} renderGeneral={(g, onNew) => cycle.setup.observer?.producing
+  if (cycle) return <LazyBoundary label="Loading election cycle…"><LazyCycleDesk key={cycle.setup.seed + gen} cycle={cycle} onNew={() => setCycle(null)} onLoadSave={openSave} renderGeneral={(g, onNew) => cycle.setup.observer?.producing
     ? <LazyBoundary label="Loading producer view…"><LazyProducedGeneral key={g.scenario.seed + gen} cycle={cycle} onNew={onNew}/></LazyBoundary>
     : g.scenario.observer
-      ? <LazyBoundary label="Loading observer desk…"><LazyObserverDesk key={g.scenario.seed + g.scenario.network + gen} game={g} onNew={onNew} onLoadSave={loadSave}/></LazyBoundary>
-      : <Desk key={g.scenario.seed + g.scenario.network + gen} game={g} onNew={onNew} onLoadSave={loadSave} onTutorial={openTutorial} />}/></LazyBoundary>;
+      ? <LazyBoundary label="Loading observer desk…"><LazyObserverDesk key={g.scenario.seed + g.scenario.network + gen} game={g} onNew={onNew} onLoadSave={openSave}/></LazyBoundary>
+      : <Desk key={g.scenario.seed + g.scenario.network + gen} game={g} onNew={onNew} onLoadSave={openSave} onTutorial={openTutorial} />}/></LazyBoundary>;
   if (!game)
     return (
       <>
-        {manualSave && (
+        {latest && (
           <div className="broadcast-resume" role="region" aria-label="Resume your broadcast">
-            <span><b>Resume your broadcast</b> · {manualSaveLine(manualSave)}</span>
-            <button className="btn primary" disabled={resumingManual} onClick={() => void resumeBroadcast(manualSave)}>↩ Resume</button>
-            <button className="btn ghost" disabled={resumingManual} onClick={forgetBroadcast}>Forget it</button>
+            <span><b>Resume your broadcast</b> · {latest.label} · {latest.clock} · saved {savedAgo(latest.savedAt)}</span>
+            <button className="btn primary" disabled={resumingLatest} onClick={() => void resumeLatest()}>↩ Resume</button>
           </div>
         )}
         {resumeNotice && <p className="bad center" role="status">{resumeNotice}</p>}
@@ -607,15 +614,15 @@ function AppInner() {
           </div>
         )}
         <Setup onStart={start} busy={busy} friends={soloPreview ? undefined : { onHost: host, onJoin: join, busy: friendsBusy, error: friendsError }} onLoad={() => setLoadOpen(true)} onTutorial={openTutorial} onProduce={produce} />
-        {loadOpen && <LazyBoundary label="Loading saves…"><LazySavesDialog game={null} onLoad={loadSave} onClose={() => setLoadOpen(false)} /></LazyBoundary>}
+        {loadOpen && <LazyBoundary label="Loading saves…"><LazySavesDialog game={null} onLoad={openSave} onClose={() => setLoadOpen(false)} /></LazyBoundary>}
         {err && <p className="bad center">Scenario failed: {err}</p>}
       </>
     );
-  if (game.scenario.observer) return <LazyBoundary label="Loading observer desk…"><LazyObserverDesk key={game.scenario.seed + game.scenario.network + gen} game={game} onNew={() => setGame(null)} onLoadSave={loadSave}/></LazyBoundary>;
-  if (game.scenario.primary) return <LazyBoundary label="Loading primary desk…"><LazyPrimaryDesk key={game.scenario.seed + game.scenario.network + gen} game={game} onNew={() => setGame(null)} onLoadSave={loadSave}/></LazyBoundary>;
+  if (game.scenario.observer) return <LazyBoundary label="Loading observer desk…"><LazyObserverDesk key={game.scenario.seed + game.scenario.network + gen} game={game} onNew={() => setGame(null)} onLoadSave={openSave}/></LazyBoundary>;
+  if (game.scenario.primary) return <LazyBoundary label="Loading primary desk…"><LazyPrimaryDesk key={game.scenario.seed + game.scenario.network + gen} game={game} onNew={() => setGame(null)} onLoadSave={openSave}/></LazyBoundary>;
   return (
     <>
-      <Desk key={game.scenario.seed + game.scenario.network + gen} game={game} onNew={() => setGame(null)} onLoadSave={loadSave} onTutorial={openTutorial} />
+      <Desk key={game.scenario.seed + game.scenario.network + gen} game={game} onNew={() => setGame(null)} onLoadSave={openSave} onTutorial={openTutorial} />
       {LAB_BUILD && <LazyBoundary label="Loading lab tools…"><LazyLabPanel game={game} /></LazyBoundary>}
     </>
   );
