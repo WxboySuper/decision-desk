@@ -259,9 +259,10 @@ export function primaryNightData(onAir: GameView): PrimaryNightData {
   const parties: ('D' | 'R')[] = cycle ? cycle.parties : [onAir.scenario.primary!.config.party];
   const parts: PrimaryNightParty[] = parties.map(party => {
     const standing = cachedPrimaryStandings(onAir, cycle ? party : undefined);
-    const rows = [...standing.rows].sort((a, b) => b.allocated - a.allocated || b.projected - a.projected || a.index - b.index);
+    // Delegates first, then states won, then votes counted. Projections never rank a candidate.
+    const rows = [...standing.rows].sort((a, b) => b.allocated - a.allocated || b.wins - a.wins || b.votes - a.votes || a.index - b.index);
     // Two parties share the frame, so each shows fewer candidates; the rest count as "more".
-    const shown = rows.slice(0, cycle ? 3 : 5).map(row => ({ index: row.index, name: row.candidate.name, last: row.candidate.last, delegates: row.allocated, projected: row.projected, wins: row.wins }));
+    const shown = rows.slice(0, cycle ? 3 : 5).map(row => ({ index: row.index, name: row.candidate.name, last: row.candidate.last, delegates: row.allocated, wins: row.wins }));
     return { party, needed: standing.needed, total: standing.total, allocated: standing.allocated, rows: shown, hidden: rows.length - shown.length, complete: standing.complete };
   });
   const tonight = currentPrimaryNight(primaryNights(onAir));

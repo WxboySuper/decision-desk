@@ -94,7 +94,7 @@ export type ChamberStanding = {
 export type AsWeStandData = { t: number; chambers: ChamberStanding[]; callsAired: number; contests: number; pickups: { D: number; R: number } };
 
 /** primaryNight: one candidate's delegates in one party, against that party's delegates to win. */
-export type PrimaryNightRow = { index: number; name: string; last: string; delegates: number; projected: number; wins: number };
+export type PrimaryNightRow = { index: number; name: string; last: string; delegates: number; wins: number };
 export type PrimaryNightParty = { party: 'D' | 'R'; needed: number; total: number; allocated: number; rows: PrimaryNightRow[]; hidden: number; complete: boolean };
 /** primaryNight: a race on tonight's calendar. `leader` is the winner once called, else who leads the count. */
 export type PrimaryNightState = { contestId: string; state: string; stateName: string; party: 'D' | 'R' | null; status: 'called' | 'leading' | 'toClose' | 'counting'; leader: string };

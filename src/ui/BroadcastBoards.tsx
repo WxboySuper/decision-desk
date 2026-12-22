@@ -150,11 +150,10 @@ function PrimaryNightBody({ data }: { data: PrimaryNightData }) {
       <header className="bb-pn-head"><h2>{party.party === 'D' ? 'DEMOCRATIC' : 'REPUBLICAN'} DELEGATES</h2>{party.hidden > 0 && <small className="bb-pn-more">+{party.hidden} MORE</small>}<b>{party.needed.toLocaleString()}<small> TO WIN</small></b></header>
       <div className="bb-pn-rows">{party.rows.map(row => {
         const won = Math.min(100, row.delegates / Math.max(1, party.needed) * 100);
-        const estimated = Math.min(100 - won, row.projected / Math.max(1, party.needed) * 100);
         return <div className="bb-pn-row" key={row.index}>
           <span className="bb-pn-name" title={row.name}>{row.last}</span>
           <b className="bb-pn-count" data-party={party.party}>{row.delegates.toLocaleString()}</b>
-          <div className="bb-pn-track"><i style={{ width: `${won}%` }} /><em style={{ left: `${won}%`, width: `${estimated}%` }} /><s /></div>
+          <div className="bb-pn-track"><i style={{ width: `${won}%` }} /><s /></div>
         </div>;
       })}</div>
     </section>)}</div>
@@ -274,7 +273,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
         <Header year={year} title={title} kicker={kicker} />
         <BoardBody key={index} board={board} year={year} page={index} layout={layout} />
         <footer className="bb-footer">
-          <span>{station.name} · ELECTION NIGHT {year}</span>
+          <span>{station.name} · {board.kind === 'primaryNight' ? 'PRIMARY SEASON' : 'ELECTION NIGHT'} {year}</span>
           <span className="bb-credit">DECISION DESK</span>
           {count > 1 && <span className="bb-page-number" aria-label={`Page ${index + 1} of ${count}`}>{index + 1} / {count}</span>}
         </footer>

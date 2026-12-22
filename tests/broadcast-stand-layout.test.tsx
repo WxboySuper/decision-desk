@@ -133,7 +133,7 @@ const clinchedSenate = asWeStand([presidency(214, 187), senate(51, 45, 'D'), hou
         `primary night ranks ${party.party} by delegates, states won, then votes at t=${t}: shown ${party.rows.map(row => row.last).join(',')}`);
       orderChecks++;
     }
-    if (barChecks === 0 && data.parties.some(party => party.rows.some(row => row.delegates === 0 && row.projected > 0))) {
+    if (barChecks === 0 && data.parties.some(party => party.rows.some(row => row.delegates === 0))) {
       const markup = renderToStaticMarkup(<BoardGraphic board={{ kind: 'primaryNight', data }} station={station} year={2028} />);
       ok(!markup.includes('<em style'), 'primary night bars show delegates only, with no striped estimate segment');
       ok(!markup.includes('ELECTION NIGHT'), 'primary night footer does not say election night');
