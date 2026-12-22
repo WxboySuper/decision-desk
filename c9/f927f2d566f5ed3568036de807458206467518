@@ -1,0 +1,37 @@
+src/ui/App.tsx
+  s_602c957f3a675e::t_a4a162dde37939 25,31-35,66-67,185-186,370-371,374,377,385-386,398,404,412,419,423,426-463,467,525,533,544,550
+src/ui/BroadcasterDesk.tsx
+  s_602c957f3a675e::t_06a31095439d2b 45,163-176,178,197,1133-1140,1142-1143
+src/ui/DesktopUpdates.tsx
+  s_602c957f3a675e::t_e72805d83442ca 8,14,26-28,31-33,68,77,106-112,115,125,132,134,181
+src/ui/desktop-updater.ts
+  s_602c957f3a675e::t_641d19f7ed88f8 233,238-242
+src/ui/desktop-updates.css
+  s_602c957f3a675e::t_5044808b49754f 11-21
+src/ui/resume-after-update.ts
+  s_602c957f3a675e::t_ce2c47fbbb57d5 22-26
+src/ui/saves.ts
+  s_602c957f3a675e::t_cca5fee4e86490 5,131-132
+src/ui/whats-new.ts
+  s_602c957f3a675e::t_eaa27a2ad343e4 14
+tests/desktop-updater.test.ts
+  s_602c957f3a675e::t_07719f4f2f8430 11,199-204
+tests/resume-after-update.test.ts
+  s_602c957f3a675e::t_e3b64d59e96b9b 107,117,119,148,150-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c9f927f2d566f5ed3568036de807458206467518",
+  "prompts": {},
+  "sessions": {
+    "s_602c957f3a675e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a04aa8e-a93e-4809-a240-d8732c28bd59",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
