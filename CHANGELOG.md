@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
-- Candidate names on a state projection's results card are no longer cut off by the vote count.
+- Candidate names on a state projection's results card are no longer cut off by the vote count. (#80)
 
 ### Fixed
 - "Unread only" in the broadcast notifications stays checked when you switch views. (#78)
