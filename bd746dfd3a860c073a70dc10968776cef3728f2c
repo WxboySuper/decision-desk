@@ -1,0 +1,19 @@
+src/ui/BroadcastBoards.tsx
+  s_bcbdcf9af87c56::t_8ddbe07e91e003 161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bd746dfd3a860c073a70dc10968776cef3728f2c",
+  "prompts": {},
+  "sessions": {
+    "s_bcbdcf9af87c56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5188a242-a7bc-4891-9e95-a78fc522bb12",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
