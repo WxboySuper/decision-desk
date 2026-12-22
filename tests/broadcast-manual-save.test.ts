@@ -37,9 +37,11 @@ const controlRoom: ManualSave = buildManualSave({
 
 async function main() {
 // The slot's name is its own: nothing else reads or writes it.
-ok(MANUAL_SAVE_KEY !== ACTIVITY_KEY && MANUAL_SAVE_KEY !== RESUME_KEY, 'the manual save has its own storage key');
-ok(MANUAL_SAVE_KEY.startsWith('decision-desk:'), 'the manual save key sits in the app namespace');
-ok(MANUAL_SAVE_ID !== RESUME_SAVE_ID, 'the manual save has its own save id, not the pre-install one');
+const keyName: string = MANUAL_SAVE_KEY;
+const saveName: string = MANUAL_SAVE_ID;
+ok(keyName !== ACTIVITY_KEY && keyName !== RESUME_KEY, 'the manual save has its own storage key');
+ok(keyName.startsWith('decision-desk:'), 'the manual save key sits in the app namespace');
+ok(saveName !== RESUME_SAVE_ID, 'the manual save has its own save id, not the pre-install one');
 
 // Round trip through storage keeps the save whole.
 eq(loadManualSave(store), null, 'no manual save until the player saves');

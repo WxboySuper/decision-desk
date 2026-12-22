@@ -41,8 +41,10 @@ import { SOLO_GENERATION_VERSION } from './lab';
 import { makeOnAir, snapshotOnAir } from './broadcaster-onair';
 import type { SetupOptions, GameSnapshot } from '../sim/types';
 import { difficultyParam, recklessParam } from './broadcaster-night';
-import { clearSession, loadSession, saveSession, type BroadcasterSessionState } from './broadcaster-session';
+import { clearSession, loadSession, saveSession, SESSION_VERSION, type BroadcasterSessionState } from './broadcaster-session';
 import { browserResumeStore, clearActivity, recordActivity, registerSaver, stripResumedParam } from './resume-after-update';
+import { buildManualSave, MANUAL_SAVE_ID, savedAtText, writeManualSave } from './broadcast-manual-save';
+import { makeRecord, putSave } from './saves';
 import { localMusic } from './local-music';
 import { closingAt, nextClosingStop, speedAfterFastForward, stepClock, fastForwardStop, FAST_FORWARD_SPEED } from './broadcaster-clock';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
@@ -1145,6 +1147,46 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const [recapOpen, setRecapOpen] = useState(false);
   const [keymap, setKeymap] = useState(loadKeymap);
   const [keyboardPanel, setKeyboardPanel] = useState<'help' | 'settings' | null>(null);
+  // ── Manual save: its own slot (broadcast-manual-save.ts), reopened from the start screen. Rooms are not saved here:
+  // the server holds them, so the button and Ctrl+S exist only in a solo control room.
+  const savingRef = useRef(false);
+  const saveNow = async (): Promise<void> => {
+    if (link || savingRef.current) return;
+    if (game.t < 0) { notify('Nothing to save yet: the night has not started.'); return; }
+    savingRef.current = true;
+    try {
+      const now = Date.now();
+      const clockNow = (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time;
+      // A produced cycle saves the whole cycle (saves store, hidden from the list); a standalone night keeps its URL.
+      const record = makeRecord(game, 'Broadcast save', false, MANUAL_SAVE_ID);
+      if (record.cycle) await putSave(record);
+      const stage = primarySeason ? 'Primaries' : 'Election night';
+      const save = buildManualSave({
+        label: record.cycle ? `${stage} of your cycle` : `${station.name} · ${stage}`,
+        target: record.cycle ? { kind: 'cycle' } : { kind: 'control-room', url: `${location.pathname}${stripResumedParam(location.search)}` },
+        session: { version: SESSION_VERSION, seed: game.scenario.seed, savedAt: now, clock: clockNow, snapshot: game.snapshot(), state: sessionRef.current() },
+      });
+      if (!writeManualSave(save, browserResumeStore())) throw new Error('the manual save could not be written');
+      notify(`Saved at ${savedAtText(now)}. You can resume it from the start screen.`);
+    } catch {
+      notify('Couldn’t save. Your browser’s storage may be full or blocked. The night is still on screen.');
+    } finally {
+      savingRef.current = false;
+    }
+  };
+  const saveRef = useRef(saveNow);
+  saveRef.current = saveNow;
+  useEffect(() => {
+    if (link || keyboardPanel === 'settings') return undefined;
+    // Ctrl+S saves the night here and never opens the browser's save dialog.
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.code !== 'KeyS') return;
+      event.preventDefault();
+      if (!event.repeat) void saveRef.current();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [link, keyboardPanel]);
   const [previewOverlayId, setPreviewOverlayId] = useState<string | null>(null);
   const [previewReplay, setPreviewReplay] = useState(0);
   const previewOverlay = cue.overlays.find(item => item.id === previewOverlayId) ?? cue.overlays[0];
@@ -1753,6 +1795,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
             </>}
           </Popover>}
           {roomBar}
+          {!link && <button type="button" className="btn ghost bcr-save" onClick={() => void saveNow()} title="Save this night now (Ctrl+S). Resume it from the start screen.">Save</button>}
           {outputButton}
           <nav className="observer-mode bcr-views" aria-label="View">
             {viewChoices.length > 1 && viewChoices.map(v => <button key={v.id} type="button" aria-pressed={view === v.id} className={view === v.id ? 'on' : ''} onClick={() => setView(v.id)} title={v.hint}>{link && role === 'producer' && v.id === 'director' ? 'Stories' : v.label}{' '}{role === 'director' && v.id === 'director' && unreadPitchCount > 0 && <><span className="bcr-unread-badge is-unread" aria-label={`${unreadPitchCount} new pitches`}>{unreadPitchCount} new</span>{' '}</>}<KeyBadge combo={keymap[v.shortcut]} /></button>)}
