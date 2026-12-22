@@ -1,0 +1,51 @@
+src/ui/BroadcasterDesk.tsx
+  s_54cab281c5c78c::t_57597e90e8da80 56,1679,1761,1771,1874,1890
+src/ui/bcr-studio-chrome.css
+  s_54cab281c5c78c::t_57597e90e8da80 654-663
+src/ui/BroadcasterPrep.tsx
+  s_54cab281c5c78c::t_57597e90e8da80 1,16-20,37-38,45-49,116-118,122-123
+src/ui/whats-new.ts
+  s_54cab281c5c78c::t_57597e90e8da80 21
+CHANGELOG.md
+  s_54cab281c5c78c::t_57597e90e8da80 14,33-34
+src/ui/race-read.ts
+  s_54cab281c5c78c::t_57597e90e8da80 1-294
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_54cab281c5c78c::t_57597e90e8da80 246
+src/ui/BroadcasterParts.tsx
+  s_54cab281c5c78c::t_57597e90e8da80 1,122-136
+tests/feed-monitor-transition.test.tsx
+  s_54cab281c5c78c::t_57597e90e8da80 1-11
+tests/suites.json
+  s_54cab281c5c78c::t_57597e90e8da80 8,99-100
+src/ui/LiveSidebar.tsx
+  s_54cab281c5c78c::t_57597e90e8da80 15-17,22-23,44-45,74-75,78,82-87,109-110,116,123,128,151,156,170-172,178,192,197-198
+src/ui/RaceReadChips.tsx
+  s_54cab281c5c78c::t_57597e90e8da80 1-9
+.github/workflows/ci.yml
+  s_54cab281c5c78c::t_57597e90e8da80 569
+tests/ci-workflows.test.mjs
+  s_54cab281c5c78c::t_57597e90e8da80 75-77
+src/ui/broadcaster.css
+  s_54cab281c5c78c::t_57597e90e8da80 82
+tests/race-read.test.ts
+  s_54cab281c5c78c::t_57597e90e8da80 1-239
+tests/race-read-ui.test.tsx
+  s_54cab281c5c78c::t_57597e90e8da80 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8c0a8e7d8989058af0c7eabfc56054f296d0e076",
+  "prompts": {},
+  "sessions": {
+    "s_54cab281c5c78c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29fe6-67a3-7db0-a0fe-ac13f78cf6a2",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
