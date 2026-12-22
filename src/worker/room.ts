@@ -1065,7 +1065,7 @@ export class Room extends DurableObject<Env> {
     if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5) return null;
     if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2) return null;
     if (typeof collectiveReports !== 'boolean') return null;
-    if (!['calm', 'normal', 'wild', 'chaos'].includes(difficulty)) return null;
+    if (!['calm', 'normal', 'wild', 'chaos', 'random'].includes(difficulty)) return null;
     if (typeof seed !== 'string' || !/^[A-Z0-9]{1,16}$/.test(seed)) return null;
     if (!modes || typeof modes !== 'object' || ![modes.pres, modes.sen, modes.hou].every(value => typeof value === 'boolean')) return null;
     if (modes.gov !== undefined && typeof modes.gov !== 'boolean') return null;
@@ -1079,6 +1079,7 @@ export class Room extends DurableObject<Env> {
     const reports = cycle ? true : collectiveReports;
     const watch = options.watch;
     if (watch !== undefined && (!watch || typeof watch !== 'object' || Array.isArray(watch) || !watch.observer || typeof watch.observer !== 'object' || Array.isArray(watch.observer))) return null;
+    if (watch && watch.observer.reckless !== undefined && watch.observer.reckless !== true && watch.observer.reckless !== false && watch.observer.reckless !== 'random') return null;
     const turnMinutes = this.nearestAllowed(options.turnMinutes, TURN_MINUTES);
     const turnSeconds = this.nearestAllowed(options.turnSeconds, TURN_SECONDS);
     if (turnMinutes === null || turnSeconds === null) return null;

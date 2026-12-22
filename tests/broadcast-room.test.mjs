@@ -95,7 +95,7 @@ function fixture() {
 
 try {
   const basic = { broadcast: {}, modes: { pres: false, sen: true, hou: false } };
-  assert.equal(protocol.MP_PROTOCOL_VERSION, 17);
+  assert.equal(protocol.MP_PROTOCOL_VERSION, 18);
   assert.equal(protocol.canJoinRoom(protocol.DEFAULT_ROOM_OPTIONS('GENERAL'), 16), true);
   assert.equal(protocol.canJoinRoom({ ...protocol.DEFAULT_ROOM_OPTIONS('WATCH'), watch: { observer: {} } }, 16), true);
   const defaults = protocol.DEFAULT_ROOM_OPTIONS('BROADCST');

@@ -138,7 +138,7 @@ const v4PrimaryOptions: RoomOptions = {
   modes: { pres: true, sen: false, hou: false },
   turnMinutes: 10,
 };
-assert.equal(MP_PROTOCOL_VERSION, 17, 'protocol 17 adds broadcaster rooms');
+assert.equal(MP_PROTOCOL_VERSION, 18, 'protocol 18 adds Random night choices');
 assert.ok(canJoinRoom(v4PrimaryOptions, MP_PROTOCOL_VERSION), 'current clients can join new v4 primary rooms');
 assert.equal(canJoinRoom(v4PrimaryOptions, 11), false, 'protocol 11 clients must refresh before joining v4 primary rooms');
 assert.equal(canJoinRoom(v4PrimaryOptions, 12), false, 'new rooms require the current geography protocol');
