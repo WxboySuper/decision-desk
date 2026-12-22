@@ -28,11 +28,12 @@ import { UpdateBanner } from './UpdateBanner';
 import { TopBar } from './TopBar';
 import { TurnReportModal } from './TurnReport';
 import { SharedTurnReportModal } from './mp/SharedTurnReport';
-import { getSave, makeRecord, putSave, type SaveRecord } from './saves';
+import { deleteSave, getSave, makeRecord, putSave, type SaveRecord } from './saves';
 import {
   armStageResume, browserResumeStore, clearActivity, consumeStageResume, deskRestoreProblem, loadActivity, recordActivity, registerSaver,
   RESUME_SAVE_ID, restoreUrl, takeResumeAfterUpdate,
 } from './resume-after-update';
+import { clearManualSave, loadManualSave, manualSaveLine, MANUAL_SAVE_ID, restoreStageSession, type ManualSave } from './broadcast-manual-save';
 import { Wire } from './Wire';
 import { Broadcast } from './Broadcast';
 import {
@@ -423,6 +424,39 @@ function AppInner() {
       return false;
     }
   };
+  // The broadcast saved from the control room (broadcast-manual-save.ts), offered on the start screen until it is forgotten.
+  const [manualTick, setManualTick] = useState(0);
+  const manualSave = useMemo(() => (game || cycle ? null : loadManualSave(browserResumeStore())), [game, cycle, manualTick]);
+  const [resumingManual, setResumingManual] = useState(false);
+  const resumeBroadcast = async (save: ManualSave) => {
+    setResumeNotice('');
+    setResumingManual(true);
+    try {
+      if (save.target.kind === 'control-room') {
+        // A standalone night reopens at its control-room URL, which resumes the session just written for it.
+        if (!restoreStageSession(save)) { setResumeNotice('Couldn’t reopen your broadcast: this browser’s storage is full or blocked.'); return; }
+        location.assign(restoreUrl(save.target.url));
+        return;
+      }
+      // A produced cycle reopens from its whole-cycle save. Its open stage resumes its own session, as after an update.
+      const rec = await getSave(MANUAL_SAVE_ID).catch(() => null);
+      if (!rec?.cycle) { setResumeNotice('Couldn’t reopen your broadcast: the saved cycle is missing. Your other saves are kept.'); return; }
+      if (!restoreStageSession(save)) { setResumeNotice('Couldn’t reopen your broadcast: this browser’s storage is full or blocked.'); return; }
+      armStageResume(rec.setup.seed);
+      if (!loadSave(rec)) {
+        consumeStageResume(rec.setup.seed);
+        setResumeNotice('Couldn’t reopen your broadcast: the saved cycle could not be loaded. It is kept.');
+      }
+    } finally {
+      setResumingManual(false);
+    }
+  };
+  const forgetBroadcast = () => {
+    if (!confirm('Forget the saved broadcast? It can no longer be resumed.')) return;
+    clearManualSave(browserResumeStore());
+    void deleteSave(MANUAL_SAVE_ID).catch(() => undefined);
+    setManualTick((n) => n + 1);
+  };
   // Keep the current activity and its pre-install save in step with the night on screen. The activity only changes
   // when the night does; the saver always reads the live game, so it is never stale.
   useEffect(() => {
@@ -545,6 +579,13 @@ function AppInner() {
   if (!game)
     return (
       <>
+        {manualSave && (
+          <div className="broadcast-resume" role="region" aria-label="Resume your broadcast">
+            <span><b>Resume your broadcast</b> · {manualSaveLine(manualSave)}</span>
+            <button className="btn primary" disabled={resumingManual} onClick={() => void resumeBroadcast(manualSave)}>↩ Resume</button>
+            <button className="btn ghost" disabled={resumingManual} onClick={forgetBroadcast}>Forget it</button>
+          </div>
+        )}
         {resumeNotice && <p className="bad center" role="status">{resumeNotice}</p>}
         {resumable && (
           <div className="rejoinbar">
