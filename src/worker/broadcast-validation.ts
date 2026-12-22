@@ -116,14 +116,24 @@ function airPatch(value: unknown): boolean {
     && (value.overlays === undefined || list(value.overlays, 16, overlay =>
       fields(overlay, 'spec transition') && overlaySpec(overlay.spec) && oneOf(overlay.transition, transitions)));
 }
+/** The random races filters: an offices list and a fixed set of choices for each setting. */
+function randomRaceOptions(value: unknown): boolean {
+  const choice = (v: unknown, allowed: readonly number[]) => typeof v === 'number' && allowed.includes(v);
+  return fields(value, 'calledChance offices closeWithin minVoteIn') && oneOf(value.calledChance, ['occasional', 'frequent', 'off'])
+    && list(value.offices, 4, office => oneOf(office, ['PRES', 'SEN', 'GOV', 'HOU']))
+    && choice(value.closeWithin, [0, 2, 5, 10]) && choice(value.minVoteIn, [0, 5, 10, 25, 50]);
+}
 function playlistItem(value: unknown): boolean {
-  if (!fields(value, 'id source seconds transition raceSeconds') || !id(value.id) || !number(value.seconds, 3, 600) || !oneOf(value.transition, transitions)) return false;
+  if (!fields(value, 'id source seconds transition raceSeconds randomRaces') || !id(value.id) || !number(value.seconds, 3, 600) || !oneOf(value.transition, transitions)) return false;
   const source = value.source;
   // A random period is the random races slot or a state roundup with no state (the default).
   const roundup = fields(source, 'kind shot') && source.kind === 'shot' && fields(source.shot, 'kind board closeT office') && source.shot.kind === 'board' && source.shot.board === 'stateRoundup' && source.shot.state === undefined;
   const random = (fields(source, 'kind slot') && source.kind === 'slot' && source.slot === 'random') || roundup;
   // Only a random item carries a race length, and it stays within the desk's limits.
   if ('raceSeconds' in value && (!random || !number(value.raceSeconds, 3, 120))) return false;
+  // Only the random races slot carries filters; a random state roundup does not.
+  const raceSlot = fields(source, 'kind slot') && source.kind === 'slot' && source.slot === 'random';
+  if ('randomRaces' in value && (!raceSlot || !randomRaceOptions(value.randomRaces))) return false;
   return (fields(source, 'kind shot') && source.kind === 'shot' && shot(source.shot))
     || (fields(source, 'kind slot') && source.kind === 'slot' && oneOf(source.slot, slots));
 }
