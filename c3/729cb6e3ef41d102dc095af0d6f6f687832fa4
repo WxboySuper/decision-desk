@@ -1,0 +1,29 @@
+src/ui/BroadcastBoards.tsx
+  s_cbdca71c56ba7e::t_dbe2dc9b26286e 2,169-192,202-203,283,297,304
+src/ui/broadcast-board-pages.ts
+  s_cbdca71c56ba7e::t_3c78a062ab91d5 42-43
+src/ui/broadcast-boards.css
+  s_cbdca71c56ba7e::t_c03ef312ab75c2 436-444
+src/ui/broadcast-graphics-types.ts
+  s_cbdca71c56ba7e::t_fcedbfec5c50df 73,96-99,141,152
+src/ui/broadcast-graphics.ts
+  s_cbdca71c56ba7e::t_b6baf0ea38aa1c 7,247,282-295,432
+src/worker/broadcast-validation.ts
+  s_cbdca71c56ba7e::t_57372d69783d9a 57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c3729cb6e3ef41d102dc095af0d6f6f687832fa4",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
