@@ -1,0 +1,37 @@
+CHANGELOG.md
+  s_a8df8914a2d6f8::t_2b721d4bb4091e 14
+src/ui/election-bulletins.ts
+  s_3de11d6077aa5a::t_d5fedc2620407d 77-83,117,124
+src/ui/whats-new.ts
+  s_a8df8914a2d6f8::t_c6a1b33e144cb2 22
+tests/election-bulletins.test.tsx
+  s_3de11d6077aa5a::t_fab6cd52ff6503 160-162
+tests/primary-poll-closings.test.ts
+  s_3de11d6077aa5a::t_ca09a6ed8dd82a 1-32
+tests/suites.json
+  s_3de11d6077aa5a::t_59893276b7a8f2 66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "266ee54fa49babe20f32a70c014b7f4cc20569dc",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_a8df8914a2d6f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9ccaf03-84ee-4508-a2c1-90ac0fec69ff",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}

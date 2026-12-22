@@ -1,0 +1,19 @@
+tests/broadcaster-primary-closings.test.ts
+  s_d88cc4689aed5f::t_0e423fb89a0af8 4,36,72,83,86-87,91,95-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ae265a16816c77f1cc5446fe4878910c40c4805c",
+  "prompts": {},
+  "sessions": {
+    "s_d88cc4689aed5f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "14272013-1463-4d4f-b1f2-38d46a3e980c",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}

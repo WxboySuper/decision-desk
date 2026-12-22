@@ -1,0 +1,77 @@
+CHANGELOG.md
+  s_a8df8914a2d6f8::t_9117bcdea5f045 14,17-19,22,25-27,33-35,37-40
+src/sim/primary-v5.ts
+  s_bcbdcf9af87c56::t_e782e83c35b4d6 216
+src/ui/BroadcastBoards.tsx
+  s_bcbdcf9af87c56::t_a869e59bfc94f7 2,6,10,60,79-193,195-203,273-275,282-283,297,300-307,312-319
+src/ui/BroadcasterDesk.tsx
+  s_bcbdcf9af87c56::t_4bf7d7d18ca3f7 9,61,291,379-381,383,417-420,1363,1815
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_bcbdcf9af87c56::t_e0238bf5f9fcb3 9,72,144
+src/ui/BroadcasterPrep.tsx
+  s_bcbdcf9af87c56::t_0ec9236daca947 10,43-44,80
+src/ui/ObserverDesk.tsx
+  s_bcbdcf9af87c56::t_087ebdbbebe3a9 4,200
+src/ui/balance-layout.ts
+  s_bcbdcf9af87c56::t_e5fb3b4ac37381 1-38
+src/ui/broadcast-board-pages.ts
+  s_bcbdcf9af87c56::t_36c797ec035698 41-43
+src/ui/broadcast-boards.css
+  s_bcbdcf9af87c56::t_342fc434ba4644 297-444
+src/ui/broadcast-graphics-types.ts
+  s_bcbdcf9af87c56::t_a27138b697782b 73,96-106,115-116,141-142,153
+src/ui/broadcast-graphics.ts
+  s_bcbdcf9af87c56::t_bf137412d1013a 4-7,13,15,32-48,50-52,54,57,72-76,79,82,100,265-319,425,442,456-457
+src/ui/broadcaster-autofeed.ts
+  s_bcbdcf9af87c56::t_51980e90fdddf0 4,103
+src/ui/broadcaster-program.tsx
+  s_bcbdcf9af87c56::t_a21fb58eb0f31b 15-16,45-46,49-54,56
+src/ui/desk-marks.ts
+  s_bcbdcf9af87c56::t_c63a8cdcfbb51d 33-35,106-132,135,159,179,183,200-211,226
+src/ui/observer-director.ts
+  s_bcbdcf9af87c56::t_cbd4c7bf00d226 4,68-70,77
+src/ui/race-notes.ts
+  s_bcbdcf9af87c56::t_e7a3bb4b474e89 8,11
+src/ui/whats-new.ts
+  s_a8df8914a2d6f8::t_07a2d82bd2c517 21-24
+src/worker/broadcast-validation.ts
+  s_bcbdcf9af87c56::t_40868cf0d7bd59 57
+tests/broadcast-delegate-count.test.tsx
+  s_bcbdcf9af87c56::t_c2f886163e7811 1-88
+tests/broadcast-primary-seats.test.ts
+  s_bcbdcf9af87c56::t_d9b27bb67b77c7 1-66
+tests/broadcast-stand-layout.test.tsx
+  s_bcbdcf9af87c56::t_f44132b31f7c3c 1-151
+tests/broadcaster-graphics-library.test.tsx
+  s_bcbdcf9af87c56::t_779ca7423ef18c 31-35
+tests/primary-desk-labels.test.ts
+  s_bcbdcf9af87c56::t_01bafa58069636 1-69
+tests/primary-race-titles.test.ts
+  s_bcbdcf9af87c56::t_626a9b7dbf7286 1-36
+tests/suites.json
+  s_bcbdcf9af87c56::t_ace63ae202143f 42,105,120,122-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "90bb23d857c5cd1ab732f048bd7ceff88abe9179",
+  "prompts": {},
+  "sessions": {
+    "s_a8df8914a2d6f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9ccaf03-84ee-4508-a2c1-90ac0fec69ff",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_bcbdcf9af87c56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5188a242-a7bc-4891-9e95-a78fc522bb12",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
