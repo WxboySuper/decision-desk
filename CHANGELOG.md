@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
-- The broadcast decision desk always keeps at least five uncalled races on its watchlist.
+- The broadcast decision desk always keeps at least five uncalled races on its watchlist. (#62)
 - A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 
 ### Added
