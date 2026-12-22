@@ -1,0 +1,121 @@
+.github/workflows/ci.yml
+  s_3de11d6077aa5a::t_5baae483c1d986 15-16,34,36,427,452,470,474,486-499,501,505,511,528,536,554,560,566,569-610,614
+.gitignore
+  s_3de11d6077aa5a::t_a37ca9ab5c7f58 7
+CHANGELOG.md
+  s_e8696b286b4e9b::t_a9e384ef05fe6d 15-22,28-30,35-41,53-54
+docs/releases.md
+  s_3de11d6077aa5a::t_755ca3f04362c1 100-105
+scripts/release-meta.mjs
+  s_3de11d6077aa5a::t_e8ac73ee8d1874 104-112,172-175,206
+src/shared/primary-schedule.ts
+  s_3de11d6077aa5a::t_777b83609a2f9a 23-24,44,49-50,52-56
+src/ui/Broadcast.tsx
+  s_3de11d6077aa5a::t_aa60513ad93b9e 80,104-105
+src/ui/BroadcastBoards.tsx
+  s_3de11d6077aa5a::t_3b66c641aaa211 4,40-41,215,217,271
+src/ui/BroadcasterDesk.tsx
+  s_e8696b286b4e9b::t_a1c3e676cc6ed1 57,274-284,1045,1395,1553-1566,1602,1693,1697,1779,1789,1894,1910,1967
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_3de11d6077aa5a::t_d0de5da3187ae4 246
+src/ui/BroadcasterParts.tsx
+  s_3de11d6077aa5a::t_46bb9ba9ee44bd 1,88,122-136
+src/ui/BroadcasterPrep.tsx
+  s_3de11d6077aa5a::t_d33decbb99f648 1,16-20,37-38,45-49,116-118,122-123
+src/ui/ChamberGraphic.tsx
+  s_3de11d6077aa5a::t_5d5143a5f1ee15 93
+src/ui/GeoMap.tsx
+  s_3de11d6077aa5a::t_07d2b13d6b848a 166-167,283,516
+src/ui/GovernorGraphic.tsx
+  s_3de11d6077aa5a::t_e8ae7b8c6d887e 7,24
+src/ui/HouseDistrictMap.tsx
+  s_3de11d6077aa5a::t_d6acc1e83c443c 8,273
+src/ui/HouseSeatsMap.tsx
+  s_3de11d6077aa5a::t_cb7e7348161ace 34,85,114-115
+src/ui/LiveSidebar.tsx
+  s_3de11d6077aa5a::t_41c70d6788fc71 15-17,22-23,44-45,74-75,78,82-87,109-110,116,123,128,151,156,170-172,178,192,197-198
+src/ui/MapResults.tsx
+  s_3de11d6077aa5a::t_8450b02559005e 93
+src/ui/ObserverClosing.tsx
+  s_3de11d6077aa5a::t_6142aebeb4b55e 9-11,20-21,23,25
+src/ui/PollClosingGraphic.tsx
+  s_3de11d6077aa5a::t_7fdeca99e6f7c8 20,27-28,43-44,69
+src/ui/PrimaryBroadcast.tsx
+  s_3de11d6077aa5a::t_fc3f39b5ff5f7a 62,99,102,124
+src/ui/RaceReadChips.tsx
+  s_3de11d6077aa5a::t_1223bbddb8334e 1-9
+src/ui/bcr-studio-chrome.css
+  s_3de11d6077aa5a::t_88a0427e50677b 654-663
+src/ui/bcr-studio-chyrons.css
+  s_3de11d6077aa5a::t_4eb93a304db267 78-86,117
+src/ui/bcr-studio-maps.css
+  s_3de11d6077aa5a::t_04e37bf267527f 142-147
+src/ui/broadcast-board-pages.ts
+  s_3de11d6077aa5a::t_d84cd3cc488e29 5-6,49-51
+src/ui/broadcaster-program.tsx
+  s_3de11d6077aa5a::t_23dd9c3a0e0cd8 28,56,75,78,88,128,130
+src/ui/broadcaster.css
+  s_3de11d6077aa5a::t_0ef062a3bae572 82
+src/ui/house-county-results.css
+  s_3de11d6077aa5a::t_41b8bee3ad3b77 74
+src/ui/houseCityLabels.ts
+  s_3de11d6077aa5a::t_b2d0dfc8aa6988 52-81
+src/ui/race-read.ts
+  s_3de11d6077aa5a::t_dde9aae74e71a2 1-294
+src/ui/studio-boards-base.css
+  s_3de11d6077aa5a::t_6a45af7ec97200 1078-1099
+src/ui/whats-new.ts
+  s_3de11d6077aa5a::t_a67c6f40214524 21,28
+tests/broadcast-boards.test.tsx
+  s_3de11d6077aa5a::t_a4e741f829b6da 72-77,79,102,105
+tests/broadcast-on-air-controls.test.tsx
+  s_3de11d6077aa5a::t_2039995336310d 1-41
+tests/broadcast-on-air-map-tools.test.ts
+  s_3de11d6077aa5a::t_692cb9c78b374a 1-13
+tests/broadcast-program-chyron.test.tsx
+  s_3de11d6077aa5a::t_5c11ad61616412 1-30
+tests/broadcast-race-picture.test.tsx
+  s_3de11d6077aa5a::t_a347e1449bf2a5 1-36
+tests/ci-workflows.test.mjs
+  s_3de11d6077aa5a::t_66f39e0efe47af 57,66-77
+tests/feed-monitor-transition.test.tsx
+  s_3de11d6077aa5a::t_e9d1bc2ed3b43a 1-11
+tests/house-county-fills.test.ts
+  s_3de11d6077aa5a::t_a5aba102f6ed62 1-12
+tests/house-map-cities.test.ts
+  s_3de11d6077aa5a::t_06d9365126cc1e 1-21
+tests/primary-night-current.test.ts
+  s_3de11d6077aa5a::t_8d22d459518830 1-30
+tests/race-read-ui.test.tsx
+  s_3de11d6077aa5a::t_05b4b18571171c 1-42
+tests/race-read.test.ts
+  s_3de11d6077aa5a::t_99d9574eb59817 1-239
+tests/release-meta.test.mjs
+  s_3de11d6077aa5a::t_96ec645eb5cee2 88-95
+tests/suites.json
+  s_3de11d6077aa5a::t_cc09bc012c67b6 8,99-100,129-131,152-156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a3d9f2b1608b6f997086ef9157a61548477b9de7",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_e8696b286b4e9b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42992629-e678-4e55-bb29-6527208c3859",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
