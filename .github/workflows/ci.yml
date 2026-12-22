@@ -493,7 +493,7 @@ jobs:
           # Change notes: CHANGELOG entries added since the last release on this channel.
           prerelease=$([ "$CHANNEL" = "dev" ] && echo true || echo false)
           previous=$(gh release list --limit 100 --json tagName,isPrerelease,publishedAt \
-            --jq "[.[] | select(.isPrerelease == $prerelease and .tagName != \"$TAG\")] | sort_by(.publishedAt) | last | .tagName // empty")
+            --jq "[.[] | select(.isPrerelease == $prerelease and (.tagName | startswith(if $prerelease then \"dev-\" else \"v\" end)) and .tagName != \"$TAG\")] | sort_by(.publishedAt) | last | .tagName // empty")
           if [ -n "$previous" ]; then
             git fetch --no-tags --depth=1 origin "refs/tags/$previous"
             git show FETCH_HEAD:CHANGELOG.md > previous-changelog.md
@@ -548,4 +548,14 @@ jobs:
             gh release create "$TAG" release-assets/* --target "$BUILD_SHA" --latest \
               --title "Decision Desk $VERSION" \
               --notes-file release-notes.md
+          fi
+
+          # The website's download button points at one fixed file. Dev builds fill it only until a stable release exists.
+          stable=$(gh release list --exclude-pre-releases --limit 1 --json tagName --jq '.[].tagName')
+          if [ "$CHANNEL" = "stable" ] || [ -z "$stable" ]; then
+            cp release-assets/*-setup.exe Decision-Desk-Setup.exe
+            gh release view windows-installer >/dev/null 2>&1 || gh release create windows-installer --target "$BUILD_SHA" --prerelease \
+              --title "Windows installer (website download)" \
+              --notes "The installer behind the website's download button. Change notes are on the numbered releases."
+            gh release upload windows-installer Decision-Desk-Setup.exe --clobber
           fi

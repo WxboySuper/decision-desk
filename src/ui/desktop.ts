@@ -34,7 +34,7 @@ export function shareUrl(path: string, desktopOrigin = BUILD_API_ORIGIN, loc: Lo
 }
 
 /** Where the website sends players for the Windows installer. */
-export const DESKTOP_DOWNLOAD_URL = 'https://github.com/WxboySuper/decision-desk/releases';
+export const DESKTOP_DOWNLOAD_URL = 'https://github.com/WxboySuper/decision-desk/releases/download/windows-installer/Decision-Desk-Setup.exe';
 
 export function hasTauriShell(scope: unknown = typeof window !== 'undefined' ? window : undefined): boolean {
   return typeof (scope as TauriScope | undefined)?.__TAURI__?.core?.invoke === 'function';

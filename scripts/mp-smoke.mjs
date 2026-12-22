@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import WebSocket from 'ws';
+import { readFileSync } from 'node:fs';
 
 const base = (process.env.MP_BASE_URL ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
 const timeoutMs = 10000;
+// A current client. Read from the source so a protocol bump cannot leave this check behind.
+const current = Number(/MP_PROTOCOL_VERSION = (\d+)/.exec(readFileSync(new URL('../src/shared/protocol.ts', import.meta.url), 'utf8'))[1]);
 
 class Client {
   constructor(code) {
@@ -80,7 +83,7 @@ async function createRoom(options) {
   return (await response.json()).code;
 }
 
-async function join(code, name, playerId, protocolVersion = 15, resumeToken) {
+async function join(code, name, playerId, protocolVersion = current, resumeToken) {
   const client = new Client(code);
   await client.open();
   client.send({ type: 'join', protocolVersion, name, ...(playerId ? { playerId } : {}), ...(resumeToken ? { resumeToken } : {}) });
@@ -98,7 +101,7 @@ async function capacityCheck() {
     }
     const fifth = new Client(code);
     await fifth.open();
-    fifth.send({ type: 'join', protocolVersion: 15, name: 'Capacity 5' });
+    fifth.send({ type: 'join', protocolVersion: current, name: 'Capacity 5' });
     const error = await fifth.next('error');
     assert.match(error.message, /full/i);
     fifth.close();
@@ -130,7 +133,7 @@ async function reportReconnectCheck() {
     a.client.send({ type: 'report-ready', turn: 1 });
     await progressFor(a.client, progress => progress.report?.ready.includes(a.playerId));
     b.client.close();
-    rejoined = await join(code, 'Report B rejoined', b.playerId, 15, b.resumeToken);
+    rejoined = await join(code, 'Report B rejoined', b.playerId, current, b.resumeToken);
     await rejoined.client.next('started');
     const replayed = (await rejoined.client.next('history')).turns;
     assert.equal(replayed.length, 1);
@@ -261,7 +264,7 @@ try {
 
   bob.close();
   await new Promise(resolve => setTimeout(resolve, 100));
-  const reconnect = await join(code, 'Ignored on reconnect', playerIds[1], 15, joined[1].resumeToken);
+  const reconnect = await join(code, 'Ignored on reconnect', playerIds[1], current, joined[1].resumeToken);
   try {
     await reconnect.client.next('started');
     const history = await reconnect.client.next('history');
