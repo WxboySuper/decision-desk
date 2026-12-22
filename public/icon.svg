@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="dd-bowl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#0F172A" stroke="#33456A" stroke-width="2"/>
+  <rect x="12" y="12" width="8.5" height="40" rx="2.5" fill="#F4F7FC"/>
+  <path d="M20.5 12H33.5C45.4 12 55 20.7 55 32C55 43.3 45.4 52 33.5 52H20.5V43.3H33.5C39.9 43.3 45.2 38.6 45.2 32C45.2 25.4 39.9 20.7 33.5 20.7H20.5Z" fill="url(#dd-bowl)"/>
+  <circle cx="52" cy="12" r="4.5" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>
+</svg>

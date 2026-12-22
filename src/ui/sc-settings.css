@@ -1,0 +1,201 @@
+/* Studio Command settings menus and local music panel (#191).
+   Scoped to .menu / .lm-panel / .lm-toast so desk screens and the #204 control room
+   popovers keep their own styling. */
+
+:root[data-theme] body .menu {
+  background: linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface) 68%, var(--sc-surface));
+  background-color: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-top: 3px solid var(--sc-cyan);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--sc-canvas) 72%, transparent);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  color-scheme: dark;
+}
+:root[data-theme] body .menu h3 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .menu h4 {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .menu :is(b, strong) {
+  color: var(--sc-text);
+}
+:root[data-theme] body .menu :is(small, .muted) {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .menu label {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .menu hr {
+  border: 0;
+  border-top: 1px solid var(--sc-line);
+}
+:root[data-theme] body .menu .btn {
+  text-align: left;
+}
+:root[data-theme] body .menu .btn.primary {
+  text-align: center;
+}
+:root[data-theme] body .menu a:not(.btn) {
+  color: var(--sc-cyan-text);
+}
+
+:root[data-theme] body .lm-panel {
+  background:
+    linear-gradient(90deg, var(--sc-cyan) 0 18%, var(--sc-blue) 18% 42%, var(--sc-violet) 42% 58%, var(--sc-gold) 58% 76%, var(--sc-red) 76%) top / 100% 3px no-repeat,
+    linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface) 72%, color-mix(in srgb, var(--sc-surface) 84%, var(--sc-canvas)));
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 20px 54px color-mix(in srgb, var(--sc-canvas) 76%, transparent);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  color-scheme: dark;
+  padding-top: 15px;
+}
+:root[data-theme] body .lm-panel header b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .lm-panel :is(button, .lm-add) {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+}
+:root[data-theme] body .lm-panel :is(button, .lm-add):hover {
+  background: var(--sc-glass-strong);
+  border-color: var(--sc-cyan-text);
+  color: var(--sc-text);
+}
+:root[data-theme] body .lm-panel :is(button, .lm-add):focus-within {
+  outline: 3px solid var(--sc-cyan-text);
+  outline-offset: 2px;
+}
+:root[data-theme] body .lm-panel :is(label, footer, .lm-current) {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .lm-panel img {
+  border-radius: 4px;
+}
+:root[data-theme] body .lm-panel input[type=range] {
+  accent-color: var(--sc-cyan);
+}
+:root[data-theme] body .lm-panel ol {
+  color: var(--sc-text);
+}
+:root[data-theme] body .lm-panel li {
+  color: var(--sc-text);
+}
+:root[data-theme] body .lm-panel .lm-track {
+  color: var(--sc-text);
+}
+:root[data-theme] body .lm-toast {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-cyan);
+  border-radius: 999px;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--sc-canvas) 72%, transparent);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+}
+
+/* Desktop update channel UI (Tauri shell): panel, banner, channel picker and toggle. */
+:root[data-theme] body .du-panel {
+  background:
+    linear-gradient(90deg, var(--sc-cyan) 0 20%, var(--sc-blue) 20% 44%, var(--sc-violet) 44% 60%, var(--sc-gold) 60% 78%, var(--sc-red) 78%) top / 100% 3px no-repeat,
+    linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface) 68%, color-mix(in srgb, var(--sc-surface) 84%, var(--sc-canvas)));
+  background-color: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 20px 54px color-mix(in srgb, var(--sc-canvas) 78%, transparent);
+  font-family: var(--sc-font-ui);
+  color-scheme: dark;
+  padding: 16px 16px 14px;
+}
+:root[data-theme] body .du-panel header {
+  border-bottom: 1px solid var(--sc-line);
+  padding-bottom: 8px;
+}
+:root[data-theme] body .du-panel h3 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .du-panel .du-build {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:root[data-theme] body .du-channels {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  padding: 10px 12px;
+}
+:root[data-theme] body .du-channels legend {
+  color: var(--sc-text-muted);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .du-channels label {
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+:root[data-theme] body .du-channels small {
+  color: var(--sc-text-muted);
+  font-weight: 400;
+}
+:root[data-theme] body .du-available {
+  background: color-mix(in srgb, var(--sc-cyan) 9%, var(--sc-surface));
+  border-left: 3px solid var(--sc-cyan);
+  border-radius: 0 var(--sc-radius-control) var(--sc-radius-control) 0;
+  color: var(--sc-text);
+  padding: 10px 12px;
+}
+:root[data-theme] body .du-available > b {
+  color: var(--sc-text);
+}
+:root[data-theme] body .du-banner {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-cyan);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--sc-canvas) 78%, transparent);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .du-banner b {
+  color: var(--sc-cyan-text);
+}
+:root[data-theme] body .du-root .du-toggle {
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+}
+:root[data-theme] body .du-panel .small,
+:root[data-theme] body .du-banner .small {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}

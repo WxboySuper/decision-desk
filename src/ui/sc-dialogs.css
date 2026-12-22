@@ -1,0 +1,559 @@
+/* Studio Command dialogs, tutorial overlay cards and report modals (#191).
+   Scoped to .modal / .coach so the playing desk and observer screens keep their own
+   styling. Tokens: src/ui/studio-command.css. */
+
+:root[data-theme] body .modal {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+  --bg: var(--sc-canvas);
+  --panel: var(--sc-surface);
+  --panel2: var(--sc-surface-raised);
+  --line: var(--sc-line);
+  --line2: var(--sc-line-strong);
+  --fg: var(--sc-text);
+  --muted: var(--sc-text-secondary);
+  --muted2: var(--sc-text-muted);
+  --tile: var(--sc-surface-raised);
+  --tile2: var(--sc-line);
+  --accent: var(--sc-cyan);
+  --good: var(--sc-good);
+  --bad: var(--sc-bad);
+  --warn: var(--sc-warn);
+  --selected-row: color-mix(in srgb, var(--sc-cyan) 14%, var(--sc-surface-raised));
+  background: color-mix(in srgb, var(--sc-canvas) 82%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  color-scheme: dark;
+}
+:root[data-theme] body .modal .modalcard {
+  background:
+    linear-gradient(90deg, var(--sc-cyan) 0 18%, var(--sc-blue) 18% 42%, var(--sc-violet) 42% 58%, var(--sc-gold) 58% 76%, var(--sc-red) 76%) top / 100% 4px no-repeat,
+    linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface) 62%, color-mix(in srgb, var(--sc-surface) 82%, var(--sc-canvas)));
+  background-color: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 28px 80px color-mix(in srgb, var(--sc-canvas) 84%, transparent);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  max-height: 90dvh;
+}
+:root[data-theme] body .modal .modalcard::after {
+  display: none;
+}
+:root[data-theme] body .modal .mhead {
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .mhead :is(h2, h3) {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .modal .mhead p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal .kindtag {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+:root[data-theme] body .modal .mfoot {
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .mfoot > span,
+:root[data-theme] body .modal .muted {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal .small {
+  color: inherit;
+}
+/* Dialog names stay on one line or wrap only at spaces, never inside a word. */
+:root[data-theme] body .modal .trgrid li b,
+:root[data-theme] body .modal .trgrid li [data-party],
+:root[data-theme] body .modal .shared-report-calls li [data-party] {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+  word-break: normal;
+}
+:root[data-theme] body .modal .contingent-result b {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+  word-break: normal;
+}
+:root[data-theme] body .modal .shared-report-readiness span {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+:root[data-theme] body .modal .saverow span,
+:root[data-theme] body .modal .mini td,
+:root[data-theme] body .modal .tbl td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+:root[data-theme] body .modal .saves-table td b {
+  white-space: nowrap;
+}
+:root[data-theme] body .modal .reportgrid .grade {
+  background: var(--sc-gold);
+  border: 1px solid var(--sc-gold);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-ink-on-gold);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+}
+:root[data-theme] body .modal .reportgrid .big {
+  color: var(--sc-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:root[data-theme] body .modal .reveal {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .reveal h4 {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .modal .reveal p,
+:root[data-theme] body .modal .reveal li {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .turnreport {
+  background: color-mix(in srgb, var(--sc-gold) 10%, var(--sc-surface-raised));
+  border: 1px solid var(--sc-gold);
+  border-left: 4px solid var(--sc-gold);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .turnreport h4 {
+  color: var(--sc-gold-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+}
+:root[data-theme] body .modal .trgrid section {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .trgrid h4 {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .modal .trgrid li {
+  border-color: var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .trgrid li.clk:hover {
+  background: var(--sc-glass-strong);
+}
+:root[data-theme] body .modal .trdrops {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .trdrops h4 {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .modal .tr-tally {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .tr-tally b {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .mini {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .mini td {
+  border-color: var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .mini .muted {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal .poll-closing-recap {
+  background: var(--sc-surface-raised);
+  border-left: 4px solid var(--sc-gold);
+  border-radius: 0 var(--sc-radius-control) var(--sc-radius-control) 0;
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .poll-closing-recap b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+}
+:root[data-theme] body .modal .poll-closing-recap p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal .saverow {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .saverow input {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .modal .saverow span {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .saverow .muted,
+:root[data-theme] body .modal .saverow .small {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal .tbl {
+  background: var(--sc-surface);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .tbl th {
+  background: var(--sc-surface-raised);
+  border-bottom: 1px solid var(--sc-line-strong);
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-mono);
+  font-weight: 500;
+}
+:root[data-theme] body .modal .tbl td {
+  border-color: var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .tbl tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--sc-canvas) 34%, var(--sc-surface));
+}
+:root[data-theme] body .modal .tbl tbody tr:hover,
+:root[data-theme] body .modal .tbl tbody tr.sel {
+  background: var(--sc-glass-strong);
+}
+:root[data-theme] body .modal .tbl .ev {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal .tablewrap {
+  scrollbar-color: var(--sc-line-strong) var(--sc-surface);
+}
+:root[data-theme] body .modal .kbd {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line-strong);
+  border-bottom-width: 2px;
+  color: var(--sc-text);
+  font-family: var(--sc-font-mono);
+}
+:root[data-theme] body .modal .callout {
+  background: color-mix(in srgb, var(--sc-cyan) 9%, var(--sc-surface));
+  border-left: 3px solid var(--sc-cyan);
+  border-radius: 0 var(--sc-radius-control) var(--sc-radius-control) 0;
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .primary-help .primary-help-lead {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .primary-help li > b {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:root[data-theme] body .modal .primary-help-example {
+  background: var(--sc-surface-raised);
+  border-left: 4px solid var(--sc-cyan);
+  border-radius: 0 var(--sc-radius-control) var(--sc-radius-control) 0;
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .primary-help-example h3 {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* How-to-play dialog */
+:root[data-theme] body .modal .howtocard {
+  max-width: 980px;
+}
+:root[data-theme] body .modal .howtotab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .modal .howtotab span {
+  color: var(--sc-text-muted);
+  font-family: var(--sc-font-mono);
+}
+:root[data-theme] body .modal .howtotab:hover {
+  background: var(--sc-glass);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .howtotab.on {
+  background: color-mix(in srgb, var(--sc-cyan) 12%, var(--sc-surface-raised));
+  border-color: var(--sc-cyan);
+  color: var(--sc-text);
+  font-weight: 600;
+}
+:root[data-theme] body .modal .howtopage {
+  color: var(--sc-text);
+  scrollbar-color: var(--sc-line-strong) var(--sc-surface);
+}
+:root[data-theme] body .modal .howtopage h4 {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:root[data-theme] body .modal .howtopage :is(b, strong) {
+  color: var(--sc-text);
+}
+
+/* Shared multiplayer turn report */
+:root[data-theme] body .modal.shared-turn-report .modalcard {
+  max-height: 92dvh;
+  overflow: auto;
+}
+:root[data-theme] body .modal.shared-turn-report .mhead h2 {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:root[data-theme] body .modal .shared-report-status {
+  background: var(--sc-surface-raised);
+  border-block: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .shared-report-status p,
+:root[data-theme] body .modal .shared-report-status li {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal .shared-report-status b,
+:root[data-theme] body .modal .shared-report-calls b {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .shared-report-calls {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .shared-report-calls h3 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:root[data-theme] body .modal .shared-report-calls li {
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .shared-report-calls small {
+  color: var(--sc-text-secondary);
+  opacity: 1;
+}
+:root[data-theme] body .modal .shared-report-readiness {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .shared-report-readiness span {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal .shared-report-readiness b {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .shared-report-readiness .is-ready {
+  border-color: var(--sc-good);
+  color: var(--sc-good);
+}
+:root[data-theme] body .modal .shared-report-readiness .is-ready b {
+  color: var(--sc-good);
+}
+
+/* Contingent election dialog */
+:root[data-theme] body .modal .contingent-lede,
+:root[data-theme] body .modal .contingent-result {
+  color: var(--sc-text);
+}
+:root[data-theme] body .modal .contingent-finalist {
+  background: var(--sc-surface-raised);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+  min-width: 0;
+}
+:root[data-theme] body .modal .contingent-finalist b {
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+:root[data-theme] body .modal .contingent-finalist[data-party=D] {
+  border-color: var(--sc-blue) !important;
+}
+:root[data-theme] body .modal .contingent-finalist[data-party=R] {
+  border-color: var(--sc-red) !important;
+}
+:root[data-theme] body .modal .contingent-finalist[data-party=I] {
+  border-color: var(--sc-gold) !important;
+}
+:root[data-theme] body .modal .contingent-finalist[data-party=L] {
+  border-color: var(--sc-violet) !important;
+}
+:root[data-theme] body .modal .contingent-finalist[data-party=G] {
+  border-color: var(--sc-good) !important;
+}
+:root[data-theme] body .modal .contingent-finalist small {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal .contingent-party[data-party=D] {
+  background: var(--sc-blue) !important;
+  color: var(--sc-ink-on-blue) !important;
+}
+:root[data-theme] body .modal .contingent-party[data-party=R] {
+  background: var(--sc-red) !important;
+  color: var(--sc-ink-on-red) !important;
+}
+:root[data-theme] body .modal .contingent-party[data-party=I] {
+  background: var(--sc-gold) !important;
+  color: var(--sc-ink-on-gold) !important;
+}
+:root[data-theme] body .modal .contingent-party[data-party=L] {
+  background: var(--sc-violet) !important;
+  color: var(--sc-ink-on-violet) !important;
+}
+:root[data-theme] body .modal .contingent-party[data-party=G] {
+  background: var(--sc-good) !important;
+  color: var(--sc-canvas) !important;
+}
+:root[data-theme] body .modal .contingent-round {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:root[data-theme] body .modal .contingent-tile {
+  border-radius: 5px;
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:root[data-theme] body .modal .contingent-tile[data-party=D] {
+  background: var(--sc-blue) !important;
+  color: var(--sc-ink-on-blue) !important;
+}
+:root[data-theme] body .modal .contingent-tile[data-party=R] {
+  background: var(--sc-red) !important;
+  color: var(--sc-ink-on-red) !important;
+}
+:root[data-theme] body .modal .contingent-tile[data-party=I] {
+  background: var(--sc-gold) !important;
+  color: var(--sc-ink-on-gold) !important;
+}
+:root[data-theme] body .modal .contingent-tile[data-party=L] {
+  background: var(--sc-violet) !important;
+  color: var(--sc-ink-on-violet) !important;
+}
+:root[data-theme] body .modal .contingent-tile[data-party=G] {
+  background: var(--sc-good) !important;
+  color: var(--sc-canvas) !important;
+}
+:root[data-theme] body .modal .contingent-tile.is-split {
+  background: var(--sc-line-strong) !important;
+  color: var(--sc-text) !important;
+  opacity: 1;
+}
+:root[data-theme] body .modal .contingent-notes {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .modal :is(span, b, td, strong)[data-party=D] {
+  color: var(--sc-blue-text) !important;
+}
+:root[data-theme] body .modal :is(span, b, td, strong)[data-party=R] {
+  color: var(--sc-red-text) !important;
+}
+:root[data-theme] body .modal :is(span, b, td, strong)[data-party=I] {
+  color: var(--sc-gold-text) !important;
+}
+:root[data-theme] body .modal :is(span, b, td, strong)[data-party=L] {
+  color: var(--sc-violet-text) !important;
+}
+:root[data-theme] body .modal :is(span, b, td, strong)[data-party=G] {
+  color: var(--sc-good) !important;
+}
+:root[data-theme] body .modal :is(span, b, td, strong)[data-party=O] {
+  color: var(--sc-text-secondary) !important;
+}
+
+/* Legacy guided-practice coach overlay */
+:root[data-theme] body .coach {
+  --panel2: var(--sc-surface-raised);
+  --line2: var(--sc-line-strong);
+  --fg: var(--sc-text);
+  --muted: var(--sc-text-secondary);
+  --accent: var(--sc-cyan);
+  --good: var(--sc-good);
+  --bad: var(--sc-bad);
+  background: linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface));
+  border: 1px solid var(--sc-cyan);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--sc-canvas) 72%, transparent);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  color-scheme: dark;
+}
+:root[data-theme] body .coach .coachhead b {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .coach .coachlist {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .coach .coachlist li.done {
+  color: var(--sc-good);
+}
+:root[data-theme] body .coach .coachlist li.now {
+  color: var(--sc-text);
+}
+:root[data-theme] body .coach .coachbody {
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .coach .coachbody h4 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:root[data-theme] body .coach .coachbody p {
+  color: var(--sc-text-secondary);
+}

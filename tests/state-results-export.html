@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="UTF-8"><title>Presidential state projection — export</title><style>
+html,body{margin:0!important;background:#e8e8e8!important;overflow:hidden}
+.call-graphic-screen{position:absolute!important;inset:0!important;width:100vw!important;height:56.25vw!important;flex:none!important}
+.state-call-art{width:100vw!important;height:56.25vw!important}.call-graphic-controls{display:none!important}
+#export-controls{opacity:0;position:fixed;left:0;bottom:0;z-index:30000;background:white;color:black;padding:4px;font:12px Arial}#export-time{width:100px}
+</style></head><body><div id="root"></div><script type="module">
+import './call-graphic-harness.tsx';
+const controls=document.createElement('aside');controls.id='export-controls';
+const label=document.createElement('label');label.textContent='Animation time in milliseconds ';
+const input=document.createElement('input');input.id='export-time';input.type='number';input.value='3000';input.disabled=true;label.append(input);
+const status=document.createElement('output');status.setAttribute('role','status');status.textContent='Loading animation assets';
+controls.append(label,status);document.body.append(controls);
+let request=0;
+function freeze(){const art=document.querySelector('[data-state-call-art]');if(art?.getAttribute('data-ready')!=='true')return;const time=Number(input.value),id=++request;const layer=art.closest('.state-call-animation-layer');if(layer&&layer.dataset.landed!=='false')layer.dataset.landed='false';status.textContent=`Rendering frame ${time}`;for(const animation of (layer??art).getAnimations({subtree:true})){animation.pause();animation.currentTime=time;}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(id===request)status.textContent=`Frame ${time} ready`;}));}
+input.addEventListener('input',freeze);input.addEventListener('change',freeze);
+const observer=new MutationObserver(()=>{if(document.querySelector('[data-state-call-art]')?.getAttribute('data-ready')==='true'){input.disabled=false;freeze();}});
+observer.observe(document.getElementById('root'),{childList:true,subtree:true,attributes:true,attributeFilter:['data-ready','data-landed']});
+</script></body></html>

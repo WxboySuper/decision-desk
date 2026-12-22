@@ -1,0 +1,828 @@
+/* Studio Command tutorial screen (#191). Scoped to .tutorial so the playing desk and
+   observer screens keep their own styling. Tokens: src/ui/studio-command.css. */
+
+:root[data-theme] body .tutorial {
+  --bg: var(--sc-canvas);
+  --panel: var(--sc-surface);
+  --panel2: var(--sc-surface-raised);
+  --line: var(--sc-line);
+  --line2: var(--sc-line-strong);
+  --fg: var(--sc-text);
+  --muted: var(--sc-text-secondary);
+  --muted2: var(--sc-text-muted);
+  --tile: var(--sc-surface-raised);
+  --tile2: var(--sc-line);
+  --accent: var(--sc-cyan);
+  --good: var(--sc-good);
+  --bad: var(--sc-bad);
+  --warn: var(--sc-warn);
+  --selected-row: color-mix(in srgb, var(--sc-cyan) 14%, var(--sc-surface-raised));
+  --tutorial-panel: var(--sc-surface);
+  --tutorial-bg: var(--sc-canvas);
+  --tutorial-line: var(--sc-line);
+  --tutorial-fg: var(--sc-text);
+  --tutorial-muted: var(--sc-text-secondary);
+  background:
+    radial-gradient(ellipse 70% 46% at 8% -8%, color-mix(in srgb, var(--sc-cyan) 14%, transparent), transparent 68%),
+    radial-gradient(ellipse 55% 55% at 100% 110%, color-mix(in srgb, var(--sc-violet) 12%, transparent), transparent 70%),
+    var(--sc-canvas);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  color-scheme: dark;
+}
+:root[data-theme] body .tutorial .tutorial-header {
+  background:
+    linear-gradient(90deg, var(--sc-cyan) 0 18%, var(--sc-blue) 18% 42%, var(--sc-violet) 42% 58%, var(--sc-gold) 58% 76%, var(--sc-red) 76%) top / 100% 4px no-repeat,
+    linear-gradient(110deg, var(--sc-surface-raised), var(--sc-surface) 58%, color-mix(in srgb, var(--sc-blue) 20%, var(--sc-canvas)));
+  border-top: 0;
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+  padding-top: 16px;
+}
+:root[data-theme] body .tutorial .tutorial-brand {
+  gap: 13px;
+}
+:root[data-theme] body .tutorial .tutorial-brand > .desk-mark {
+  width: 46px;
+  height: 50px;
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--sc-cyan) 24%, transparent));
+}
+:root[data-theme] body .tutorial .tutorial-brand b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .tutorial :is(.tutorial-brand small, .tutorial-clock small) {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-mono);
+  letter-spacing: 0.08em;
+}
+:root[data-theme] body .tutorial .tutorial-brand small {
+  color: var(--sc-cyan-text);
+}
+:root[data-theme] body .tutorial .tutorial-clock {
+  border-left: 1px solid var(--sc-line);
+}
+:root[data-theme] body .tutorial .tutorial-clock > b {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+:root[data-theme] body .tutorial .tutorial-safe {
+  color: var(--sc-text-muted);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:root[data-theme] body .tutorial .tutorial-progress {
+  background: color-mix(in srgb, var(--sc-surface) 78%, var(--sc-canvas));
+  border-bottom: 1px solid var(--sc-line);
+}
+:root[data-theme] body .tutorial .tutorial-progress > div {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .tutorial .tutorial-progress > div > span {
+  border: 1px solid var(--sc-line-strong);
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-mono);
+}
+:root[data-theme] body .tutorial .tutorial-progress .current {
+  border-bottom-color: var(--sc-cyan);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-progress .current > span {
+  background: var(--sc-cyan);
+  border-color: var(--sc-cyan);
+  color: var(--sc-ink-on-cyan);
+}
+:root[data-theme] body .tutorial .tutorial-progress .complete > span {
+  border-color: var(--sc-good);
+  color: var(--sc-good);
+}
+:root[data-theme] body .tutorial .tutorial-coach {
+  background:
+    linear-gradient(90deg, var(--sc-cyan) 0 24%, var(--sc-blue) 24% 48%, var(--sc-violet) 48% 60%, var(--sc-gold) 60% 80%, var(--sc-red) 80%) top / 100% 4px no-repeat,
+    linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface) 72%, color-mix(in srgb, var(--sc-surface) 84%, var(--sc-canvas)));
+  border: 1px solid var(--sc-line);
+  border-top: 0;
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--sc-canvas) 62%, transparent);
+  color: var(--sc-text);
+  padding-top: 30px;
+}
+:root[data-theme] body .tutorial .tutorial-eyebrow {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+:root[data-theme] body .tutorial .tutorial-coach h1 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .tutorial .tutorial-coach p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-coach p strong {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-coach .tutorial-task {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-note {
+  background: color-mix(in srgb, var(--sc-cyan) 9%, var(--sc-surface));
+  border-left: 3px solid var(--sc-cyan);
+  border-radius: 0 var(--sc-radius-control) var(--sc-radius-control) 0;
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-note > b {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-note p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-coach-bottom {
+  border-top: 1px solid var(--sc-line);
+}
+:root[data-theme] body .tutorial .tutorial-status {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-status.done {
+  color: var(--sc-good);
+}
+:root[data-theme] body .tutorial .tutorial-checklist span {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-checklist .done {
+  border-color: var(--sc-good);
+  color: var(--sc-good);
+}
+:root[data-theme] body .tutorial .tutorial-workspace {
+  background: linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface) 64%, color-mix(in srgb, var(--sc-surface) 86%, var(--sc-canvas)));
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-card);
+  color: var(--sc-text);
+  overflow: hidden;
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--sc-canvas) 55%, transparent);
+}
+:root[data-theme] body .tutorial .tutorial-board-heading {
+  background:
+    radial-gradient(ellipse 60% 130% at 100% 0%, color-mix(in srgb, var(--sc-cyan) 22%, transparent), transparent 72%),
+    linear-gradient(100deg, var(--sc-surface-raised), var(--sc-surface) 55%, color-mix(in srgb, var(--sc-blue) 26%, var(--sc-canvas)));
+  border-bottom: 2px solid var(--sc-cyan);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-board-heading > span {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+:root[data-theme] body .tutorial .tutorial-board-heading > b {
+  color: var(--sc-gold-text);
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+:root[data-theme] body .tutorial .tutorial-welcome {
+  background:
+    radial-gradient(ellipse 55% 70% at 100% 0%, color-mix(in srgb, var(--sc-blue) 20%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--sc-surface), color-mix(in srgb, var(--sc-surface) 76%, var(--sc-canvas)));
+}
+:root[data-theme] body .tutorial .tutorial-welcome-star {
+  width: 340px;
+  height: 364px;
+  right: -10px;
+  top: 30px;
+  background: url('/broadcast/decision-desk-mark.svg') center / contain no-repeat;
+  opacity: 0.14;
+}
+:root[data-theme] body .tutorial .tutorial-welcome h2 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+:root[data-theme] body .tutorial .tutorial-welcome > p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-loop {
+  border-top: 2px solid var(--sc-line);
+}
+:root[data-theme] body .tutorial .tutorial-loop b {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:root[data-theme] body .tutorial .tutorial-loop strong {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-loop span {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-map-toolbar > div:first-child > b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:root[data-theme] body .tutorial .tutorial-map-toolbar > div:first-child > span {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-map-instruction {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-turn-report {
+  background: var(--sc-surface-raised);
+  border-top: 1px solid var(--sc-line);
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-turn-report b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:root[data-theme] body .tutorial .tutorial-turn-report p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-map {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sc-blue) 26%, var(--sc-canvas)), var(--sc-canvas));
+  border-top: 1px solid var(--sc-line);
+  border-bottom: 1px solid var(--sc-line);
+}
+:root[data-theme] body .tutorial .tutorial-map-key {
+  color: var(--sc-text-secondary);
+  background: var(--sc-surface);
+}
+:root[data-theme] body .tutorial .tutorial-map-key i {
+  background: var(--sc-text-muted);
+}
+:root[data-theme] body .tutorial .tutorial-map-key i.dem {
+  background: var(--sc-blue);
+}
+:root[data-theme] body .tutorial .tutorial-map-key i.rep {
+  background: var(--sc-red);
+}
+:root[data-theme] body .tutorial .tutorial-map-key small {
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .tutorial .tutorial-evidence h2,
+:root[data-theme] body .tutorial .tutorial-verdict h2 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+:root[data-theme] body .tutorial .tutorial-evidence-grid {
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  overflow: hidden;
+}
+:root[data-theme] body .tutorial .tutorial-evidence-grid article {
+  background: var(--sc-surface-raised);
+  border-right-color: var(--sc-line);
+}
+:root[data-theme] body .tutorial .tutorial-evidence-grid small {
+  color: var(--sc-text-muted);
+  font-family: var(--sc-font-mono);
+}
+:root[data-theme] body .tutorial .tutorial-evidence-grid article > b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+:root[data-theme] body .tutorial .tutorial-evidence-grid p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-evidence-action {
+  background: var(--sc-surface-raised);
+  border-left: 3px solid var(--sc-cyan);
+  border-radius: 0 var(--sc-radius-control) var(--sc-radius-control) 0;
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-evidence-action b {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-evidence-action p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-evidence-feedback {
+  color: var(--sc-good);
+}
+:root[data-theme] body .tutorial .tutorial-call-toolbar {
+  background: var(--sc-surface-raised);
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tutorial-verdict {
+  border-bottom: 1px solid var(--sc-line);
+}
+:root[data-theme] body .tutorial .tutorial-verdict p,
+:root[data-theme] body .tutorial .tutorial-fine {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .tutorial-score-summary {
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  overflow: hidden;
+  background: var(--sc-surface-raised);
+}
+:root[data-theme] body .tutorial .tutorial-score-summary > div {
+  border-right-color: var(--sc-line);
+}
+:root[data-theme] body .tutorial .tutorial-score-summary small {
+  color: var(--sc-text-muted);
+  font-family: var(--sc-font-mono);
+}
+:root[data-theme] body .tutorial .tutorial-score-summary b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+:root[data-theme] body .tutorial .tutorial-score-summary span {
+  color: var(--sc-text-secondary);
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+:root[data-theme] body .tutorial .tutorial-score-details {
+  border-top: 1px solid var(--sc-line);
+}
+:root[data-theme] body .tutorial .tutorial-score-details > summary {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .scorecards .card,
+:root[data-theme] body .tutorial .scoreboard .card {
+  background: linear-gradient(155deg, var(--sc-surface-raised), var(--sc-surface));
+  border: 1px solid var(--sc-line);
+  border-top: 3px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .scorecards .card:first-child {
+  border-top-color: var(--sc-cyan);
+}
+:root[data-theme] body .tutorial .scorecards small {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .tutorial .scorecards .big {
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .scoreboard h4 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .tutorial .netrow {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .netrow .cbar {
+  background: var(--sc-line-strong);
+}
+:root[data-theme] body .tutorial .race-detail {
+  background: var(--sc-surface);
+  border: 0;
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .race-detail.empty {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .dhead h3 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .tutorial .kindtag {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:root[data-theme] body .tutorial .race-status {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .race-status.good {
+  color: var(--sc-good);
+}
+:root[data-theme] body .tutorial .race-status.bad {
+  color: var(--sc-bad);
+}
+:root[data-theme] body .tutorial .star {
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .tutorial .star.on {
+  color: var(--sc-gold-text);
+}
+:root[data-theme] body .tutorial .cand {
+  grid-template-columns: 8px minmax(0, 1fr) auto 56px;
+  min-width: 0;
+}
+:root[data-theme] body .tutorial .cand .cname {
+  color: var(--sc-text);
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+:root[data-theme] body .tutorial .cand .inc {
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .tutorial .cand .cvotes {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-mono);
+}
+:root[data-theme] body .tutorial .cand .cpct {
+  color: var(--sc-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:root[data-theme] body .tutorial .cand .cbar {
+  background: var(--sc-line-strong);
+}
+:root[data-theme] body .tutorial .stats {
+  background: var(--sc-line);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  overflow: hidden;
+}
+:root[data-theme] body .tutorial .stats div {
+  background: var(--sc-surface-raised);
+}
+:root[data-theme] body .tutorial .stats small {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .tutorial .stats b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:root[data-theme] body .tutorial .pctbar {
+  background: var(--sc-line-strong);
+}
+:root[data-theme] body .tutorial .pctbar i {
+  background: var(--sc-cyan);
+}
+:root[data-theme] body .tutorial .callbox {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .callbox.done {
+  background: color-mix(in srgb, var(--sc-gold) 10%, var(--sc-surface-raised));
+  border-color: var(--sc-gold);
+}
+:root[data-theme] body .tutorial .callbox p {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .callbox p.muted,
+:root[data-theme] body .tutorial .callbox .muted {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .calllabel {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+}
+:root[data-theme] body .tutorial .callbtn {
+  background: transparent;
+  border: 2px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+:root[data-theme] body .tutorial .callbtn:hover {
+  filter: none;
+  background: var(--sc-glass-strong);
+}
+:root[data-theme] body .tutorial .callbtn[data-party=D] {
+  border-color: var(--sc-blue) !important;
+}
+:root[data-theme] body .tutorial .callbtn[data-party=R] {
+  border-color: var(--sc-red) !important;
+}
+:root[data-theme] body .tutorial .callbtn[data-party=I] {
+  border-color: var(--sc-gold) !important;
+}
+:root[data-theme] body .tutorial .callbtn[data-party=L] {
+  border-color: var(--sc-violet) !important;
+}
+:root[data-theme] body .tutorial .callbtn[data-party=G] {
+  border-color: var(--sc-good) !important;
+}
+:root[data-theme] body .tutorial .callbtn[data-party=D].armed {
+  background: var(--sc-blue) !important;
+  border-color: var(--sc-blue) !important;
+  color: var(--sc-ink-on-blue) !important;
+}
+:root[data-theme] body .tutorial .callbtn[data-party=R].armed {
+  background: var(--sc-red) !important;
+  border-color: var(--sc-red) !important;
+  color: var(--sc-ink-on-red) !important;
+}
+:root[data-theme] body .tutorial .callbtn[data-party=I].armed {
+  background: var(--sc-gold) !important;
+  border-color: var(--sc-gold) !important;
+  color: var(--sc-ink-on-gold) !important;
+}
+:root[data-theme] body .tutorial .callbtn[data-party=L].armed {
+  background: var(--sc-violet) !important;
+  border-color: var(--sc-violet) !important;
+  color: var(--sc-ink-on-violet) !important;
+}
+:root[data-theme] body .tutorial .callbtn[data-party=G].armed {
+  background: var(--sc-good) !important;
+  border-color: var(--sc-good) !important;
+  color: var(--sc-canvas) !important;
+}
+:root[data-theme] body .tutorial .callbtn-close {
+  background: transparent;
+  border-color: var(--sc-line-strong);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .callbtn-close.armed {
+  background: var(--sc-gold) !important;
+  border-color: var(--sc-gold) !important;
+  color: var(--sc-ink-on-gold) !important;
+}
+:root[data-theme] body .tutorial .model {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line);
+  border-left: 3px solid var(--sc-cyan);
+  border-radius: var(--sc-radius-control);
+}
+:root[data-theme] body .tutorial :is(.model h5, .chartbox h5, .pollblock h5, .rivalbox h5, .units h5, .flowbox h5) {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .tutorial .mrow span {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .mrow b {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .model-confidence-value b {
+  font-family: var(--sc-font-mono);
+}
+:root[data-theme] body .tutorial .model-close-flag {
+  background: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .tutorial .chart {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+}
+:root[data-theme] body .tutorial .exit {
+  background: color-mix(in srgb, var(--sc-gold) 12%, var(--sc-surface));
+  border-left: 3px solid var(--sc-gold);
+  border-radius: 0 var(--sc-radius-control) var(--sc-radius-control) 0;
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .prevbox {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .race-section {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+}
+:root[data-theme] body .tutorial .race-section > summary {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .race-section > summary > span {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+:root[data-theme] body .tutorial .race-section > summary > small {
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .tutorial .race-section > summary::after {
+  color: var(--sc-cyan-text);
+}
+:root[data-theme] body .tutorial .race-section[open] > summary {
+  background: color-mix(in srgb, var(--sc-cyan) 12%, var(--sc-surface-raised));
+  border-bottom: 1px solid var(--sc-line);
+  box-shadow: inset 3px 0 0 var(--sc-cyan);
+}
+:root[data-theme] body .tutorial .race-section-body .model {
+  background: transparent;
+  border: 0;
+}
+:root[data-theme] body .tutorial .tbl {
+  background: var(--sc-surface);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tbl th {
+  background: var(--sc-surface-raised);
+  border-bottom: 1px solid var(--sc-line-strong);
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-mono);
+  font-weight: 500;
+}
+:root[data-theme] body .tutorial .tbl td {
+  border-color: var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .tbl :is(th, td) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+:root[data-theme] body .tutorial .tbl tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--sc-canvas) 34%, var(--sc-surface));
+}
+:root[data-theme] body .tutorial .tbl tbody tr:hover,
+:root[data-theme] body .tutorial .tbl tbody tr.sel {
+  background: var(--sc-glass-strong);
+}
+:root[data-theme] body .tutorial .tbl .ev {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .badge.ready {
+  background: var(--sc-good);
+  color: var(--sc-canvas);
+}
+:root[data-theme] body .tutorial .badge.rival {
+  background: color-mix(in srgb, var(--sc-warn) 18%, var(--sc-surface-raised));
+  color: var(--sc-warn);
+}
+:root[data-theme] body .tutorial .verdict {
+  background: var(--sc-line-strong);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .verdict.confirmed {
+  background: color-mix(in srgb, var(--sc-good) 22%, var(--sc-surface));
+  color: var(--sc-good);
+}
+:root[data-theme] body .tutorial .verdict.miscall {
+  background: color-mix(in srgb, var(--sc-bad) 22%, var(--sc-surface));
+  color: var(--sc-bad);
+}
+:root[data-theme] body .tutorial .verdict.pending {
+  background: color-mix(in srgb, var(--sc-warn) 18%, var(--sc-surface));
+  color: var(--sc-warn);
+}
+:root[data-theme] body .tutorial .typebadge.t-early {
+  background: color-mix(in srgb, var(--sc-blue) 28%, var(--sc-surface));
+  color: var(--sc-blue-text);
+}
+:root[data-theme] body .tutorial .typebadge.t-eday {
+  background: color-mix(in srgb, var(--sc-gold) 20%, var(--sc-surface));
+  color: var(--sc-gold-text);
+}
+:root[data-theme] body .tutorial .typebadge.t-late {
+  background: color-mix(in srgb, var(--sc-violet) 24%, var(--sc-surface));
+  color: var(--sc-violet-text);
+}
+:root[data-theme] body .tutorial .drops tr.fresh td {
+  background: color-mix(in srgb, var(--sc-cyan) 12%, var(--sc-surface-raised));
+}
+:root[data-theme] body .tutorial .race-notes {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .mark-chip {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 999px;
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .mark-chip:hover {
+  background: var(--sc-glass-strong);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .mark-chip.watch.on {
+  background: var(--sc-gold);
+  border-color: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+}
+:root[data-theme] body .tutorial .mark-chip.close.on {
+  background: var(--sc-violet);
+  border-color: var(--sc-violet);
+  color: var(--sc-ink-on-violet);
+}
+:root[data-theme] body .tutorial .mark-chip.long.on {
+  background: var(--sc-blue);
+  border-color: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+}
+:root[data-theme] body .tutorial .mark-chip.almost.on {
+  background: var(--sc-good);
+  border-color: var(--sc-good);
+  color: var(--sc-canvas);
+}
+:root[data-theme] body .tutorial .mark-chip.waiting.on {
+  background: var(--sc-gold);
+  border-color: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+}
+:root[data-theme] body .tutorial .mark-chip.doubt.on,
+:root[data-theme] body .tutorial .mark-chip.flip.on {
+  background: var(--sc-bad);
+  border-color: var(--sc-bad);
+  color: var(--sc-canvas);
+}
+:root[data-theme] body .tutorial .race-notes-add textarea {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .tutorial .race-notes-list li {
+  background: var(--sc-surface);
+  border-left: 3px solid var(--sc-cyan);
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial .race-notes-meta {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .tutorial .race-notes-meta b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-mono);
+}
+:root[data-theme] body .tutorial .race-notes-list p {
+  color: var(--sc-text);
+}
+:root[data-theme] body .tutorial :is(span, b, td, strong)[data-party=D] {
+  color: var(--sc-blue-text) !important;
+}
+:root[data-theme] body .tutorial :is(span, b, td, strong)[data-party=R] {
+  color: var(--sc-red-text) !important;
+}
+:root[data-theme] body .tutorial :is(span, b, td, strong)[data-party=I] {
+  color: var(--sc-gold-text) !important;
+}
+:root[data-theme] body .tutorial :is(span, b, td, strong)[data-party=L] {
+  color: var(--sc-violet-text) !important;
+}
+:root[data-theme] body .tutorial :is(span, b, td, strong)[data-party=G] {
+  color: var(--sc-good) !important;
+}
+:root[data-theme] body .tutorial :is(span, b, td, strong)[data-party=O] {
+  color: var(--sc-text-secondary) !important;
+}
+:root[data-theme] body .tutorial .scrollable,
+:root[data-theme] body .tutorial .tablewrap {
+  scrollbar-color: var(--sc-line-strong) var(--sc-surface);
+}
+@media (max-width: 760px) {
+  :root[data-theme] body .tutorial .tutorial-brand > .desk-mark {
+    width: 38px;
+    height: 41px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] body .tutorial .callbtn.armed {
+    animation: none;
+  }
+}

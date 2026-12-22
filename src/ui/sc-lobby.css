@@ -1,0 +1,185 @@
+/* Studio Command with-friends entry, lobby and multiplayer room setup (#191).
+   Scoped to .setup so the playing desk and observer screens are untouched. */
+
+:root[data-theme] body .setup .setuphead {
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+  padding-bottom: 20px;
+}
+:root[data-theme] body .setup .setuphead::after {
+  background: linear-gradient(90deg, var(--sc-cyan) 0 25%, var(--sc-blue) 25% 50%, var(--sc-violet) 50% 62%, var(--sc-gold) 62% 80%, var(--sc-red) 80%);
+  bottom: -1px;
+  height: 3px;
+}
+:root[data-theme] body .setup .setuphead h1 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+:root[data-theme] body .setup .setuphead p {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .setup .setuphead .desk-mark-lobby {
+  width: 62px;
+  height: 67px;
+  filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--sc-cyan) 24%, transparent));
+}
+:root[data-theme] body .setup .setupcard h3 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .setup .setuprow label {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+}
+:root[data-theme] body .setup .setuprow label small {
+  color: var(--sc-text-muted);
+  font-weight: 400;
+}
+:root[data-theme] body .setup .custom label {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .setup .preset {
+  background: linear-gradient(155deg, var(--sc-surface-raised), var(--sc-surface));
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .preset small {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .preset:hover {
+  border-color: var(--sc-cyan-text);
+}
+:root[data-theme] body .setup .preset.on {
+  background: color-mix(in srgb, var(--sc-cyan) 14%, var(--sc-surface-raised));
+  border-color: var(--sc-cyan);
+  box-shadow: inset 0 3px 0 var(--sc-cyan);
+}
+:root[data-theme] body .setup .mpbox {
+  background: linear-gradient(155deg, var(--sc-surface-raised), var(--sc-surface) 72%, color-mix(in srgb, var(--sc-surface) 84%, var(--sc-canvas)));
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-card);
+  color: var(--sc-text);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--sc-canvas) 50%, transparent);
+}
+:root[data-theme] body .setup .mpbox h3 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:root[data-theme] body .setup .mpbox p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .codeinput {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-align: center;
+}
+:root[data-theme] body .setup .codeinput::placeholder {
+  color: var(--sc-text-muted);
+  letter-spacing: 4px;
+}
+:root[data-theme] body .setup .roomcode {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+:root[data-theme] body .setup .plist {
+  gap: 10px;
+}
+:root[data-theme] body .setup .plist li {
+  background: linear-gradient(155deg, var(--sc-surface-raised), var(--sc-surface));
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .plist li.ai {
+  background: color-mix(in srgb, var(--sc-canvas) 46%, var(--sc-surface));
+  border-color: var(--sc-line);
+  color: var(--sc-text-secondary);
+  opacity: 1;
+}
+:root[data-theme] body .setup .plist li em {
+  color: var(--sc-text-muted);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+:root[data-theme] body .setup .plist li {
+  min-width: 0;
+}
+:root[data-theme] body .setup .plist li b {
+  color: inherit;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+:root[data-theme] body .setup .plist li :is(em, .dot) {
+  flex-shrink: 0;
+}
+:root[data-theme] body .setup .setuphead > div {
+  min-width: 0;
+}
+:root[data-theme] body .setup .setuphead h1 {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+:root[data-theme] body .setup .roomcode {
+  white-space: nowrap;
+}
+:root[data-theme] body .setup .dot {
+  background: var(--sc-line-strong);
+}
+:root[data-theme] body .setup .dot.on {
+  background: var(--sc-good);
+}
+:root[data-theme] body .setup .dot.ai {
+  background: var(--sc-text-muted);
+}
+:root[data-theme] body .setup .mpopts > .muted,
+:root[data-theme] body .setup .mpopts .muted {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .mpopts label small {
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .setup .mpopts .setuprow label input:not([type=checkbox]):not([type=color]) {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .setupcard > p.center {
+  color: var(--sc-text-secondary);
+}
+@media (max-width: 760px) {
+  :root[data-theme] body .setup .setuphead h1 {
+    font-size: 34px;
+  }
+  :root[data-theme] body .setup .setuphead .desk-mark-lobby {
+    width: 48px;
+    height: 52px;
+  }
+}

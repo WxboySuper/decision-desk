@@ -1,0 +1,110 @@
+/* Studio Command shared chrome for menus, setup, lobbies, crew rooms, settings, tutorial
+   overlays and dialogs (#191). Tokens: src/ui/studio-command.css.
+   Every selector is rooted under :root[data-theme] body and an in-scope screen/overlay
+   (.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) so the playing desk
+   (#189) and observer (#190) screens keep their own styling. */
+
+/* Original Decision Desk mark: the shared token-art SVG from #205. */
+:root[data-theme] body .desk-mark {
+  display: block;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.95rem;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--sc-cyan) 22%, transparent));
+}
+
+/* Shared controls and fields inside the restyled surfaces. */
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) .btn {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  box-shadow: none;
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+  text-shadow: none;
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) .btn:hover:not(:disabled) {
+  background: var(--sc-glass-strong);
+  border-color: var(--sc-cyan-text);
+  color: var(--sc-text);
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) .btn.ghost {
+  background: transparent;
+  color: var(--sc-text-secondary);
+  border: 1px solid var(--sc-line-strong);
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) .btn.ghost:hover:not(:disabled) {
+  background: var(--sc-glass);
+  border-color: var(--sc-cyan-text);
+  color: var(--sc-text);
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) :is(.btn.primary, .btn.endturn) {
+  background: linear-gradient(120deg, var(--sc-red), color-mix(in srgb, var(--sc-red) 80%, var(--sc-canvas)));
+  color: var(--sc-ink-on-red);
+  border-color: var(--sc-red);
+  font-weight: 700;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--sc-red) 24%, transparent);
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) :is(.btn.primary, .btn.endturn):hover:not(:disabled) {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--sc-red) 88%, var(--sc-canvas)), color-mix(in srgb, var(--sc-red) 74%, var(--sc-canvas)));
+  color: var(--sc-ink-on-red);
+  border-color: var(--sc-red-text);
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) .btn:disabled {
+  background: color-mix(in srgb, var(--sc-surface) 76%, var(--sc-canvas));
+  color: var(--sc-text-muted);
+  border-color: var(--sc-line);
+  box-shadow: none;
+  opacity: 1;
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) .btn.bad {
+  background: color-mix(in srgb, var(--sc-bad) 16%, var(--sc-surface));
+  color: var(--sc-bad);
+  border-color: var(--sc-bad);
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) {
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  box-shadow: none;
+  font-family: var(--sc-font-ui);
+  color-scheme: dark;
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) :is(input, textarea)::placeholder {
+  color: var(--sc-text-muted);
+  opacity: 1;
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) :is(input[type=checkbox], input[type=radio]) {
+  accent-color: var(--sc-cyan);
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .menu, .lm-panel, .du-root) :is(button, input, select, textarea, summary, a):focus-visible {
+  outline: 3px solid var(--sc-cyan-text);
+  outline-offset: 2px;
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .du-root) :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .du-root) .muted {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .du-root) .good { color: var(--sc-good); }
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .du-root) .bad { color: var(--sc-bad); }
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .du-root) .warn { color: var(--sc-warn); }
+:root[data-theme] body :is(.setup, .modal, .tutorial, .sc-room-screen, .du-root) a:not(.btn) {
+  color: var(--sc-cyan-text);
+}
+
+/* Account label keeps its name on one line; long names clip with an ellipsis, never mid-word. */
+:root[data-theme] body .setup .account-chip .btn {
+  max-width: min(18rem, 45vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,15 @@
+{
+  "name": "decision-desk-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "build": "node scripts/build-web.mjs && tauri build",
+    "dev": "node scripts/build-web.mjs && tauri dev",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

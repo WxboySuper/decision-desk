@@ -1,0 +1,158 @@
+/* Site controls only. Do not redefine the original root variables: the broadcast
+   and every geographic/tile/district map keep their broadcast palette. */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;min-height:36px;border-radius:2px;background:#fff;color:#263744;border:1px solid #aab4bc;padding:8px 11px;font:600 12px/1.25 Arial,Helvetica,sans-serif}
+.theme-toggle svg{flex-shrink:0}.theme-toggle:focus-visible{outline:3px solid #289fe5;outline-offset:3px}
+.theme-toggle-floating{position:fixed;right:18px;top:16px;z-index:45;box-shadow:0 3px 14px #10223318}
+
+html[data-theme=dark]{--shell-bg:#0e141e;--shell-panel:#171f2c;--shell-panel2:#202b3a;--shell-hover:#28384b;--shell-line:#334256;--shell-line2:#53677f;--shell-fg:#edf2f7;--shell-muted:#afbdcc;--shell-subtle:#91a4b8;--shell-blue:#68bce9;--shell-good:#77d6a4;--shell-bad:#ff9299;--shell-warn:#efcf70}
+html[data-theme=dark] body{background:var(--shell-bg);color:var(--shell-fg)}
+
+/* Native form popovers and panel scrollbars follow the shell. No ancestor of the
+   broadcast receives color-scheme:dark, so the broadcast remains pixel-identical. */
+html[data-theme=dark] :is(input,select,textarea,button,.setup,.studio-analysis,.modalcard,.menu,.election-music-panel):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color-scheme:dark}
+html[data-theme=dark] :is(.setup,.view,.studio-analysis,.modalcard,.menu,.election-music-panel):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){scrollbar-color:#566a82 #151e2b}
+html[data-theme=dark] :is(.app,.desk-workspace,.view,.broadcast-main):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-bg)}
+html[data-theme=dark] :is(.card,.seatcard,.setupcard,.detail,.wire,.race-section,.right,.studio-dock,.studio-analysis,.modalcard,.menu,.election-music-panel):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-panel);color:var(--shell-fg);border-color:var(--shell-line)}
+html[data-theme=dark] :is(.main>.left,.desk-top .clock,.desk-top .scorebox,.setuphead,.mhead,.mfoot,.desk-customize,.desk-help-note,.desk-pagination,.mini td,.list li,.trgrid li,.alert):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){border-color:var(--shell-line)}
+html[data-theme=dark] :is(.menu,.modalcard,.setupcard,.studio-analysis,.election-music-panel):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){box-shadow:0 12px 42px #0005}
+
+/* Typography: preserve inline candidate/party colors and the yellow primary actions. */
+html[data-theme=dark] :is(h1,h2,h3,h4,h5,.headline,.top .brand b,.top .clock b,.top .scorebox b,.turnno b,.waitbox b,.desk-onboard b,.desk-brief summary,.desk-setup-hero>p strong,.desk-customize>summary>span,.desk-howto li b,.desk-help-note b,.race-section>summary>span,.stats b,.alert .atx,.race-title-button):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *,.election-bulletin-art,.election-bulletin-art *){color:var(--shell-fg)}
+html[data-theme=dark] :is(.muted,.top .brand small,.top .clock small,.top .scorebox small,.studio-dock>span,.seatnums small,.seatfoot,.need,.scorecards small,.legend,.prevbox,.hlabel,.cand .cvotes,.cand .inc,.stats small,.mrow span,.race-status,.race-section>summary>small,.alert .at,.setuphead p,.setuprow label,.setuprow label small,.preset small,.custom label,.plist li em,.desk-eyebrow,.desk-field,.desk-field small,.desk-field-note,.desk-setup-hero>p,.desk-customize>summary>small,.desk-custom-coverage>span,.desk-howto li p,.desk-help-note p,.desk-map-help,.desk-pagination,.desk-workspace-heading p,.desk-filter-row label,.desk-popover h4,.election-music-heading small,.election-music-credit,.election-music-help,.election-music-options label):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:var(--shell-muted)}
+html[data-theme=dark] :is(.good,.alert.k-ready .atx):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:var(--shell-good)}
+html[data-theme=dark] :is(.bad,.waitbox .bad,.scorecards .bad):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:var(--shell-bad)}
+html[data-theme=dark] :is(.warn,.ratingrow em,.waitbox .timer,.alert.k-rival .atx):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:var(--shell-warn)}
+html[data-theme=dark] :is(.lnk,.roomcode,.kindtag,.desk-onboard small,.desk-workspace-heading small,.election-music-options a):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:var(--shell-blue)}
+
+/* Header, navigation, dock, and drawers. */
+html[data-theme=dark] :is(.top,.studio-analysis-head):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:linear-gradient(90deg,#279fe5 0 50%,#ed333a 50%) top/100% 3px no-repeat,var(--shell-panel);color:var(--shell-fg);border-color:var(--shell-line)}
+html[data-theme=dark] :is(.tabs,.studio-tabs,.desk-secondary):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#111a26;border-color:var(--shell-line)}
+html[data-theme=dark] :is(.tab,.sp):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:var(--shell-muted)}
+html[data-theme=dark] :is(.tab:hover,.sp:hover):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-hover);color:var(--shell-fg)}
+html[data-theme=dark] :is(.tab.on,.studio-tabs .tab.on,.sp.on):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#efdf17;color:#171b20;border-color:#b6a700}
+html[data-theme=dark] .desk-secondary .tab.on:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#23384c;color:#c0e6fc;border-bottom-color:#47b4ed}
+html[data-theme=dark] :is(.top .scorebox,.speeds,.studio-present):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-panel);border-color:var(--shell-line)}
+html[data-theme=dark] .desk-top .scorebox:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:transparent}
+html[data-theme=dark] :is(.menu hr):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){border-color:var(--shell-line)}
+html[data-theme=dark] .desk-workspace-heading:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:linear-gradient(110deg,#1b2634,#16202d);border-color:var(--shell-line)}
+html[data-theme=dark] :is(.modal,.studio-analysis-shade):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#030812b8}
+
+/* Buttons and fields. Every selector excludes embedded broadcast controls. */
+html[data-theme=dark] :is(.btn,.chip,.theme-toggle,.election-music-heading .btn):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-panel2);color:var(--shell-fg);border-color:var(--shell-line2)}
+html[data-theme=dark] :is(.btn,.chip,.theme-toggle):hover:not(:disabled):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-hover);color:#fff;border-color:#7996b5}
+html[data-theme=dark] .btn.ghost:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:transparent;border-color:var(--shell-line2)}
+html[data-theme=dark] :is(.btn.primary,.btn.endturn,.btn.play.on,.election-music-toggle.on):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#efdf17;color:#171b20;border-color:#cbbd12}
+html[data-theme=dark] :is(.btn.primary,.btn.endturn,.btn.play.on,.election-music-toggle.on):hover:not(:disabled):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#faeb35;color:#171b20;border-color:#e2d32b}
+html[data-theme=dark] .btn.bad:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#3b232d;color:#ffacb0;border-color:#8e4f5d}
+html[data-theme=dark] .chip.on:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#255c80;border-color:#4b9ac8;color:#fff}
+html[data-theme=dark] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#101925;color:var(--shell-fg);border-color:var(--shell-line2)}
+html[data-theme=dark] .desk-field select:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#101925!important;border-color:var(--shell-line2)!important;color:var(--shell-fg)}
+html[data-theme=dark] input:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *)::placeholder{color:#94a6b9}
+html[data-theme=dark] :is(input[type=checkbox],input[type=radio]):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){accent-color:#48b6ed}
+html[data-theme=dark] :is(button,input,select,textarea,summary,a):focus-visible:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){outline:3px solid #69c5f3;outline-offset:3px}
+
+/* Tables, cards, map filters, and scoreboards. */
+html[data-theme=dark] .tbl:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-panel);color:var(--shell-fg)}
+html[data-theme=dark] .tbl th:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#263345;color:#c5d3e1;border-color:#4a5e75}
+html[data-theme=dark] .tbl td:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){border-color:var(--shell-line)}
+html[data-theme=dark] .tbl tbody tr:nth-child(even):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#1b2634}
+html[data-theme=dark] :is(.tbl tbody tr:hover,.tbl tbody tr.sel,.list li:hover,.trgrid li.clk:hover):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#263b51}
+html[data-theme=dark] .scoreboard .tbl tbody tr[style*="background"]:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#37341f!important}
+html[data-theme=dark] :is(.tbl .ev,.list .k,.star):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:var(--shell-subtle)}
+html[data-theme=dark] .star.on:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:#f1d552}
+html[data-theme=dark] :is(.badge.ready,.verdict.confirmed):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#1c4437;color:#9be9be}
+html[data-theme=dark] :is(.badge.rival,.verdict.pending):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#443a1f;color:#f3d989}
+html[data-theme=dark] .verdict:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#2b3848;color:#c4d1df}
+html[data-theme=dark] .verdict.miscall:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#4b2934;color:#ffacb4}
+html[data-theme=dark] :is(.issue .cbar,.seatbar,.netrow .cbar,.cand .cbar):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#354357}
+html[data-theme=dark] .issue .cbar i:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#869bb0}
+html[data-theme=dark] .seatbar .mid:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#f0f4f9}
+html[data-theme=dark] .scorecards .card:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){border-top-color:#485a6f}
+html[data-theme=dark] .scorecards .card:first-child:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){border-top-color:#efdf17}
+html[data-theme=dark] :is(.tile,.htile,.cd,.cdchip):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){--tile:#253346;--tile2:#2c3c51;--muted:#c1cede;--muted2:#b2c1d2;--line:#52667e}
+html[data-theme=dark] :is(.tile.sel,.cd.sel,.htile.sel):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){outline-color:#efdf17}
+html[data-theme=dark] .lg.gray:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#45576d}
+html[data-theme=dark] .lg.ring:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){box-shadow:inset 0 0 0 2px #bbd1e6}
+html[data-theme=dark] :is(.prevbox,.reveal,.trgrid section):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-panel2);border-color:var(--shell-line);color:var(--shell-fg)}
+html[data-theme=dark] .race-title-button:hover:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:#8cd3fa}
+
+/* Race analysis, county results, reports, and the wire. */
+html[data-theme=dark] .stats:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-line);border-color:var(--shell-line)}
+html[data-theme=dark] .stats div:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-panel2)}
+html[data-theme=dark] .callbox:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#1e2c3a;border-color:#4a647c}
+html[data-theme=dark] .callbox.done:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#302f20;border-color:#8f8434}
+html[data-theme=dark] .calllabel:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:#bbd0e1}
+html[data-theme=dark] .callbtn:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){color:var(--shell-fg)}
+html[data-theme=dark] .model:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#192c3b;border-color:#36556d;border-left-color:#47afe9}
+html[data-theme=dark] .chart:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#152231;--line2:#50647b;--muted:#bacbdd;--fg:#e8f1f8}
+html[data-theme=dark] :is(.exit,.turnreport,.staged):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#342f1d;color:#ece0b1;border-color:#716437}
+html[data-theme=dark] .race-section[open]>summary:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#213549;border-color:#36536c}
+html[data-theme=dark] .race-section>summary:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *)::after{color:#a6c7dd}
+html[data-theme=dark] .race-section-body .model:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:transparent;border:0}
+html[data-theme=dark] .wire h4:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){border-color:#359bd6}
+html[data-theme=dark] .alert.major:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#203247;border-left-color:#4eb5ea}
+html[data-theme=dark] .alert:hover:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#2a3d52}
+html[data-theme=dark] button.alert:focus-visible:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){outline:2px solid #69c5f3;outline-offset:-2px}
+html[data-theme=dark] .trgrid li.clk button:focus-visible:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){outline:2px solid #69c5f3;outline-offset:2px}
+html[data-theme=dark] .grade:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#efdf17;color:#171b20;border-color:#cbbd12}
+
+/* Setup and multiplayer lobby. */
+html[data-theme=dark] .setup:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:radial-gradient(ellipse at 30% 0%,#213043,var(--shell-bg) 70%);color:var(--shell-fg)}
+html[data-theme=dark] .desk-setup-hero:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:linear-gradient(110deg,#1d2a3b,#172230);border-color:var(--shell-line)}
+html[data-theme=dark] .desk-setup-footer:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#111b28;color:#b0c1d2;border-color:var(--shell-line)}
+html[data-theme=dark] .desk-customize>summary:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *)::after{color:#acd0e7}
+html[data-theme=dark] :is(.preset,.mpbox,.plist li):not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:var(--shell-panel2);color:var(--shell-fg);border-color:#465b71}
+html[data-theme=dark] .preset:hover:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#2a3b4e;border-color:#6b94b2}
+html[data-theme=dark] .preset.on:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#35331f;border-color:#a49632;box-shadow:inset 0 3px #efdf17}
+html[data-theme=dark] .plist li.ai:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#1a2533;color:var(--shell-muted)}
+html[data-theme=dark] .dot.on:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){background:#71d6a1}
+
+/* Music controls change with the site; the embedded player is left intact. */
+html[data-theme=dark] .election-music-panel:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){border-top-color:#efdf17}
+html[data-theme=dark] .theme-toggle-floating:not(.bc-stage,.bc-stage *,.geomap,.geomap *,.statemap,.statemap *,.housegrid,.housegrid *,.desk-map-graphic,.desk-map-graphic *){box-shadow:0 3px 16px #0005}
+@media(max-width:760px){.theme-toggle-floating{top:10px;right:10px}.theme-toggle{gap:5px;padding:8px;font-size:11px}}
+
+/* Primary UI surfaces opt into shell colors; results/maps stay broadcast-colored. */
+html[data-theme=dark] :is(.primary-live-toolbar,.primary-call-controls,.primary-workspace,.primary-dialog>.modalcard){--bg:var(--shell-bg);--panel:var(--shell-panel);--panel2:var(--shell-panel2);--line:var(--shell-line);--line2:var(--shell-line2);--fg:var(--shell-fg);--muted:var(--shell-muted);--muted2:var(--shell-subtle);--good:var(--shell-good);--bad:var(--shell-bad);--primary-label:var(--shell-blue);--selected-row:var(--shell-hover);color:var(--shell-fg);color-scheme:dark}
+html[data-theme=dark] .primary-season-status{color:var(--shell-muted)}
+html[data-theme=dark] .primary-workspace{scrollbar-color:#566a82 #151e2b}
+html[data-theme=dark] .primary-delegate-cards article{color:var(--shell-fg)}
+html[data-theme=dark] .primary-workspace header small{color:var(--shell-blue)}
+
+.account-chip{position:relative;display:inline-block}.account-chip-floating{position:fixed;right:132px;top:16px;z-index:45}@media(max-width:760px){.account-chip-floating{right:10px;top:54px}}
+
+/* Start screen tabs and one-click choices. */
+html[data-theme=dark] .ds-tutorial{background:#162132;border-color:#465b71}
+html[data-theme=dark] .ds-tutorial p{color:var(--shell-muted)}
+html[data-theme=dark] .ds-tutorial p b{color:var(--shell-fg)}
+html[data-theme=dark] .ds-tabs{border-color:var(--shell-line)}
+html[data-theme=dark] .ds-tabs button{background:#131c2a;color:#7d8ea2}
+html[data-theme=dark] .ds-tabs button+button{border-left-color:var(--shell-line)}
+html[data-theme=dark] .ds-tabs button:hover:not(.on){background:#1a2535;color:var(--shell-muted)}
+html[data-theme=dark] .ds-tabs button.on{background:var(--shell-panel);color:var(--shell-fg)}
+html[data-theme=dark] .ds-tabs button.on small{color:var(--shell-muted)}
+html[data-theme=dark] .ds-col+.ds-col{background:#1a2535;border-color:var(--shell-line)}
+html[data-theme=dark] .ds-label{color:var(--shell-muted)}
+html[data-theme=dark] .ds-seg{background:#101925;border-color:#465b71}
+html[data-theme=dark] .ds-seg button{color:#b6cada}
+html[data-theme=dark] .ds-seg button+button{border-left-color:#334256}
+html[data-theme=dark] .ds-seg button:hover:not(:disabled):not(.on){background:#22324a}
+html[data-theme=dark] .ds-seg button.on{background:#efdf17;color:#171b20}
+html[data-theme=dark] .ds-seg button:disabled{color:#4f6075}
+html[data-theme=dark] .ds-chips button{background:#101925;border-color:#465b71;color:#8293a6}
+html[data-theme=dark] .ds-chips button:hover{border-color:#6b94b2}
+html[data-theme=dark] .ds-chips button.on{background:#1d3b58;border-color:#4aa3e8;color:#cfe7ff}
+html[data-theme=dark] .ds-card-hit small{color:var(--shell-muted)}
+html[data-theme=dark] .ds-card-hit>span{color:#b6cada}
+html[data-theme=dark] .ds-card.on .ds-card-hit>span{color:#efdf17}
+html[data-theme=dark] .ds-col input:not([type=color]):not([type=checkbox]),html[data-theme=dark] .ds-color input{background:#101925;border-color:#465b71;color:var(--shell-fg)}
+html[data-theme=dark] .ds-link{color:#6cc4f0}
+html[data-theme=dark] .ds-shakeups button{background:#101925;border-color:#465b71}
+html[data-theme=dark] .ds-shakeups small{color:var(--shell-subtle)}
+html[data-theme=dark] .ds-shakeups button.on{background:#35331f;border-color:#a49632}
+html[data-theme=dark] .ds-actions{background:#141e2c;border-color:var(--shell-line)}
+html[data-theme=dark] .desk-field-note.bad{color:var(--shell-bad)}
+
+html[data-theme=dark] .ds-join label{color:var(--shell-muted)}
+html[data-theme=dark] .ds-join input{background:#131c2a;border-color:var(--shell-line);color:var(--shell-fg)}
+html[data-theme=dark] .ds-join-error{color:#ff8b90}

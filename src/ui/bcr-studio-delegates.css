@@ -1,0 +1,266 @@
+/* Studio Command convention graphics and the broadcaster night-over finale.
+   Scoped to the broadcaster frame/cycle room so playing desk/observer conventions keep their style. */
+
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast {
+  background: var(--sc-broadcast-field, var(--sc-canvas));
+  background-size: var(--sc-broadcast-field-size, auto);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .bc-header {
+  background: var(--sc-broadcast-header, var(--sc-surface));
+  border-bottom: 2px solid var(--sc-cyan);
+  color: var(--sc-text);
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .bc-header h1 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-date {
+  color: var(--sc-gold-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 1;
+  border-left: 3px solid var(--sc-gold);
+  padding: 0.3rem 0.55rem;
+  background: color-mix(in srgb, var(--sc-surface-raised) 76%, transparent);
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-card {
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-card > small {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-card h2 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-card p {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-field {
+  gap: 0.85rem;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-field article {
+  background: linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface));
+  border: 1px solid var(--sc-line);
+  border-top: 4px solid var(--contender);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--sc-canvas) 48%, transparent);
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-field article[data-leading=true] {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--contender) 22%, var(--sc-surface-raised)), var(--sc-surface));
+  border-color: color-mix(in srgb, var(--contender) 55%, var(--sc-line));
+  border-top-color: var(--contender);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--contender) 22%, transparent);
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-field .bc-portrait {
+  background: color-mix(in srgb, var(--contender) 24%, var(--sc-surface));
+  border-radius: 8px;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-field .bc-initials { color: var(--sc-text); }
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-field h3 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-field small {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+  opacity: 1;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-field b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-track {
+  background: var(--sc-glass);
+  border: 1px solid var(--sc-line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-track i { background: var(--contender); }
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-callouts li {
+  background: color-mix(in srgb, var(--sc-surface-raised) 88%, transparent);
+  border: 1px solid var(--sc-line);
+  border-left: 3px solid var(--contender);
+  border-radius: 8px;
+  color: var(--sc-text);
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-callouts li span { color: var(--sc-text-secondary); opacity: 1; }
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-callouts li b { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); }
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-callouts li em { font-family: var(--sc-font-mono); font-style: normal; }
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-card footer {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  opacity: 1;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-nominee,
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-vp {
+  border-left: 8px solid var(--contender);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--contender) 18%, var(--sc-surface-raised)), var(--sc-surface));
+  border-radius: 0 var(--sc-radius-card) var(--sc-radius-card) 0;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-nominee .bc-portrait {
+  background: color-mix(in srgb, var(--contender) 24%, var(--sc-surface));
+  border-radius: 12px;
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-nominee .bc-initials,
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-vp .bc-initials { color: var(--sc-text); }
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-controls .btn {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  font-family: var(--sc-font-ui);
+}
+:is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-controls .btn.primary {
+  background: var(--sc-red);
+  color: var(--sc-ink-on-red);
+  border-color: var(--sc-red);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-card { animation: none; }
+  :is(.bcr-frame, .bcr-cycle-frame, .bcr-app) .convention-broadcast .convention-track i { transition: none; }
+}
+
+/* Broadcaster room ticker beside the cycle convention/recap. */
+.bcr-cycle-frame .observer-ticker {
+  background: linear-gradient(90deg, var(--sc-surface-raised), var(--sc-surface));
+  border-top: 2px solid var(--sc-red);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-cycle-frame .observer-ticker-tag {
+  background: var(--station);
+  color: var(--station-ink, var(--sc-text));
+}
+.bcr-cycle-frame .observer-ticker-tag b { font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-cycle-frame .observer-ticker-tag small { color: inherit; font-family: var(--sc-font-mono); }
+.bcr-cycle-frame .observer-ticker-crawl { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); }
+.bcr-cycle-frame .observer-ticker-headline { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-cycle-frame .observer-wipe i { background: linear-gradient(100deg, var(--station) 0 68%, var(--sc-cyan) 68% 73%, var(--sc-surface) 73% 78%, var(--sc-canvas) 78%); }
+
+/* Cycle recap in the broadcaster cycle room. */
+.bcr-cycle-frame .cycle-recap {
+  background: var(--sc-broadcast-field, var(--sc-canvas));
+  background-size: var(--sc-broadcast-field-size, auto);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  max-width: 1080px;
+}
+.bcr-cycle-frame .cycle-recap small { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); letter-spacing: 0.14em; }
+.bcr-cycle-frame .cycle-recap h1 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-cycle-frame .cycle-recap h2 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-cycle-frame .cycle-recap p,
+.bcr-cycle-frame .cycle-recap li { color: var(--sc-text-secondary); }
+.bcr-cycle-frame .cycle-recap-card {
+  background: linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface));
+  border: 1px solid var(--sc-line);
+  border-top: 4px solid var(--sc-cyan);
+  border-radius: var(--sc-radius-card);
+  color: var(--sc-text);
+}
+.bcr-cycle-frame .cycle-recap-card small { color: var(--sc-text-secondary); font-family: var(--sc-font-mono); }
+.bcr-cycle-frame .cycle-recap-card b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-cycle-frame .cycle-recap-person b { color: var(--sc-text); font-family: var(--sc-font-display); }
+.bcr-cycle-frame .cycle-recap .btn {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  font-family: var(--sc-font-ui);
+}
+.bcr-cycle-frame .cycle-recap .btn.primary { background: var(--sc-red); color: var(--sc-ink-on-red); border-color: var(--sc-red); }
+
+/* ── Night-over finale on air ─────────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .bcr-night-finale {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .bcr-night-head {
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.bcr-frame .bcr-night-brand { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.03em; }
+.bcr-frame .bcr-night-brand .observer-bug-mark { background: var(--station); box-shadow: 0 0 16px color-mix(in srgb, var(--station) 45%, transparent); }
+.bcr-frame .bcr-night-copy > small {
+  background: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+  border-radius: 6px;
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.bcr-frame .bcr-night-copy h1 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.bcr-frame .bcr-night-copy p { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+.bcr-frame .bcr-night-win,
+.bcr-frame .bcr-night-run {
+  background: linear-gradient(155deg, var(--sc-surface-raised), var(--sc-surface));
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line);
+  border-top: 6px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--sc-canvas) 50%, transparent);
+}
+.bcr-frame .bcr-night-win span,
+.bcr-frame .bcr-night-run span { color: var(--sc-text-secondary); background: transparent; font-family: var(--sc-font-ui); font-weight: 700; letter-spacing: 0.08em; }
+.bcr-frame .bcr-night-win b,
+.bcr-frame .bcr-night-run b { color: var(--sc-text); background: transparent; font-family: var(--sc-font-mono); font-weight: 600; letter-spacing: -0.05em; }
+.bcr-frame .bcr-night-win small,
+.bcr-frame .bcr-night-run small { color: var(--sc-text-muted); background: transparent; font-family: var(--sc-font-mono); font-weight: 500; letter-spacing: 0.08em; }
+.bcr-frame .bcr-night-need {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--sc-gold) 18%, var(--sc-surface)), var(--sc-surface));
+  border: 1px solid var(--sc-gold);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-gold-text);
+}
+.bcr-frame .bcr-night-need b { color: var(--sc-gold-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .bcr-night-need span { color: var(--sc-gold-text); font-family: var(--sc-font-ui); }
+.bcr-frame .bcr-night-portrait {
+  background: linear-gradient(165deg, var(--sc-surface-raised), var(--sc-surface));
+  border: 1px solid var(--sc-line-strong);
+  border-bottom: 10px solid var(--finale-party, var(--sc-line-strong));
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 0 36px color-mix(in srgb, var(--finale-party, var(--sc-cyan)) 22%, transparent);
+}
+.bcr-frame .bcr-night-portrait .bc-portrait { background: color-mix(in srgb, var(--finale-party, var(--sc-cyan)) 20%, var(--sc-surface)); color: var(--sc-text); }
+.bcr-frame .bcr-night-portrait .bc-initials { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .bcr-night-foot {
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .bcr-night-foot b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .bcr-night-called {
+  background: var(--sc-cyan);
+  color: var(--sc-ink-on-cyan) !important;
+  border-radius: 6px;
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}

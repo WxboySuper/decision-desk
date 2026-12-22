@@ -1,0 +1,375 @@
+import type { Game } from '../sim/engine';
+import type { Contest, Party as SimParty } from '../sim/types';
+import { kindLabel, priorWinnerParty, ranked } from './format';
+import type { BoardData, BoardKind, Chamber, ChamberStanding, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PickupRow, PickupsData, RaceRow, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
+import { deskMarkReason, deskMarksFor, deskStatus, type DeskMarks } from './desk-marks';
+import { MARKS } from './race-notes';
+import { broadcasterRaceTag } from './broadcaster-race-tag';
+import { gameRaceDeskStatus, closingsAt } from './election-bulletins';
+import { ratingLabel } from './format';
+
+export const DESK_WATCH_MARKS = ['close', 'long', 'flip', 'doubt'] as const;
+const HOUSE_FLAG_MAX_MARGIN_POINTS = 2;
+const HOUSE_FLAG_MIN_COUNTED = 0.3;
+const WATCH_CHAMBER_ORDER: Record<Chamber, number> = { PRES: 0, SEN: 1, GOV: 2, HOU: 3 };
+
+function topWatchMark(marks: DeskMarks[string] | undefined) {
+  return DESK_WATCH_MARKS.find(mark => marks?.[mark] !== undefined);
+}
+
+function watchOrder(a: Contest, b: Contest) {
+  const chamber = chamberOf(a);
+  return WATCH_CHAMBER_ORDER[chamber] - WATCH_CHAMBER_ORDER[chamberOf(b)]
+    || (chamber === 'PRES' ? b.ev - a.ev : 0)
+    || marginPoints(a) - marginPoints(b)
+    || a.id.localeCompare(b.id);
+}
+
+export function preShowWatch(game: Game): { contestId: string; rating: string }[] {
+  return game.contests
+    .filter(c => eligible(c) && c.kind !== 'PRES_CD')
+    .map(c => ({ contest: c, rating: ratingLabel(c) }))
+    .filter(({ contest, rating }) => rating === 'Toss-up' || (contest.kind !== 'HOU' && rating.startsWith('Lean')))
+    .sort((a, b) => watchOrder(a.contest, b.contest))
+    .map(({ contest, rating }) => ({ contestId: contest.id, rating }));
+}
+
+export function deskWatchIds(marks: DeskMarks, onAir: Game, opts: { preShow?: readonly string[]; game?: Game; hidden?: ReadonlySet<string> } = {}): string[] {
+  const preShow = new Set(opts.preShow);
+  return (opts.game ?? onAir).contests.filter(c => {
+    if (!eligible(c) || callFor(onAir, c) || opts.hidden?.has(c.id)) return false;
+    if (topWatchMark(marks[c.id])) return true;
+    return preShow.has(c.id) && (c.pctIn < .3 || marginPoints(c) < 10);
+  }).sort(watchOrder).map(c => c.id);
+}
+
+export function preShowSummaryEvent(game: Game, ids: readonly string[]): NightEvent {
+  return {
+    id: 'deskflag:preshow', t: game.t, kind: 'deskFlag',
+    headline: `THE DESK IS WATCHING ${ids.length} RACES TONIGHT`,
+    detail: ids.slice(0, 5).flatMap(id => {
+      const contest = game.byId.get(id);
+      return contest ? [broadcasterRaceTag(contest)] : [];
+    }).join(', '),
+  };
+}
+
+export function deskFlagEvents(prev: DeskMarks, next: DeskMarks, game: Game, onAir: Game): NightEvent[] {
+  const events: NightEvent[] = [];
+  for (const c of game.contests) {
+    const mark = topWatchMark(next[c.id]);
+    if (!mark || topWatchMark(prev[c.id]) || !eligible(c) || callFor(onAir, c)) continue;
+    if (c.kind === 'HOU' && !game.starred.has(c.id)
+      && (c.pctIn < HOUSE_FLAG_MIN_COUNTED || marginPoints(c) >= HOUSE_FLAG_MAX_MARGIN_POINTS)) continue;
+    events.push({
+      id: `deskflag:${c.id}:${Math.round(game.t * 60)}`,
+      t: game.t,
+      kind: 'deskFlag',
+      headline: `DESK FLAGS · ${broadcasterRaceTag(c)} · ${MARKS.find(item => item.kind === mark)?.label ?? mark}`,
+      detail: deskMarkReason(game, c, mark),
+      flag: mark,
+      contestId: c.id,
+      state: c.state,
+      chamber: chamberOf(c),
+    });
+  }
+  return events;
+}
+
+// Margins are points (rather than fractions); reports need at least 20% counted to
+// register a lead change, 30% to flag an incumbent, and less than 10 points for drops.
+const LEAD_MIN_PCT = 0.2;
+const LEAD_MAX_MARGIN = 5;
+const LEAD_MAX_EVENTS = 3;
+const UPSET_MIN_PCT = 0.3;
+const UPSET_MIN_TRAIL = 2;
+const DROP_MAX_MARGIN = 10;
+const DROP_MIN_SHARE = 0.12;
+const DROP_MIN_MARGIN_MOVE = 3;
+const DROP_MIN_PCT = 0.1;
+const DROP_MAX_EVENTS = 4;
+const CHAMBERS: Chamber[] = ['PRES', 'SEN', 'HOU', 'GOV'];
+const PARTY_WORD: Record<Party, string> = { D: 'DEMOCRATIC', R: 'REPUBLICAN', I: 'INDEPENDENT' };
+const PARTY_PLURAL: Record<Party, string> = { D: 'DEMOCRATS', R: 'REPUBLICANS', I: 'INDEPENDENTS' };
+const CHAMBER_LABEL: Record<Chamber, string> = { PRES: 'PRESIDENT', SEN: 'SENATE', HOU: 'HOUSE', GOV: 'GOVERNORS' };
+
+type GameView = Game;
+const party = (p: SimParty): Party => p === 'D' || p === 'R' || p === 'I' ? p : 'I';
+const isPrimary = (c: Contest) => Boolean(c.primary);
+const eligible = (c: Contest) => !isPrimary(c);
+const callFor = (g: GameView, c: Contest) => { const call = g.calls.get(c.id); return call && call.verdict !== 'retracted' ? call : undefined; };
+const chamberOf = (c: Contest): Chamber => c.kind === 'PRES_CD' ? 'PRES' : c.kind;
+function pickupBaseline(c: Contest): Party | null {
+  if (chamberOf(c) !== 'PRES' && c.open) return null;
+  const previous = chamberOf(c) === 'PRES' ? priorWinnerParty(c) : c.incumbentParty;
+  return previous ? party(previous) : null;
+}
+const title = (c: Contest) => c.title || c.label;
+const winnerName = (c: Contest, index: number) => c.cands[index]?.name ?? 'Unknown';
+const sortedCandidates = (c: Contest) => ranked(c).filter(i => c.cands[i]);
+const marginPoints = (c: Contest) => {
+  const order = sortedCandidates(c);
+  return order.length > 1 && c.total > 0 ? (c.votes[order[0]] - c.votes[order[1]]) / c.total * 100 : 100;
+};
+const raceRow = (c: Contest, called: boolean): RaceRow => {
+  const order = sortedCandidates(c), a = order[0], b = order[1];
+  const candidate = (i: number) => ({ name: c.cands[i].name, last: c.cands[i].last, party: party(c.cands[i].party), pct: c.total ? c.votes[i] / c.total * 100 : 0, votes: c.votes[i] });
+  return { contestId: c.id, title: title(c), kind: c.kind, state: c.state, leader: a == null ? { name: '', last: '', party: 'I', pct: 0, votes: 0 } : candidate(a), runnerUp: b == null ? null : candidate(b), marginPct: marginPoints(c), pctIn: c.pctIn, called };
+};
+const zeroTracker = (): EventTracker => ({ leaders: {}, leadChanges: {}, pctIn: {}, margins: {}, seen: [] });
+export function emptyTracker(): EventTracker { return zeroTracker(); }
+
+function makeStanding(game: GameView, chamber: Chamber): ChamberStanding {
+  const { called: [d, r, other], needed, total } = game.tally(chamber);
+  const vp = game.scenario.senBase.vpParty;
+  const dTarget = chamber === 'SEN' && vp !== 'D' ? needed + 1 : needed;
+  const rTarget = chamber === 'SEN' && vp !== 'R' ? needed + 1 : needed;
+  const clinched = needed <= 0 ? null : d >= dTarget ? 'D' : r >= rTarget ? 'R' : null;
+  const uncalled = game.contests.filter(c => eligible(c) && chamberOf(c) === chamber && !callFor(game, c)).length;
+  return { chamber, label: CHAMBER_LABEL[chamber], d, r, other, needed, total, uncalled, clinched };
+}
+function winnerParty(c: Contest, call: NonNullable<ReturnType<typeof callFor>>) { return party(c.cands[call.cand]?.party ?? 'I'); }
+function addEvent(tracker: EventTracker, events: NightEvent[], event: NightEvent) {
+  if (event.t < 0 || tracker.seen.includes(event.id)) return;
+  tracker.seen.push(event.id); events.push(event);
+}
+
+export function scanEvents(previous: EventTracker, game: GameView, onAir: GameView): { tracker: EventTracker; events: NightEvent[] } {
+  const tracker: EventTracker = { leaders: { ...previous.leaders }, leadChanges: { ...previous.leadChanges }, pctIn: { ...previous.pctIn }, margins: { ...previous.margins }, seen: [...previous.seen] };
+  const events: NightEvent[] = [];
+  const dropCounts = new Map<string, number>();
+  for (const id of tracker.seen) if (id.startsWith('drop:')) { const contestId = id.slice(5).replace(/:\d+$/, ''); dropCounts.set(contestId, (dropCounts.get(contestId) ?? 0) + 1); }
+  for (const c of game.contests) {
+    if (isPrimary(c)) {
+      if (callFor(onAir, c)) continue;
+      const order = sortedCandidates(c), leader = order[0];
+      const margin = marginPoints(c);
+      if (leader != null && c.total > 0) {
+        if (tracker.leaders[c.id] == null) tracker.leaders[c.id] = leader;
+        else if (c.pctIn >= LEAD_MIN_PCT && margin < LEAD_MAX_MARGIN && tracker.leaders[c.id] !== leader && (tracker.leadChanges[c.id] ?? 0) < LEAD_MAX_EVENTS) {
+          const priorLeader = tracker.leaders[c.id]!;
+          const n = (tracker.leadChanges[c.id] ?? 0) + 1;
+          addEvent(tracker, events, { id: `lead:${c.id}:${n}`, t: game.t, kind: 'leadChange', headline: 'LEAD CHANGE', detail: `${winnerName(c, leader)} moves in front in ${title(c)}.`, contestId: c.id, party: party(c.cands[leader].party), fromParty: party(c.cands[priorLeader].party), state: c.state });
+          tracker.leadChanges[c.id] = n;
+        }
+        tracker.leaders[c.id] = leader;
+      }
+      const incumbent = c.cands.findIndex(x => x.incumbent);
+      if (leader != null && incumbent >= 0 && leader !== incumbent && c.pctIn >= UPSET_MIN_PCT
+        && (c.votes[leader]! - c.votes[incumbent]!) / Math.max(1, c.total) * 100 >= UPSET_MIN_TRAIL) {
+        addEvent(tracker, events, { id: `upset:${c.id}`, t: game.t, kind: 'upset', headline: 'UPSET WATCH', detail: `${winnerName(c, incumbent)} is trailing in ${title(c)}.`, contestId: c.id, party: party(c.cands[leader].party), fromParty: party(c.cands[incumbent].party), state: c.state });
+      }
+      continue;
+    }
+    if (!eligible(c)) continue;
+    const call = callFor(onAir, c);
+    const chamber = chamberOf(c);
+    if (call) {
+      const to = winnerParty(c, call), from = pickupBaseline(c);
+      if (from && from !== to) {
+        const race = chamber === 'HOU' || c.kind === 'PRES_CD' ? c.label : c.stateName;
+        const result = chamber === 'PRES' ? `carries ${race}, which went ${PARTY_WORD[from].toLowerCase()} last cycle` : `takes ${race}'s ${kindLabel(c.kind)} seat from the ${PARTY_PLURAL[from].toLowerCase()}`;
+        addEvent(tracker, events, { id: `flip:${c.id}`, t: game.t, kind: 'flip', headline: `${PARTY_WORD[to]} PICKUP`, detail: `${winnerName(c, call.cand)} (${to}) ${result}.`, party: to, fromParty: from, chamber, state: c.state, contestId: c.id });
+      }
+    }
+    if (callFor(onAir, c)) continue;
+    const order = sortedCandidates(c), leader = order[0], runner = order[1];
+    const margin = marginPoints(c);
+    if (leader != null && c.total > 0) {
+      if (tracker.leaders[c.id] == null) tracker.leaders[c.id] = leader;
+      else if (c.pctIn >= LEAD_MIN_PCT && margin < LEAD_MAX_MARGIN && tracker.leaders[c.id] !== leader && (tracker.leadChanges[c.id] ?? 0) < LEAD_MAX_EVENTS) {
+        const n = (tracker.leadChanges[c.id] ?? 0) + 1;
+        addEvent(tracker, events, { id: `lead:${c.id}:${n}`, t: game.t, kind: 'leadChange', headline: 'LEAD CHANGE', detail: `${winnerName(c, leader)} moves in front in ${title(c)}.`, contestId: c.id, party: party(c.cands[leader].party), fromParty: tracker.leaders[c.id] == null ? undefined : party(c.cands[tracker.leaders[c.id]].party), state: c.state });
+        tracker.leaders[c.id] = leader; tracker.leadChanges[c.id] = n;
+      } else tracker.leaders[c.id] = leader;
+    }
+    const incumbent = c.cands.findIndex(x => x.incumbent) >= 0 ? c.cands.findIndex(x => x.incumbent) : c.cands.findIndex(x => c.incumbentParty && x.party === c.incumbentParty);
+    if (leader != null && incumbent >= 0 && leader !== incumbent && c.pctIn >= UPSET_MIN_PCT && (c.votes[leader] - c.votes[incumbent]) / Math.max(1, c.total) * 100 >= UPSET_MIN_TRAIL) {
+      addEvent(tracker, events, { id: `upset:${c.id}`, t: game.t, kind: 'upset', headline: 'UPSET WATCH', detail: `${winnerName(c, incumbent)} is trailing in ${title(c)}.`, contestId: c.id, party: party(c.cands[leader].party), fromParty: party(c.cands[incumbent].party), state: c.state });
+    }
+    if (c.kind !== 'PRES_CD' && c.total > 0 && margin < DROP_MAX_MARGIN) {
+      const before = tracker.pctIn[c.id] ?? c.pctIn;
+      const oldMargin = tracker.margins[c.id] ?? margin;
+      if ((c.pctIn - before >= DROP_MIN_SHARE || (Math.abs(margin - oldMargin) >= DROP_MIN_MARGIN_MOVE && c.pctIn >= DROP_MIN_PCT)) && (dropCounts.get(c.id) ?? 0) < DROP_MAX_EVENTS) {
+        const n = (dropCounts.get(c.id) ?? 0) + 1;
+        addEvent(tracker, events, { id: `drop:${c.id}:${n}`, t: game.t, kind: 'voteDrop', headline: 'VOTE DROP', detail: `New votes tighten ${title(c)}.`, contestId: c.id, state: c.state, pctBefore: before, pctAfter: c.pctIn, marginAfter: margin });
+        dropCounts.set(c.id, n);
+      }
+    }
+    tracker.pctIn[c.id] = c.pctIn; tracker.margins[c.id] = margin;
+  }
+  for (const chamber of ['PRES', 'SEN', 'HOU'] as const) {
+    const standing = makeStanding(onAir, chamber);
+    if (standing.clinched) {
+      const presidentialCall = chamber === 'PRES' ? game.contests.map(c => ({ c, call: callFor(onAir, c) })).find(x => x.c.kind === 'PRES' && x.call && winnerParty(x.c, x.call) === standing.clinched) : undefined;
+      const office = chamber === 'PRES' ? 'PRESIDENCY' : CHAMBER_LABEL[chamber];
+      const headline = chamber === 'PRES' && presidentialCall?.call ? `${winnerName(presidentialCall.c, presidentialCall.call.cand)} WINS THE PRESIDENCY` : `${PARTY_PLURAL[standing.clinched]} WIN THE ${office}`;
+      addEvent(tracker, events, { id: `control:${chamber}`, t: game.t, kind: 'control', headline, detail: `${PARTY_WORD[standing.clinched]} reach the ${CHAMBER_LABEL[chamber]} threshold.`, party: standing.clinched, chamber });
+    }
+    if (standing.uncalled === 0 && game.contests.some(c => eligible(c) && chamberOf(c) === chamber)) addEvent(tracker, events, { id: `milestone:${chamber}:called`, t: game.t, kind: 'milestone', headline: `${CHAMBER_LABEL[chamber]} FULLY CALLED`, detail: `Every ${CHAMBER_LABEL[chamber].toLowerCase()} race has been called.` , chamber });
+  }
+  const allClosed = game.contests.filter(eligible).every(c => c.closeT <= game.t);
+  if (allClosed) addEvent(tracker, events, { id: 'milestone:pollsClosed', t: game.t, kind: 'milestone', headline: 'ALL POLLS CLOSED', detail: 'Polls have closed in every contest.' });
+  const units = game.contests.filter(eligible).flatMap(c => c.units);
+  const expected = units.reduce((n,u) => n + Math.max(u.expected,u.total), 0), counted = units.reduce((n,u) => n + u.total, 0);
+  if (expected > 0 && counted / expected >= .5) addEvent(tracker, events, { id: 'milestone:halfVote', t: game.t, kind: 'milestone', headline: 'HALF THE VOTE COUNTED', detail: 'At least half of the expected vote has been counted nationally.' });
+  // Compare calls in the same state after each scan; any first matching pair is enough.
+  const pres = game.contests.filter(c => c.kind === 'PRES' && eligible(c) && callFor(onAir,c));
+  for (const p of pres) for (const other of game.contests.filter(c => c.state === p.state && (c.kind === 'SEN' || c.kind === 'GOV') && callFor(onAir,c))) {
+    const pc = callFor(onAir,p)!, oc = callFor(onAir,other)!;
+    if (winnerParty(p,pc) !== winnerParty(other,oc)) addEvent(tracker, events, { id: `split:${p.state}:${other.id}`, t: game.t, kind: 'splitTicket', headline: 'SPLIT TICKET', detail: `${p.stateName} splits its aired presidential and ${kindLabel(other.kind).toLowerCase()} calls.`, state: p.state, contestIds: [p.id, other.id] });
+  }
+  events.sort((a,b) => a.t-b.t || a.id.localeCompare(b.id));
+  return { tracker, events };
+}
+
+export function asWeStand(onAir: GameView) {
+  const chambers = CHAMBERS.map(c => makeStanding(onAir,c));
+  const pickups = pickupsData(onAir).rows;
+  return { t: onAir.t, chambers, callsAired: onAir.contests.filter(c => eligible(c) && callFor(onAir,c)).length, contests: onAir.contests.filter(eligible).length, pickups: { D: pickups.filter(r => r.to === 'D').length, R: pickups.filter(r => r.to === 'R').length } };
+}
+function pickupsData(onAir: GameView, office?: Chamber): PickupsData {
+  const rows: PickupRow[] = [];
+  const net: PickupsData['net'] = {};
+  for (const c of onAir.contests) {
+    const call = callFor(onAir,c), from = pickupBaseline(c), chamber = chamberOf(c);
+    if (!eligible(c) || (office && chamber !== office) || !call || !from || from === winnerParty(c,call)) continue;
+    const to = winnerParty(c,call);
+    rows.push({ contestId: c.id, title: title(c), kind: c.kind, state: c.state, from, to, winner: winnerName(c,call.cand), t: call.t });
+    if (chamber !== 'PRES') { net[chamber] ??= { D: 0, R: 0 }; if (to === 'D') net[chamber]!.D++; if (from === 'D') net[chamber]!.D--; if (to === 'R') net[chamber]!.R++; if (from === 'R') net[chamber]!.R--; }
+  }
+  rows.sort((a,b) => b.t-a.t);
+  return { rows, net };
+}
+export function pickups(onAir: GameView): PickupsData { return pickupsData(onAir); }
+export function closestRaces(game: GameView, onAir: GameView, n = 5, office?: Chamber): ClosestData {
+  return { rows: game.contests.filter(c => eligible(c) && (!office || chamberOf(c) === office) && !callFor(onAir, c) && c.total > 0)
+    .map(c => raceRow(c, false)).sort((a, b) => a.marginPct - b.marginPct).slice(0, n) };
+}
+export function stillCounting(game: GameView, onAir = game, n = 6) {
+  const rankedRows: { row: CountingRow; impact: number }[] = [];
+  let nationalCounted = 0;
+  let nationalExpected = 0;
+  for (const contest of game.contests) {
+    if (!eligible(contest)) continue;
+    let counted = 0;
+    let expected = 0;
+    for (const unit of contest.units) {
+      counted += unit.total;
+      expected += Math.max(unit.expected, unit.total);
+    }
+    nationalCounted += counted;
+    nationalExpected += expected;
+    if (!contest.total || contest.pctIn >= 1 || expected <= counted || callFor(onAir, contest)) continue;
+    const chamber = chamberOf(contest);
+    const importance = chamber === 'PRES' ? contest.ev : chamber === 'HOU' ? 1 : 10;
+    const row = { ...raceRow(contest, false), remainingVotes: expected - counted };
+    const impact = importance * (1 - row.marginPct / 100) * (1 - row.pctIn);
+    rankedRows.push({ row, impact });
+  }
+  rankedRows.sort((a, b) => b.impact - a.impact || a.row.contestId.localeCompare(b.row.contestId));
+  return { nationalPctIn: nationalExpected ? nationalCounted / nationalExpected : 0, rows: rankedRows.slice(0, n).map(({ row }) => row) };
+}
+export function comingUp(game: GameView): ComingUpData {
+  const closeT = game.contests.map(c=>c.closeT).filter(t=>t>game.t).sort((a,b)=>a-b)[0];
+  if (closeT == null) return null;
+  const contests = game.contests.filter(c=>eligible(c)&&c.closeT===closeT), states = new Map<string,Contest[]>();
+  for (const c of contests) { const a=states.get(c.state)??[]; a.push(c); states.set(c.state,a); }
+  return { closeT, states: [...states].map(([state,cs])=>({ state,stateName:cs[0].stateName,ev:cs.reduce((a,c)=>a+c.ev,0),races:cs.map(c=>({contestId:c.id,title:title(c),kind:c.kind})) })), totalEv:contests.filter(c=>c.kind==='PRES').reduce((a,c)=>a+c.ev,0), senateSeats:contests.filter(c=>c.kind==='SEN').length, governorRaces:contests.filter(c=>c.kind==='GOV').length, houseSeats:contests.filter(c=>c.kind==='HOU').length };
+}
+export function mostRecentClosing(game: Game): number | undefined {
+  return game.contests.reduce<number | undefined>((latest, c) =>
+    eligible(c) && c.closeT <= game.t && (latest === undefined || c.closeT > latest) ? c.closeT : latest, undefined);
+}
+
+export function justClosed(game: Game, onAir: Game, closeT = mostRecentClosing(game), airedTimes?: ReadonlyMap<string, number>): JustClosedData {
+  if (closeT === undefined) return null;
+  const contests = game.contests.filter(c => eligible(c) && c.closeT === closeT);
+  if (!contests.length) return null;
+  const states = closingsAt(game, closeT).flatMap(({ state, stateName }) => {
+    const races = contests.filter(c => c.state === state);
+    if (!races.length) return [];
+    return [{
+      state, stateName,
+      ev: races.reduce((ev, c) => ev + c.ev, 0),
+      houseSeats: races.filter(c => c.kind === 'HOU').length,
+      races: races.filter(c => c.kind !== 'HOU').map(c => {
+        const call = callFor(onAir, c);
+        const status = gameRaceDeskStatus(onAir, c);
+        const leader = sortedCandidates(c)[0];
+        return {
+          contestId: c.id, kind: c.kind,
+          status: call ? `PROJECTED ${winnerName(c, call.cand)}` :
+            status.key === 'too-close' ? 'TOO CLOSE' :
+            status.key === 'ready' && leader !== undefined ? `LEANS ${c.cands[leader].party}` : 'TOO EARLY',
+        };
+      }),
+    }];
+  });
+  return {
+    closeT, states,
+    totalEv: contests.reduce((ev, c) => ev + c.ev, 0),
+    senateSeats: contests.filter(c => c.kind === 'SEN').length,
+    governorRaces: contests.filter(c => c.kind === 'GOV').length,
+    projectedAtClose: contests.filter(c => {
+      const call = callFor(onAir, c);
+      return call && (airedTimes ? airedTimes.get(c.id) ?? Infinity : call.t) <= closeT;
+    }).length,
+  };
+}
+
+export function topOfHour(game: GameView,onAir:GameView,fromT:number):TopOfHourData {
+  const calls = game.contests.flatMap(c=>{const call=callFor(onAir,c);return call&&call.t>=fromT&&call.t<=game.t?[{contestId:c.id,title:title(c),winner:winnerName(c,call.cand),party:winnerParty(c,call),t:call.t}]:[]}).sort((a,b)=>a.t-b.t);
+  return { fromT,toT:game.t,calls,pickups:pickupsData(onAir).rows.filter(r=>r.t>=fromT&&r.t<=game.t),chambers:CHAMBERS.map(c=>makeStanding(onAir,c)),next:comingUp(game) };
+}
+export function watchlist(game: GameView, onAir: GameView, contestIds: string[], deskIds: string[] = [], deskMarks?: DeskMarks, office?: Chamber): WatchlistData {
+  const starred = new Set(contestIds);
+  const desk = new Set(deskIds);
+  const rows: RaceRow[] = [];
+  for (const id of new Set([...starred, ...desk])) {
+    const c = game.byId.get(id);
+    if (!c || !eligible(c) || (office && chamberOf(c) !== office)) continue;
+    const called = Boolean(callFor(onAir, c));
+    const flaggedBy: NonNullable<RaceRow['flaggedBy']> = [];
+    if (starred.has(id)) flaggedBy.push('you');
+    if (!called && desk.has(id)) flaggedBy.push('desk');
+    if (!flaggedBy.length) continue;
+
+    const row = raceRow(c, called);
+    row.flaggedBy = flaggedBy;
+    row.deskStatus = deskStatus(game, c, () => called);
+    if (!called) {
+      const current = deskMarks ? MARKS.filter(({ kind }) => deskMarks[id]?.[kind] !== undefined).map(({ kind }) => kind) : deskMarksFor(game, c);
+      const mark = DESK_WATCH_MARKS.find(kind => current.includes(kind)) ?? current[0];
+      if (mark) {
+        const label = MARKS.find(m => m.kind === mark)?.label;
+        if (label !== row.deskStatus.label) row.deskMark = label;
+      }
+    }
+    rows.push(row);
+  }
+  return { rows };
+}
+export function stateRoundup(game:GameView,onAir:GameView,state:string):StateRoundupData {
+ const cs=game.contests.filter(c=>eligible(c)&&c.state===state).sort((a,b)=>{const order:Record<Contest['kind'],number>={PRES:0,PRES_CD:1,SEN:2,GOV:3,HOU:4};return order[a.kind]-order[b.kind]||a.label.localeCompare(b.label)});
+ return {state,stateName:cs[0]?.stateName??state,pctIn:cs.length?cs.reduce((a,c)=>a+c.pctIn,0)/cs.length:0,rows:cs.map(c=>raceRow(c,Boolean(callFor(onAir,c))))};
+}
+export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { watchlist?: string[]; deskWatch?: string[]; deskMarks?: DeskMarks; state?: string; fromT?: number; closeT?: number; office?: Chamber; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {
+  const { office } = opts;
+  switch (kind) {
+    case 'asWeStand': return { kind, data: asWeStand(onAir) };
+    case 'pickups': return { kind, office, data: pickupsData(onAir, office) };
+    case 'closest': return { kind, office, data: closestRaces(game, onAir, Infinity, office) };
+    case 'stillCounting': return { kind, data: stillCounting(game, onAir, Infinity) };
+    case 'comingUp': return { kind, data: comingUp(game) };
+    case 'justClosed': return { kind, data: justClosed(game, onAir, opts.closeT, opts.airedTimes) };
+    case 'topOfHour': return { kind, data: topOfHour(game, onAir, opts.fromT ?? Math.floor(game.t / 60) * 60) };
+    case 'watchlist': return { kind, office, data: watchlist(game, onAir, opts.watchlist ?? [], opts.deskWatch ?? [], opts.deskMarks, office) };
+    case 'stateRoundup': return { kind, data: stateRoundup(game, onAir, opts.state ?? closestRaces(game, onAir, 1).rows[0]?.state ?? '') };
+  }
+}
+
+export function eventChannel(kind: NightEventKind): FeedChannel {
+  if (kind === 'deskFlag') return 'desk';
+  return kind === 'voteDrop' ? 'votes' : 'events';
+}

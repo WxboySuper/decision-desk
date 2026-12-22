@@ -1,0 +1,83 @@
+import type { Game } from '../sim/engine';
+import type { FeedState } from './broadcaster-types';
+import { NIGHT_OPEN_LEAD_MIN, PRIMARY_LEAD_MIN, primaryNights, type PrimaryNight } from './primary-schedule';
+import { cyclePartyStandingsCached } from './primary-standings';
+
+const EPS = 1e-9;
+
+/** The sim minute at which the clock must hold for the next unreleased primary night, or null if none is left. */
+export function nextNightStop(game: Game, released: ReadonlySet<string>): number | null {
+  for (const night of primaryNights(game)) {
+    if (released.has(night.date)) continue;
+    const openT = night.closeT - NIGHT_OPEN_LEAD_MIN;
+    if (openT >= game.t - EPS) return openT;
+  }
+  return null;
+}
+
+/** A director's explicit jump to the next contest night, bounded at its opening card. */
+export function nextPrimaryNightJump(game: Game, afterT = game.t): number | null {
+  for (const night of primaryNights(game)) {
+    const openT = night.closeT - NIGHT_OPEN_LEAD_MIN;
+    if (openT > afterT + EPS) return openT;
+  }
+  return null;
+}
+
+/** The unreleased primary night whose opening minute the clock is sitting at, if any. */
+export function nightAt(game: Game, released: ReadonlySet<string>): PrimaryNight | null {
+  for (const night of primaryNights(game)) {
+    if (released.has(night.date)) continue;
+    if (Math.abs(night.closeT - NIGHT_OPEN_LEAD_MIN - game.t) <= EPS) return night;
+  }
+  return null;
+}
+
+/** Add this primary night's opening card and any clinched nominations to the feed, once each by id. */
+export function primaryFeedItems(state: FeedState, game: Game): FeedState {
+  const seen = new Set(state.items.map(item => item.id));
+  const items = [...state.items];
+  for (const night of primaryNights(game)) {
+    const openT = night.closeT - NIGHT_OPEN_LEAD_MIN;
+    const id = `night:${night.date}`;
+    if (seen.has(id) || openT > game.t + EPS || night.closeT <= game.t) continue;
+    seen.add(id);
+    items.push({ id, t: game.t, kind: 'night', date: night.date, openT, closeT: night.closeT, status: 'new' });
+  }
+  const standings = cyclePartyStandingsCached(game);
+  for (const party of game.scenario.cycleSeason?.parties ?? []) {
+    const nominee = standings[party]?.nominee;
+    const id = `nominee:${party}`;
+    if (nominee == null || seen.has(id)) continue;
+    seen.add(id);
+    items.push({ id, t: game.t, kind: 'nomination', party, index: nominee, status: 'new' });
+  }
+  return { ...state, items };
+}
+
+/** Mark night cards still waiting for a decision once their first polls have closed. */
+export function expireNights(state: FeedState, nowT: number): FeedState {
+  return { ...state, items: state.items.map(item => item.kind === 'night' && item.status === 'new' && item.closeT < nowT ? { ...item, status: 'missed' } : item) };
+}
+
+/** The minute a dead-time jump lands on, or null while a count is running or nothing is left to skip to:
+ *  the next night's opening minute, else five minutes before the next closing. Solo jumps there locally;
+ *  a room director sends it as a `skip` cap so every browser follows the room clock. */
+export function deadTimeTarget(game: Game, released: ReadonlySet<string>): number | null {
+  if (game.isFinished()) return null;
+  const counting = game.contests.some(contest => contest.closeT <= game.t && contest.pctIn < 1);
+  if (counting) return null;
+  const next = game.contests.filter(contest => contest.closeT > game.t).sort((a, b) => a.closeT - b.closeT)[0];
+  if (!next) return null;
+  const nightStop = nextNightStop(game, released);
+  const fallback = next.closeT - PRIMARY_LEAD_MIN;
+  return nightStop !== null && nightStop > game.t + EPS ? nightStop : fallback > game.t ? fallback : null;
+}
+
+/** Jump over dead time between primary nights, to `deadTimeTarget`. */
+export function skipDeadTime(game: Game, released: ReadonlySet<string>): boolean {
+  const target = deadTimeTarget(game, released);
+  if (target === null) return false;
+  game.fastForward(target);
+  return true;
+}

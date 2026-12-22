@@ -1,0 +1,104 @@
+/* Studio Command design tokens and global base.
+   Design brief and token table: docs/studio-command.md.
+   Screens are restyled in #188-#191; this file only declares the shared tokens and
+   wires the global canvas, base fonts and tabular numbers. */
+
+/* Already bundled in public/broadcast (SIL OFL 1.1, broadcast-font-license.txt).
+   Barlow Condensed Bold is shared with the existing broadcast graphics. */
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/broadcast/broadcast-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Surfaces */
+  --sc-canvas: #070B14;
+  --sc-surface: #0F172A;
+  --sc-surface-raised: #162033;
+  --sc-glass: rgba(148, 178, 230, 0.08);
+  --sc-glass-strong: rgba(148, 178, 230, 0.14);
+  --sc-glass-border: rgba(148, 178, 230, 0.22);
+  --sc-line: #22304A;
+  --sc-line-strong: #33456A;
+
+  /* Text */
+  --sc-text: #F4F7FC;
+  --sc-text-secondary: #AAB8CD;
+  --sc-text-muted: #8FA1BA;
+
+  /* Brand and semantic fills */
+  --sc-blue: #2563EB;
+  --sc-red: #DC2626;
+  --sc-violet: #8B5CF6;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #06B6D4;
+  --sc-good: #34D399;
+  --sc-warn: #FBBF24;
+  --sc-bad: #F87171;
+
+  /* Lighter text-safe variants: at least 4.5:1 on canvas, surface and raised */
+  --sc-blue-text: #60A5FA;
+  --sc-red-text: #F87171;
+  --sc-violet-text: #A78BFA;
+  --sc-gold-text: #FBBF24;
+  --sc-cyan-text: #22D3EE;
+
+  /* Ink for bright fills */
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #070B14;
+  --sc-ink-on-gold: #070B14;
+  --sc-ink-on-cyan: #070B14;
+
+  /* Type */
+  --sc-font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --sc-font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sc-font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Glass and shape */
+  --sc-glass-blur: 18px;
+  --sc-radius-card: 16px;
+  --sc-radius-control: 10px;
+}
+
+/* Global base only: body canvas, base fonts and tabular numbers.
+   Individual screens are restyled in #188-#191. */
+html {
+  font-variant-numeric: tabular-nums;
+}
+
+:root body,
+:root[data-theme] body {
+  background-color: var(--sc-canvas);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+code, kbd, samp, pre, time, .sc-number {
+  font-family: var(--sc-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A standalone loading fallback sits directly on the canvas. Fallbacks inside a
+   legacy light `.view` keep their existing dark ink through `.view > .geoload`. */
+.geoload {
+  color: var(--sc-text-muted);
+}
+
+/* Legacy ink guard: the playing desk still uses the light paper layout until
+   #189 restyles it, so keep its old dark ink in the light theme. The start screen,
+   setup and lobbies were restyled in #191 and no longer need the guard. */
+html:not([data-theme=dark]) .studio-app {
+  color: #171b20;
+}

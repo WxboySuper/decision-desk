@@ -1,0 +1,366 @@
+/* Studio Command start screen and setup (#191). Scoped to .setup so the playing desk
+   and observer screens are untouched. Tokens: src/ui/studio-command.css. */
+
+:root[data-theme] body .setup {
+  background:
+    radial-gradient(ellipse 70% 46% at 8% -8%, color-mix(in srgb, var(--sc-cyan) 16%, transparent), transparent 68%),
+    radial-gradient(ellipse 55% 55% at 100% 110%, color-mix(in srgb, var(--sc-violet) 14%, transparent), transparent 70%),
+    var(--sc-canvas);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  color-scheme: dark;
+}
+:root[data-theme] body .setup .setupcard {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--sc-surface-raised) 84%, transparent), color-mix(in srgb, var(--sc-surface) 90%, transparent));
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  color: var(--sc-text);
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--sc-canvas) 72%, transparent);
+  backdrop-filter: blur(var(--sc-glass-blur));
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .setup .desk-setup-shell {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--sc-surface-raised) 80%, transparent), var(--sc-surface) 42%, color-mix(in srgb, var(--sc-surface) 86%, var(--sc-canvas)));
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  padding: 0;
+  overflow: hidden;
+}
+:root[data-theme] body .setup .desk-setup-hero {
+  background:
+    linear-gradient(90deg, var(--sc-cyan) 0 18%, var(--sc-blue) 18% 42%, var(--sc-violet) 42% 58%, var(--sc-gold) 58% 76%, var(--sc-red) 76%) top / 100% 4px no-repeat,
+    radial-gradient(ellipse 60% 130% at 100% 0%, color-mix(in srgb, var(--sc-blue) 32%, transparent), transparent 72%),
+    linear-gradient(110deg, var(--sc-surface-raised), var(--sc-surface) 58%, color-mix(in srgb, var(--sc-blue) 22%, var(--sc-canvas)));
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .desk-setup-hero::after {
+  display: none;
+}
+:root[data-theme] body .setup .desk-setup-wordmark {
+  gap: 18px;
+}
+:root[data-theme] body .setup .desk-setup-wordmark .desk-mark-hero {
+  width: 68px;
+  height: 73px;
+  filter: drop-shadow(0 10px 22px color-mix(in srgb, var(--sc-cyan) 26%, transparent));
+}
+:root[data-theme] body .setup .desk-eyebrow {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+:root[data-theme] body .setup .desk-setup-wordmark h1 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  margin-top: 7px;
+}
+:root[data-theme] body .setup .ds-tutorial {
+  background: var(--sc-glass);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .ds-tutorial p {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .ds-tutorial p b {
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .ds-tabs {
+  background: color-mix(in srgb, var(--sc-surface) 70%, var(--sc-canvas));
+  border-bottom: 1px solid var(--sc-line);
+}
+:root[data-theme] body .setup .ds-tabs button {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .ds-tabs button + button {
+  border-left: 1px solid var(--sc-line);
+}
+:root[data-theme] body .setup .ds-tabs button:hover:not(.on) {
+  background: var(--sc-glass);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .ds-tabs button.on {
+  background: color-mix(in srgb, var(--sc-cyan) 12%, var(--sc-surface-raised));
+  border-bottom-color: var(--sc-cyan);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .ds-tabs button b {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+:root[data-theme] body .setup .ds-tabs button small {
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .setup .ds-tabs button.on small {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .ds-body {
+  background: transparent;
+}
+:root[data-theme] body .setup .ds-col + .ds-col {
+  background: color-mix(in srgb, var(--sc-canvas) 52%, var(--sc-surface));
+  border-left: 1px solid var(--sc-line);
+}
+:root[data-theme] body .setup .desk-section-heading > span {
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+:root[data-theme] body .setup .desk-section-heading > h2 {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+}
+:root[data-theme] body .setup :is(.desk-field, .ds-label, .ds-join label, .setuprow label, .custom label) {
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .setup :is(.desk-field-note, .setuprow label small, .desk-field small, .desk-field small, .desk-customize > summary > small) {
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .setup .desk-field-note.bad {
+  color: var(--sc-bad);
+}
+:root[data-theme] body .setup .ds-seg {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  overflow: hidden;
+}
+:root[data-theme] body .setup .ds-seg button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+}
+:root[data-theme] body .setup .ds-seg button + button {
+  border-left: 1px solid var(--sc-line);
+}
+:root[data-theme] body .setup .ds-seg button:hover:not(:disabled):not(.on) {
+  background: var(--sc-glass-strong);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .ds-seg button.on {
+  background: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+  font-weight: 700;
+}
+:root[data-theme] body .setup .ds-seg button:disabled {
+  background: color-mix(in srgb, var(--sc-surface) 76%, var(--sc-canvas));
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .setup .ds-chips button {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+}
+:root[data-theme] body .setup .ds-chips button:hover {
+  border-color: var(--sc-cyan-text);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .ds-chips button.on {
+  background: var(--sc-cyan);
+  border-color: var(--sc-cyan);
+  color: var(--sc-ink-on-cyan);
+  font-weight: 700;
+}
+:root[data-theme] body .setup .preset.ds-card {
+  background: linear-gradient(155deg, var(--sc-surface-raised), var(--sc-surface));
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  box-shadow: none;
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .preset.ds-card:hover {
+  background: color-mix(in srgb, var(--sc-cyan) 10%, var(--sc-surface-raised));
+  border-color: var(--sc-cyan-text);
+}
+:root[data-theme] body .setup .preset.ds-card.on {
+  background: color-mix(in srgb, var(--sc-cyan) 14%, var(--sc-surface-raised));
+  border-color: var(--sc-cyan);
+  box-shadow: inset 0 3px 0 var(--sc-cyan);
+}
+:root[data-theme] body .setup .ds-card-hit {
+  color: inherit;
+}
+:root[data-theme] body .setup .ds-card-hit b {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+}
+:root[data-theme] body .setup .ds-card-hit small {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .ds-card-hit > span {
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .setup .ds-card.on .ds-card-hit > span {
+  color: var(--sc-cyan-text);
+}
+:root[data-theme] body .setup .ds-badge {
+  background: var(--sc-cyan);
+  color: var(--sc-ink-on-cyan);
+  border-radius: 4px;
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+}
+:root[data-theme] body .setup .ds-col input:not([type=color]):not([type=checkbox]),
+:root[data-theme] body .setup .ds-color input,
+:root[data-theme] body .setup .ds-join input {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  font-weight: 500;
+}
+:root[data-theme] body .setup .desk-field select,
+:root[data-theme] body .setup .mpopts select {
+  background: var(--sc-surface) !important;
+  border-color: var(--sc-line-strong) !important;
+  border-radius: var(--sc-radius-control) !important;
+  color: var(--sc-text) !important;
+  font-family: var(--sc-font-ui) !important;
+  color-scheme: dark;
+}
+:root[data-theme] body .setup .ds-link {
+  background: transparent;
+  border: 0;
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-ui);
+  font-weight: 600;
+}
+:root[data-theme] body .setup .ds-shakeups button {
+  background: var(--sc-surface);
+  border: 1px dashed var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .ds-shakeups button:hover {
+  border-color: var(--sc-cyan-text);
+}
+:root[data-theme] body .setup .ds-shakeups small {
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .setup .ds-shakeups button.on {
+  background: color-mix(in srgb, var(--sc-gold) 16%, var(--sc-surface));
+  border-style: solid;
+  border-color: var(--sc-gold);
+}
+:root[data-theme] body .setup .ds-shakeups button.on small {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .desk-customize {
+  border-top: 1px solid var(--sc-line);
+  border-bottom: 1px solid var(--sc-line);
+}
+:root[data-theme] body .setup .desk-customize > summary > span {
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .setup .desk-customize > summary::after {
+  color: var(--sc-cyan-text);
+}
+:root[data-theme] body .setup .desk-actions .btn.ghost,
+:root[data-theme] body .setup .ds-actions .btn.ghost {
+  color: var(--sc-text-secondary);
+  border-color: var(--sc-line-strong);
+}
+:root[data-theme] body .setup .ds-actions {
+  background: color-mix(in srgb, var(--sc-surface) 72%, var(--sc-canvas));
+  border-top: 1px solid var(--sc-line);
+}
+:root[data-theme] body .setup .ds-actions .desk-start-button.btn.huge {
+  background: linear-gradient(120deg, var(--sc-red), color-mix(in srgb, var(--sc-red) 80%, var(--sc-canvas)));
+  border-color: var(--sc-red);
+  border-radius: var(--sc-radius-control);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--sc-red) 26%, transparent);
+  color: var(--sc-ink-on-red);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+:root[data-theme] body .setup .ds-actions .desk-start-button.btn.huge:hover:not(:disabled) {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--sc-red) 88%, var(--sc-canvas)), color-mix(in srgb, var(--sc-red) 74%, var(--sc-canvas)));
+  border-color: var(--sc-red-text);
+  color: var(--sc-ink-on-red);
+}
+:root[data-theme] body .setup .ds-actions .desk-start-button.btn.huge:disabled {
+  background: color-mix(in srgb, var(--sc-surface) 76%, var(--sc-canvas));
+  border-color: var(--sc-line);
+  color: var(--sc-text-muted);
+  box-shadow: none;
+}
+:root[data-theme] body .setup .desk-start-button > span {
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .setup .ds-join label {
+  color: var(--sc-text-secondary);
+}
+:root[data-theme] body .setup .ds-join-error {
+  color: var(--sc-bad);
+}
+:root[data-theme] body .setup .desk-setup-footer {
+  background: color-mix(in srgb, var(--sc-canvas) 42%, var(--sc-surface));
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text-muted);
+}
+:root[data-theme] body .setup .desk-setup-footer a {
+  color: var(--sc-cyan-text);
+}
+:root[data-theme] body .setup .theme-toggle {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+:root[data-theme] body .setup .theme-toggle:hover {
+  background: var(--sc-glass-strong);
+  border-color: var(--sc-cyan-text);
+  color: var(--sc-text);
+}
+:root[data-theme] body .setup .ds-seg button {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+@media (max-width: 1000px) {
+  :root[data-theme] body .setup .desk-setup-wordmark .desk-mark-hero {
+    width: 58px;
+    height: 63px;
+  }
+}
+@media (max-width: 760px) {
+  :root[data-theme] body .setup .desk-setup-wordmark .desk-mark-hero {
+    width: 50px;
+    height: 54px;
+  }
+}
+@media (max-width: 420px) {
+  :root[data-theme] body .setup .desk-setup-wordmark .desk-mark-hero {
+    width: 42px;
+    height: 46px;
+  }
+}

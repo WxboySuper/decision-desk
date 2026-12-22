@@ -1,0 +1,5 @@
+/* Native broadcast output window: picture only, no chrome, no cursor for OBS Window Capture. */
+html.dd-output-window, html.dd-output-window body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+html.dd-output-window #root { width: 100%; height: 100%; }
+.bcr-output { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: #000; cursor: none; user-select: none; }
+.bcr-output .bcr-output-fit { position: absolute; inset: 0; }

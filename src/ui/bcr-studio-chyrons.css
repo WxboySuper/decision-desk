@@ -1,0 +1,282 @@
+/* Studio Command on-air chyrons: lower thirds, race rundowns, ticker, banners, lead-ins, batch/closing cards, event cards.
+   Scoped to .bcr-frame (broadcaster output/monitor) so observer and playing desk keep their own look. */
+
+/* ── Lower third / rundown ────────────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .observer-rundown {
+  background: linear-gradient(100deg, var(--sc-surface-raised), var(--sc-surface) 58%, var(--sc-canvas));
+  border-top: 2px solid var(--sc-cyan);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+  box-shadow: 0 -10px 26px color-mix(in srgb, var(--sc-canvas) 55%, transparent);
+}
+.bcr-frame .obr-slide { animation: none; }
+.bcr-frame .obr-tag {
+  background: var(--sc-surface);
+  border-right: 1px solid var(--sc-line-strong);
+  color: var(--sc-text);
+}
+.bcr-frame .obr-tag b { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.025em; }
+.bcr-frame .obr-tag small { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); letter-spacing: 0.1em; }
+.bcr-frame .obr-tag em {
+  background: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+  border-radius: 4px;
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.08rem 0.4rem;
+}
+.bcr-frame .obr-cand {
+  color: var(--sc-ink-on-blue);
+  border-right: 1px solid color-mix(in srgb, var(--sc-canvas) 28%, transparent);
+}
+.bcr-frame .obr-cand[data-party=D] {
+  background: linear-gradient(110deg, var(--sc-blue), color-mix(in srgb, var(--sc-blue) 64%, var(--sc-canvas))) !important;
+  color: var(--sc-ink-on-blue);
+}
+.bcr-frame .obr-cand[data-party=R] {
+  background: linear-gradient(110deg, var(--sc-red), color-mix(in srgb, var(--sc-red) 64%, var(--sc-canvas))) !important;
+  color: var(--sc-ink-on-red);
+}
+.bcr-frame .obr-cand[data-party=I] { background: var(--sc-gold) !important; color: var(--sc-ink-on-gold); }
+.bcr-frame .obr-cand[data-party=L] { background: var(--sc-violet) !important; color: var(--sc-ink-on-violet); }
+.bcr-frame .obr-cand[data-party=G] { background: var(--sc-good) !important; color: var(--sc-canvas); }
+.bcr-frame .obr-cand[data-party=O] { background: var(--sc-line-strong) !important; color: var(--sc-text); }
+.bcr-frame .obr-initials {
+  background: color-mix(in srgb, var(--sc-canvas) 34%, transparent);
+  color: inherit;
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+.bcr-frame .obr-name { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.02em; }
+.bcr-frame .obr-pct { font-family: var(--sc-font-mono); font-weight: 600; letter-spacing: -0.03em; }
+.bcr-frame .obr-votes { font-family: var(--sc-font-mono); opacity: 0.94; color: inherit; }
+.bcr-frame .obr-cand.obr-won { box-shadow: inset 0 0 0 0.18rem var(--sc-gold); }
+.bcr-frame .obr-side { color: var(--sc-ink-on-blue); }
+.bcr-frame .obr-d { background: linear-gradient(110deg, var(--sc-blue), color-mix(in srgb, var(--sc-blue) 64%, var(--sc-canvas))); color: var(--sc-ink-on-blue); }
+.bcr-frame .obr-r { background: linear-gradient(110deg, var(--sc-red), color-mix(in srgb, var(--sc-red) 64%, var(--sc-canvas))); color: var(--sc-ink-on-red); }
+.bcr-frame .obr-side b { font-family: var(--sc-font-mono); font-weight: 700; }
+.bcr-frame .obr-side i {
+  background: color-mix(in srgb, var(--sc-canvas) 22%, transparent);
+  color: inherit;
+  border-radius: 7px;
+  font-family: var(--sc-font-mono);
+  font-style: normal;
+  font-weight: 600;
+}
+.bcr-frame .obr-note { background: var(--sc-surface); color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .obr-note small { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+.bcr-frame .obr-clock {
+  background: linear-gradient(115deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 76%, var(--sc-canvas)));
+  color: var(--sc-ink-on-gold);
+  border-left: 1px solid color-mix(in srgb, var(--sc-gold) 68%, var(--sc-canvas));
+}
+.bcr-frame .obr-clock b { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.03em; }
+.bcr-frame .obr-clock i,
+.bcr-frame .obr-clock em { font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .obr-clock em { border-left-color: color-mix(in srgb, var(--sc-ink-on-gold) 40%, transparent); }
+
+/* ── Ticker ───────────────────────────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .observer-ticker {
+  background: linear-gradient(90deg, var(--sc-surface-raised), var(--sc-surface));
+  border-top: 2px solid var(--sc-red);
+  color: var(--sc-text);
+  box-shadow: 0 -8px 20px color-mix(in srgb, var(--sc-canvas) 50%, transparent);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .observer-ticker-tag {
+  background: linear-gradient(160deg, var(--station), color-mix(in srgb, var(--station-accent, var(--station)) 76%, var(--sc-canvas)));
+  color: var(--station-ink, var(--sc-text));
+  border-right: 1px solid color-mix(in srgb, var(--sc-canvas) 35%, transparent);
+  padding-inline: 1rem;
+}
+.bcr-frame .observer-ticker-tag b { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.025em; }
+.bcr-frame .observer-ticker-tag small { font-family: var(--sc-font-mono); color: inherit; letter-spacing: 0.12em; }
+.bcr-frame .observer-ticker-body { padding: 0.25rem 0.9rem; }
+.bcr-frame .observer-ticker-headline {
+  color: var(--sc-text);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.bcr-frame .observer-ticker-crawl { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-size: 0.88rem; letter-spacing: 0.01em; }
+@media (prefers-reduced-motion: reduce) { .bcr-frame .observer-ticker-track { animation: none; } }
+
+/* ── On-air banners ───────────────────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .observer-chyron-banner {
+  background: linear-gradient(100deg, var(--sc-surface-raised), var(--sc-surface));
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-left: 5px solid var(--station);
+  border-radius: 0 var(--sc-radius-control) var(--sc-radius-control) 0;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--sc-canvas) 62%, transparent);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .observer-chyron-banner b {
+  background: var(--station);
+  color: var(--station-ink, var(--sc-text));
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.bcr-frame .observer-chyron-banner span { font-family: var(--sc-font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em; }
+.bcr-frame .observer-chyron-banner.tone-first,
+.bcr-frame .observer-chyron-banner.tone-close { border-left-color: var(--sc-gold); }
+.bcr-frame .observer-chyron-banner.tone-first b,
+.bcr-frame .observer-chyron-banner.tone-close b { background: var(--sc-gold); color: var(--sc-ink-on-gold); }
+.bcr-frame .observer-chyron-banner.tone-rival { border-left-color: var(--sc-violet); }
+.bcr-frame .observer-chyron-banner.tone-rival b { background: var(--sc-violet); color: var(--sc-ink-on-violet); }
+@media (prefers-reduced-motion: reduce) { .bcr-frame .observer-chyron-banner { animation: none; } }
+
+/* ── Lead-in / alert card ─────────────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .observer-leadin {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text);
+}
+.bcr-frame .observer-leadin-band {
+  background: linear-gradient(100deg, var(--sc-surface-raised), var(--sc-surface));
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-left: 8px solid var(--station);
+  border-radius: 0 var(--sc-radius-card) var(--sc-radius-card) 0;
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--sc-canvas) 70%, transparent);
+  font-family: var(--sc-font-ui);
+  padding: 1.05rem 2rem 1.05rem 1.5rem;
+}
+.bcr-frame .observer-leadin-band small { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-weight: 600; letter-spacing: 0.16em; }
+.bcr-frame .observer-leadin-band b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.02em; }
+.bcr-frame .observer-leadin.is-correction .observer-leadin-band { border-left-color: var(--sc-gold); }
+
+/* ── Batch and closing cards ──────────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .observer-batch { background: color-mix(in srgb, var(--sc-canvas) 82%, transparent); backdrop-filter: blur(6px); }
+.bcr-frame .observer-batch-card {
+  background: linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface) 72%, var(--sc-canvas));
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-top: 6px solid var(--station);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--sc-canvas) 78%, transparent);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .observer-batch-card small { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-weight: 600; letter-spacing: 0.14em; }
+.bcr-frame .observer-batch-card h2 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .observer-batch-card li { border-bottom: 1px solid var(--sc-line); padding-block: 0.25rem; }
+.bcr-frame .observer-batch-card li b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .observer-batch-card li span:last-child { color: var(--sc-text-secondary); }
+.bcr-frame .observer-batch-party.party-D { background: var(--sc-blue); color: var(--sc-ink-on-blue); }
+.bcr-frame .observer-batch-party.party-R { background: var(--sc-red); color: var(--sc-ink-on-red); }
+.bcr-frame .observer-batch-party.party-I { background: var(--sc-gold); color: var(--sc-ink-on-gold); }
+.bcr-frame .observer-batch-party { font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .observer-closing { background: var(--sc-canvas); }
+.bcr-frame .observer-closing-frame { background: var(--sc-broadcast-field); background-size: var(--sc-broadcast-field-size); }
+.bcr-frame .observer-wipe i {
+  background: linear-gradient(100deg, var(--station) 0 68%, var(--sc-cyan) 68% 73%, var(--sc-surface) 73% 78%, var(--sc-canvas) 78%);
+}
+
+/* ── Transition stinger in the control-room picture ───────────────────────────────────────────────────────── */
+.bcr-frame .bcr-stinger i {
+  background: conic-gradient(from 45deg, var(--station), var(--station-accent, var(--station)) 38%, var(--sc-violet) 62%, var(--sc-cyan) 84%, var(--station));
+  border-radius: 22%;
+  transform: scale(0) rotate(0deg);
+}
+.bcr-frame .bcr-stinger b { font-family: var(--sc-font-display); font-weight: 700; color: var(--sc-text); }
+@keyframes bcr-sting-rotate { to { transform: scale(1) rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) { .bcr-frame .bcr-stinger i, .bcr-frame .bcr-stinger b { animation-duration: 0.01s !important; } }
+
+/* ── Event cards ──────────────────────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .ec-card { color-scheme: dark; }
+.bcr-frame .ec-layout {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .ec-layout h2 { color: var(--ec-heading-ink, var(--sc-text)) !important; font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .ec-topline {
+  background: var(--sc-broadcast-header);
+  border-bottom: 2px solid var(--sc-cyan);
+  box-shadow: none;
+  color: var(--sc-text);
+}
+.bcr-frame .ec-topline::before { display: none; }
+.bcr-frame .ec-topline > span { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .ec-topline > span::before { width: 4.4cqw; height: 4.4cqw; background: var(--sc-broadcast-mark);  }
+.bcr-frame .ec-topline > b {
+  border-left: 3px solid var(--station);
+  background: color-mix(in srgb, var(--sc-surface-raised) 78%, transparent);
+  color: var(--sc-cyan-text);
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  border-radius: 0 6px 6px 0;
+}
+.bcr-frame .ec-content {
+  background: linear-gradient(150deg, var(--sc-surface-raised), var(--sc-surface));
+  border: 1px solid var(--sc-line);
+  border-top: 4px solid var(--event-party, var(--station));
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 54px color-mix(in srgb, var(--sc-canvas) 64%, transparent);
+  color: var(--sc-text);
+}
+.bcr-frame .ec-kicker { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .ec-alert {
+  --ec-heading-ink: var(--sc-ink-on-gold);
+  background: linear-gradient(100deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 74%, var(--sc-canvas)));
+  color: var(--sc-ink-on-gold);
+  border-radius: 6px;
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.bcr-frame .ec-upset .ec-content,
+.bcr-frame .ec-voteDrop .ec-content,
+.bcr-frame .ec-milestone .ec-content { border-top-color: var(--sc-gold); }
+.bcr-frame .ec-race { color: var(--sc-cyan-text); border-bottom-color: var(--sc-line); font-family: var(--sc-font-mono); letter-spacing: 0.06em; }
+.bcr-frame .ec-candidate[data-party=D] { --ec-party: var(--sc-blue); }
+.bcr-frame .ec-candidate[data-party=R] { --ec-party: var(--sc-red); }
+.bcr-frame .ec-candidate[data-party=I] { --ec-party: var(--sc-gold); }
+.bcr-frame .ec-candidate[data-party=L] { --ec-party: var(--sc-violet); }
+.bcr-frame .ec-candidate[data-party=G] { --ec-party: var(--sc-good); }
+.bcr-frame .ec-portrait { background: var(--sc-surface); border-bottom: 3px solid var(--ec-party); border-radius: 6px; overflow: hidden; }
+.bcr-frame .ec-portrait .bc-initials { background: color-mix(in srgb, var(--sc-canvas) 55%, var(--ec-party)); color: var(--sc-text); font-family: var(--sc-font-mono); }
+.bcr-frame .ec-candidate-copy > small,
+.bcr-frame .ec-split-halves small { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+.bcr-frame .ec-candidate-copy > b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .ec-candidate-copy > span,
+.bcr-frame .ec-split-halves span { color: var(--sc-text-secondary); }
+.bcr-frame .ec-from {
+  background: var(--sc-surface);
+  color: var(--sc-cyan-text);
+  border-left: 3px solid var(--event-party, var(--station));
+  border-radius: 0 5px 5px 0;
+}
+.bcr-frame .ec-control-title,
+.bcr-frame .ec-fallback h2,
+.bcr-frame .ec-milestone-body h2 { color: var(--sc-text) !important; font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .ec-versus > i { color: var(--sc-text-secondary); }
+.bcr-frame .ec-versus .ec-candidate,
+.bcr-frame .ec-split-halves section {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line);
+  border-bottom: 4px solid var(--ec-party);
+  border-radius: var(--sc-radius-control);
+  box-shadow: none;
+}
+.bcr-frame .ec-statline,
+.bcr-frame .ec-vote-leader { border-top-color: var(--sc-line); color: var(--sc-text); }
+.bcr-frame .ec-statline > b,
+.bcr-frame .ec-vote-leader > b { color: var(--sc-text); }
+.bcr-frame .ec-split-halves b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .ec-count-transition { color: var(--sc-cyan-text); }
+.bcr-frame .ec-count-transition > span { color: var(--sc-text-secondary); }
+.bcr-frame .ec-count-transition small { color: var(--sc-text-muted); }
+.bcr-frame .ec-copy {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--station) 34%, var(--sc-surface)), var(--sc-surface) 64%);
+  border-top: 2px solid var(--station-accent, var(--station));
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+@media (prefers-reduced-motion: reduce) { .bcr-frame .ec-layout { animation: none; } }

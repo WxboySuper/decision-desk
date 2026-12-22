@@ -1,0 +1,108 @@
+import { CycleGame } from '../src/sim/cycle-game';
+import { cyclePartyStandings } from '../src/sim/primary';
+import { emptyFeed } from '../src/ui/broadcaster-feed';
+import { expireNights, nextNightStop, nextPrimaryNightJump, nightAt, primaryFeedItems, skipDeadTime } from '../src/ui/broadcaster-primary';
+import { NIGHT_OPEN_LEAD_MIN, primaryNights } from '../src/ui/primary-schedule';
+import { resolveSource } from '../src/ui/broadcaster-autofeed';
+import { emptyTracker, scanEvents } from '../src/ui/broadcast-graphics';
+import { makeOnAir } from '../src/ui/broadcaster-onair';
+import { deskStatus } from '../src/ui/desk-marks';
+
+let checks = 0;
+function ok(value: unknown, message: string) { checks++; if (!value) throw new Error(message); }
+
+function makeGame() {
+  return CycleGame.start({
+    seed: 'BCR-PRIMARY',
+    cycle: { version: 1, parties: ['D', 'R'], newsLevel: 'normal' },
+    modes: { pres: true, sen: false, hou: false },
+    network: 'Test', assist: 'analyst', playMode: 'live', turnMinutes: 10, observer: {},
+  }).primary;
+}
+
+// The clock holds for the first primary night, and not before it.
+const game = makeGame();
+const slotGame = makeGame();
+const primaryRace = slotGame.contests.find(contest => contest.primary && !contest.primary.downBallot)!;
+slotGame.t = primaryRace.closeT;
+primaryRace.total = 100; primaryRace.pctIn = 0.5;
+primaryRace.votes = primaryRace.cands.map((_, index) => index === 0 ? 52 : index === 1 ? 48 : 0);
+const closestSlot = resolveSource(slotGame, { kind: 'slot', slot: 'closest' });
+const justClosedSlot = resolveSource(slotGame, { kind: 'slot', slot: 'justClosed' });
+ok(closestSlot?.kind === 'race' && closestSlot.contestId === primaryRace.id, 'primary closest slot selects a primary race');
+ok(justClosedSlot?.kind === 'race' && justClosedSlot.contestId === primaryRace.id, 'primary just-closed slot selects a primary race');
+primaryRace.cands[1]!.incumbent = true;
+primaryRace.votes = primaryRace.cands.map((_, index) => index === 0 ? 50 : index === 1 ? 50 : 0);
+primaryRace.model = { a: 0, b: 1, projMargin: 0, projTotal: 100, sd: 1, winner: 0, p: 0.5, pLeader: 0.5, remaining: 50, needs: null };
+ok(deskStatus(slotGame, primaryRace, () => false).key === 'tooClose', 'primary races can earn a too-close desk status');
+primaryRace.votes = primaryRace.cands.map((_, index) => index === 0 ? 52 : index === 1 ? 48 : 0);
+const tracker = emptyTracker(); tracker.leaders[primaryRace.id] = 1;
+const primaryEvents = scanEvents(tracker, slotGame, makeOnAir(slotGame).game).events;
+ok(primaryEvents.some(event => event.kind === 'leadChange' && event.contestId === primaryRace.id), 'primary lead changes enter the event feed');
+ok(primaryEvents.some(event => event.kind === 'upset' && event.contestId === primaryRace.id), 'trailing primary incumbents enter the upset feed');
+const nights = primaryNights(game);
+ok(nights.length > 1, 'the season has more than one primary night');
+const first = nights[0]!;
+const second = nights[1]!;
+const openT = first.closeT - NIGHT_OPEN_LEAD_MIN;
+ok(game.t < openT, 'the season starts before the first night opens');
+ok(nextNightStop(game, new Set()) === openT, 'nextNightStop returns the first night open');
+ok(nextPrimaryNightJump(game) === openT, 'the explicit primary jump targets the first contest night');
+ok(nightAt(game, new Set()) === null, 'no night is open before the first open');
+
+game.runTo(openT);
+ok(Math.abs(game.t - openT) <= 1e-9, 'runTo lands on the first night open');
+ok(nightAt(game, new Set())?.date === first.date, 'nightAt returns the first night at its open');
+ok(nextNightStop(game, new Set()) === openT, 'nextNightStop still reports the open it is sitting at');
+ok(nextPrimaryNightJump(game) === second.closeT - NIGHT_OPEN_LEAD_MIN, 'the next-night jump moves to the following contest after opening');
+
+// The opening card joins the feed once, by id.
+const empty = emptyFeed();
+const feed = primaryFeedItems(empty, game);
+const nightItems = feed.items.filter(item => item.kind === 'night');
+ok(empty.items.length === 0, 'primaryFeedItems does not mutate the input feed');
+ok(nightItems.length === 1, 'primaryFeedItems adds one night item at the open');
+ok(nightItems[0]?.id === `night:${first.date}` && nightItems[0]?.date === first.date
+  && nightItems[0]?.openT === openT && nightItems[0]?.closeT === first.closeT
+  && nightItems[0]?.t === game.t && nightItems[0]?.status === 'new', 'the night item carries the night times');
+const again = primaryFeedItems(feed, game);
+ok(again.items.length === feed.items.length && again.items.filter(item => item.kind === 'night').length === 1,
+  'primaryFeedItems is idempotent');
+
+// Releasing the night moves the hold to the following night.
+ok(nightAt(game, new Set([first.date])) === null, 'a released night is not at the clock');
+ok(nextNightStop(game, new Set([first.date])) === second.closeT - NIGHT_OPEN_LEAD_MIN,
+  'nextNightStop moves to the following night once the first is released');
+
+// A night card left waiting past the first close is missed, not expired early.
+ok(expireNights(feed, first.closeT).items.find(item => item.kind === 'night')?.status === 'new',
+  'expireNights keeps the night card at its close');
+const expired = expireNights(feed, first.closeT + 1);
+ok(expired.items.find(item => item.kind === 'night')?.status === 'missed', 'expireNights marks the night missed after its close');
+ok(feed.items.find(item => item.kind === 'night')?.status === 'new', 'expireNights does not mutate the input feed');
+
+// Dead time at the season open jumps straight to the first night.
+const skipGame = makeGame();
+skipGame.runTo(0);
+ok(skipGame.t === 0, 'a fresh season starts at t=0');
+ok(skipDeadTime(skipGame, new Set()) === true, 'skipDeadTime acts when nothing is counting');
+ok(Math.abs(skipGame.t - openT) <= 1e-9, 'skipDeadTime lands on the first night open');
+ok(nightAt(skipGame, new Set())?.date === first.date, 'the skipped-to night is open at the clock');
+
+// Clinched nominations join the feed once the season is done.
+game.finishAll();
+const standings = cyclePartyStandings(game);
+const expectedParties = (game.scenario.cycleSeason?.parties ?? []).filter(party => standings[party]?.nominee != null);
+ok(expectedParties.length > 0, 'at least one party clinches a nominee');
+const finishedFeed = primaryFeedItems(feed, game);
+const nominations = finishedFeed.items.filter(item => item.kind === 'nomination');
+ok(nominations.map(item => item.party).sort().join(',') === [...expectedParties].sort().join(','),
+  'primaryFeedItems adds nomination items for the parties that clinched');
+for (const item of nominations) {
+  ok(item.id === `nominee:${item.party}` && item.index === standings[item.party]?.nominee && item.status === 'new' && item.t === game.t,
+    `the ${item.party} nomination item carries its nominee`);
+}
+ok(primaryFeedItems(finishedFeed, game).items.filter(item => item.kind === 'nomination').length === nominations.length,
+  'nomination items are idempotent');
+
+console.log(`broadcaster primary tests passed (${checks} checks)`);

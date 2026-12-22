@@ -1,0 +1,287 @@
+/* Studio Command original primary, chamber, governor and presidential-totals boards. */
+
+/* ── Primary broadcast, night open, delegate ledger and schedule ───────────────────────────────────────────── */
+#root .primary-workspace,
+#root .primary-broadcast.bc-stage {
+  background: var(--sb-field) !important;
+  background-size: var(--sb-field-size) !important;
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+#root .primary-workspace h1,
+#root .primary-workspace h2 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .primary-workspace p { color: var(--sc-text-secondary); }
+#root .primary-workspace header small,
+#root .primary-delegates header small { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); letter-spacing: 0.14em; }
+#root .primary-broadcast.bc-stage {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  grid-template-rows: 11.5% minmax(0, 1fr);
+  font-family: var(--sc-font-ui);
+}
+#root .primary-broadcast .bc-header { grid-column: 1 / -1; grid-row: 1; }
+#root .primary-broadcast .bc-map { grid-column: 1; grid-row: 2; border-right: 1px solid var(--sc-line); }
+#root .primary-broadcast .primary-bc-results {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45cqw;
+  min-height: 0;
+  padding: 0.8cqw;
+  background: color-mix(in srgb, var(--sc-surface) 86%, transparent);
+  border-left: 0;
+}
+#root .primary-broadcast .bc-race-title { padding: 0.6cqw 0.8cqw; border-radius: 8px; border-bottom: 1px solid var(--sc-line); }
+#root .primary-broadcast .bc-race-title h2 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: 2.2cqw; }
+#root .primary-broadcast .bc-race-title > div { color: var(--sc-text-secondary); font-family: var(--sc-font-mono); font-size: 0.8cqw; }
+#root .primary-broadcast .bc-projection { flex: none; padding: 0.45cqw 0.8cqw; border-radius: 7px; font-size: 1.2cqw; }
+#root .primary-broadcast .bc-caption { padding: 0.45cqw 0.7cqw; border-radius: 7px; color: var(--sc-text-secondary); font-size: 0.86cqw; }
+#root .primary-broadcast .primary-bc-field { flex: 1; display: flex; flex-direction: column; gap: 0.4cqw; min-height: 0; overflow: auto; }
+#root .primary-broadcast .primary-bc-candidate {
+  display: grid;
+  grid-template-columns: 15% minmax(0, 1fr) 27%;
+  flex: 1;
+  min-height: 3.2cqw;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--contender) 24%, var(--sc-surface-raised)), var(--sc-surface));
+  border: 1px solid var(--sc-line);
+  border-left: 0.42cqw solid var(--contender);
+  border-radius: 8px;
+  overflow: hidden;
+}
+#root .primary-broadcast .primary-bc-candidate .bc-portrait { background: color-mix(in srgb, var(--contender) 24%, var(--sc-surface)); }
+#root .primary-broadcast .primary-bc-candidate .bc-initials { color: var(--sc-text); }
+#root .primary-broadcast .primary-bc-name { background: transparent !important; color: var(--sc-text) !important; text-shadow: none; padding: 0.45cqw 0.7cqw; }
+#root .primary-broadcast .primary-bc-name small { color: var(--sc-cyan-text); font-family: var(--sc-font-ui); font-weight: 600; letter-spacing: 0.07em; }
+#root .primary-broadcast .primary-bc-name strong { font-family: var(--sc-font-display); font-weight: 700; color: var(--sc-text); }
+#root .primary-broadcast .primary-bc-value { background: transparent; color: var(--sc-text); }
+#root .primary-broadcast .primary-bc-value > b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+#root .primary-broadcast .primary-bc-value > span { color: var(--sc-text-secondary); border-top-color: var(--sc-line); }
+#root .primary-broadcast .bc-footer { flex: none; padding: 0.5cqw 0.7cqw; border-radius: 8px; border-top: 1px solid var(--sc-line); }
+#root .primary-map-legend { background: color-mix(in srgb, var(--sc-surface) 88%, transparent); color: var(--sc-text); border-top: 1px solid var(--sc-line); font-family: var(--sc-font-ui); }
+#root .primary-map-legend i { border-color: var(--sc-line-strong); }
+
+#root .primary-delegates > header small { color: var(--sc-cyan-text); }
+#root .primary-delegates > header h1 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .primary-delegates > header p { color: var(--sc-text-secondary); }
+#root .primary-delegate-board {
+  background: color-mix(in srgb, var(--sc-surface) 90%, transparent);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-card);
+  color: var(--sc-text);
+  overflow: hidden;
+}
+#root .primary-delegate-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--sb-header);
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-cyan-text);
+  font: 700 0.95rem/1.2 var(--sc-font-ui);
+  letter-spacing: 0.1em;
+}
+#root .primary-delegate-heading b { color: var(--sc-text); font-family: var(--sc-font-mono); font-size: 1.3rem; letter-spacing: 0; }
+#root .primary-delegate-heading b small { color: var(--sc-text-secondary); font-size: 0.72rem; letter-spacing: 0.08em; }
+#root .primary-delegate-cards { display: flex; flex-direction: column; gap: 0; padding: 0.5rem; }
+#root .primary-delegate-board .primary-delegate-cards article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 0.8rem;
+  background: transparent;
+  border: 0;
+  border-left: 4px solid var(--contender);
+  border-bottom: 1px solid var(--sc-line);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--sc-text);
+}
+#root .primary-delegate-board .primary-delegate-cards article:last-child { border-bottom: 0; }
+#root .primary-delegate-person { grid-column: 1; grid-row: 1 / 3; display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+#root .primary-delegate-person .bc-portrait { width: 48px; height: 54px; flex: none; background: color-mix(in srgb, var(--contender) 24%, var(--sc-surface)); border-radius: 7px; overflow: hidden; }
+#root .primary-delegate-person .bc-initials { font: 600 0.8rem/1 var(--sc-font-mono); bottom: 0.25rem; }
+#root .primary-delegate-board .primary-delegate-person small { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.07em; }
+#root .primary-delegate-board .primary-delegate-person h2 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: 1.7rem; margin: 0.1rem 0 0; }
+#root .primary-delegate-number { grid-column: 2; grid-row: 1 / 3; color: var(--sc-text); font-family: var(--sc-font-mono); font-size: 2.4rem; font-weight: 700; line-height: 1; text-align: right; letter-spacing: -0.04em; }
+#root .primary-delegate-secured { grid-column: 2; grid-row: 3; color: var(--sc-text-secondary); font: 600 0.62rem/1.2 var(--sc-font-ui); letter-spacing: 0.09em; text-align: right; }
+#root .primary-delegate-board .primary-delegate-track { grid-column: 1 / 3; grid-row: 4; height: 8px; margin: 0.45rem 0 0; background: var(--sc-glass); border: 1px solid var(--sc-line); border-radius: 999px; overflow: hidden; }
+#root .primary-delegate-track i { background: var(--contender); }
+#root .primary-delegate-track em { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--sc-text) 55%, transparent) 0 4px, transparent 4px 8px); opacity: 0.7; }
+#root .primary-delegate-board .primary-delegate-cards article p { grid-column: 3; grid-row: 1 / 4; display: flex; flex-direction: column; gap: 0.15rem; margin: 0; color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-size: 0.78rem; line-height: 1.3; }
+#root .primary-delegate-board .primary-delegate-cards article p strong { color: var(--sc-text); }
+#root .primary-delegate-board > footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.75rem 1rem; background: var(--sc-surface-raised); border-top: 1px solid var(--sc-line); color: var(--sc-text); font-family: var(--sc-font-mono); font-size: 0.8rem; }
+#root .primary-delegate-board > footer > span:last-child { color: var(--sc-text-secondary); font-family: var(--sc-font-mono); }
+#root .primary-rules { border-top: 1px solid var(--sc-line); }
+#root .primary-rules h2 { color: var(--sc-text); }
+#root .primary-rules summary { color: var(--sc-cyan-text); }
+#root .primary-delegate-board h2 { color: var(--sc-text); }
+#root .primary-delegate-projection-results { height: 100%; overflow: auto; width: 100%; max-width: none; margin: 0; padding: 30px max(24px, calc((100vw - 1260px) / 2)); background: var(--sb-field) !important; background-size: var(--sb-field-size) !important; color: var(--sc-text) !important; }
+
+#root .primary-schedule { color: var(--sc-text); font-family: var(--sc-font-ui); }
+#root .primary-schedule li { background: color-mix(in srgb, var(--sc-surface-raised) 92%, transparent); border-top: 1px solid var(--sc-line); }
+#root .primary-schedule li b { color: var(--sc-text); font-family: var(--sc-font-mono); }
+#root .primary-schedule li em { background: var(--sc-glass-strong); color: var(--sc-cyan-text); }
+#root .primary-schedule li.on { background: var(--sc-gold); color: var(--sc-ink-on-gold); }
+#root .primary-schedule li.on em { background: color-mix(in srgb, var(--sc-canvas) 18%, transparent); color: var(--sc-ink-on-gold); }
+
+#root .primary-night-open-layer { background: color-mix(in srgb, var(--sc-canvas) 88%, transparent); backdrop-filter: blur(6px); }
+#root .primary-night-open { background: var(--sb-field); background-size: var(--sb-field-size); }
+#root .pno-body { background: var(--sb-field); background-size: var(--sb-field-size); color: var(--sc-text); }
+#root .pno-band { background: linear-gradient(100deg, color-mix(in srgb, var(--sc-gold) 86%, var(--sc-surface)), var(--sc-gold)); color: var(--sc-ink-on-gold); border-bottom: 1px solid color-mix(in srgb, var(--sc-gold) 68%, var(--sc-canvas)); }
+#root .pno-band b { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.02em; }
+#root .pno-band span { font-family: var(--sc-font-ui); font-weight: 600; letter-spacing: 0.04em; }
+#root .pno-party { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: var(--sc-radius-control); box-shadow: none; overflow: hidden; color: var(--sc-text); }
+#root .pno-party h2 { color: var(--sc-ink-on-blue); font-family: var(--sc-font-display); font-weight: 700; }
+#root .pno-party.is-D h2 { background: linear-gradient(90deg, var(--sc-blue), color-mix(in srgb, var(--sc-blue) 62%, var(--sc-canvas))); }
+#root .pno-party.is-R h2 { background: linear-gradient(90deg, var(--sc-red), color-mix(in srgb, var(--sc-red) 62%, var(--sc-canvas))); }
+#root .pno-party:not(.is-D):not(.is-R) h2 { background: var(--sc-surface-raised); color: var(--sc-text); }
+#root .pno-party li { border-bottom: 1px solid var(--sc-line); }
+#root .pno-state b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .pno-state time { color: var(--sc-text-secondary); font-family: var(--sc-font-mono); }
+#root .pno-close { background: var(--sc-surface-raised); color: var(--sc-text); border: 1px solid var(--sc-line-strong); border-radius: var(--sc-radius-control); font-family: var(--sc-font-ui); font-weight: 700; letter-spacing: 0.04em; }
+#root .pno-close:hover { background: var(--sc-surface); border-color: var(--sc-cyan-text); color: var(--sc-cyan-text); }
+#root .pno-close:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+#root .pno-races span { background: var(--sc-surface-raised); color: var(--sc-text); border: 1px solid var(--sc-line-strong); border-radius: 4px; font-family: var(--sc-font-ui); }
+#root .pno-party.is-D .pno-races span { background: color-mix(in srgb, var(--sc-blue) 78%, var(--sc-canvas)); color: var(--sc-ink-on-blue); border-color: var(--sc-blue); }
+#root .pno-party.is-R .pno-races span { background: color-mix(in srgb, var(--sc-red) 78%, var(--sc-canvas)); color: var(--sc-ink-on-red); border-color: var(--sc-red); }
+#root .pno-races small { opacity: 0.92; font-family: var(--sc-font-mono); }
+#root .primary-retraction { background: var(--sc-canvas); color: var(--sc-text); }
+#root .primary-retraction-banner { background: var(--sc-gold); color: var(--sc-ink-on-gold); border-radius: 6px; font-family: var(--sc-font-ui); }
+#root .primary-retraction > p { color: var(--sc-text-secondary); }
+#root .primary-nomination { background: var(--sb-field); color: var(--sc-text); border: 1px solid var(--sc-line); }
+#root .primary-nomination-band { background: var(--sc-gold); color: var(--sc-ink-on-gold); }
+
+/* ── Chamber balance of power ──────────────────────────────────────────────────────────────────────────────── */
+#root .chamber-graphic {
+  background: var(--sb-field) !important;
+  background-size: var(--sb-field-size) !important;
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+#root .chamber-title { background: var(--sb-header); color: var(--sc-text); border-bottom: 1px solid var(--sc-line); }
+#root .chamber-title h2 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .chamber-title > div > b { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-weight: 600; }
+#root .chamber-title > div > span { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .chamber-view-switch button {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  font-family: var(--sc-font-ui);
+}
+#root .chamber-view-switch button[aria-pressed=true] { background: var(--sc-cyan); border-color: var(--sc-cyan); color: var(--sc-ink-on-cyan); }
+#root .chamber-view-switch button:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+#root .chamber-totals { background: color-mix(in srgb, var(--sc-surface) 84%, transparent); border-bottom: 1px solid var(--sc-line); padding: 0.7cqw 4cqw; gap: 1cqw; }
+#root .chamber-party { flex: 1; justify-content: center; padding: 0.45cqw 0.8cqw; background: var(--sc-surface-raised); border: 1px solid var(--sc-line); border-radius: 10px; }
+#root .chamber-party > b { color: var(--sc-text); border-radius: 8px; box-shadow: none; font-family: var(--sc-font-mono); font-weight: 600; min-width: 5.4cqw; padding: 0.25cqw 0.6cqw; }
+#root .chamber-dem > b { background: linear-gradient(135deg, var(--sc-blue), color-mix(in srgb, var(--sc-blue) 62%, var(--sc-canvas))); color: var(--sc-ink-on-blue); }
+#root .chamber-rep > b { background: linear-gradient(135deg, var(--sc-red), color-mix(in srgb, var(--sc-red) 62%, var(--sc-canvas))); color: var(--sc-ink-on-red); }
+#root .chamber-other > b { background: var(--sc-line-strong); color: var(--sc-text); }
+#root .chamber-party > span { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.04em; }
+#root .chamber-dem > span { color: var(--sc-blue-text); }
+#root .chamber-rep > span { color: var(--sc-red-text); }
+#root .chamber-other > span { color: var(--sc-text-secondary); }
+#root .chamber-caucus { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .chamber-arch svg text { fill: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .chamber-arch .chamber-total-label { fill: var(--sc-text-secondary) !important; font-family: var(--sc-font-ui); font-weight: 600; }
+#root .chamber-center-plate rect { fill: color-mix(in srgb, var(--sc-surface) 90%, transparent); stroke: var(--sc-line-strong); stroke-width: 2; }
+#root .chamber-arch .chamber-majority-label { fill: var(--sc-cyan-text); font-family: var(--sc-font-ui); font-size: 19px; letter-spacing: 0.08em; }
+#root .chamber-arch .chamber-majority-number { fill: var(--sc-text); font-family: var(--sc-font-mono); font-size: 78px; font-weight: 600; }
+#root .chamber-seat-block { fill: var(--sc-line-strong); stroke: var(--sc-line-strong); }
+#root .chamber-seat[data-group=D] .chamber-seat-block { fill: var(--sc-blue); stroke: color-mix(in srgb, var(--sc-blue) 70%, var(--sc-text)); }
+#root .chamber-seat[data-group=R] .chamber-seat-block { fill: var(--sc-red); stroke: color-mix(in srgb, var(--sc-red) 70%, var(--sc-text)); }
+#root .chamber-seat[data-group=O] .chamber-seat-block { fill: var(--sc-violet); stroke: color-mix(in srgb, var(--sc-violet) 64%, var(--sc-canvas)); }
+#root .chamber-seat[data-group=U] .chamber-seat-block { fill: var(--sc-surface-raised); stroke: var(--sc-line-strong); }
+#root .chamber-seat-independent { stroke: var(--sc-gold); fill: none; }
+#root .chamber-seat-link { cursor: pointer; }
+#root .chamber-seat-link:hover .chamber-seat-block,
+#root .chamber-seat-link:focus-visible .chamber-seat-block { stroke: var(--sc-cyan-text); stroke-width: 2.8px; }
+#root .chamber-footer { border-top: 1px solid var(--sc-line); background: color-mix(in srgb, var(--sc-surface) 82%, transparent); color: var(--sc-text-secondary); }
+#root .chamber-legend { color: var(--sc-text); }
+#root .chamber-legend .chamber-key-dem { background: var(--sc-blue); }
+#root .chamber-legend .chamber-key-rep { background: var(--sc-red); }
+#root .chamber-legend .chamber-key-unknown { background: var(--sc-surface-raised); border: 1px solid var(--sc-line-strong); }
+#root .chamber-legend .chamber-key-independent { background: linear-gradient(var(--sc-gold) 0 45%, var(--sc-violet) 45%); }
+#root .chamber-detail { color: var(--sc-text-secondary); }
+#root .chamber-map-surface { background: transparent; }
+#root .chamber-map-inspect { background: var(--sc-cyan); color: var(--sc-ink-on-cyan); border: 1px solid var(--sc-cyan); border-radius: var(--sc-radius-control); font-family: var(--sc-font-ui); }
+#root .house-seats-map { background: transparent; color: var(--sc-text); }
+#root .house-seats-map-heading > b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .house-seats-map-heading > span { color: var(--sc-text-secondary); }
+#root .house-seats-geography svg text { fill: var(--sc-text); stroke: var(--sc-canvas); font-family: var(--sc-font-display); }
+#root .house-seats-selection { background: var(--sc-surface); color: var(--sc-text); border-left: 1px solid var(--sc-line); }
+#root .house-seats-selection h3 { color: var(--sc-text); font-family: var(--sc-font-display); }
+#root .house-delegation-counts { border-bottom-color: var(--sc-line); }
+#root .house-delegation-counts > span { color: var(--sc-text-secondary); }
+#root .house-delegation-counts .house-count-dem,
+#root .house-delegation-counts .house-count-dem b { color: var(--sc-blue-text); }
+#root .house-delegation-counts .house-count-rep,
+#root .house-delegation-counts .house-count-rep b { color: var(--sc-red-text); }
+#root .house-map-districts > button { background: var(--sc-surface-raised); color: var(--sc-text); border-left: 4px solid var(--district-color); border-radius: 8px; }
+#root .house-map-districts > button:hover { background: var(--sc-glass-strong); }
+#root .house-seats-selection > p { color: var(--sc-text-secondary); }
+#root .house-map-prompt > p { color: var(--sc-text-secondary); }
+#root .house-district-summary-heading > button { background: var(--sc-surface-raised); color: var(--sc-text); border-color: var(--sc-line-strong); }
+#root .house-district-candidate { background: var(--sc-surface-raised); color: var(--sc-text); }
+#root .house-district-candidate > p { color: var(--sc-text-secondary); }
+#root .house-district-call-status { color: var(--sc-text-secondary); }
+#root .house-district-call-status.projected { color: var(--sc-cyan-text); }
+#root .house-district-call-status.correction { color: var(--sc-red-text); }
+
+/* ── Governors board and presidential totals alternate ─────────────────────────────────────────────────────── */
+#root .governor-graphic { background: var(--sb-field); background-size: var(--sb-field-size); color: var(--sc-text); font-family: var(--sc-font-ui); }
+#root .governor-heading { background: var(--sb-header); color: var(--sc-text); border-bottom: 1px solid var(--sc-line); }
+#root .governor-heading h2 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .governor-heading p { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .governor-heading p b { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); }
+#root .governor-totals { background: color-mix(in srgb, var(--sc-surface) 84%, transparent); border-bottom: 1px solid var(--sc-line); }
+#root .governor-total { padding: 0.4cqw 0.8cqw; background: var(--sc-surface-raised); border: 1px solid var(--sc-line); border-radius: 10px; }
+#root .governor-total > b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+#root .governor-total > span { color: var(--sc-text-secondary); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.04em; }
+#root .governor-total small { color: var(--sc-text-muted); font-family: var(--sc-font-ui); }
+#root .governor-dem > b { color: var(--sc-blue-text); }
+#root .governor-rep > b { color: var(--sc-red-text); }
+#root .governor-other > b { color: var(--sc-gold-text); }
+#root .governor-uncalled > b { color: var(--sc-text-secondary); }
+#root .governor-map { background: transparent; }
+#root .governor-footer { background: var(--sc-surface); border-top: 1px solid var(--sc-line); color: var(--sc-text); }
+#root .governor-footer > b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .governor-footer > p,
+#root .governor-footer > span { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+
+#root .pres-totals { background: var(--sb-field); background-size: var(--sb-field-size); color: var(--sc-text); font-family: var(--sc-font-ui); }
+#root .pres-totals-title { background: var(--sb-header); border-bottom: 1px solid var(--sc-line); color: var(--sc-text); }
+#root .pres-totals-title h2 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .pres-totals-title > div > b { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-weight: 600; }
+#root .pres-totals-title > div > span { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .pres-totals-candidate { color: var(--sc-text) !important; padding: 0.8cqw 1.2cqw; background: color-mix(in srgb, var(--sc-surface) 84%, transparent); border: 1px solid var(--sc-line); border-left: 5px solid var(--pres-totals-party); border-radius: 12px; }
+#root .pres-totals-name > span { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .pres-totals-name > strong { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+#root .pres-totals-count > b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+#root .pres-totals-party-badge { background: var(--sc-surface-raised); color: var(--sc-text); border: 1px solid var(--pres-totals-party); border-radius: 6px; font-family: var(--sc-font-mono); }
+#root .pres-totals-vote-label { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .pres-totals-progress { background: var(--sc-glass); border: 1px solid var(--sc-line-strong); }
+#root .pres-totals-progress > i { background: var(--pres-totals-party); }
+#root .pres-totals-progress::after { background: var(--sc-gold); }
+#root .pres-totals-needed { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .pres-totals-needed > b { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); }
+#root .pres-totals-target { background: var(--sc-surface-raised); border: 1px solid var(--sc-line-strong); border-radius: var(--sc-radius-control); color: var(--sc-text); padding: 0.7cqw 0.5cqw; }
+#root .pres-totals-target > span { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); }
+#root .pres-totals-target > strong { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+#root .pres-totals-target > i { background: var(--sc-gold); }
+#root .pres-totals-target > p { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .pres-totals-target > p > b { color: var(--sc-text); }
+#root .pres-totals-college-title { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .pres-totals-college-title > b { color: var(--sc-text); font-family: var(--sc-font-mono); }
+#root .pres-totals-bar { background: var(--sc-glass); border: 1px solid var(--sc-line); border-radius: 6px; box-shadow: none; }
+#root .pres-totals-legend { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+#root .pres-totals-footer { border-top: 1px solid var(--sc-line); color: var(--sc-text-secondary); background: color-mix(in srgb, var(--sc-surface) 84%, transparent); }
+#root .pres-totals-footer > small { color: var(--sc-text-muted); font-family: var(--sc-font-mono); }
+#root .pres-totals-others b { color: var(--sc-text); }
+#root .pres-totals-others small { color: var(--sc-text-secondary); }
+

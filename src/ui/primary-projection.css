@@ -1,0 +1,41 @@
+/* Primary projections use the existing stationary broadcast scenes. Only the
+   decorative wipes and check stroke move; the camera and candidate never zoom. */
+.primary-state-projection,.primary-nomination-projection{animation:none}
+.primary-state-results{display:contents}
+.primary-state-results .primary-broadcast.bc-stage{width:min(100%,calc(100cqh * 1.795));max-width:none;max-height:100%;height:auto;aspect-ratio:2826/1574}
+.primary-state-projection .state-call-animation-layer[data-landed="true"]{visibility:hidden!important;opacity:0!important}
+.primary-state-projection .call-graphic-screen{overflow:hidden;align-items:center}
+.primary-state-projection .state-call-heading{height:20%;padding:1cqw 4.4cqw}
+.primary-state-projection .state-call-heading h3{font-size:calc(var(--state-call-title-size) * .76)}
+.primary-state-projection .state-call-heading>div>span{font-size:1.5cqw}
+.primary-state-projection .state-call-ribbon{top:20%;height:10%}
+.primary-state-projection .state-call-name{top:36%}
+.primary-state-projection .state-call-portrait{top:30%}
+.primary-state-projection .state-call-award>div>span{max-width:17cqw;font-size:2.55cqw}
+.primary-state-projection .state-call-award>div>span small{display:block;font-size:2cqw;line-height:1.4;font-weight:750}
+.primary-state-projection .state-call-award strong{padding:.15cqw .65cqw;background:#fff}
+.primary-nomination-screen{position:relative;align-items:stretch;overflow:hidden}
+.primary-delegate-projection-results{height:100%;overflow:auto;width:100%;max-width:none;margin:0;padding:30px max(24px,calc((100vw - 1260px)/2));background:#edf0f2;color:#17232e;--text:#17232e;--panel:#fff;--bg:#edf0f2;--line:#c5ced6;--muted:#5b6b78}
+.primary-nomination-animation-layer{position:absolute;inset:0;z-index:2;background:#080c12;display:flex;align-items:center;justify-content:center;container-type:size;animation:primary-nomination-results .3s 7.3s both;pointer-events:none}
+.primary-nomination-animation-layer[data-ready="false"]{animation-play-state:paused}
+.primary-nomination-animation-layer[data-landed="true"]{visibility:hidden!important;opacity:0!important}
+.primary-nomination-art .pres-winner-banner h3{font-size:5.8cqw;line-height:.95;letter-spacing:-.025em;transform:none}
+.primary-nomination-art .pres-winner-name{top:37%;max-width:58%}
+.primary-nomination-art .pres-winner-portrait{inset:1.2% -3% 0 42%}
+.primary-nomination-art .pres-winner-portrait .bc-silhouette{width:100%;height:120%;right:-12%}
+.primary-nomination-art .pres-intro-title{left:23%;right:6%;top:15%;text-align:center}
+.primary-nomination-art .pres-intro-title>div{display:block}
+.primary-nomination-art .pres-intro-title b{display:block;font-size:9.6cqw;letter-spacing:-.04em;transform:none;margin:0}
+.primary-nomination-art .pres-intro-title strong{font-size:8cqw;padding:0;font-weight:300;line-height:1.15}
+.primary-nomination-art .pres-intro-title p{font-size:2.7cqw;font-weight:750;letter-spacing:.14em;margin-top:1.4cqw}
+.primary-nomination-art .pres-intro-elect>b{font-size:25cqw;transform:none;letter-spacing:-.045em}
+.primary-nomination-award{position:absolute;left:5.6%;bottom:7.5%;z-index:3;display:flex;align-items:center;gap:1.4cqw;animation:pres-fade .3s 3.5s both;line-height:1}
+.primary-nomination-award>strong{font-size:8.3cqw;letter-spacing:-.04em;font-weight:900}
+.primary-nomination-award>span{font-size:2.6cqw;font-weight:750;color:#252b31;line-height:1.15}
+.primary-nomination-award small{font:750 1.5cqw/1.2 PresidentialCondensed,sans-serif}
+.primary-nomination-art .pres-reveal-lines{bottom:3%;height:2%}
+.primary-nomination-art .pres-network-bug{bottom:3.5%;max-width:29%}
+.primary-nomination-art .pres-network-bug>span{font-size:.8cqw;letter-spacing:.16em}
+@keyframes primary-nomination-results{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.primary-nomination-animation-layer,.primary-state-projection .state-call-animation-layer{display:none}}
+@media(max-width:700px){.primary-state-projection .state-call-controls,.primary-nomination-projection .pres-projection-controls{gap:8px}.primary-state-projection .state-call-actions,.primary-nomination-projection .pres-projection-actions{flex-wrap:wrap;justify-content:flex-end}.primary-state-projection .state-call-actions>.btn,.primary-nomination-projection .pres-projection-actions>.btn{padding:9px!important;font-size:10px!important}.primary-state-projection .call-graphic .bc-projection{font-size:2.85cqw}.primary-delegate-projection-results{padding:24px 16px}}

@@ -1,0 +1,97 @@
+/* House-only drilldown; controls and return tables use their own grid space. */
+.house-district-map .house-district-zoom-tools{position:absolute;z-index:3;top:8px;left:8px;right:8px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;pointer-events:none;font:400 11px/1.2 Arial,sans-serif;color:#e6edf4}
+.house-district-map-zoomed{container-type:inline-size}
+.house-district-map .house-district-zoom-tools button,.house-county-view button{border:1px solid #a3b3c6;border-radius:0;background:#142b40;color:#fff;font:700 11px/1.2 Arial,sans-serif;padding:7px 9px;cursor:pointer}
+.house-district-map .house-district-zoom-tools button{pointer-events:auto;background:#efdf17;border-color:#efdf17;color:#17232c}
+.house-district-map .house-district-zoom-tools button:disabled{opacity:.65;cursor:default}
+.house-district-map .house-district-zoom-tools button:focus-visible,.house-county-view button:focus-visible{outline:2px solid #efdf17;outline-offset:2px}
+.house-district-map .house-county-view{display:grid;grid-template-columns:minmax(0,1fr) clamp(155px,36%,270px);grid-template-rows:auto minmax(0,1fr) auto;column-gap:0;width:100%;height:100%;min-height:0;color:#f4f7fb;background:#194f74;font-family:Arial,sans-serif}
+.house-county-view .house-county-toolbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:6px 8px;background:#122d43;color:#fff;border-bottom:1px solid #6e89a0}
+.house-county-toolbar strong{font:400 22px/1 ElectionReference,'Arial Narrow',sans-serif;white-space:nowrap;letter-spacing:.02em}
+.house-county-toolbar strong span{font:700 10px/1 Arial,sans-serif;letter-spacing:.07em}
+.house-county-view .house-county-map{position:relative;grid-column:1;grid-row:2;min-width:0;min-height:0;overflow:hidden}
+.house-county-map>svg{display:block;width:100%;height:100%}
+.house-county-map g[role=button]{cursor:pointer;outline:none}
+.house-county-map g[role=button]:focus-visible>path{stroke:#efdf17}
+.house-county-map .house-county-loading{position:absolute;inset:auto 8px 8px;margin:0;padding:8px;background:#122d43e8;color:#fff;font:400 12px/1.4 Arial,sans-serif}
+.house-county-loading button{display:block;margin-top:8px}
+.house-county-view .house-county-panel{grid-column:2;grid-row:2;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#162b40;border-left:1px solid #7291ac;font:400 11px/1.35 Arial,sans-serif;scrollbar-color:#6c8195 #162b40}
+.house-county-panel .house-county-summary{flex:0 0 auto;min-width:0;max-height:62%;overflow:auto;padding:10px;border-bottom:2px solid #4b6c88}
+.house-county-summary>header>span{font-size:8px;letter-spacing:.11em;color:#c4d9eb;font-weight:700}
+.house-county-summary h4{margin:3px 0 8px;font:400 23px/1.05 ElectionReference,'Arial Narrow',sans-serif;color:#fff;overflow-wrap:anywhere}
+.house-county-summary h4 small{display:block;margin-top:3px;font:700 9px/1.2 Arial,sans-serif;color:#efdf17;letter-spacing:.03em;text-transform:uppercase}
+.house-county-progress{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:10px}
+.house-county-progress>b{font:400 20px/1 ElectionReference,'Arial Narrow',sans-serif;color:#fff;white-space:nowrap}
+.house-county-progress>b>span{font:700 9px/1 Arial,sans-serif}
+.house-county-count-bar{height:3px;margin:6px 0;background:#536a7e}
+.house-county-count-bar>i{display:block;height:100%;background:#efdf17}
+.house-county-candidates{width:100%;border-collapse:collapse;table-layout:auto;font-size:10px}
+.house-county-candidates caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.house-county-candidates th,.house-county-candidates td{padding:4px 0;border-bottom:1px solid #38526b;color:#f4f7fb}
+.house-county-candidates th{font-weight:700;text-align:left;overflow-wrap:anywhere}
+.house-county-candidates th>i{display:inline-block;width:7px;height:7px;margin-right:4px;background:var(--county-party)}
+.house-county-candidates th>small{font-size:8px;margin-left:4px;color:#bfd0df}
+.house-county-candidates td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:5px}
+.house-county-metrics{display:flex;justify-content:space-between;gap:8px;margin:8px 0 0;font-size:10px}
+.house-county-metrics>div{min-width:0}
+.house-county-metrics dt{color:#bdcddd;font-size:9px}
+.house-county-metrics dd{margin:2px 0 0;color:#fff;font-weight:700}
+.house-county-metrics dd>small{display:block;font-size:9px;font-weight:400;color:#bdcddd}
+.house-county-no-data{margin:7px 0 0;color:#d9e4ed;font:400 11px/1.45 Arial,sans-serif}
+.house-county-scope{margin:8px 0 0;color:#bdcddd;font:400 9px/1.35 Arial,sans-serif}
+.house-county-panel .house-county-table-wrap{min-height:70px;flex:1 1 auto;overflow:auto}
+.house-county-sort{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:6px 8px;background:#203c55;color:#e1edf7;font:400 10px/1.2 Arial,sans-serif}
+.house-county-sort select{width:auto;min-width:76px;height:auto;border:1px solid #7c98b0;border-radius:0;padding:4px 5px;background:#122d43;color:#fff;font:400 10px/1.2 Arial,sans-serif;cursor:pointer}
+.house-county-sort select:focus-visible{outline:2px solid #efdf17;outline-offset:1px}
+.house-county-table{width:100%;border-collapse:collapse;font:400 10px/1.25 Arial,sans-serif;color:#edf4fa}
+.house-county-table caption{padding:9px 8px 5px;text-align:left;font-size:9px;letter-spacing:.06em;font-weight:700;color:#c4d9eb}
+.house-county-table thead th{padding:5px 7px;color:#adbed0;font-size:9px;text-align:right;font-weight:400;border-bottom:1px solid #49647e}
+.house-county-table thead th:first-child{text-align:left}
+.house-county-table tbody th{font-weight:400;text-align:left}
+.house-county-table tbody td{padding:5px 7px 5px 0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.house-county-table tbody tr{border-bottom:1px solid #314d67}
+.house-county-table tbody tr.is-active{background:#2e4d68}
+.house-county-table tbody tr.is-active button{color:#ffed25}
+.house-county-table th>button{width:100%;display:flex;align-items:center;gap:5px;text-align:left;padding:6px 7px;background:transparent;border:0;font-size:10px;font-weight:400;line-height:1.3;color:inherit;overflow-wrap:anywhere}
+.house-county-table button>i{flex:0 0 7px;width:7px;height:7px;border:1px solid #edf4fa}
+.house-county-unmapped{padding:9px 8px;border-top:2px solid #4b6c88}
+.house-county-unmapped h5{margin:0;color:#c4d9eb;font:700 9px/1.3 Arial,sans-serif;letter-spacing:.04em}
+.house-county-unmapped p{margin:5px 0 8px;font:400 10px/1.4 Arial,sans-serif;color:#bdcddd}
+.house-county-unmapped table{width:100%;border-collapse:collapse;font:400 10px/1.3 Arial,sans-serif;color:#edf4fa}
+.house-county-unmapped caption{text-align:left;font-size:9px;padding-bottom:4px;color:#c4d9eb}
+.house-county-unmapped th{font-weight:400;text-align:left;overflow-wrap:anywhere;padding:3px 4px 3px 0}
+.house-county-unmapped td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding:3px 0}
+.house-county-view .house-county-source{grid-column:1/-1;grid-row:3;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:20px;padding:4px 8px;border-top:1px solid #45677f;background:#122d43;color:#cedde9;font:400 9px/1.25 Arial,sans-serif;pointer-events:none}
+.house-county-source>span{white-space:nowrap}
+.house-district-map .house-county-view.house-county-clean{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+.house-county-clean .house-county-map{grid-row:1;grid-column:1}
+.house-county-clean .house-county-source{grid-row:2}
+.house-county-clean g[role=button]{pointer-events:none}
+@container (max-width:460px){.house-district-zoom-tools>span{display:none}.house-county-toolbar strong span{display:none}.house-county-view .house-county-toolbar{gap:5px;padding:4px}.house-county-toolbar>button{font-size:10px;padding:6px}.house-county-panel .house-county-summary{padding:7px}.house-county-view .house-county-source>span{display:none}}
+
+/* The redesigned regular board owns the gray/star artwork. Projection and
+   alternate chamber surfaces retain their existing navy presentation. */
+.bc-map-results .house-county-view{--house-county-unavailable:#bfbfbf;background:transparent;color:#151b22}
+.bc-map-results .house-county-view .house-county-map{background:transparent}
+.bc-map-results .house-county-view .house-county-panel{background:#f5f6f7ed;border-left-color:#fff;color:#151b22;scrollbar-color:#798490 #e4e7ea}
+.bc-map-results .house-county-panel .house-county-summary{border-bottom-color:#aeb8c1}
+.bc-map-results .house-county-summary>header>span,.bc-map-results .house-county-metrics dt,.bc-map-results .house-county-metrics dd>small,.bc-map-results .house-county-scope{color:#4b5967}
+.bc-map-results .house-county-summary h4,.bc-map-results .house-county-progress>b,.bc-map-results .house-county-metrics dd{color:#111820}
+.bc-map-results .house-county-summary h4 small{color:#435a6a}
+.bc-map-results .house-county-count-bar{background:#ccd2d8}
+.bc-map-results .house-county-count-bar>i{background:#1875a8}
+.bc-map-results .house-county-candidates th,.bc-map-results .house-county-candidates td{color:#111820;border-bottom-color:#c9d0d6}
+.bc-map-results .house-county-candidates th>small,.bc-map-results .house-county-no-data{color:#4b5967}
+.bc-map-results .house-county-sort{background:#dde3e8;color:#1a2a38}
+.bc-map-results .house-county-sort select{background:#fff;color:#152433;border-color:#8a99a7}
+.bc-map-results .house-county-sort select:focus-visible{outline-color:#1675ab}
+.bc-map-results .house-county-table,.bc-map-results .house-county-unmapped table{color:#141c25}
+.bc-map-results .house-county-table caption,.bc-map-results .house-county-table thead th,.bc-map-results .house-county-unmapped h5,.bc-map-results .house-county-unmapped p,.bc-map-results .house-county-unmapped caption{color:#455565}
+.bc-map-results .house-county-table thead th,.bc-map-results .house-county-table tbody tr{border-bottom-color:#c5cdd4}
+.bc-map-results .house-county-table tbody tr.is-active{background:#ffef83}
+.bc-map-results .house-county-table tbody tr.is-active button{color:#111820;font-weight:700}
+.bc-map-results .house-county-table button>i{border-color:#fff}
+.bc-map-results .house-county-table button:focus-visible{outline-color:#165a89;outline-offset:-2px}
+.bc-map-results .house-county-unmapped{border-top-color:#aeb8c1}
+.bc-map-results .house-county-view .house-county-source{background:#e7ebefd9;color:#405264;border-top-color:#fff}
+.bc-map-results .house-district-zoom-tools>span{color:#405264}

@@ -1,0 +1,59 @@
+/* Full election cycle: convention broadcast, cycle recap and party switcher. Uses the site palette, not the map canvas. */
+.convention-broadcast{display:flex;flex-direction:column;min-height:560px;padding:0 0 24px;background:linear-gradient(160deg,#0b1d3a,#12294d 55%,#241a3b);color:#fff}
+.convention-broadcast .bc-header{display:flex;align-items:center;gap:18px;padding:18px 28px}
+.convention-broadcast .bc-header h1{flex:1;font:clamp(28px,4.5cqw,54px)/1 var(--desk-display);letter-spacing:.02em}
+.convention-date{font:700 13px Arial,sans-serif;letter-spacing:.14em;opacity:.8}
+.convention-card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:20px 32px;animation:convention-in .5s ease both}
+.convention-card>small{font:700 12px Arial,sans-serif;letter-spacing:.18em;color:#9ec8ff}
+.convention-card h2{font:clamp(34px,5cqw,64px)/1.05 var(--desk-display);text-transform:uppercase;margin:0}
+.convention-card p{font-size:18px;line-height:1.5;max-width:60ch;margin:0;color:#dbe6f7}
+.convention-field{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.convention-field article{position:relative;display:grid;grid-template-columns:72px 1fr;grid-template-rows:auto auto;gap:6px 12px;align-items:center;padding:12px;background:rgba(255,255,255,.07);border-top:4px solid var(--contender)}
+.convention-field article[data-leading=true]{background:rgba(255,255,255,.14)}
+.convention-field .bc-portrait{width:72px;height:80px;grid-row:1/3}
+.convention-field h3{font:26px/1 var(--desk-display);text-transform:uppercase;margin:2px 0 0}
+.convention-field small{font:700 10px Arial,sans-serif;letter-spacing:.12em;opacity:.8}
+.convention-field b{grid-column:2;font:38px/1 var(--desk-display)}
+.convention-track{grid-column:1/3;height:6px;background:rgba(255,255,255,.14)}
+.convention-track i{display:block;height:100%;background:var(--contender);transition:width .6s ease}
+.convention-callouts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.convention-callouts li{display:flex;gap:12px;font-size:15px;padding:8px 12px;background:rgba(0,0,0,.25)}
+.convention-callouts li span{opacity:.8;flex:1}
+.convention-card footer{font:700 12px Arial,sans-serif;letter-spacing:.14em;opacity:.8}
+.convention-nominee,.convention-vp{align-items:flex-start;border-left:8px solid var(--contender)}
+.convention-nominee .bc-portrait{width:160px;height:176px}
+.convention-controls{display:flex;gap:12px;justify-content:flex-end;padding:0 32px}
+@keyframes convention-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.convention-card{animation:none}.convention-track i{transition:none}}
+
+.cycle-party-switch{display:inline-flex;border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+.cycle-party-switch button{padding:8px 14px;border:0;background:var(--panel);color:var(--fg);font:700 12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
+.cycle-party-switch button[aria-pressed=true]{background:var(--desk-blue);color:#fff}
+.cycle-party-switch button[data-party=R][aria-pressed=true]{background:#d12b36}
+.cycle-news{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:760px}
+.cycle-news li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:10px 12px;background:var(--panel2);border-left:4px solid var(--line2);font-size:14px}
+.cycle-news li time{font:700 11px Arial,sans-serif;letter-spacing:.1em;color:var(--muted)}
+.cycle-news li[data-kind=dropout]{border-left-color:#d12b36}.cycle-news li[data-kind=endorsement]{border-left-color:var(--desk-blue)}
+.cycle-recap{max-width:1000px;margin:0 auto;padding:28px 24px}
+.cycle-recap h1{font:44px var(--desk-display);text-transform:uppercase}
+.cycle-recap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.cycle-recap-card{padding:16px;background:var(--panel2);border-top:4px solid var(--line2)}
+.cycle-recap-card small{font:700 10px Arial,sans-serif;letter-spacing:.16em;color:var(--muted)}
+.cycle-recap-card b{display:block;font:34px/1.1 var(--desk-display);margin:6px 0}
+.cycle-score-chip{position:fixed;right:14px;bottom:14px;z-index:30;display:grid;gap:4px;max-width:260px;padding:12px 14px;background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-top:3px solid var(--desk-blue);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.cycle-score-chip small{font:700 10px Arial,sans-serif;letter-spacing:.16em;color:var(--muted)}
+.cycle-score-chip b{font:32px/1 var(--desk-display)}
+.cycle-score-chip span{font-size:12px;color:var(--muted)}
+.cycle-recap-person{display:flex;align-items:center;gap:14px;margin:8px 0}
+.cycle-recap-person .bc-portrait{width:84px;height:92px;flex:none}
+.cycle-recap-person b{font:30px/1.05 var(--desk-display)}
+.cycle-recap-card p{font-size:14px;line-height:1.45;margin:6px 0}
+.cycle-stage{min-height:100vh}
+
+.primary-district-card{display:grid;align-content:center;gap:.5rem;height:100%;padding:2rem;color:#fff}
+.primary-district-card b{font-size:clamp(2rem,6cqw,4rem);letter-spacing:.04em}
+.primary-district-card small{opacity:.75;letter-spacing:.14em;text-transform:uppercase}
+.primary-district-card ul{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.35rem}
+.primary-district-card li{display:grid;grid-template-columns:minmax(0,1fr) 40% 3rem;gap:.6rem;align-items:center;font-size:.85rem}
+.primary-district-card li i{display:block;height:.45rem;background:rgba(255,255,255,.85);border-radius:2px}
+.primary-district-card li em{font-style:normal;text-align:right;opacity:.8}

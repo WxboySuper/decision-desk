@@ -1,0 +1,36 @@
+/* Opt-in regular House results only. Existing projection/analysis tiles retain
+   their prior artwork when the redesigned prop is absent. */
+.housegrid.house-grid-redesigned{--tile:#bfc3c7;--tile2:#cbd0d4;--muted:#43515e;--muted2:#374b5d;--fg:#17212b;display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;height:100%;overflow:hidden;box-sizing:border-box;background:#e3e4e6 linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover;color:#17212b;border:0;border-radius:0;padding:12px 14px 0;box-shadow:none;font-family:Arial,sans-serif}
+.housegrid.house-grid-redesigned *{box-sizing:border-box}
+.house-grid-redesigned .chips{display:flex;flex-wrap:wrap;align-items:center;flex-shrink:0;gap:5px;margin:0;padding:0 0 9px;border-bottom:1px solid #fff}
+.house-grid-redesigned .chips .chip{border:1px solid #fff;border-radius:0;background:#fff9;color:#304355;padding:6px 8px;font:700 11px/1.2 Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.house-grid-redesigned .chips .chip:hover{background:#fff;color:#162c40}
+.house-grid-redesigned .chips .chip.on{background:#efdf17;border-color:#efdf17;color:#151b20}
+.house-grid-redesigned .chips .chip:focus-visible{outline:2px solid #1c547c;outline-offset:1px}
+.house-grid-redesigned .chips .muted{margin-left:auto;color:#455565;font:400 10px/1.3 Arial,sans-serif;white-space:nowrap}
+.house-grid-redesigned .house-tile-browse{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:10px;padding:9px 0;color:#465464;font:400 10px/1.3 Arial,sans-serif}
+.house-tile-browse label{display:flex;align-items:center;gap:6px;margin:0;color:#354656;font:700 10px/1.2 Arial,sans-serif;white-space:nowrap}
+.house-tile-browse select{width:auto;max-width:150px;min-width:120px;height:auto;padding:5px 7px;border:1px solid #aab6c0;border-radius:0;background:#fff;color:#20364a;font:400 11px/1.2 Arial,sans-serif;cursor:pointer}
+.house-tile-browse select:focus-visible{outline:2px solid #1c547c;outline-offset:1px}
+.house-tile-browse>span{text-align:right}
+.house-grid-redesigned .house-tile-scroll{flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#8995a0 #e0e3e6;padding:2px 5px 12px 2px}
+.house-grid-redesigned .hgroups{display:block;columns:200px;column-gap:20px}
+.house-grid-redesigned .hgroup{display:block;width:100%;break-inside:avoid;page-break-inside:avoid;margin:0 0 16px;padding:0;scroll-margin-top:4px}
+.house-grid-redesigned .hlabel{display:flex;align-items:baseline;justify-content:space-between;gap:7px;width:auto;margin:0 0 6px;padding:0 0 4px;border-bottom:1px solid #fff;color:#161f29}
+.house-grid-redesigned .hlabel>strong{font:400 24px/1.05 ElectionReference,ElectionDesk,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.015em;overflow-wrap:anywhere}
+.house-grid-redesigned .hlabel>span{flex-shrink:0;font:700 8px/1.3 Arial,sans-serif;color:#506171;letter-spacing:.035em}
+.house-grid-redesigned .house-tile-selected-state .hlabel{border-bottom-color:#2e5879}
+.house-grid-redesigned .htiles{display:flex;flex-wrap:wrap;gap:4px;max-width:none}
+.housegrid.house-grid-redesigned .htile{display:inline-flex;align-items:center;justify-content:center;width:36px;height:33px;flex:0 0 36px;padding:0;border:2px solid #fff!important;border-radius:0;box-shadow:0 1px 0 #8b939b66;font:400 17px/1 ElectionReference,ElectionDesk,'Arial Narrow',sans-serif;letter-spacing:.01em;color:var(--map-tile-text,#192936)!important;cursor:pointer;transition:filter .1s}
+.housegrid.house-grid-redesigned .htile:hover{filter:brightness(1.08)}
+.housegrid.house-grid-redesigned .htile.sel{border-color:#fff!important;outline:2px solid #173a56;outline-offset:1px}
+.housegrid.house-grid-redesigned .htile:focus-visible{border-color:#fff!important;outline:3px solid #173a56;outline-offset:1px}
+.housegrid.house-grid-redesigned .htile.house-tile-too-close{--map-tile-text:#192936!important}
+.house-grid-redesigned .house-tile-empty{margin:14px 0;padding:14px;background:#ffffffe0;color:#43515e;font:400 13px/1.4 Arial,sans-serif;break-inside:avoid}
+.house-grid-redesigned .house-tile-legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;flex-shrink:0;gap:6px 14px;margin:0 -14px;padding:8px 12px;background:#eef0f2d9;border-top:1px solid #fff;color:#394b5b;font:400 10px/1.2 Arial,sans-serif}
+.house-tile-legend>span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.house-tile-legend i{width:9px;height:9px;display:inline-block;border:1px solid #fff}
+.house-tile-legend .house-tile-dem{background:#0878c8}.house-tile-legend .house-tile-rep{background:#df252a}.house-tile-legend .house-tile-close{background:#efdf17}
+.house-tile-legend>small{font:400 9px/1.2 Arial,sans-serif;margin-left:auto}
+.house-grid-redesigned.house-grid-clean{padding-top:12px}
+@media(max-width:700px){.housegrid.house-grid-redesigned{padding:8px 8px 0}.house-grid-redesigned .chips{gap:4px;padding-bottom:7px}.house-grid-redesigned .chips .chip{padding:5px 6px;font-size:10px}.house-grid-redesigned .chips .muted{margin-left:0}.house-grid-redesigned .house-tile-browse>span{display:none}.house-grid-redesigned .hgroups{column-width:170px;column-gap:12px}.house-grid-redesigned .hlabel>strong{font-size:22px}.house-grid-redesigned .house-tile-legend{margin-left:-8px;margin-right:-8px;font-size:9px;gap:5px 9px}.housegrid.house-grid-redesigned .htile{width:34px;flex-basis:34px;height:32px;font-size:16px}}

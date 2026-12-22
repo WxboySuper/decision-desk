@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · Decision Desk</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.8rem}h2{font-size:1.2rem;margin-top:2rem}h3{font-size:1rem}
+a{color:#2563eb}code{background:rgba(127,127,127,.18);padding:.05em .3em;border-radius:4px}
+nav{display:flex;gap:1rem;margin-bottom:1.5rem;font-size:.95rem}
+hr{border:0;border-top:1px solid rgba(127,127,127,.35);margin:2rem 0}
+</style></head><body>
+<nav><a href="/">← Decision Desk</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<h1>Privacy Policy</h1>
+<p><strong>Decision Desk</strong> (“Decision Desk,” “the Service,” “we,” or “I”) is a free election-night game operated by <strong>Alex Miller</strong>, an individual, as a personal project. The Service is offered at <a href="https://decisiondesk.weatherboysuper.com">https://decisiondesk.weatherboysuper.com</a>.</p>
+<p><strong>Effective date:</strong> December 21, 2026</p>
+<p>This policy describes what information the Service handles and why. It is based on how the software works today. It is not legal advice.</p>
+<h2>1. A short summary</h2>
+<p>Decision Desk is a free election-night game with fictional candidates. Playing as a guest stores everything in your own browser, unless you join a multiplayer room. The Windows desktop app stores its local data on your computer and checks GitHub for updates.</p>
+<p>If you choose to sign in with GitHub or, when that option is shown, Google, we store your account id, display name, avatar link, and the saves and portraits you sync, only so you can use them on your other devices. We do not ask for a password, and we do not store OAuth access tokens or your email address.</p>
+<p>We do not use analytics or ads, we do not sell your data, we do not take payments, and you can delete your cloud data in one click.</p>
+<h2>2. Who operates the Service</h2>
+<p>Alex Miller operates Decision Desk as an individual. Questions about this policy, your data, or content on the Service: <strong>alex@weatherboysuper.com</strong>.</p>
+<h2>3. Information we handle</h2>
+<h3>Information that stays in your browser</h3>
+<p>In solo play, the game runs in your browser and game data is not sent to our servers. If you play without signing in, this stays on your device:</p>
+<ul>
+<li>Saved games, including autosaves. A save can include the scenario setup (seed, mode, network name, optional candidate names you typed, and similar settings) and a snapshot of the simulated night (returns, your calls, rival calls, scores, and related game state). You can export a save as a JSON file or import one.</li>
+<li>Candidate portrait images you upload. Portrait background removal runs in your browser; the image is not sent anywhere for that processing.</li>
+<li>Preferences such as theme, layout, update channel, and similar controls.</li>
+<li>Marks and notes you write on races, stored for that scenario seed. These notes are not part of a saved-game file and are not synced to an account.</li>
+<li>If you use multiplayer, a display name and a room-specific player id, so you can rejoin a room.</li>
+</ul>
+<p>This data is stored in this browser (IndexedDB and localStorage). It never leaves the device unless you export a save file, sign in and sync, or join a multiplayer room. You can clear it by clearing this site’s data in your browser. Signing out or deleting cloud data does <strong>not</strong> erase these local copies.</p>
+<h3>The desktop app</h3>
+<p>The Windows desktop app runs the game locally and keeps its saves, portraits, notes and preferences in the app's local storage on your computer. It does not send this local data anywhere unless you join a multiplayer or broadcast room. Current desktop builds do not include GitHub or Google sign-in or cloud sync; those features are available on the website. When you are online, the desktop app connects to the same Cloudflare Worker for multiplayer and broadcast rooms, and it checks for updates as described below.</p>
+<h3>If you sign in</h3>
+<p>Sign-in is optional. It uses a third-party account you already have:</p>
+<ul>
+<li><strong>GitHub</strong>, with the <code>read:user</code> scope (your public GitHub profile).</li>
+<li><strong>Google</strong>, when that button is offered, with the <code>openid</code> and <code>profile</code> scopes (your Google account id, name, and profile photo). The app does not request the email scope.</li>
+</ul>
+<p>From the provider we receive only a stable account id, a display name, and a profile photo URL. We do <strong>not</strong> read or store your email address, password, repositories, contacts, or any other provider data. We do <strong>not</strong> keep the provider’s access token after sign-in finishes. There is no password on our side. Sign-in uses OAuth with state and PKCE.</p>
+<p>We put the account id, display name, profile photo URL, and provider name in a signed session cookie. Your storage account is keyed by the provider and that provider user id (for example, <code>github:123</code>). Signing in again reaches the same synced data.</p>
+<h3>Cloud saves and portraits (signed-in players only)</h3>
+<p>If you sign in, you can sync saved games and portrait images to our servers so they are available on another device. That stored data can include:</p>
+<ul>
+<li>The save records described above, including any names or other text you entered in setup.</li>
+<li>Portrait images you chose to sync (stored as a small PNG, JPEG, or WebP).</li>
+</ul>
+<p>Each account can hold up to 20 saves (including autosaves), 10 portraits, and about 12 MB in total, with a small per-day write limit. You start a sync yourself (for example, from the save dialog). The app may also upload a changed autosave no more than once every 15 minutes while you are signed in. It does not continuously stream your play.</p>
+<p>The operator can disable all accounts at once (a kill switch). We do not share this synced data with third parties for their own use, sell it, or use it for advertising or profiling. We do not collect email, so there is no mailing list.</p>
+<h3>Multiplayer rooms</h3>
+<p>Multiplayer does not require an account, and there is no chat. When you create or join a room, our servers temporarily store the room code, game options (including the seed and any names you set for the night), each player’s chosen display name and a generated player id, connection status, submitted calls, and related turn state, so the game can continue and players can rejoin.</p>
+<p>Other people in that room can see your display name and your play in that room. Portrait images are stored on each device (and in your cloud account, if you sync them). They are not sent to other players. Rooms are automatically and permanently deleted after about 24 hours of inactivity. Room data is not used for anything else.</p>
+<h3>Technical data from hosting and updates</h3>
+<p>The website and the multiplayer and broadcast parts of the desktop app run on <strong>Cloudflare</strong> (Workers, static assets, and Durable Objects). Like most websites, Cloudflare may process ordinary request metadata to deliver the site, such as IP address, user agent, URL, and date and time. We do not build profiles from that metadata. Cloudflare’s own privacy policy applies to that processing.</p>
+<p>The desktop app checks for updates by contacting <strong>GitHub</strong> (<code>api.github.com</code> and <code>github.com</code>) to read release information and, only when you choose <strong>Download &amp; install</strong>, to download the installer. GitHub may process ordinary request metadata such as IP address, user agent, URL, and date and time under GitHub’s privacy policy. We receive no analytics or telemetry from those checks. The app stores your chosen update channel locally.</p>
+<p>The live site does not include analytics, advertising, tracking pixels, fingerprinting, or other third-party runtime scripts. Fonts, map data, and the portrait model are served from the site itself. A developer-only lab mode exists in the source and is not enabled on the live site.</p>
+<h3>Cookies</h3>
+<p>The only cookies we set are strictly functional sign-in cookies:</p>
+<ul>
+<li><code>dd_oauth</code> — a short-lived (10-minute) cookie used only during sign-in to protect the login (state and PKCE). It is HttpOnly, Secure, and SameSite=Lax.</li>
+<li><code>dd_session</code> — a signed session cookie, valid for 30 days, also HttpOnly, Secure, and SameSite=Lax. It holds your provider, provider user id, display name, profile photo URL, and an expiry time.</li>
+</ul>
+<p>There is no advertising cookie and no third-party marketing pixel. Because these cookies are only used to sign you in, the site does not show a cookie consent banner.</p>
+<h2>4. How we use information</h2>
+<p>We use the information above to:</p>
+<ul>
+<li>run the game, including guest play in your browser;</li>
+<li>sign you in and keep you signed in;</li>
+<li>sync and restore your saves and portraits when you ask us to;</li>
+<li>operate multiplayer rooms;</li>
+<li>keep storage within the published account limits and reduce abuse (for example, a per-account daily write limit);</li>
+<li>host, secure, and troubleshoot the Service.</li>
+</ul>
+<p>We do not use your information to serve ads or to build marketing profiles, and we do not sell it.</p>
+<h2>5. When we share information</h2>
+<p>We share information only as needed to run the Service:</p>
+<ul>
+<li><strong>GitHub or Google</strong>, when you choose that provider to sign in. Their terms and privacy policies apply to their part of that process.</li>
+<li><strong>Cloudflare</strong>, as our host and infrastructure provider.</li>
+<li><strong>GitHub</strong>, when the desktop app checks for updates or downloads an installer you asked for.</li>
+<li><strong>Other players in a multiplayer room you join</strong>, who can see your display name and the play that room is designed to share. They do not receive your portrait images from the Service.</li>
+<li>If we are legally required to disclose information, or if it is necessary to protect the Service or someone’s safety.</li>
+</ul>
+<p>The project’s source code is hosted on GitHub for development and deployment. That use does not receive your game data, saves, or portraits.</p>
+<h2>6. How long we keep information</h2>
+<ul>
+<li>Session cookies last up to 30 days, or until you sign out or delete your cloud data.</li>
+<li>Synced saves and portraits stay until you delete the item, delete your cloud data, or the Service is shut down.</li>
+<li>Multiplayer rooms are removed after about 24 hours without activity.</li>
+<li>Browser storage stays until you clear it.</li>
+<li>Hosting logs follow Cloudflare’s retention practices, which we do not fully control.</li>
+</ul>
+<h2>7. Your choices</h2>
+<ul>
+<li>You can play as a guest and never sign in.</li>
+<li>You can sign out at any time. That clears the session cookie. It does not delete cloud saves.</li>
+<li>You can also revoke the app in your GitHub or Google account settings.</li>
+<li>You can see your saves in the app and download any save as a JSON file. That is the only export. There is no “download everything” button for cloud data; you can sync cloud saves down to a device and download those files one at a time.</li>
+<li>You can delete an individual save on this device, or, when it is also in the cloud, delete it from both places. You can also delete individual synced portraits.</li>
+<li>You can use <strong>Delete cloud data</strong> in the save dialog. That immediately and permanently deletes the synced saves and portraits stored for your account and signs you out. It does <strong>not</strong> delete local saves, local portraits, local notes, or multiplayer rooms you have joined.</li>
+<li>You can clear this site’s cookies and site data in your browser to remove local copies.</li>
+<li>To ask a question, request help with deletion, report content, or ask what we have stored for your account, email <strong>alex@weatherboysuper.com</strong>.</li>
+</ul>
+<h2>8. Children</h2>
+<p>The Service is not directed to children under 13, and you must be at least 13 years old to use it. If you sign in, you must also meet GitHub’s or Google’s own age rules. We do not knowingly collect personal information from children under 13. If you believe a child has created an account, email us and we will delete the associated cloud data.</p>
+<h2>9. Changes</h2>
+<p>If this policy changes in a material way, we will update the effective date at the top of this page. Continued use of the Service after an update means you accept the revised policy.</p>
+<h2>10. Contact</h2>
+<p>Alex Miller<br>Email: alex@weatherboysuper.com<br>Site: https://decisiondesk.weatherboysuper.com</p>
+</body></html>

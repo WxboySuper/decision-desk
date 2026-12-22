@@ -1,0 +1,169 @@
+/* Studio Command map board: shared by live boards and projection results.
+   Animation reels and alternate totals are separate. */
+.bc-stage.bc-map-results{--mr-footer-height:max(20px,2cqw);grid-template-columns:44.5% 55.5%;grid-template-rows:15.5% minmax(0,1fr) var(--mr-footer-height);background:#e3e4e6;color:#171b24;font-family:ElectionReference,'Arial Narrow',sans-serif}
+.bc-map-results .mr-header{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:1.2cqw;padding:.5cqw 1cqw;background:linear-gradient(#fff,#e2e3e7);border-bottom:.18cqw solid #c1c5c9;z-index:3;min-width:0}
+.bc-map-results .mr-year{display:flex;align-items:center;gap:.4cqw;font-size:4.8cqw;color:#26314c;line-height:1;border-right:.12cqw solid #8e959d;padding-right:1.2cqw}
+.bc-map-results .mr-year img{width:4.8cqw;height:4.8cqw}
+.bc-map-results .mr-location{display:flex;align-items:baseline;gap:.9cqw;min-width:0;text-transform:uppercase;white-space:nowrap}
+.bc-map-results .mr-location h2{font:400 3.4cqw/1 ElectionReference,'Arial Narrow',sans-serif;color:#252b39}
+.bc-map-results .mr-location h1{font:400 var(--mr-title-size,4.5cqw)/1 ElectionReference,'Arial Narrow',sans-serif;color:#202634}
+.bc-map-results .mr-kicker{margin-left:auto;color:#747983;font-size:1.65cqw;white-space:nowrap}
+.bc-map-results .mr-scoreboard{grid-column:1;grid-row:2;min-height:0;min-width:0;display:flex;flex-direction:column;background:#e4e4e5;overflow:hidden;border-right:.18cqw solid #ddd}
+.bc-map-results .mr-race-heading{display:flex;align-items:center;justify-content:space-between;gap:1cqw;min-height:5.6cqw;flex-shrink:0;padding:.8cqw 1.15cqw;background:linear-gradient(#fbfbfc,#e6e7eb)}
+.bc-map-results .mr-race-heading h3{display:flex;align-items:center;gap:.7cqw;font:400 3.05cqw/1.05 ElectionReference,'Arial Narrow',sans-serif;text-transform:uppercase;white-space:nowrap;margin:0}
+.bc-map-results .mr-race-heading h3 i{width:.12cqw;height:2.6cqw;background:#899098}
+.bc-map-results .mr-reporting{width:7.7cqw;flex-shrink:0;text-align:center}
+.bc-map-results .mr-reporting b{font-size:2.45cqw;font-weight:400;white-space:nowrap}
+.bc-map-results .mr-reporting b small{font-size:1.2cqw;margin-left:.04em}
+.bc-map-results .mr-reporting>span{display:block;height:.35cqw;border:.06cqw solid #999a94;background:#d7d8d9;margin-top:.4cqw}
+.bc-map-results .mr-reporting i{display:block;height:100%;background:#e4bb57}
+.bc-map-results .mr-status{display:flex;align-items:center;justify-content:center;flex-shrink:0;height:4cqw;background:linear-gradient(#f8de78,#e5b744);color:#1c2431;font:700 2cqw/1 Arial,Helvetica,sans-serif;letter-spacing:.015em;border-bottom:.18cqw solid #f9e6a4}
+.bc-map-results .mr-candidates{display:flex;flex:1;flex-direction:column;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#b2b9c2 #e4e4e5}
+.bc-map-results .mr-candidate{display:grid;grid-template-columns:30% 46% 24%;grid-template-rows:1fr;position:relative;isolation:isolate;min-height:15cqw;flex:1 0 15cqw;background:linear-gradient(110deg,color-mix(in srgb,var(--mr-party),white 8%),var(--mr-party));color:#fff;border-bottom:.16cqw solid #d7d9dc;overflow:hidden}
+.bc-map-results .mr-candidate:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 .75cqw,#ffffff06 .75cqw 1cqw);clip-path:ellipse(35% 100% at 0 50%)}
+.bc-map-results .mr-candidate.mr-winner{outline:.35cqw solid #efc35b;outline-offset:-.35cqw;z-index:1}
+.bc-map-results .mr-portrait{position:relative;min-height:0;grid-column:1;grid-row:1;align-self:stretch}
+.bc-map-results .mr-portrait .bc-portrait{width:100%;height:100%;background:transparent}
+.bc-map-results .mr-portrait img{object-fit:cover;object-position:50% 15%}
+.bc-map-results .mr-portrait .bc-silhouette{inset:10% 0 0;opacity:.75}
+.bc-map-results .mr-portrait .bc-initials{font-size:1.55cqw}
+.bc-map-results .mr-person{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:1.15cqw .5cqw 2cqw 1cqw;grid-column:2;grid-row:1;text-transform:uppercase}
+.bc-map-results .mr-person>small{font-size:1.8cqw;line-height:1.1;margin-bottom:.18cqw}
+.bc-map-results .mr-person>strong{font-size:var(--mr-name-size);font-weight:400;line-height:1.12;overflow-wrap:anywhere}
+.bc-map-results .mr-badges{display:flex;gap:.2cqw;align-items:center;min-height:1.75cqw;margin-bottom:.35cqw;color:#ebedf0;font:400 1.2cqw/1.1 ElectionReference,'Arial Narrow',sans-serif}
+.bc-map-results .mr-check{font:bold 2.1cqw/1 Arial,sans-serif;color:#f1d585}
+.bc-map-results .mr-numbers{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7cqw;padding:.9cqw .5cqw 1.5cqw 0;background:#0000000c;min-width:0;grid-column:3;grid-row:1;font-variant-numeric:tabular-nums}
+.bc-map-results .mr-numbers>b{display:flex;align-items:baseline;font-size:4.25cqw;font-weight:400;line-height:1;white-space:nowrap}
+.bc-map-results .mr-numbers>b>small{font-size:1.9cqw;margin-left:.02em}
+.bc-map-results .mr-numbers>span{display:block;border-top:.1cqw solid #ffffff29;padding-top:.65cqw;font-size:1.9cqw;white-space:nowrap}
+.bc-map-results .mr-difference{position:absolute;bottom:.7cqw;left:30%;right:25%;font-size:1.2cqw;text-align:right;white-space:nowrap;color:#f2f3f7}
+.bc-map-results .mr-difference b{font-weight:400}
+.bc-map-results .mr-candidate:nth-child(n+3){flex-basis:10cqw;min-height:10cqw}
+.bc-map-results .mr-has-others .mr-candidate:first-child{flex:0 0 15.7cqw}
+.bc-map-results .mr-has-others .mr-candidate:nth-child(2){flex:0 0 13cqw;min-height:13cqw}
+.bc-map-results .mr-candidate:nth-child(n+3) .mr-person{padding-bottom:1cqw}
+.bc-map-results .mr-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bc-map-results .mr-map{position:relative;grid-column:2;grid-row:2;min-height:0;min-width:0;overflow:hidden;background:#263e5c}
+.bc-map-results .mr-map .geomap{height:100%;border:0;border-radius:0;box-shadow:none}
+.bc-map-results .mr-map .geomap>svg{height:100%;max-height:none}
+.bc-map-results .mr-map .house-district-map{height:100%;width:100%;flex:1;background:transparent}
+.bc-map-results .mr-map-tools{position:absolute;top:.7cqw;right:.7cqw;display:flex;gap:.4cqw;z-index:5;align-items:center}
+.bc-map-results .mr-map-tools .chamber-view-switch{margin:0}
+.bc-map-results .mr-map-tools button,.bc-map-results .bc-mode-switcher button{font:700 max(10px,.7cqw)/1.2 Arial,sans-serif;padding:.5cqw .7cqw;border:1px solid #9aabba;background:#17334de8;color:#fff;border-radius:0;cursor:pointer;min-height:28px}
+.bc-map-results .mr-map-tools button[aria-pressed=true],.bc-map-results .bc-mode-switcher button[aria-pressed=true]{background:#efd25a;border-color:#efd25a;color:#152237}
+.bc-map-results .mr-map .mapzoom,.bc-map-results .mr-map .mapreset{top:.7cqw!important;left:.7cqw!important;font-size:max(10px,.7cqw)!important;min-height:28px;padding:.5cqw .7cqw!important}
+/* The informational footer owns a row below the map. It must never cover or
+   intercept the election-type buttons anchored inside the map's bottom edge. */
+.bc-map-results .mr-footer{grid-column:1/-1;grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:0 1cqw;background:#e8ebef;border-top:.12cqw solid #c6cbd2;color:#425063;font:400 .9cqw/1 ElectionReference,'Arial Narrow',sans-serif;white-space:nowrap;pointer-events:none}
+.bc-map-results .mr-footer time{margin-left:auto}
+.bc-map-results .mr-footer>span:nth-child(2){margin-left:auto}
+.bc-map-results .mr-map .maptip{font:12px/1.45 Arial,sans-serif}
+.bc-map-results .mr-map .maptip .b{font-weight:700}
+.bc-map-results button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* National presidential map board with a side electoral-vote rail. */
+.bc-stage.bc-map-results.mr-national{grid-template-columns:1fr;grid-template-rows:18.3% minmax(0,1fr) var(--mr-footer-height);background:#ddd linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover}
+.mr-national .mr-header{justify-content:center;background:#f9fafb;border-bottom:.45cqw solid white;pointer-events:none;padding:0;z-index:3}
+.mr-national .mr-road-brand{display:block;width:19.7cqw;height:8.03cqw;flex:none;overflow:visible}
+.mr-national .mr-scoreboard{grid-column:1;grid-row:1;z-index:4;background:transparent;border:0;pointer-events:none;padding-bottom:.45cqw}
+.mr-national .mr-candidates{display:grid;grid-template-columns:37% 26% 37%;overflow:visible}
+.mr-national .mr-candidate{display:grid;grid-template-columns:71.08% 28.92%;min-height:0;grid-column:1;flex:none;background:#fff;border:0;overflow:visible;pointer-events:auto}
+.mr-national .mr-candidate:before{display:none}
+.mr-national .mr-candidate:nth-child(2){grid-column:3;grid-template-columns:28.92% 71.08%}
+.mr-national .mr-candidate.mr-party-D{--mr-party:#009cda!important;--mr-dark:#005380!important}
+.mr-national .mr-candidate.mr-party-R{--mr-party:#d10827!important;--mr-dark:#93061f!important}
+.mr-national .mr-candidate .mr-portrait{position:absolute;top:0;bottom:0;left:.7cqw;width:14cqw;background:transparent;z-index:3;pointer-events:none}
+.mr-national .mr-candidate .mr-portrait .bc-portrait{overflow:hidden}
+.mr-national .mr-candidate .mr-portrait img{position:absolute;top:-.15cqw;left:50%;width:auto;height:120%;max-width:100%;object-fit:contain;object-position:center top;transform:translateX(-50%)}
+.mr-national .mr-candidate .bc-photo-upload{pointer-events:auto}
+.mr-national .mr-candidate:nth-child(2) .mr-portrait{left:auto;right:0;width:12.5cqw}
+.mr-national .mr-person{grid-column:1;grid-row:1;align-self:center;justify-content:center;height:73%;padding:.3cqw .2cqw .3cqw 12.1cqw;background:var(--mr-party);z-index:2}
+.mr-national .mr-person>strong{font-size:min(var(--mr-name-size),4.5cqw);white-space:nowrap}
+.mr-national .mr-candidate:nth-child(2) .mr-person{grid-column:2;text-align:left;padding-left:1cqw;padding-right:10cqw}
+.mr-national .mr-candidate:nth-child(2).mr-winner .mr-person{padding-left:4.2cqw}
+.mr-national .mr-numbers{grid-column:2;grid-row:1;flex-direction:row;justify-content:center;gap:0;background:#fff;padding:0;color:var(--mr-dark);z-index:2}
+.mr-national .mr-candidate:nth-child(2) .mr-numbers{grid-column:1}
+.mr-national .mr-numbers>b{font-size:6.5cqw;line-height:1}
+.mr-national .mr-numbers>span.mr-win-check{position:absolute;left:10.7cqw;top:13.5%;height:73%;width:3.5cqw;border:0;display:grid;place-items:center;padding:0;background:#ffe00d;font:bold 3cqw/1 Arial,sans-serif;color:#111}
+.mr-national .mr-candidate:first-child .mr-win-check{left:auto;right:10.7cqw}
+.mr-national .mr-candidate.mr-winner{outline:0}
+.mr-national .mr-map{grid-column:1;grid-row:2;background:transparent}
+.mr-national .mr-map .geomap{background:transparent!important}
+.mr-national .mr-map .geomap>svg{padding:0 6cqw 2.6cqw;transform:translateX(.6cqw) scale(.99,.85);transform-origin:50% 10%;filter:none}
+.mr-national .mr-map g[data-state]>path{stroke-width:1.5px}
+.mr-national .mr-map .map-state-label{fill:#fff;stroke:#4e545b;stroke-width:1px}
+.mr-national .mr-map g[data-desk-status=too-close] .map-state-label{fill:#171b20;stroke:#efdf17}
+.mr-national .mr-map-tools button,.mr-national .bc-mode-switcher button{background:#f7f8faeb;color:#384859;border-color:#bac3cb}
+.mr-national .mr-map-tools button[aria-pressed=true],.mr-national .bc-mode-switcher button[aria-pressed=true]{background:#e9d75a;color:#172331;border-color:#c4ae47}
+.mr-national .mr-footer{grid-row:3;align-self:stretch;height:auto;background:#f4f5f7cf;border-top-color:#fff;opacity:0;transition:opacity .15s}
+.mr-national:focus-within .mr-footer,.mr-national:hover .mr-footer{opacity:1}
+.bc-map-results .mr-map-tools,.bc-map-results .bc-mode-switcher,.bc-map-results .mr-map .mapzoom,.bc-map-results .mr-map .mapreset{opacity:0;transition:opacity .15s}
+.bc-map-results .mr-map:hover .mr-map-tools,.bc-map-results:focus-within .mr-map-tools,.bc-map-results .mr-map:hover .bc-mode-switcher,.bc-map-results:focus-within .bc-mode-switcher,.bc-map-results .mr-map:hover .mapzoom,.bc-map-results:focus-within .mr-map .mapzoom,.bc-map-results .mr-map:hover .mapreset,.bc-map-results:focus-within .mr-map .mapreset{opacity:1!important}
+@media(hover:none){.bc-map-results .mr-map-tools,.bc-map-results .bc-mode-switcher,.bc-map-results .mr-map .mapzoom,.bc-map-results .mr-map .mapreset{opacity:1}}
+@media(max-width:720px){.bc-map-results .mr-kicker{display:none}.bc-map-results .mr-race-heading h3{font-size:2.8cqw}.bc-map-results .mr-map-tools button,.bc-map-results .bc-mode-switcher button{font-size:9px;min-height:22px;padding:3px 5px}.bc-map-results .mr-map .mapzoom,.bc-map-results .mr-map .mapreset{font-size:9px!important;min-height:22px;padding:3px 5px!important}.bc-map-results .mr-footer{font-size:1cqw}.mr-national .mr-road-brand>i{background-size:auto}}
+
+/* Selected-race map board: map on the left, result cards on the right. */
+.bc-stage.bc-map-results.mr-race{grid-template-columns:47% 53%;grid-template-rows:17% minmax(0,1fr) var(--mr-footer-height);background:#ddd linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover}
+.mr-race .mr-header{background:var(--mr-header-color);padding:.8cqw 1.2cqw;border-bottom:1cqw solid #ffffff9c;gap:1cqw}
+.mr-race .mr-header-check{display:grid;place-items:center;background:#ffdc00;width:8.5cqw;height:6.5cqw;flex-shrink:0;color:#060606;font:bold 7cqw/.85 Arial,sans-serif}
+.mr-race .mr-location{flex:1;gap:.9cqw}
+.mr-race .mr-location h2{font:400 5cqw/.95 ElectionReference,'Arial Narrow',sans-serif;color:#fff;border-top:.3cqw solid #fff;border-bottom:.3cqw solid #fff;padding:.2cqw 0}
+.mr-race .mr-location h1{color:#fff;font-size:var(--mr-title-size);line-height:1}
+.mr-race .mr-district{font:400 3.5cqw/1 ElectionReference,'Arial Narrow',sans-serif;color:#fff;align-self:flex-end;padding-bottom:.4cqw}
+.mr-race .mr-reporting{color:white;width:9cqw;flex-shrink:0}
+.mr-race .mr-reporting b{font-size:3.2cqw}
+.mr-race .mr-reporting small{font-size:1.65cqw}
+.mr-race .mr-reporting>span{height:.5cqw;margin-top:.1cqw;border:0;background:#666}
+.mr-race .mr-reporting i{background:#ffdc00}
+.mr-race .mr-scoreboard{background:transparent;border-right:.5cqw solid #c3c5c9}
+.mr-race .mr-statewide{height:4.3cqw;flex-shrink:0;text-align:right;padding:.8cqw 2.5cqw;font-size:2.6cqw;color:#57595b;background:#ffffff55}
+.mr-race .mr-status{height:2.5cqw;font-size:1.3cqw;background:#ffdf00;border:0}
+.mr-race .mr-candidates{flex:none;overflow:auto;height:calc(100% - 4.3cqw)}
+.mr-race .mr-candidate,.mr-race .mr-has-others .mr-candidate:first-child,.mr-race .mr-has-others .mr-candidate:nth-child(2){grid-template-columns:30% 44% 26%;grid-template-rows:29% 71%;flex:0 0 16.5cqw;min-height:16.5cqw;background:transparent;border-bottom:.55cqw solid #fff;overflow:visible}
+.mr-race .mr-candidate:before{display:none}
+.mr-race .mr-candidate.mr-winner{outline:0}
+.mr-race .mr-portrait{grid-row:1/3;align-self:stretch}
+.mr-race .mr-portrait .bc-silhouette{opacity:.85}
+.mr-race .mr-person{position:relative;grid-row:2;grid-column:2;background:var(--mr-party);padding:.7cqw .8cqw 1cqw;justify-content:center;overflow:hidden}
+.mr-race .mr-person>strong{font-size:min(4.15cqw,var(--mr-name-size));line-height:1.12}
+.mr-race .mr-person>.mr-first-name{display:none}
+.mr-race .mr-votes{font:400 3.05cqw/1.1 PresidentialCondensed,'Arial Narrow',Arial,sans-serif;color:#fff}
+.mr-race .mr-badges{position:absolute;right:.4cqw;bottom:.4cqw;min-height:0;margin:0;font-size:1.4cqw;line-height:1;color:#fff}
+.mr-race .mr-badges>span{border:.08cqw solid #fff;padding:.25cqw .35cqw}
+.mr-race .mr-badges>.mr-gain{background:#ffdc00;border-color:#ffdc00;color:#111}
+.mr-race .mr-numbers{grid-row:2;grid-column:3;background:#fff;padding:0;border-right:.55cqw solid var(--mr-party);color:var(--mr-party);gap:0}
+.mr-race .mr-numbers>b{font-size:5.25cqw;line-height:1;letter-spacing:-.04em}
+.mr-race .mr-numbers>b>small{font-size:2cqw;align-self:flex-start;line-height:1.6;letter-spacing:0;margin-left:.02em}
+.mr-race .mr-projected-banner{grid-row:1;grid-column:2;align-self:end;display:flex;align-items:center;justify-content:center;height:3.2cqw;white-space:nowrap;background:#ffdf00;color:#080808;font-size:1.7cqw;gap:.2cqw}
+.mr-race .mr-projected-banner>span{font:bold 2.6cqw/1 Arial,sans-serif}
+.mr-race .mr-difference{position:static;grid-row:1;grid-column:2/4;text-align:left;align-self:center;padding:.25cqw 1cqw;font:400 2cqw/1 PresidentialCondensed,'Arial Narrow',Arial,sans-serif;color:#58595a}
+.mr-race .mr-difference b{font:400 2cqw/1 ElectionReference,'Arial Narrow',sans-serif}
+.mr-race .mr-candidate:nth-child(n+3){min-height:13cqw;flex-basis:13cqw}
+.mr-race .mr-map{display:flex;flex-direction:column;background:transparent}
+.mr-race .mr-map-heading{flex-shrink:0;height:4.3cqw;display:grid;place-items:center;margin:0;background:#ffffff6b;color:#56585b;font:400 2.6cqw/1 ElectionReference,'Arial Narrow',sans-serif}
+.mr-race .mr-map .geomap,.mr-race .mr-map .house-district-map{background:transparent!important;height:calc(100% - 4.3cqw)!important;flex:1;min-height:0}
+.mr-race .mr-map:has(.house-district-map-zoomed)>.mr-map-heading,.mr-race .mr-map:has(.house-district-map-zoomed)>.mr-map-tools,.mr-race .mr-map:has(.house-district-map-zoomed)>.bc-mode-switcher{display:none}
+.mr-race .mr-map .house-district-map-zoomed{height:100%!important}
+.mr-race .mr-map .geomap>svg{padding:2cqw .6cqw}
+.mr-race .mr-map-tools{top:4.9cqw}
+.mr-race .mr-map .mapzoom,.mr-race .mr-map .mapreset{top:1cqw!important}
+.mr-race .mr-map .house-district-source{opacity:0}
+.mr-race .mr-map:hover .house-district-source{opacity:1}
+.mr-race .mr-footer{grid-row:3;align-self:stretch;grid-column:1/-1;height:auto;opacity:0}
+.mr-race:focus-within .mr-footer,.mr-race:hover .mr-footer{opacity:1}
+@font-face{font-family:PresidentialCondensed;src:url('/broadcast/presidential-condensed.ttf') format('truetype');font-weight:100 900;font-display:swap}
+
+/* Tile browsing uses the same results board with a reserved control row, so
+   neither the filters nor the footer can obscure district targets. */
+.mr-race.mr-tiles .mr-map{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:4.3cqw auto minmax(0,1fr) auto}
+.mr-tiles .mr-map-heading{grid-row:1}
+.bc-map-results.mr-tiles .mr-map-tools{position:static;grid-row:2;opacity:1;min-width:0;flex-wrap:wrap;justify-content:flex-end;padding:.55cqw .8cqw;background:#ffffff6b;border-bottom:1px solid #c0c5cb;z-index:auto}
+.mr-tiles .mr-map-tools button,.mr-tiles .bc-mode-switcher button{background:#f7f8fa;color:#25364b;border-color:#aab4bf}
+.mr-tiles .mr-map-tools button[aria-pressed=true],.mr-tiles .bc-mode-switcher button[aria-pressed=true]{background:#ffe019;color:#182131;border-color:#d0b927}
+.mr-tiles .mr-map>.housegrid{grid-row:3;min-height:0;min-width:0;background:transparent}
+.bc-map-results.mr-tiles .bc-mode-switcher{position:static;grid-row:4;justify-self:end;opacity:1;margin:.4cqw .8cqw;z-index:auto}
+.bc-map-results.mr-tiles.bc-clean .mr-map{grid-template-rows:4.3cqw minmax(0,1fr)}
+.bc-map-results.mr-tiles.bc-clean .mr-map>.housegrid{grid-row:2}
+.bc-map-results.mr-tiles.bc-clean .mr-map-tools,.bc-map-results.mr-tiles.bc-clean .bc-mode-switcher{display:none}
+
+.bc-map-results.mr-show-footer .mr-footer{opacity:1}

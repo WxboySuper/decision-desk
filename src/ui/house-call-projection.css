@@ -1,0 +1,112 @@
+.house-call-intro-text {
+  position: absolute;
+  inset: 0 56% 0 4.4%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.1cqw;
+  z-index: 1;
+  animation: state-call-fade .25s .42s both;
+}
+.house-call-intro-text > span {
+  font-size: 2.4cqw;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+.house-call-intro-text > strong {
+  font-size: 6.3cqw;
+  font-weight: 900;
+  line-height: .92;
+  letter-spacing: -.035em;
+}
+.house-call-intro-text > b {
+  padding: .5cqw .9cqw;
+  background: #f8e44f;
+  color: #161616;
+  font-size: 3.4cqw;
+  line-height: 1;
+  animation: state-call-fade .18s 1.4s both;
+}
+.house-call-intro-map {
+  position: absolute;
+  inset: 8% 4.4% 14% 46%;
+  display: grid;
+  place-items: center;
+  color: #19547b;
+  font-size: 15cqw;
+  font-weight: 900;
+}
+.house-call-intro-map > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.house-call-camera[data-house-camera="zoom"] {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: house-call-zoom .65s 1s cubic-bezier(.22,.61,.36,1) both;
+}
+.house-call-camera path {
+  fill: #b6c6d3;
+  fill-rule: evenodd;
+  stroke: #294b68;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.house-call-camera .house-call-neighbor {
+  animation: house-call-dim .4s 1.2s both;
+}
+.house-call-camera .house-call-seat {
+  animation: house-call-fill .4s 1.2s both;
+}
+.house-call-intro .state-call-stripes {
+  z-index: 2;
+}
+.house-call-seat-result {
+  margin-left: auto;
+  padding: .45cqw .9cqw;
+  background: #161616;
+  color: #f8e44f;
+  font-size: 2.15cqw;
+  letter-spacing: .06em;
+}
+.house-call-stats {
+  position: absolute;
+  z-index: 2;
+  inset: auto 47% 11% 4.4%;
+  display: flex;
+  gap: 3cqw;
+  margin: 0;
+  padding-top: .7cqw;
+  border-top: .15cqw solid #a6b3be;
+  color: #202429;
+  line-height: 1;
+}
+.house-call-stats dt {
+  font-size: 1.85cqw;
+  font-weight: 750;
+  letter-spacing: .05em;
+}
+.house-call-stats dd {
+  margin: .3cqw 0 0;
+  font-size: 4.8cqw;
+  font-weight: 900;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+
+@keyframes house-call-zoom {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(var(--house-call-zoom-x), var(--house-call-zoom-y)) scale(var(--house-call-zoom-scale)); }
+}
+@keyframes house-call-dim {
+  from { opacity: 1; }
+  to { opacity: .26; }
+}
+@keyframes house-call-fill {
+  from { fill: #b6c6d3; }
+  to { fill: var(--state-call-party); stroke: #fff; stroke-width: 3; }
+}

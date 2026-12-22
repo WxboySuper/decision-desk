@@ -1,0 +1,49 @@
+/* Studio Command too-close board: fixed camera, movement limited to enters. */
+.tcc-reference-art{position:relative;width:100%;height:100%;container-type:inline-size;overflow:hidden;isolation:isolate;background:#dedede linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/160% auto;color:#151515;font-family:StateResultCondensed,'Arial Narrow',sans-serif;text-transform:uppercase;-webkit-font-smoothing:antialiased}
+.tcc-reference-art *{box-sizing:border-box}.tcc-reference-art h2,.tcc-reference-art h3,.tcc-reference-art p{margin:0}
+.tcc-header{position:absolute;inset:0 0 auto;height:18.5%;display:flex;align-items:center;padding:1.4cqw 2.1cqw 1.1cqw;gap:.6cqw;background:#fffffff0;border-bottom:.32cqw solid #fff;z-index:4;animation:tcc-header-enter .32s ease-out both}
+.tcc-election-mark{position:relative;width:9.7cqw;height:7.1cqw;flex-shrink:0;margin-right:.35cqw}
+.tcc-election-mark img{position:absolute;height:7.1cqw;width:7.1cqw;top:0;object-fit:contain}
+.tcc-mark-star{left:-.2cqw;clip-path:inset(0 48% 0 0)}
+.tcc-mark-flag{right:-.35cqw;clip-path:inset(0 0 0 51%)}
+.tcc-election-mark>span{position:absolute;top:.2cqw;left:3.2cqw;display:flex;flex-direction:column;color:#d90c2b;font:700 3.55cqw/.88 StateResultCondensed,'Arial Narrow',sans-serif;letter-spacing:-.18cqw}
+.tcc-election-mark b{color:#0798d4;font-weight:700}
+.tcc-header h3{font:700 var(--tcc-state-size)/.95 StateResultCondensed,'Arial Narrow',sans-serif;letter-spacing:-.12cqw;white-space:nowrap;min-width:0}
+.tcc-electoral{display:flex;align-items:center;gap:.6cqw;margin-left:1cqw;color:#575757;flex-shrink:0}
+.tcc-electoral b{font:500 5.4cqw/1 PresidentialCondensed,'Arial Narrow',sans-serif;letter-spacing:-.12cqw}
+.tcc-electoral span{font:400 1.8cqw/.95 PresidentialCondensed,'Arial Narrow',sans-serif}
+.tcc-office{color:#555;font:500 2.7cqw/1 PresidentialCondensed,'Arial Narrow',sans-serif;margin-left:1.1cqw;white-space:nowrap}
+.tcc-counted{margin-left:auto;align-self:center;background:#ffffffd9;padding:.55cqw .7cqw .5cqw;min-width:9.6cqw;flex-shrink:0}
+.tcc-counted>div{display:flex;align-items:baseline;justify-content:center;gap:.2cqw;white-space:nowrap}
+.tcc-counted b{font:700 4.2cqw/1 StateResultCondensed,'Arial Narrow',sans-serif;letter-spacing:-.12cqw}
+.tcc-counted span{font:500 2.4cqw/1 PresidentialCondensed,'Arial Narrow',sans-serif;letter-spacing:-.1cqw}
+.tcc-counted i{display:block;background:#c5c5c5;height:.55cqw;margin-top:.15cqw}.tcc-counted em{height:100%;display:block;background:#f7e900}
+.tcc-comparison{position:absolute;inset:18.5% 0 16.5%;display:grid;grid-template-columns:40.5% 19% 40.5%;overflow:hidden}
+.tcc-candidate{position:relative;min-width:0;overflow:hidden;--tcc-direction:-1;animation:tcc-candidate-enter .7s cubic-bezier(.2,.7,.2,1) .12s both}
+.tcc-candidate-right{--tcc-direction:1}
+.tcc-photo{position:absolute;inset:0 0 24%;overflow:hidden;background:linear-gradient(#ffffff35,#ffffff05),linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/180% auto}
+.tcc-photo:before{content:'';position:absolute;inset:50% 0 0;background:repeating-linear-gradient(135deg,#fff0 0 .65cqw,#ffffff06 .65cqw 1cqw),linear-gradient(90deg,var(--tcc-party-dark),var(--tcc-party))}
+.tcc-photo .bc-portrait{position:absolute;inset:0;background:transparent;overflow:hidden}
+.tcc-photo .bc-portrait>img{position:absolute;inset:0;width:100%;height:140%;object-fit:contain;object-position:center top;max-width:none}
+.tcc-photo .bc-silhouette{position:absolute;inset:-4% 0 0;width:100%;height:114%;filter:none}
+.tcc-photo .bc-initials{position:absolute;bottom:1.4cqw;left:0;width:100%;text-align:center;font:700 2.6cqw/1 StateResultCondensed,'Arial Narrow',sans-serif}
+.tcc-result-strip{position:absolute;inset:auto 0 0;height:24%;display:flex;align-items:stretch;background:var(--tcc-party);padding-left:4.25cqw;color:#fff}
+.tcc-candidate-right .tcc-result-strip{flex-direction:row-reverse;padding-left:0;padding-right:4.25cqw}
+.tcc-percentage{background:#fff;color:var(--tcc-party-dark);width:12cqw;flex-shrink:0;display:flex;align-items:center;padding:.2cqw .15cqw;overflow:hidden}
+.tcc-percentage svg{display:block;width:100%;height:100%;fill:currentColor;overflow:hidden}.tcc-percentage-value{font:600 110px PresidentialCondensed,'Arial Narrow',sans-serif}.tcc-percentage-mark{font:400 44px PresidentialCondensed,'Arial Narrow',sans-serif}
+.tcc-candidate-name{display:flex;flex-direction:column;justify-content:center;gap:.18cqw;padding:.3cqw .8cqw;overflow:hidden;min-width:0;flex:1}
+.tcc-candidate-name strong{font:700 var(--tcc-name-size)/1 StateResultCondensed,'Arial Narrow',sans-serif;letter-spacing:-.1cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcc-candidate-name>span{font:400 3.65cqw/1 PresidentialCondensed,'Arial Narrow',sans-serif;letter-spacing:-.11cqw;white-space:nowrap}
+.tcc-center{position:relative;z-index:3;background:#f6e500;color:#101010;overflow:hidden;display:grid;grid-template-rows:76% 24%;box-shadow:0 0 .4cqw #f7e90066;animation:tcc-center-enter .6s cubic-bezier(.2,.7,.2,1) .35s both}
+.tcc-center:before{content:'';position:absolute;inset:0;background:linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover;mix-blend-mode:soft-light;opacity:.1;pointer-events:none}
+.tcc-center h2{position:relative;align-self:center;text-align:center;font:700 4.5cqw/1.02 StateResultCondensed,'Arial Narrow',sans-serif;letter-spacing:-.12cqw;padding:1.3cqw .5cqw 0;animation:tcc-center-copy .3s ease-out .7s both}
+.tcc-difference{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1cqw;padding:0 .6cqw .35cqw;animation:tcc-center-copy .3s ease-out .8s both}
+.tcc-difference span{font:400 3.4cqw/1 PresidentialCondensed,'Arial Narrow',sans-serif;letter-spacing:-.11cqw;white-space:nowrap}
+.tcc-difference strong{font-family:StateResultCondensed,'Arial Narrow',sans-serif;font-weight:700;line-height:1;letter-spacing:-.1cqw;white-space:nowrap}
+.tcc-bottom{position:absolute;inset:83.5% 0 0;background:linear-gradient(#ffffff05,#ffffff12);pointer-events:none}
+.tcc-reference-art[data-ready='false'] *{animation-play-state:paused!important}
+@keyframes tcc-header-enter{from{opacity:0}to{opacity:1}}
+@keyframes tcc-candidate-enter{from{opacity:0;transform:translateX(calc(var(--tcc-direction)*3.4cqw))}to{opacity:1;transform:translateX(0)}}
+@keyframes tcc-center-enter{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
+@keyframes tcc-center-copy{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tcc-reference-art *{animation:none!important}}

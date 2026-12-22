@@ -1,0 +1,7 @@
+node_modules
+dist
+.wrangler
+*.log
+desktop/src-tauri/target
+desktop/src-tauri/gen
+desktop/src-tauri/tauri.release.conf.json

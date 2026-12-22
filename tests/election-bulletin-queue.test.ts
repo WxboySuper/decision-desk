@@ -1,0 +1,81 @@
+import { Game } from '../src/sim/engine';
+import { generateScenario } from '../src/sim/generate';
+import { TOO_CLOSE_CALL } from '../src/sim/types';
+import { ElectionBulletinQueue } from '../src/ui/useElectionBulletins';
+
+let checks = 0;
+function ok(condition: unknown, message: string) { checks++; if (!condition) throw new Error(message); }
+function createGame() {
+  return new Game(generateScenario({ seed: 'BULLETINQUEUE', assist: 'rookie', network: 'Test', playMode: 'live', aiRivalCount: 0, humanRivals: ['Other desk'], modes: { pres: false, sen: false, hou: false, gov: true } }));
+}
+const game = createGame();
+const queue = new ElectionBulletinQueue(game);
+ok(!queue.entries.length && !queue.observe(), 'opening a desk establishes its baseline without replaying past closings');
+game.jumpTo(60);
+ok(queue.observe(), 'advancing across poll closing creates a notice');
+ok(queue.entries.length === 0, 'routine closings never enter the blocking graphic queue');
+ok(queue.notice!.closings.some(state => state.state === 'NC'), 'the completed interval includes North Carolina closing');
+ok(!queue.notice!.closings.some(state => state.state === 'WA'), 'the notice cannot look ahead to Washington');
+const original = JSON.stringify(queue.notice);
+ok(!queue.observe(), 'duplicate game notifications cannot replay the same interval');
+game.toggleStar('GOV-NC');
+ok(!queue.observe(), 'starring a race cannot create an animation');
+game.jumpTo(120); queue.observe();
+ok(queue.entries.length === 0, 'advancing over more closings cannot stack automatic cutscenes');
+ok(queue.notice!.closings.some(state => state.state === 'NC'), 'rapid successive closings merge into one notice');
+ok(new Set(queue.notice!.closings.map(state => `${state.state}:${state.closeT}`)).size === queue.notice!.closings.length, 'merged notice never duplicates a state closing');
+const replay = JSON.parse(original);
+queue.presentClosings(replay);
+ok(queue.entries.length === 1 && JSON.stringify(queue.entries[0]) === original, 'only choosing the graphic queues the frozen closing snapshot');
+queue.dismiss();
+queue.dismissNotice();
+ok(!queue.notice && !queue.entries.length, 'dismissal clears the notice and optional graphic');
+const loaded = new ElectionBulletinQueue(game);
+ok(!loaded.observe() && !loaded.entries.length && !loaded.notice, 'loading an in-progress game does not announce its earlier poll closings');
+game.finishAll();
+ok(!loaded.observe(), 'finishing the whole night does not queue historical poll closings');
+
+const tight = createGame(); tight.jumpTo(180);
+const closeQueue = new ElectionBulletinQueue(tight);
+const race = tight.byId.get('GOV-NC')!;
+// Controlled public evidence. Hidden finals and scheduled batches are untouched.
+const setEvidence = (gap: number) => {
+  race.total = 100_000; race.pctIn = .5; race.unitsDone = 0;
+  race.votes = race.cands.map((_, i) => i === 0 ? 50_000 + gap / 2 : i === 1 ? 50_000 - gap / 2 : 0);
+  race.model = { a: 0, b: 1, winner: 0, p: .6, projMargin: gap, projTotal: 200_000, sd: 20_000, remaining: 100_000, needs: .51 };
+};
+setEvidence(10_000); tight.t++; closeQueue.observe();
+while (closeQueue.entries.length) closeQueue.dismiss();
+setEvidence(500); tight.t++;
+ok(!closeQueue.observe(), 'a narrow reported margin does not automatically present a too-close graphic');
+ok(!closeQueue.entries.length, 'no projection means no close-race animation');
+const decisionTime = tight.t;
+ok(tight.projectTooClose(race.id).ok, 'player can explicitly project too close to call');
+ok(closeQueue.observe(), 'recording the projection queues its graphic without advancing the clock');
+ok(tight.t === decisionTime, 'projecting a status never advances the simulation');
+ok(closeQueue.entries.length === 1 && closeQueue.entries[0].tooClose[0]?.id === race.id, 'the explicit projection presents exactly that race');
+const decisionSnapshot = JSON.stringify(closeQueue.entries[0]);
+setEvidence(10_000); tight.t++; closeQueue.observe();
+ok(JSON.stringify(closeQueue.entries[0]) === decisionSnapshot, 'later returns cannot change the displayed projection snapshot');
+closeQueue.dismiss();
+setEvidence(500); tight.t++; closeQueue.observe();
+ok(!closeQueue.entries.some(entry => entry.tooClose.some(c => c.id === race.id)), 'a recorded status never replays just because the margin changes');
+const loadedCloseQueue = new ElectionBulletinQueue(tight);
+ok(!loadedCloseQueue.observe() && !loadedCloseQueue.entries.length, 'restoring a projected status does not replay its animation');
+const rivalRace = tight.contests.find(c => c.id !== race.id && c.closeT <= tight.t)!;
+rivalRace.total = 100_000; rivalRace.pctIn = .5; rivalRace.unitsDone = 0;
+rivalRace.votes = rivalRace.cands.map((_, i) => i === 0 ? 50_001 : i === 1 ? 49_999 : 0);
+tight.applyRemoteCalls(0, [{ contestId: rivalRace.id, cand: TOO_CLOSE_CALL }]);
+ok(tight.rivalTooCloseCalls[0].has(rivalRace.id), 'another network can record its own status');
+closeQueue.observe();
+ok(!closeQueue.entries.some(entry => entry.tooClose.some(c => c.id === rivalRace.id)), 'another network status does not automatically interrupt the solo desk');
+const calledGame = createGame(); calledGame.jumpTo(180);
+const calledQueue = new ElectionBulletinQueue(calledGame);
+const called = calledGame.byId.get('GOV-NC')!;
+calledGame.call(called.id, 0);
+called.total = 100_000; called.pctIn = .5; called.unitsDone = 0;
+called.votes = called.cands.map((_, i) => i === 0 ? 50_001 : i === 1 ? 49_999 : 0);
+called.model = { ...race.model!, p: .6 };
+calledGame.t++; calledQueue.observe();
+ok(!calledQueue.entries.some(entry => entry.tooClose.some(c => c.id === called.id)), 'the solo bulletin does not contradict a race already called by the player');
+console.log(`Election bulletin queue passed (${checks} checks).`);

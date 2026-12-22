@@ -1,0 +1,145 @@
+import type { Contest } from '../sim/types';
+import type { DeskStatus } from './desk-marks';
+
+/** Shared contract for the night's information graphics (pure data; no React).
+ *  Used by broadcaster mode (the producer fires them) and the observer broadcast (its director does).
+ *
+ *  Two families:
+ *  - **Boards** are full-frame pictures that act like shots: preview, TAKE, cut, or loop them in the auto feed.
+ *  - **Event cards** are one-off overlays fired from a notification (a flip, chamber control, a lead change…).
+ *
+ *  Every board/card reads the *on-air* game view (only calls that have aired), except where noted. */
+
+export type Party = 'D' | 'R' | 'I';
+export type Chamber = 'PRES' | 'SEN' | 'HOU' | 'GOV';
+export type ContestKind = Contest['kind'];
+
+// ── Night events (the notification inbox) ─────────────────────────────────────────────────────────────────────
+
+/** flip: an aired call hands a seat to the other party. control: an aired call clinches a chamber (or 270).
+ *  leadChange: the vote leader changes in a close race with real vote counted. upset: an incumbent (or the party
+ *  that held the seat) trails with a real share counted. splitTicket: a state's aired calls split by party between
+ *  President and Senate/governor. voteDrop: a big batch of votes lands in a key race (share counted jumps and/or the
+ *  margin moves a lot). milestone: a night-level moment (all polls closed in a time zone, half the expected vote
+ *  counted nationally, every race in a chamber called, the last polls closed). */
+/** deskFlag: the AI desk starts watching a race (it newly marks it close race / long haul / projected flip / looks off);
+ *  `detail` carries the desk's reason, `flag` the mark. */
+export type NightEventKind = 'flip' | 'control' | 'leadChange' | 'upset' | 'splitTicket' | 'voteDrop' | 'milestone' | 'deskFlag';
+/** The inbox's channels, so the producer can watch one stream at a time. */
+export type FeedChannel = 'desk' | 'events' | 'votes' | 'rivals' | 'polls';
+
+export type NightEvent = {
+  /** Stable for the same happening, so it is reported once (`flip:<contestId>`, `lead:<contestId>:<n>` …). */
+  id: string;
+  /** Sim minutes. */
+  t: number;
+  kind: NightEventKind;
+  /** Short, broadcast-style: "REPUBLICAN PICKUP", "LEAD CHANGE", "DEMOCRATS WIN THE SENATE". */
+  headline: string;
+  /** One plain sentence: "Rivera (R) takes Georgia's Senate seat from the Democrats." */
+  detail: string;
+  contestId?: string;
+  /** splitTicket: the races that split. */
+  contestIds?: string[];
+  chamber?: Chamber;
+  /** flip/control: the gaining party. leadChange/upset: the party now leading. */
+  party?: Party;
+  /** flip/upset: the party that held the seat. leadChange: the party that led before. */
+  fromParty?: Party;
+  /** State postal code where relevant. */
+  state?: string;
+  /** voteDrop: share of the expected vote counted before and after, and the leader's margin (points) after. */
+  pctBefore?: number; pctAfter?: number; marginAfter?: number;
+  /** deskFlag: the desk mark that triggered it ('close' | 'long' | 'flip' | 'doubt'). */
+  flag?: string;
+};
+
+/** What event detection remembers between scans. Plain JSON so it could be saved. */
+export type EventTracker = {
+  /** contestId → candidate index that led at the last scan. */
+  leaders: Record<string, number>;
+  /** contestId → number of lead changes reported so far. */
+  leadChanges: Record<string, number>;
+  /** contestId → share counted at the last scan (for vote drops). */
+  pctIn: Record<string, number>;
+  /** contestId → leader's margin in points at the last scan (for vote drops). */
+  margins: Record<string, number>;
+  /** Event ids already reported. */
+  seen: string[];
+};
+
+// ── Boards ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+export type BoardKind = 'asWeStand' | 'pickups' | 'closest' | 'stillCounting' | 'comingUp' | 'justClosed' | 'topOfHour' | 'watchlist' | 'stateRoundup';
+
+export const BOARD_OFFICE_LABEL: Record<Chamber, string> = {
+  PRES: 'President', SEN: 'Senate', GOV: 'Governor', HOU: 'House',
+};
+
+export type ChamberStanding = {
+  chamber: Chamber;
+  /** "PRESIDENT", "SENATE", "HOUSE", "GOVERNORS". */
+  label: string;
+  d: number; r: number; other: number;
+  /** Electoral votes or seats needed for control (0 for governors). */
+  needed: number;
+  /** All electoral votes / seats in play for the chamber (governors: races on the ballot). */
+  total: number;
+  /** Races not yet called on air. */
+  uncalled: number;
+  /** The party that has clinched control on air, if any. */
+  clinched: Party | null;
+};
+
+export type AsWeStandData = { t: number; chambers: ChamberStanding[]; callsAired: number; contests: number; pickups: { D: number; R: number } };
+
+export type PickupRow = { contestId: string; title: string; kind: ContestKind; state: string; from: Party; to: Party; winner: string; t: number };
+/** Net seat change by chamber (Senate, House, governors) from the parties' point of view. */
+export type PickupsData = { rows: PickupRow[]; net: Partial<Record<Chamber, { D: number; R: number }>> };
+
+export type RaceRowCandidate = { name: string; last: string; party: Party; pct: number; votes: number };
+export type RaceRow = { contestId: string; title: string; kind: ContestKind; state: string; leader: RaceRowCandidate; runnerUp: RaceRowCandidate | null; marginPct: number; pctIn: number; called: boolean;
+  /** watchlist: who flagged it (the producer and/or the desk). */ flaggedBy?: ('you' | 'desk')[];
+  /** watchlist: the desk's current read. */ deskStatus?: DeskStatus;
+  deskMark?: string };
+export type ClosestData = { rows: RaceRow[] };
+
+export type CountingRow = RaceRow & { remainingVotes: number };
+export type StillCountingData = { nationalPctIn: number; rows: CountingRow[] };
+
+export type ComingUpState = { state: string; stateName: string; ev: number; races: { contestId: string; title: string; kind: ContestKind }[] };
+export type ComingUpData = { closeT: number; states: ComingUpState[]; totalEv: number; senateSeats: number; governorRaces: number; houseSeats: number } | null;
+export type JustClosedData = { closeT: number; states: { state: string; stateName: string; ev: number; houseSeats: number; races: { contestId: string; kind: ContestKind; status: string }[] }[]; totalEv: number; senateSeats: number; governorRaces: number; projectedAtClose: number } | null;
+
+export type TopOfHourData = {
+  fromT: number; toT: number;
+  calls: { contestId: string; title: string; winner: string; party: Party; t: number }[];
+  pickups: PickupRow[];
+  chambers: ChamberStanding[];
+  next: ComingUpData;
+};
+
+/** watchlist: the races the producer flagged in prep, as a results table. */
+export type WatchlistData = { rows: RaceRow[] };
+/** stateRoundup: every race in one state (President, Senate, governor, House) on one board. */
+export type StateRoundupData = { state: string; stateName: string; pctIn: number; rows: RaceRow[] };
+
+export type BoardData =
+  | { kind: 'asWeStand'; data: AsWeStandData }
+  | { kind: 'pickups'; data: PickupsData; office?: Chamber }
+  | { kind: 'closest'; data: ClosestData; office?: Chamber }
+  | { kind: 'stillCounting'; data: StillCountingData }
+  | { kind: 'comingUp'; data: ComingUpData }
+  | { kind: 'justClosed'; data: JustClosedData }
+  | { kind: 'topOfHour'; data: TopOfHourData }
+  | { kind: 'watchlist'; data: WatchlistData; office?: Chamber }
+  | { kind: 'stateRoundup'; data: StateRoundupData };
+
+export const BOARD_LABEL: Record<BoardKind, string> = {
+  asWeStand: 'As we stand', pickups: 'Pickups', closest: 'Closest races', stillCounting: 'Still counting', comingUp: 'Coming up', topOfHour: 'Top of the hour',
+  justClosed: 'Just closed', watchlist: 'Races to watch', stateRoundup: 'State roundup',
+};
+
+export function boardLabel(kind: BoardKind, office?: Chamber): string {
+  return office ? `${BOARD_LABEL[kind]} · ${BOARD_OFFICE_LABEL[office]}` : BOARD_LABEL[kind];
+}

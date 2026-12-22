@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Election-night graphics preview</title>
+    <style>
+      body { background: #131a23; color: #f2f5f8; font: 16px/1.4 system-ui, sans-serif; }
+      #root { padding: 16px; }
+      html[data-theme=light] body { background: #f0f3f6; color: #172334; }
+      #root > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      #root > section { margin-block: 24px; }
+      .fixture-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .fixture-window { min-width: 0; margin: 0; }
+      .fixture-window figcaption { padding-block: 4px; font-variant-numeric: tabular-nums; }
+      .fixture-picture { width: 1600px; }
+      .fixture-stage { position: relative; overflow: hidden; }
+      @media (max-width: 720px) { .fixture-pair { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/tests/broadcast-graphics-preview.tsx"></script>
+  </body>
+</html>

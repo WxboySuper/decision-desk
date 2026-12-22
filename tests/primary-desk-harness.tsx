@@ -1,0 +1,25 @@
+import { createRoot } from 'react-dom/client';
+import { Game } from '../src/sim/engine';
+import { generateScenario } from '../src/sim/generate';
+import { defaultPrimaryOptions } from '../src/sim/primary';
+import { PrimaryDesk } from '../src/ui/PrimaryDesk';
+import { initTheme } from '../src/ui/ThemeToggle';
+import '../src/ui/styles.css';
+import '../src/ui/studio.css';
+import '../src/ui/primary.css';
+import '../src/ui/primary-projection.css';
+import '../src/ui/desk-theme.css';
+import '../src/ui/dark-mode.css';
+import '../src/ui/maps.css';
+import '../src/ui/broadcast.css';
+import '../src/ui/call-graphic.css';
+import '../src/ui/state-call-projection.css';
+import '../src/ui/presidential-projection.css';
+
+const primary={...defaultPrimaryOptions(),candidates:['Alex Morgan','Jordan Ellis','Avery Adams','Taylor Brooks']};
+const game=new Game(generateScenario({seed:'PRIMARY-REVIEW',network:'Decision Desk',modes:{pres:true,sen:false,hou:false},assist:'rookie',playMode:'live',turnMinutes:15,primary}));
+const evening=game.contests.find(c=>c.state==='CA')!;
+game.jumpTo(evening.closeT+90);
+game.setPlaying(false);
+initTheme();
+createRoot(document.getElementById('root')!).render(<PrimaryDesk game={game} onNew={()=>location.reload()}/>);

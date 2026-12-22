@@ -1,0 +1,490 @@
+/* Studio Command on-air projections and bulletins: call graphic, state/House calls,
+   presidential state results, presidential/primary projections, too-close and poll-closing art.
+   Scoped to .bcr-frame so the playing desk and observer keep their own art. */
+
+/* ── Call graphic shell and controls ──────────────────────────────────────────────────────────────────────── */
+.bcr-frame .call-graphic {
+  background: var(--sc-canvas);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .call-graphic-screen { background: var(--sc-canvas); }
+.bcr-frame .call-graphic-controls {
+  background: linear-gradient(100deg, var(--sc-surface-raised), var(--sc-surface));
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .call-graphic-controls b { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); letter-spacing: 0.1em; }
+.bcr-frame .call-graphic-controls span { color: var(--sc-text-secondary); }
+.bcr-frame .call-graphic-controls .btn,
+.bcr-frame .state-call-actions > .btn:not(.primary),
+.bcr-frame .pres-projection-actions > .btn:not(.primary),
+.bcr-frame .house-call-view .btn {
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .call-graphic-controls .btn:hover:not(:disabled),
+.bcr-frame .state-call-actions > .btn:not(.primary):hover:not(:disabled),
+.bcr-frame .pres-projection-actions > .btn:not(.primary):hover:not(:disabled) { border-color: var(--sc-cyan-text); color: var(--sc-cyan-text); }
+.bcr-frame .call-graphic-controls .btn.primary {
+  background: var(--sc-red);
+  color: var(--sc-ink-on-red);
+  border: 1px solid var(--sc-red);
+  border-radius: var(--sc-radius-control);
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+}
+.bcr-frame .call-graphic-controls .btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--sc-red) 84%, var(--sc-text)); border-color: var(--sc-red-text); }
+.bcr-frame .call-graphic-controls .btn:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+.bcr-frame .call-graphic-controls .btn:disabled { opacity: 0.5; }
+.bcr-frame .house-call-view .btn[aria-pressed=true] { background: var(--sc-cyan); border-color: var(--sc-cyan); color: var(--sc-ink-on-cyan); }
+
+/* ── State call art (also House call art) ─────────────────────────────────────────────────────────────────── */
+.bcr-frame .state-call-art {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--state-call-party, var(--sc-cyan));
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .state-call-art[data-party=D] { --state-call-party: var(--sc-blue) !important; }
+.bcr-frame .state-call-art[data-party=R] { --state-call-party: var(--sc-red) !important; }
+.bcr-frame .state-call-art[data-party=I] { --state-call-party: var(--sc-gold) !important; }
+.bcr-frame .state-call-art[data-party=L] { --state-call-party: var(--sc-violet) !important; }
+.bcr-frame .state-call-art[data-party=G] { --state-call-party: var(--sc-good) !important; }
+.bcr-frame .state-call-art[data-party=O] { --state-call-party: var(--sc-line-strong) !important; }
+.bcr-frame .state-call-stars {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+}
+.bcr-frame .state-call-heading {
+  background: linear-gradient(100deg, var(--sc-surface-raised) 0%, color-mix(in srgb, var(--state-call-party) 42%, var(--sc-surface)) 100%);
+  color: var(--sc-text);
+  border-bottom: 1px solid color-mix(in srgb, var(--state-call-party) 55%, var(--sc-line));
+}
+.bcr-frame .state-call-heading > div > span { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-weight: 600; letter-spacing: 0.08em; }
+.bcr-frame .state-call-heading h3 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.01em; }
+.bcr-frame .state-call-year {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  box-shadow: none;
+  padding: 0.45cqw 0.65cqw;
+}
+.bcr-frame .state-call-year > span { font-size: 3.4cqw !important; font-weight: 600 !important; color: var(--sc-text); letter-spacing: -0.05em !important; }
+.bcr-frame .state-call-year b { color: var(--sc-cyan-text); }
+.bcr-frame .state-call-ribbon {
+  background: linear-gradient(100deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 74%, var(--sc-canvas)));
+  color: var(--sc-ink-on-gold);
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.bcr-frame .state-call-ribbon svg path,
+.bcr-frame .state-call-check svg path { stroke: currentColor; }
+.bcr-frame .state-call-name > span { color: var(--sc-text-secondary); font-family: var(--sc-font-display); font-weight: 600; letter-spacing: 0.01em; }
+.bcr-frame .state-call-name > strong { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.005em; }
+.bcr-frame .state-call-portrait .bc-portrait { background: transparent; }
+.bcr-frame .state-call-portrait .bc-silhouette { opacity: 0.85; }
+.bcr-frame .state-call-portrait .bc-initials { color: var(--sc-text); background: color-mix(in srgb, var(--sc-canvas) 55%, transparent); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .state-call-award strong { color: var(--sc-text); font-weight: 600; letter-spacing: -0.04em; }
+.bcr-frame .state-call-award > div > span { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.bcr-frame .state-call-award > div > span small { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-weight: 500; }
+.bcr-frame .state-call-award::before { background: var(--state-call-party); opacity: 0.7; }
+.bcr-frame .state-call-map svg { fill: var(--state-call-party); filter: drop-shadow(0 0.2cqw 0 color-mix(in srgb, var(--sc-canvas) 80%, transparent)); }
+.bcr-frame .state-call-footer {
+  background: color-mix(in srgb, var(--sc-surface) 94%, transparent);
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .state-call-footer > span b {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--state-call-party);
+  border-radius: 4px;
+  font-family: var(--sc-font-mono);
+}
+.bcr-frame .state-call-footer > div strong { color: var(--sc-text); }
+.bcr-frame .state-call-footer > div > span { color: var(--sc-text-secondary); border-left-color: var(--sc-line-strong); }
+.bcr-frame .state-call-rule i { background: var(--state-call-party); }
+.bcr-frame .state-call-rule i + i { background: var(--sc-cyan); }
+
+/* State call intro */
+.bcr-frame .state-call-intro {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text);
+}
+.bcr-frame .state-call-intro::before { background: var(--state-call-party); }
+.bcr-frame .state-call-intro::after { background: var(--sc-cyan); }
+.bcr-frame .state-call-intro-map svg { fill: color-mix(in srgb, var(--state-call-party) 55%, var(--sc-surface)); }
+.bcr-frame .state-call-intro-title > span { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .state-call-intro-title > strong { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .state-call-intro-title > p { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-weight: 600; }
+.bcr-frame .state-call-intro-network { color: var(--sc-text); font-family: var(--sc-font-mono); }
+.bcr-frame .state-call-intro-network > span { color: var(--sc-text-secondary); border-left-color: var(--sc-line-strong); }
+.bcr-frame .state-call-stripes i { background: color-mix(in srgb, var(--state-call-party) 78%, var(--sc-canvas)); }
+.bcr-frame .state-call-stripes i:nth-child(2) { background: var(--sc-cyan); }
+.bcr-frame .state-call-stripes i:nth-child(3) { background: var(--sc-violet); }
+.bcr-frame .state-call-check {
+  background: linear-gradient(135deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 74%, var(--sc-canvas)));
+  color: var(--sc-ink-on-gold);
+}
+.bcr-frame .state-call-check b { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.04em; }
+@media (prefers-reduced-motion: reduce) { .bcr-frame .state-call-art * { animation: none !important; } }
+
+/* House call extras */
+.bcr-frame .house-call-intro-text > span { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .house-call-intro-text > strong { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .house-call-intro-text > b {
+  background: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+  border-radius: 6px;
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+.bcr-frame .house-call-intro-map { color: color-mix(in srgb, var(--state-call-party) 55%, var(--sc-surface)); }
+.bcr-frame .house-call-camera path { fill: var(--sc-surface-raised); stroke: var(--sc-line-strong); }
+.bcr-frame .house-call-camera .house-call-seat { fill: var(--state-call-party); stroke: var(--sc-text); }
+.bcr-frame .house-call-seat-result {
+  background: var(--sc-surface-raised);
+  color: var(--sc-cyan-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 6px;
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+.bcr-frame .house-call-stats { border-top-color: var(--sc-line); color: var(--sc-text); }
+.bcr-frame .house-call-stats dt { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.bcr-frame .house-call-stats dd { color: var(--sc-text); font-weight: 600; }
+
+/* ── Presidential state results comparison board ──────────────────────────────────────────────────────────── */
+.bcr-frame .pres-state-results {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .pres-state-results[data-party=D] { --result-winner: var(--sc-blue) !important; }
+.bcr-frame .pres-state-results[data-party=R] { --result-winner: var(--sc-red) !important; }
+.bcr-frame .pres-state-results[data-party=I] { --result-winner: var(--sc-gold) !important; }
+.bcr-frame .pres-state-results[data-party=L] { --result-winner: var(--sc-violet) !important; }
+.bcr-frame .pres-state-results[data-party=G] { --result-winner: var(--sc-good) !important; }
+.bcr-frame .pres-state-results[data-party=O] { --result-winner: var(--sc-line-strong) !important; }
+.bcr-frame .pres-state-person[data-party=D] { --result-color: var(--sc-blue) !important; --result-dark: color-mix(in srgb, var(--sc-blue) 62%, var(--sc-canvas)) !important; }
+.bcr-frame .pres-state-person[data-party=R] { --result-color: var(--sc-red) !important; --result-dark: color-mix(in srgb, var(--sc-red) 62%, var(--sc-canvas)) !important; }
+.bcr-frame .pres-state-person[data-party=I] { --result-color: var(--sc-gold) !important; --result-dark: var(--sc-ink-on-gold) !important; }
+.bcr-frame .pres-state-person[data-party=L] { --result-color: var(--sc-violet) !important; --result-dark: var(--sc-ink-on-violet) !important; }
+.bcr-frame .pres-state-person[data-party=G] { --result-color: var(--sc-good) !important; --result-dark: var(--sc-canvas) !important; }
+.bcr-frame .pres-state-person[data-party=O] { --result-color: var(--sc-line-strong) !important; --result-dark: var(--sc-canvas) !important; }
+.bcr-frame .pres-state-heading {
+  background: linear-gradient(100deg, var(--sc-surface-raised) 0%, color-mix(in srgb, var(--result-winner) 46%, var(--sc-surface)) 100%);
+  color: var(--sc-text);
+  border-bottom: 1px solid color-mix(in srgb, var(--result-winner) 55%, var(--sc-line));
+}
+.bcr-frame .pres-state-tick {
+  background: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+  border-radius: 8px;
+}
+.bcr-frame .pres-state-heading h3 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .pres-state-ev b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .pres-state-ev span { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-weight: 600; }
+.bcr-frame .pres-state-counted b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .pres-state-counted span { color: var(--sc-text-secondary); font-family: var(--sc-font-mono); }
+.bcr-frame .pres-state-counted > i { background: var(--sc-glass); border: 1px solid var(--sc-line-strong); }
+.bcr-frame .pres-state-counted em { background: var(--sc-cyan); }
+.bcr-frame .pres-state-person { background: var(--sc-surface); border-right: 1px solid var(--sc-line); }
+.bcr-frame .pres-state-photo { background: linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface)); }
+.bcr-frame .pres-state-photo::before {
+  background: linear-gradient(180deg, transparent 34%, color-mix(in srgb, var(--result-color) 58%, var(--sc-surface)) 100%);
+  opacity: 0.92;
+}
+.bcr-frame .pres-state-person.is-winner .pres-state-photo::before { background: linear-gradient(180deg, transparent 6%, color-mix(in srgb, var(--result-color) 62%, var(--sc-surface)) 100%); }
+.bcr-frame .pres-state-photo .bc-initials { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .pres-state-winner-label {
+  background: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+  border-radius: 5px;
+  font-family: var(--sc-font-ui);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bcr-frame .pres-state-stat { background: linear-gradient(100deg, color-mix(in srgb, var(--result-color) 82%, var(--sc-canvas)), color-mix(in srgb, var(--result-color) 56%, var(--sc-canvas))); }
+.bcr-frame .pres-state-percent { background: var(--sc-surface-raised); color: var(--sc-text); }
+.bcr-frame .pres-state-name { color: var(--sc-ink-on-blue); }
+.bcr-frame .pres-state-name strong { font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .pres-state-name > span { color: inherit; font-family: var(--sc-font-mono); font-weight: 500; }
+.bcr-frame .pres-state-person[data-party=I] .pres-state-name,
+.bcr-frame .pres-state-person[data-party=L] .pres-state-name,
+.bcr-frame .pres-state-person[data-party=G] .pres-state-name,
+.bcr-frame .pres-state-person[data-party=O] .pres-state-name { color: var(--sc-canvas); }
+.bcr-frame .pres-state-expected { background: var(--sc-surface-raised); color: var(--sc-text); border-left: 1px solid var(--sc-line); }
+.bcr-frame .pres-state-expected h4 { background: var(--sc-surface); color: var(--sc-cyan-text); font-family: var(--sc-font-ui); font-weight: 700; border-bottom: 1px solid var(--sc-line); font-size: 2.05cqw; letter-spacing: 0.02em; padding: 0.55cqw 0.5cqw; }
+.bcr-frame .pres-state-total { background: transparent; color: var(--sc-text); }
+.bcr-frame .pres-state-total b { font-family: var(--sc-font-mono); font-weight: 600; font-size: 2.25cqw; letter-spacing: -0.04em; }
+.bcr-frame .pres-state-total span { color: var(--sc-text-secondary); font-family: var(--sc-font-mono); font-size: 0.82cqw; }
+.bcr-frame .pres-state-meter { background: var(--sc-glass); border: 1px solid var(--sc-line-strong); }
+.bcr-frame .pres-state-meter-fill { background: var(--sc-cyan); }
+.bcr-frame .pres-state-meter > i { border-right-color: var(--sc-cyan-text); }
+.bcr-frame .pres-state-remaining,
+.bcr-frame .pres-state-reported { border-left-color: var(--sc-line-strong); left: 5.8cqw; right: 0.45cqw; }
+.bcr-frame .pres-state-reported { border-left-color: var(--sc-cyan); }
+.bcr-frame .pres-state-remaining > small,
+.bcr-frame .pres-state-reported > span { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-weight: 600; }
+.bcr-frame .pres-state-remaining > b,
+.bcr-frame .pres-state-reported > b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; font-size: 2.05cqw; letter-spacing: -0.05em; }
+.bcr-frame .pres-state-difference { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-weight: 700; }
+.bcr-frame .pres-state-difference b { color: var(--sc-text); font-family: var(--sc-font-mono); }
+.bcr-frame .pres-state-difference small { color: var(--sc-text-muted); font-family: var(--sc-font-mono); }
+
+/* ── Presidential / nomination projection ─────────────────────────────────────────────────────────────────── */
+.bcr-frame .presidential-projection { background: var(--sc-canvas); color: var(--sc-text); }
+.bcr-frame .pres-projection-screen { background: var(--sc-canvas); }
+.bcr-frame .pres-projection-art {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--pres-party, var(--sc-cyan));
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .pres-projection-art[data-party=D] { --pres-party: var(--sc-blue) !important; }
+.bcr-frame .pres-projection-art[data-party=R] { --pres-party: var(--sc-red) !important; }
+.bcr-frame .pres-projection-art[data-party=I] { --pres-party: var(--sc-gold) !important; }
+.bcr-frame .pres-projection-art[data-party=L] { --pres-party: var(--sc-violet) !important; }
+.bcr-frame .pres-projection-art[data-party=G] { --pres-party: var(--sc-good) !important; }
+.bcr-frame .pres-projection-art[data-party=O] { --pres-party: var(--sc-line-strong) !important; }
+.bcr-frame .pres-signal-field {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+}
+.bcr-frame .pres-winner-banner {
+  background: linear-gradient(100deg, var(--sc-surface-raised) 0%, color-mix(in srgb, var(--pres-party) 44%, var(--sc-surface)) 100%);
+  color: var(--sc-text);
+  border-bottom: 1px solid color-mix(in srgb, var(--pres-party) 55%, var(--sc-line));
+  font-family: var(--sc-font-display);
+}
+.bcr-frame .pres-winner-banner h3 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.01em; }
+.bcr-frame .pres-check > i { background: var(--sc-gold); border-radius: 3px; }
+.bcr-frame .pres-check svg { fill: var(--sc-ink-on-gold); }
+.bcr-frame .pres-winner-name span { color: var(--sc-text-secondary); font-family: var(--sc-font-display); font-weight: 600; }
+.bcr-frame .pres-winner-name strong { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .pres-winner-portrait .bc-initials { color: var(--sc-text); background: color-mix(in srgb, var(--sc-canvas) 55%, transparent); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .pres-reveal-lines i { background: var(--pres-party); }
+.bcr-frame .pres-reveal-lines i + i { background: var(--sc-cyan); }
+.bcr-frame .pres-network-bug {
+  background: color-mix(in srgb, var(--sc-surface-raised) 92%, transparent);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--sc-canvas) 55%, transparent);
+  overflow: hidden;
+}
+.bcr-frame .pres-network-bug > div { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .pres-network-bug > span { background: var(--sc-cyan); color: var(--sc-ink-on-cyan); font-family: var(--sc-font-mono); font-weight: 600; letter-spacing: 0.16em; }
+/* Intro sequence recolored to Studio Command. */
+.bcr-frame .pres-intro { background: var(--sc-broadcast-field); background-size: var(--sc-broadcast-field-size); }
+.bcr-frame .pres-intro-scene { background: var(--sc-broadcast-field); background-size: var(--sc-broadcast-field-size); }
+.bcr-frame .pres-intro-title { color: var(--sc-text); }
+.bcr-frame .pres-intro-title b,
+.bcr-frame .pres-intro-title strong,
+.bcr-frame .pres-intro-title span { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .pres-intro-title p { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); }
+.bcr-frame .pres-intro-blue { background: var(--sc-cyan); }
+.bcr-frame .pres-intro-red { background: var(--sc-violet); }
+.bcr-frame .pres-intro-bottom { background: var(--sc-gold); }
+.bcr-frame .pres-intro-elect {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text);
+}
+.bcr-frame .pres-intro-elect::before { background: var(--sc-gold); }
+.bcr-frame .pres-intro-elect::after { background: var(--sc-cyan); }
+.bcr-frame .pres-intro-elect > b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .pres-intro-check {
+  background: linear-gradient(135deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 74%, var(--sc-canvas)));
+  color: var(--sc-ink-on-gold);
+}
+.bcr-frame .pres-intro-sweep i { background: var(--pres-party, var(--sc-violet)); }
+.bcr-frame .pres-intro-sweep i:nth-child(2) { background: var(--sc-cyan); }
+.bcr-frame .pres-intro-sweep i:nth-child(3) { background: var(--sc-gold); }
+.bcr-frame .pres-intro-sweep::before { background: var(--sc-surface-raised); }
+.bcr-frame .primary-nomination-award > strong { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .primary-nomination-award > span { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+.bcr-frame .primary-nomination-award small { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); }
+.bcr-frame .primary-nomination-art .pres-intro-title { left: 23%; right: 6%; top: 15%; text-align: center; }
+.bcr-frame .primary-delegate-projection-results {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text) !important;
+}
+.bcr-frame .primary-retraction { background: var(--sc-canvas); color: var(--sc-text); }
+.bcr-frame .primary-retraction-banner {
+  background: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+  border-radius: 6px;
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .primary-retraction > p { color: var(--sc-text-secondary); }
+
+/* ── Too close to call bulletin ───────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .tcc-reference-art {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .tcc-candidate[data-party=R] { --tcc-party: var(--sc-red) !important; --tcc-party-dark: color-mix(in srgb, var(--sc-red) 60%, var(--sc-canvas)) !important; }
+.bcr-frame .tcc-candidate[data-party=D] { --tcc-party: var(--sc-blue) !important; --tcc-party-dark: color-mix(in srgb, var(--sc-blue) 60%, var(--sc-canvas)) !important; }
+.bcr-frame .tcc-candidate[data-party=I] { --tcc-party: var(--sc-gold) !important; --tcc-party-dark: var(--sc-ink-on-gold) !important; }
+.bcr-frame .tcc-candidate[data-party=L] { --tcc-party: var(--sc-violet) !important; --tcc-party-dark: var(--sc-ink-on-violet) !important; }
+.bcr-frame .tcc-candidate[data-party=G] { --tcc-party: var(--sc-good) !important; --tcc-party-dark: var(--sc-canvas) !important; }
+.bcr-frame .tcc-candidate[data-party=O] { --tcc-party: var(--sc-line-strong) !important; --tcc-party-dark: var(--sc-canvas) !important; }
+.bcr-frame .tcc-header {
+  background: var(--sc-broadcast-header);
+  border-bottom: 2px solid var(--sc-cyan);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .tcc-election-mark > span { color: var(--sc-text); font-family: var(--sc-font-mono); }
+.bcr-frame .tcc-header h3 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.015em; }
+.bcr-frame .tcc-electoral { color: var(--sc-text-secondary); }
+.bcr-frame .tcc-electoral b { color: var(--sc-text); font-weight: 600; }
+.bcr-frame .tcc-electoral span { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
+.bcr-frame .tcc-office { color: var(--sc-cyan-text); font-family: var(--sc-font-ui); font-weight: 700; letter-spacing: 0.08em; }
+.bcr-frame .tcc-counted {
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+}
+.bcr-frame .tcc-counted b { color: var(--sc-text); font-weight: 600; }
+.bcr-frame .tcc-counted span { color: var(--sc-text-secondary); font-family: var(--sc-font-mono); }
+.bcr-frame .tcc-counted i { background: var(--sc-glass); border: 1px solid var(--sc-line); }
+.bcr-frame .tcc-counted em { background: var(--sc-cyan); }
+.bcr-frame .tcc-photo {
+  background: linear-gradient(180deg, var(--sc-surface-raised), var(--sc-surface));
+}
+.bcr-frame .tcc-photo::before {
+  background: linear-gradient(180deg, transparent 28%, color-mix(in srgb, var(--tcc-party) 58%, var(--sc-surface)) 100%);
+}
+.bcr-frame .tcc-photo .bc-initials { color: var(--sc-text); background: color-mix(in srgb, var(--sc-canvas) 52%, transparent); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .tcc-result-strip { background: linear-gradient(100deg, color-mix(in srgb, var(--tcc-party) 82%, var(--sc-canvas)), color-mix(in srgb, var(--tcc-party) 52%, var(--sc-canvas))); color: var(--sc-ink-on-blue); }
+.bcr-frame .tcc-candidate[data-party=I] .tcc-result-strip,
+.bcr-frame .tcc-candidate[data-party=L] .tcc-result-strip,
+.bcr-frame .tcc-candidate[data-party=G] .tcc-result-strip,
+.bcr-frame .tcc-candidate[data-party=O] .tcc-result-strip { color: var(--sc-canvas); }
+.bcr-frame .tcc-percentage { background: var(--sc-surface-raised); color: var(--sc-text); }
+.bcr-frame .tcc-candidate-name strong { color: inherit; font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.015em; }
+.bcr-frame .tcc-candidate-name > span { color: inherit; font-family: var(--sc-font-mono); font-weight: 500; opacity: 0.9; }
+.bcr-frame .tcc-center {
+  background: linear-gradient(165deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 72%, var(--sc-canvas)));
+  color: var(--sc-ink-on-gold);
+  box-shadow: none;
+}
+.bcr-frame .tcc-center::before { display: none; }
+.bcr-frame .tcc-center h2 { color: var(--sc-ink-on-gold); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .tcc-difference span { color: color-mix(in srgb, var(--sc-ink-on-gold) 76%, transparent); font-family: var(--sc-font-ui); font-weight: 700; letter-spacing: 0.08em; }
+.bcr-frame .tcc-difference strong { color: var(--sc-ink-on-gold); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .tcc-bottom { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--sc-surface) 55%, transparent)); }
+@media (prefers-reduced-motion: reduce) { .bcr-frame .tcc-reference-art * { animation: none !important; } }
+
+/* ── Poll closing countdown and results ───────────────────────────────────────────────────────────────────── */
+.bcr-frame .poll-closing-art {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .poll-closing-countdown {
+  background:
+    radial-gradient(ellipse 70% 60% at 12% 0%, color-mix(in srgb, var(--sc-cyan) 22%, transparent), transparent 68%),
+    radial-gradient(ellipse 60% 55% at 92% 100%, color-mix(in srgb, var(--sc-violet) 22%, transparent), transparent 68%),
+    linear-gradient(160deg, var(--sc-surface), var(--sc-canvas));
+}
+.bcr-frame .poll-closing-countdown::after { display: none; }
+.bcr-frame .poll-closing-countdown-edge i { background: var(--sc-cyan); }
+.bcr-frame .poll-closing-countdown-edge i:nth-child(2) { background: var(--sc-violet); }
+.bcr-frame .poll-closing-countdown-edge i:nth-child(3) { background: var(--sc-gold); }
+.bcr-frame .poll-closing-countdown-title { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.02em; }
+.bcr-frame .poll-closing-time-strip {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 16px 44px color-mix(in srgb, var(--sc-canvas) 62%, transparent);
+}
+.bcr-frame .poll-closing-time b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; letter-spacing: -0.06em; font-size: 14.5cqw; }
+.bcr-frame .poll-closing-time strong { color: var(--sc-cyan-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .poll-closing-time em { color: var(--sc-text-secondary); font-family: var(--sc-font-mono); font-size: 3.4cqw; }
+.bcr-frame .poll-closing-time-divider { background: var(--sc-line-strong); }
+.bcr-frame .poll-closing-digits { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-weight: 600; letter-spacing: -0.06em; }
+.bcr-frame .poll-closing-results {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  color: var(--sc-text);
+}
+.bcr-frame .poll-closing-header {
+  background: var(--sc-broadcast-header);
+  border-bottom: 2px solid var(--sc-cyan);
+  color: var(--sc-text);
+}
+.bcr-frame .poll-closing-year > span { color: var(--sc-text); font-family: var(--sc-font-mono); }
+.bcr-frame .poll-closing-year b { color: var(--sc-text); font-weight: 600; }
+.bcr-frame .poll-closing-year b + b { color: var(--sc-cyan-text); }
+.bcr-frame .poll-closing-header-title { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.015em; }
+.bcr-frame .poll-closing-header-time > b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
+.bcr-frame .poll-closing-header-time > span { color: var(--sc-text-secondary); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .poll-closing-header-time small { color: var(--sc-text-muted); font-family: var(--sc-font-mono); }
+.bcr-frame .poll-closing-results-band {
+  background: linear-gradient(100deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 74%, var(--sc-canvas)));
+  color: var(--sc-ink-on-gold);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.bcr-frame .poll-closing-state-list article { border-bottom: 1px solid var(--sc-line); }
+.bcr-frame .poll-closing-state-list article > span {
+  color: var(--sc-cyan-text);
+  border-right: 1px solid var(--sc-line-strong);
+  font-family: var(--sc-font-mono);
+  font-weight: 600;
+}
+.bcr-frame .poll-closing-state-list h3 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
+.bcr-frame .poll-closing-state-list p { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-weight: 600; }
+.bcr-frame .poll-closing-results-footer {
+  background: color-mix(in srgb, var(--sc-surface) 92%, transparent);
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .poll-closing-results-footer b { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); }
+.bcr-frame .poll-closing-transition i { background: var(--sc-cyan); }
+.bcr-frame .poll-closing-transition i:nth-child(2) { background: var(--sc-violet); }
+.bcr-frame .poll-closing-transition i:nth-child(3) { background: var(--sc-blue); }
+.bcr-frame .poll-closing-transition i:nth-child(4) { background: var(--sc-gold); }
+.bcr-frame .poll-closing-transition i:nth-child(5) { background: var(--sc-surface-raised); }
+.bcr-frame .poll-closing-transition i:nth-child(6) { background: var(--sc-red); }
+.bcr-frame .poll-closing-transition i:nth-child(7) { background: var(--sc-good); }
+.bcr-frame .poll-closing-transition i:nth-child(8) { background: var(--sc-cyan); }
+.bcr-frame .election-bulletin-controls {
+  background: var(--sc-surface);
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .election-bulletin-controls b { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); }
+.bcr-frame .election-bulletin-controls span { color: var(--sc-text-secondary); }
+.bcr-frame .election-bulletin-controls .btn {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  font-family: var(--sc-font-ui);
+}
+.bcr-frame .election-bulletin-controls .btn.primary { background: var(--sc-red); color: var(--sc-ink-on-red); border-color: var(--sc-red); }
