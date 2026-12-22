@@ -5,6 +5,7 @@ import { BALANCE_LAYOUTS, loadBalanceLayout, saveBalanceLayout } from '../src/ui
 import { boardData, primaryNightData } from '../src/ui/broadcast-graphics';
 import type { BoardData, ChamberStanding } from '../src/ui/broadcast-graphics-types';
 import { BoardGraphic } from '../src/ui/BroadcastBoards';
+import { cachedPrimaryStandings } from '../src/sim/primary';
 
 // As we stand in its two layouts, the primary night board, and the saved balance setting.
 
@@ -107,6 +108,40 @@ const clinchedSenate = asWeStand([presidency(214, 187), senate(51, 45, 'D'), hou
   ok(loadBalanceLayout() === 'bars', 'an unknown stored value falls back to race bars');
   ok(BALANCE_LAYOUTS.map(option => option.label).join(' / ') === 'Race bars / President first', 'the setting offers both layouts');
   delete (globalThis as { localStorage?: unknown }).localStorage;
+}
+
+// Primary night bars: a bar is the delegates won over the number to win, nothing else, so a candidate
+// with no delegates has an empty bar even when they lead in projections. Candidates rank by delegates,
+// then states won, then votes counted, so a state winner is never hidden behind "+N MORE".
+{
+  const game = CycleGame.start({
+    seed: 'BCR-PRIMARY-NIGHT-BARS', cycle: { version: 1, parties: ['D', 'R'], newsLevel: 'normal' },
+    modes: { pres: true, sen: false, hou: false }, network: 'Test', assist: 'analyst', playMode: 'live', turnMinutes: 10,
+  }).primary;
+  const first = Math.min(...game.contests.map(contest => contest.closeT));
+  let barChecks = 0;
+  let orderChecks = 0;
+  for (let t = first; t <= first + 4000; t += 120) {
+    game.runTo(t);
+    const data = primaryNightData(game);
+    for (const party of data.parties) {
+      const standing = cachedPrimaryStandings(game, party.party);
+      const expectedOrder = [...standing.rows]
+        .sort((a, b) => b.allocated - a.allocated || b.wins - a.wins || b.votes - a.votes || a.index - b.index)
+        .slice(0, party.rows.length).map(row => row.index);
+      ok(JSON.stringify(party.rows.map(row => row.index)) === JSON.stringify(expectedOrder),
+        `primary night ranks ${party.party} by delegates, states won, then votes at t=${t}: shown ${party.rows.map(row => row.last).join(',')}`);
+      orderChecks++;
+    }
+    if (barChecks === 0 && data.parties.some(party => party.rows.some(row => row.delegates === 0 && row.projected > 0))) {
+      const markup = renderToStaticMarkup(<BoardGraphic board={{ kind: 'primaryNight', data }} station={station} year={2028} />);
+      ok(!markup.includes('<em style'), 'primary night bars show delegates only, with no striped estimate segment');
+      ok(!markup.includes('ELECTION NIGHT'), 'primary night footer does not say election night');
+      includes(markup, 'PRIMARY SEASON', 'primary night footer says primary season');
+      barChecks++;
+    }
+  }
+  ok(orderChecks > 0 && barChecks > 0, 'the primary night bar and ranking checks ran');
 }
 
 console.log(`broadcast stand layout: ${checks} checks passed`);
