@@ -1,0 +1,35 @@
+desktop/README.md
+  s_e21f514b158b36::t_b7b77576b3f77d 87-88
+desktop/src-tauri/tauri.conf.json
+  s_21d25da67040be::t_850bbd54b6858a 45
+docs/releases.md
+  s_e21f514b158b36::t_cbb708adcbd4d4 51-52
+tests/ci-workflows.test.mjs
+  s_21d25da67040be::t_c1622ecbdbcdb2 52,54
+tests/release-meta.test.mjs
+  s_e21f514b158b36::t_634546db255cd7 72,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5065cbcebb3b5ecdc243d1a7b1f475be8524e2ac",
+  "prompts": {},
+  "sessions": {
+    "s_21d25da67040be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73d4a581-bd37-448e-b817-223a14310f66",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_e21f514b158b36": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d63efe94cffeUKHGo6LKwzDwrc",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
