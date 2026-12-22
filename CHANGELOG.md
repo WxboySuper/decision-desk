@@ -17,6 +17,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed
+- On air, the map frame drops its ← National results, map or tiles, and President / Senate / House controls. (#85)
+- On a House district map, city names appear only inside the district shown, so Louisville and Lexington no longer float outside a district. (#85)
+- On air, not-yet-reporting counties on the House county map use the same dark fill as the statewide map. (#85)
 - Candidate names on a state projection's results card are no longer cut off by the vote count. (#80)
 
 ### Fixed
