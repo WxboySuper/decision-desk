@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
-- Desktop releases on GitHub and the in-app update prompt list what changed since the previous release.
+- Desktop releases on GitHub and the in-app update prompt list what changed since the previous release. (#44)
 
 ### Fixed
 - Multiplayer rooms recover old cached clients whose resume token is rejected by rejoining with a fresh identity, upgrade pre-token rooms to hashed tokens, and keep broadcast rooms from expiring early after viewers disconnect. (#229)
