@@ -100,6 +100,7 @@
     "tsx tests/broadcaster-clock.test.ts",
     "tsx tests/broadcaster-graphics-library.test.tsx",
     "tsx tests/broadcaster-autofeed.test.ts",
+    "tsx tests/broadcast-primary-seats.test.ts",
     "tsx tests/broadcaster-cue.test.ts",
     "tsx tests/broadcaster-session.test.ts",
     "tsx tests/broadcast-clock.test.ts",
