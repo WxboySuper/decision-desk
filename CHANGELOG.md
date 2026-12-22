@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Fixed
+- On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
+
 ### Changed
 - The control room starts each polls-closing countdown by itself, and all five seconds show after the transition clears. Turn it off with "Start poll countdowns automatically". (#88)
 - State roundup, closest races and watchlist boards show six larger race cards a page, with bigger names and figures that use the whole card. (#87)

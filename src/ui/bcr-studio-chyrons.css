@@ -114,6 +114,7 @@
 @media (prefers-reduced-motion: reduce) { .bcr-frame .observer-ticker-track { animation: none; } }
 
 /* ── On-air banners ───────────────────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .bcr-stage > .observer-chyron { top: auto; height: auto; bottom: 1.2rem; align-content: end; z-index: 9; }
 .bcr-frame .observer-chyron-banner {
   background: linear-gradient(100deg, var(--sc-surface-raised), var(--sc-surface));
   color: var(--sc-text);

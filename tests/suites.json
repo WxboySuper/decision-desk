@@ -150,6 +150,7 @@
     "tsx tests/whats-new.test.tsx",
     "tsx tests/district-presidential.test.ts",
     "tsx tests/district-partition.test.ts",
+    "tsx tests/broadcast-program-chyron.test.tsx",
     "tsx tests/house-map-cities.test.ts",
     "tsx tests/house-county-fills.test.ts",
     "tsx tests/broadcast-on-air-map-tools.test.ts"
