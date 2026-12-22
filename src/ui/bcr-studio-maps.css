@@ -139,6 +139,12 @@
 /* ── Map results board (national + state/race) ───────────────────────────────────────────────────────────── */
 .bcr-frame .bc-stage,
 .bcr-frame .bc-stage.bc-clean { background-color: var(--sc-canvas); color: var(--sc-text); }
+/* The graphics layer sits inside the stage, above the lower bars, not over the whole frame. */
+.bcr-frame .bcr-stage { position: relative; }
+/* Keep a gap between a candidate's first and last name on the on-air cards. */
+.bcr-frame .primary-bc-name small { margin-right: 0.5em; }
+/* On air the race picture takes the space above the lower bars (not the whole frame). */
+.bcr-frame .primary-broadcast.bc-stage.bc-clean { width: 100%; height: auto; max-height: none; aspect-ratio: auto; flex: 1 1 0; min-height: 0; }
 .bcr-frame .bc-stage.bc-map-results.mr-national,
 .bcr-frame .bc-stage.bc-map-results.mr-race {
   background: var(--sc-broadcast-field) !important;

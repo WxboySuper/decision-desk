@@ -5,7 +5,7 @@ import { activeCall } from './common';
 import { fitBounds, loadCountyGeometry, type Bounds, type CountyGeometry } from './mapGeometry';
 import { fmtPct, fmtVotes, partyColor } from './format';
 import { useGameVersion } from './store';
-import { houseCityPoints, placeHouseCityLabels } from './houseCityLabels';
+import { districtCityPoints, houseCityPoints, placeHouseCityLabels } from './houseCityLabels';
 import { ZOOM_REQUEST_MAX_AGE_MS, type MapZoomRequest } from './live-zoom';
 import { houseCountyCoverage, loadHouseCountyPieces, type HouseCountyPiece, type HouseCountyResult } from './houseCountyResults';
 
@@ -270,7 +270,7 @@ function DistrictCountyDetail({ district, race, stateName, clean, version, legac
   const vb = useMemo(() => fitBounds(district.bbox, size.width / Math.max(1, size.height)), [district, size]);
   const px = vb[2] / Math.max(1, size.width);
   const cityFontPixels = Math.max(11, Math.min(18, size.width * .036));
-  const cityLabels = useMemo(() => placeHouseCityLabels(houseCityPoints(race.state).filter(city => city.dotX >= vb[0] && city.dotX <= vb[0] + vb[2] && city.dotY >= vb[1] && city.dotY <= vb[1] + vb[3]), vb, px, cityFontPixels, []), [race.state, vb, px, cityFontPixels]);
+  const cityLabels = useMemo(() => placeHouseCityLabels(districtCityPoints(race.state, [district.d]).filter(city => city.dotX >= vb[0] && city.dotX <= vb[0] + vb[2] && city.dotY >= vb[1] && city.dotY <= vb[1] + vb[3]), vb, px, cityFontPixels, []), [race.state, vb, px, cityFontPixels]);
   useEffect(() => {
     setSelectedFips(null); setHoveredFips(null);
     backButton.current?.focus({ preventScroll: true });

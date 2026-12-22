@@ -4,4 +4,4 @@ dist
 *.log
 desktop/src-tauri/target
 desktop/src-tauri/gen
-desktop/src-tauri/tauri.release.conf.json
+desktop/src-tauri/tauri.release.conf.json*.tsbuildinfo

@@ -97,6 +97,12 @@ Release notes are the `CHANGELOG.md` entries that the previous release on the sa
 
 The `windows-installer` release holds one file, `Decision-Desk-Setup.exe`, which the website links to. CI replaces it on each dev release until a stable release exists, then only on stable releases.
 
+## Back-to-back merges
+
+Each run on `main` starts its checks and installer build straight away. Only the release job waits, one release at a
+time. If a newer build is already live when a run gets there, it releases nothing and the newer one covers it.
+Rerunning an old run therefore does not roll back; revert the change and merge instead.
+
 ## All or nothing
 
 The website and the desktop app are released by one job, after every check has passed and the installer is built

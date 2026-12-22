@@ -85,3 +85,11 @@ assert.equal(releaseNotes(after), '### Added\n- New thing wrapped. (#3)\n\n### F
 assert.equal(releaseNotes(before), '### Fixed\n- Old fix. (#1)', 'Unreleased may be the last section');
 
 console.log('release metadata: passed');
+
+{
+  const { isSuperseded } = await import('../scripts/release-meta.mjs');
+  assert.equal(isSuperseded('10', '{"number":"11"}'), true);
+  assert.equal(isSuperseded('10', '{"number":10}'), false);
+  assert.equal(isSuperseded('10', '{"number":9}'), false);
+  assert.equal(isSuperseded('10', ''), false, 'an unreachable site does not block a release');
+}

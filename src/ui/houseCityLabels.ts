@@ -49,3 +49,33 @@ export function placeHouseCityLabels(points: HouseCityPoint[], vb: Bounds, px: n
   }
   return result;
 }
+
+/** Even-odd test of a point against every subpath of an SVG path made of M and L moves (as the district shapes are). */
+export function pointInPath(x: number, y: number, d: string): boolean {
+  let inside = false;
+  let start: [number, number] | null = null, prev: [number, number] | null = null;
+  const crossEdge = (a: [number, number], b: [number, number]) => {
+    if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+  };
+  for (const command of d.match(/[MLZmlz][^MLZmlz]*/g) ?? []) {
+    const type = command[0].toUpperCase();
+    const numbers = command.slice(1).trim().split(/[\s,]+/).filter(Boolean).map(Number);
+    if (type === 'Z') {
+      if (prev && start) crossEdge(prev, start);
+      prev = start;
+      continue;
+    }
+    for (let i = 0; i + 1 < numbers.length; i += 2) {
+      const point: [number, number] = [numbers[i], numbers[i + 1]];
+      if (type === 'M' || !prev) { start = point; prev = point; continue; }
+      crossEdge(prev, point);
+      prev = point;
+    }
+  }
+  return inside;
+}
+
+/** The cities of a state that sit inside the drawn shape of a district (or any of its counties), never outside it. */
+export function districtCityPoints(state: string, shapes: string[]): HouseCityPoint[] {
+  return houseCityPoints(state).filter(city => shapes.some(d => pointInPath(city.dotX, city.dotY, d)));
+}

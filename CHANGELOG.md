@@ -12,15 +12,33 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ### Added
 - Random races in the control room's auto feed take filters on each item: offices, close races (within 2, 5 or 10 points) and a minimum vote in (5, 10, 25 or 50 percent). When nothing matches, the pick widens and the producer sees a note. (#89)
 
+### Fixed
+- On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
+
+### Changed
+- The control room starts each polls-closing countdown by itself, and all five seconds show after the transition clears. Turn it off with "Start poll countdowns automatically". (#88)
+- State roundup, closest races and watchlist boards show six larger race cards a page, with bigger names and figures that use the whole card. (#87)
+- The auto feed monitor shows each cut with its transition, instead of jumping to the next picture. (#84)
+
 ### Changed
 - Random races favour races nobody has called: a called race gets a check-in about 1 pick in 5 by default, and never airs back to back while an uncalled race is ready. (#89)
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed
+- On air, the map frame drops its ← National results, map or tiles, and President / Senate / House controls. (#85)
+- On a House district map, city names appear only inside the district shown, so Louisville and Lexington no longer float outside a district. (#85)
+- On air, not-yet-reporting counties on the House county map use the same dark fill as the statewide map. (#85)
 - Candidate names on a state projection's results card are no longer cut off by the vote count. (#80)
 
 ### Fixed
 - A countdown, call or card taken while the auto feed runs no longer shows the feed's picture first: the graphic comes in from the take and the picture waits behind it. A graphic leaving for the next take, or for the picture behind it, changes in one transition instead of a hard cut. (#79)
+
+### Fixed
+- On air, a single race picture fills the 16:9 frame at any window size and drops the map zoom controls, so no "Whole US" button shows on the program output. (#77)
+- A finished primary night stays on the board until the next night opens, instead of dropping back to the pre-night view. (#77)
+- On air, the picture stops above the lower bars instead of running under them, and the "NEXT POLLS CLOSE" box keeps long state names such as New Hampshire and North Carolina whole. (#77)
+- On air, candidate names keep a gap between first and last name, and lower-bar labels no longer run together. (#77)
+- On air, no map shows a Whole US, zoom or reset button, on general-election statewide, House, governor and primary pictures alike, and the House seats map drops its select-a-state prompts. (#77)
 - "Unread only" in the broadcast notifications stays checked when you switch views. (#78)
 - The broadcaster control room holds the clock at each primary night's poll closings, runs the countdown and closing graphic for each one, and names the party primary, the same as a general election. Play at a hold lets the night run on. (#75)
 - Primary nights show the polls-closing graphic and its notice on the playing desk and in turn reports, labelled by each party's primary instead of President. (#72)
@@ -32,6 +50,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The on-air delegate count fits the broadcast screen: awarded delegates are solid, estimates are striped and labelled, and it drops its footer under the lower scroll bar. (#73)
 
 ### Added
+- The broadcaster control room's race lists and prep list show up to three plain facts per race in place of the generic tags: margin (Close, Competitive, Running away), how the counted areas compare with their pre-night expectation ("D running ahead of expected by 4 pts" or "On expected"), counting pace against the night's typical pace (fast, slow or stalled), a lead change in the last 30 minutes, a flip from the previous holder, an upset against a Safe or Likely rating, and call confidence. Hover a chip for its reason. (#83)
+- The control room's race list filters to races whose lead changed, flipped, upset or near a call, and sorts by the biggest gap from expectation. Waiting labels (Election Day, more counties, a large batch) show only when the missing vote holds up a close race or a near call. (#83)
 - Primary season broadcasts air a Primary night board in place of As we stand: each party’s delegates against the number to win, and tonight’s states (called, leading, still to close). (#63)
 
 ### Fixed

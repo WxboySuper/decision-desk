@@ -54,7 +54,7 @@ import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './d
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
 import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, officeOf, RANDOM_OFFICES, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, randomRaceOptionsOf, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
 import { RandomRaceFilters } from './broadcaster-random-filters';
-import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionSelect, useStageTransition, useUltrawide, type Line } from './BroadcasterParts';
+import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionedPicture, TransitionSelect, useStageTransition, useUltrawide, type Line, REVEAL_MS } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
 import type { AirMethod, AutoFeedItem, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
 import { emptyCue, clearCue, cueAction, cueLabels, planTake, takePictureTiming, dropFeedIds, removeShot, removeLowerThird, removeBanner, removeCrawl, removeOverlay, hasGraphics, isEmptyCue } from './broadcaster-cue';
@@ -271,6 +271,17 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const [live, setLive] = useState(() => init?.live ?? (game.playing || game.t >= 0));
   const [holdKey, setHoldKey] = useState(() => init && HOLD_PRESETS[init.holdKey] ? init.holdKey : 'closings');
   const hold = HOLD_PRESETS[holdKey].rules;
+  const [autoCountdown, setAutoCountdown] = useState(() => {
+    try { return localStorage.getItem('decision-desk:broadcaster:auto-countdown') !== 'false'; }
+    catch { return true; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('decision-desk:broadcaster:auto-countdown', String(autoCountdown)); } catch { /* Session only. */ }
+  }, [autoCountdown]);
+  // The countdown needs the clock stopped at its moment, whatever else is set to hold.
+  const stopsForClosings = hold.closings || autoCountdown;
+  const stopsForClosingsRef = useRef(stopsForClosings);
+  stopsForClosingsRef.current = stopsForClosings;
   const [cutTx, setCutTx] = useState<TransitionKind>('wipe');
   const [takeTx, setTakeTx] = useState<TransitionKind | ''>('');
   const [autoReady, setAutoReady] = useState(false);
@@ -1031,7 +1042,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           return;
         }
         // A primary night holds at its opening card and at each closing's countdown moment, whichever comes first.
-        const holdAt = holdRef.current.closings ? (primarySeason ? earliestStop(nextNightStop(game, releasedNights.current), nextClosingStop(game, released.current)) : nextClosingStop(game, released.current)) : null;
+        const holdAt = stopsForClosingsRef.current ? (primarySeason ? earliestStop(nextNightStop(game, releasedNights.current), nextClosingStop(game, released.current)) : nextClosingStop(game, released.current)) : null;
         const stopAt = primarySeason && ffRef.current === 'closing' ? earliestStop(nextNightStop(game, releasedNights.current), nextClosingStop(game, released.current)) : fastForwardStop(game, ffRef.current, released.current);
         const step = stepClock(game, dt, { holdAt, stopAt });
         // Remember which closing we stopped for; only dealing with that closing resumes the night.
@@ -1381,7 +1392,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     return !id || game.byId.get(id)?.kind !== 'HOU' || houseVolume === 'all' ||
       (houseVolume === 'watched' && (game.starred.has(id) || deskWatchSet.has(id)));
   });
-  const heldCloseT = hold.closings && !game.playing ? closingAt(game, released.current) : null;
+  const heldCloseT = stopsForClosings && !game.playing ? closingAt(game, released.current) : null;
   const readNotifications = (ids: string[], read: boolean) => setReadEntries(current => Object.fromEntries([...Object.entries(current), ...ids.map(id => [id, read] as const)]));
   const inboxProps = { heldCloseT, game, year, entries: visibleNotifications, onRead: readNotifications, onCue: putCue, onSkip: skip };
   const waitingCalls = new Map(notificationEntries.flatMap(entry =>
@@ -1539,6 +1550,20 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const pageShortcutTarget = () =>
     previewHasPages && (programPageCount < 2 || document.activeElement?.closest('[data-board-monitor="preview"]')) ? previewPages : programPages;
   const heldItem = waiting.find((item): item is ClosingItem => item.kind === 'closing' && item.closeT === heldCloseT);
+  /** Closings whose countdown has started by itself, so a re-render cannot start it twice. */
+  const autoCounted = useRef(new Set<number>());
+  const startCountdown = () => {
+    if (!heldItem) return;
+    const l = linkRef.current;
+    if (l) l.send({ kind: 'take', graphics: { overlays: [{ spec: { kind: 'closing', closeT: heldItem.closeT, mode: 'live', feedId: heldItem.id }, transition: 'wipe' }] } });
+    else runCountdown(heldItem);
+  };
+  useEffect(() => {
+    if (!autoCountdown || !live || !heldItem || autoCounted.current.has(heldItem.closeT)) return;
+    if (linkRef.current && role !== 'director') return;
+    autoCounted.current.add(heldItem.closeT);
+    startCountdown();
+  });
   const shortcuts: Partial<Record<ShortcutAction, () => void>> = {
     playPause: runsClock ? () => { if (!finished) togglePlaying(); } : undefined,
     take: () => takeCue('all'),
@@ -1574,12 +1599,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
         if (action && !action.disabled) { action.run(); readNotifications([entry.id], true); break; }
       }
     },
-    runCountdown: () => {
-      if (!heldItem) return;
-      const l = linkRef.current;
-      if (l) l.send({ kind: 'take', graphics: { overlays: [{ spec: { kind: 'closing', closeT: heldItem.closeT, mode: 'live', feedId: heldItem.id }, transition: 'wipe' }] } });
-      else runCountdown(heldItem);
-    },
+    runCountdown: startCountdown,
     skipClosing: () => { if (heldItem) skip([heldItem.id]); },
     ffVotes: () => { if (!finished) startFf('votes'); },
     ffClosing: () => { if (!finished) startFf('closing'); },
@@ -1670,11 +1690,11 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
               {kind === 'preview' && mirror ? <>
                 <div className="bcr-layer" inert>
                   <ShotPicture board={programBoard} picture={air} page={programPages.index} shot={program} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />
-                  <OnAirGraphicView presented={presented} game={game} air={air} station={station} primarySeason={primarySeason} leadIn={leadIn} overlayHeld={overlayHeld} duplicate />
+                  <OnAirGraphicView presented={presented} game={game} air={air} station={station} primarySeason={primarySeason} leadIn={leadIn} overlayHeld={overlayHeld} closingDelayMs={stage.phase === 'idle' ? 0 : REVEAL_MS[stage.kind]} duplicate />
                 </div>
                 <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
               </> : kind === 'preview' ? <ShotPicture board={previewBoard} picture={previewGame} page={previewPage} shot={previewShot} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />
-                : <Fragment key={JSON.stringify(shot)}><ShotPicture board={dataForShot(shot)} picture={air} shot={shot} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} /></Fragment>}
+                : <TransitionedPicture shot={shot} how={playing?.transition ?? autoTx} station={station.name}>{shown => <ShotPicture board={dataForShot(shown)} picture={air} shot={shown} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />}</TransitionedPicture>}
               {kind === 'preview' && !nightOver && previewOverlay && <BroadcasterOverlayPreview key={`${previewOverlay.id}:${previewReplay}:${JSON.stringify(previewOverlay.overlay)}`}
                 game={game} air={previewGame} overlay={previewOverlay.overlay} feed={feed.items} events={nightEvents} station={station} />}
             </main>
@@ -1756,7 +1776,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   };
   let body: ReactNode;
   if (view === 'prep') {
-    body = <BroadcasterPrep game={game} shelf={shelf} onShelf={editShelf} deskWatch={deskWatch} onHideDeskRace={hideDeskRace} autoFeed={autoFeed} statusFor={statusFor}
+    body = <BroadcasterPrep game={game} shelf={shelf} onShelf={editShelf} deskWatch={deskWatch} onHideDeskRace={hideDeskRace} autoFeed={autoFeed} statusFor={statusFor} marks={deskMarks}
       onAddToFeed={addToFeed} onOpenAutoFeed={() => setView('autofeed')} onToggleWatch={toggleWatch}
       live={link ? link.live : live} roomRole={link ? role : undefined} onRestart={link ? () => { linkRef.current?.send({ kind: 'restart-night' }); } : undefined} onGoLive={() => { if (allowedViews.includes('director')) setView('director'); const l = linkRef.current; if (l) { if (role === 'director' && !l.live) l.send({ kind: 'go-live' }); return; } if (!live) { setLive(true); game.setPlaying(true); } }} />;
   } else if (view === 'director') {
@@ -1766,7 +1786,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       <section className="bcr-area bcr-rail" style={{ gridArea: 'board' }} aria-label="Races">
         <div className="bcr-rail-head"><span>{link && role !== 'director' ? 'Click a race to ready it in Up next' : 'Click a race to cut to it'}</span><TransitionSelect value={cutTx} onChange={setCutTx} label="Cut transition" /></div>
         <ShotContext game={air} shot={program} onSelect={chooseRace}>
-          <LiveSidebar persistKey="bcr:rail" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
+          <LiveSidebar reads persistKey="bcr:rail" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
         </ShotContext>
       </section>
     </>;
@@ -1871,7 +1891,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           <section className="bcr-area bcr-rail bcr-anchor-races" aria-label="Races">
             <BroadcastDeskCall game={air} contestId={deskPick} aired={onAir.isAired} readOnly status={deskPick ? deskStatus(game, game.byId.get(deskPick)!, onAir.isAired).label : undefined} />
             <ShotContext game={air} shot={deskPick ? { kind: 'race', contestId: deskPick } : program} onSelect={setDeskPick}>
-              <LiveSidebar persistKey="bcr:anchor" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
+              <LiveSidebar reads persistKey="bcr:anchor" game={air} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
             </ShotContext>
           </section>
         </aside>}
@@ -1887,7 +1907,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           <div className="bcr-rail-head"><span>{humanDesk ? 'Click a race to work it. Your calls go to Graphics; nothing airs until they take it.' : 'The AI desk is making the calls tonight'}</span></div>
           <BroadcastDeskCall key={deskPick} game={game} contestId={deskPick} aired={onAir.isAired} readOnly={!humanDesk} onDecide={decision => link.send({ kind: 'desk', decision })} />
           <ShotContext game={game} shot={deskPick ? { kind: 'race', contestId: deskPick } : program} onSelect={setDeskPick}>
-            <LiveSidebar persistKey="bcr:desk" game={game} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
+            <LiveSidebar reads persistKey="bcr:desk" game={game} side="right" labels={RACE_LIST_LABELS} marks={deskMarks} markReason={markReason} deskWatch={deskWatchSet} onHideDeskRace={hideDeskRace} statusFor={statusFor} />
           </ShotContext>
         </section>}
       </div>
@@ -1944,6 +1964,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
                   {Array.from({ length: SLOW_SPEEDS.length + SPEEDS.length }, (_, k) => k - SLOW_SPEEDS.length).map(i => <option key={i} value={i}>{link ? displayedClockRate(i) : speedLabel(i)}</option>)}
                 </select></label>
                 <label>Clock holds<select value={holdKey} onChange={e => chooseHold(e.target.value)}>{Object.entries(HOLD_PRESETS).map(([k, p]) => <option key={k} value={k}>{p.label}</option>)}</select></label>
+                <label className="bcr-sound"><input type="checkbox" checked={autoCountdown} onChange={e => setAutoCountdown(e.target.checked)} /> Start poll countdowns automatically</label>
               </>}
               <ScenarioLine game={game} />
               {role === 'director' && <details><summary>Transitions</summary>

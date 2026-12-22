@@ -651,6 +651,16 @@
 .bcr-app .live-row-line .badge.race-desk-status.ready { background: color-mix(in srgb, var(--sc-good) 18%, var(--sc-surface)); color: var(--sc-good); border-color: color-mix(in srgb, var(--sc-good) 45%, var(--sc-line)); }
 .bcr-app .mark-dot { background: var(--sc-surface); color: var(--sc-text-secondary); border: 1px solid var(--sc-line-strong); border-radius: 5px; }
 .bcr-app .race-list-status { font-family: var(--sc-font-ui); }
+/* Race reads: one plain fact per chip. Colours come from the shared tokens, mixed into the raised surface, so text stays readable. */
+.race-read-chips, .race-read-line { display: inline-flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.race-read-chip { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--sc-font-ui, inherit); font-size: 11px; font-weight: 700; line-height: 1.45; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--sc-line-strong); color: var(--sc-text); background: var(--sc-surface-raised); }
+.race-read-chip.tone-alert { border-color: var(--sc-red); background: color-mix(in srgb, var(--sc-red) 30%, var(--sc-surface-raised)); }
+.race-read-chip.tone-call { border-color: var(--sc-good); background: color-mix(in srgb, var(--sc-good) 26%, var(--sc-surface-raised)); }
+.race-read-chip.tone-close { border-color: var(--sc-gold); background: color-mix(in srgb, var(--sc-gold) 30%, var(--sc-surface-raised)); }
+.race-read-chip.tone-ahead { border-color: var(--sc-blue); background: color-mix(in srgb, var(--sc-blue) 34%, var(--sc-surface-raised)); }
+.race-read-chip.tone-pace { border-color: var(--sc-cyan); background: color-mix(in srgb, var(--sc-cyan) 26%, var(--sc-surface-raised)); }
+.race-read-chip.tone-wait { border-color: var(--sc-warn); background: color-mix(in srgb, var(--sc-warn) 26%, var(--sc-surface-raised)); }
+.race-read-chip.tone-neutral { border-color: var(--sc-line-strong); background: var(--sc-surface-raised); }
 .bcr-app .race-list-ready { font-family: var(--sc-font-ui); }
 .bcr-app .live-empty { color: var(--sc-text-muted); }
 
