@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Changed
+- State roundup, closest races and watchlist boards show six larger race cards a page, with bigger names and figures that use the whole card. (#87)
 - The auto feed monitor shows each cut with its transition, instead of jumping to the next picture. (#84)
 
 ### Changed
