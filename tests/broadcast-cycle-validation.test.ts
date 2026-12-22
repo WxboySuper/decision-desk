@@ -95,5 +95,11 @@ ok(plainHuman.result.type === 'broadcast-ack' && plainOptions.broadcast!.deskMod
 ok(valid({ kind: 'skip', until: 'votes', afterSpeedIdx: 3, capT: 42 }), 'a votes skip accepts its explicit primary cap');
 ok(valid({ kind: 'skip', until: 'closing', afterSpeedIdx: 3, capT: 42 }), 'a closing skip accepts its explicit primary cap');
 
+const randomItem = { id: 'feed-7', source: { kind: 'slot', slot: 'random' }, seconds: 120, transition: 'dissolve', raceSeconds: 15 };
+ok(valid({ kind: 'playlist', items: [randomItem] } as BroadcastOp), 'a shared loop accepts a random races item with its race length');
+ok(!valid({ kind: 'playlist', items: [{ ...randomItem, raceSeconds: 500 }] } as BroadcastOp), 'a random races race length above the desk limit is rejected');
+ok(!valid({ kind: 'playlist', items: [{ id: 'feed-8', source: { kind: 'slot', slot: 'closest' }, seconds: 15, transition: 'cut', raceSeconds: 15 }] } as BroadcastOp), 'only the random races item may carry a race length');
+ok(valid({ kind: 'playlist', items: [{ id: 'feed-9', source: { kind: 'slot', slot: 'justClosed' }, seconds: 15, transition: 'cut' }] } as BroadcastOp), 'the other smart slots still validate without a race length');
+
 console.log(`broadcast cycle validation: ${checks} checks passed`);
 
