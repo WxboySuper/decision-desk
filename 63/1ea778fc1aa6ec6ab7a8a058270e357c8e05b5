@@ -1,0 +1,87 @@
+CHANGELOG.md
+  s_c011972a8780e9::t_868fd5a2902e5a 14-17,21-23,25-28
+desktop/src-tauri/tauri.conf.json
+  s_d4f9c3859b374e::t_18639fb9e36dc1 20
+docs/broadcaster-mode.md
+  s_d4f9c3859b374e::t_d305e7c4087f51 96-100
+src/shared/protocol.ts
+  s_d4f9c3859b374e::t_9958fc5a33e34b 99-100,117
+src/ui/BroadcastBoards.tsx
+  s_d4f9c3859b374e::t_3b3239129c7621 59
+src/ui/BroadcasterDesk.tsx
+  s_d4f9c3859b374e::t_75c6016838ccdc 45,47,51,109-110,290,425-426,674-684,688-693,702-711,826,1030,1032,1164,1168,1210,1222-1224,1496,1649-1650,1708,1791
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_d4f9c3859b374e::t_2478c39223c687 45,89-90,208
+src/ui/BroadcasterPrep.tsx
+  s_d4f9c3859b374e::t_90399434f76b4e 42-43,75-76,91,95
+src/ui/broadcast-graphics-types.ts
+  s_d4f9c3859b374e::t_101bc22baf23b9 104-105
+src/ui/broadcast-graphics.ts
+  s_d4f9c3859b374e::t_c7137d00b806d5 10,12,29-45,47-49,51,54,69-73,76,79,97,367,384
+src/ui/broadcaster-autofeed.ts
+  s_d4f9c3859b374e::t_e7db80b31a1b10 6-10,14-26,28-29,33,35,60-63,69,123-124,144,147-237
+src/ui/broadcaster-play.ts
+  s_d4f9c3859b374e::t_5353748ed6da62 1-12
+src/ui/broadcaster-types.ts
+  s_d4f9c3859b374e::t_a667156fddd0b5 85-86,88-89
+src/ui/desk-marks.ts
+  s_d4f9c3859b374e::t_c142b136aa71d0 33-35,106-132,135,159,179,183,200-211,226
+src/ui/local-music.ts
+  s_d4f9c3859b374e::t_1591f6bf4d0f78 26
+src/ui/race-notes.ts
+  s_d4f9c3859b374e::t_5573d2c55c891a 8,11
+src/ui/resume-after-update.ts
+  s_d4f9c3859b374e::t_0bed085e534c52 159-164
+src/ui/whats-new.ts
+  s_c011972a8780e9::t_50077f10ecf378 3-15,21
+src/worker/broadcast-validation.ts
+  s_d4f9c3859b374e::t_024eba70851661 9,120,122-126
+tests/broadcast-cycle-room.test.mjs
+  s_d4f9c3859b374e::t_de1446f0fbb07b 87,151
+tests/broadcast-cycle-validation.test.ts
+  s_d4f9c3859b374e::t_aea5c17b00df85 98-108
+tests/broadcast-room.test.mjs
+  s_d4f9c3859b374e::t_754469c31f542f 77,98,130-131,181
+tests/broadcaster-autofeed.test.ts
+  s_d4f9c3859b374e::t_361c1df7e64ce6 3-4,73-167
+tests/broadcaster-primary.test.ts
+  s_d4f9c3859b374e::t_3dff31f8e5b88f 4-5,110-121
+tests/local-music.test.ts
+  s_d4f9c3859b374e::t_1952a3e387c991 2-7,12-16
+tests/primary-desk-labels.test.ts
+  s_d4f9c3859b374e::t_6c9bc25d472d27 1-69
+tests/primary-multiplayer.test.ts
+  s_d4f9c3859b374e::t_278b4cd9907d15 141
+tests/random-night.test.ts
+  s_d4f9c3859b374e::t_dce323b7f15afc 68
+tests/resume-after-update.test.ts
+  s_d4f9c3859b374e::t_91875c64dd690d 23,201-205
+tests/room-report.test.mjs
+  s_d4f9c3859b374e::t_e78bddc291a82e 137
+tests/suites.json
+  s_d4f9c3859b374e::t_4003ac22232d4f 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "631ea778fc1aa6ec6ab7a8a058270e357c8e05b5",
+  "prompts": {},
+  "sessions": {
+    "s_c011972a8780e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "287041c7-a1c0-48f8-9997-fa780e896c99",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_d4f9c3859b374e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bb77b4fc-7d21-4dda-ada2-0d490ad38233",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
