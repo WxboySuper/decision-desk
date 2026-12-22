@@ -1,0 +1,21 @@
+tests/ci-workflows.test.mjs
+  s_e21f514b158b36::t_a4feee94be88ad 68-69
+tests/desktop-updater.test.ts
+  s_e21f514b158b36::t_4f9c09370558cb 3,33-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "12f370e8044cde75cd225b9a40249214375c55aa",
+  "prompts": {},
+  "sessions": {
+    "s_e21f514b158b36": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d63efe94cffeUKHGo6LKwzDwrc",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
