@@ -1,0 +1,21 @@
+tests/broadcast-on-air-map-tools.test.ts
+  s_cbdca71c56ba7e::t_62dd9ec3648f95 1-13
+tests/suites.json
+  s_cbdca71c56ba7e::t_785949db008ad1 146-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62bbd1f8555d7d0174ea72b8918b2c4c17cc2624",
+  "prompts": {},
+  "sessions": {
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
