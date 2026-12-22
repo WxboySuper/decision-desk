@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_3de11d6077aa5a::t_b47f72a0e7214a 13
+src/ui/BroadcasterDesk.tsx
+  s_3de11d6077aa5a::t_a3c4a85d5daa93 56,273-283,1028,1378,1536-1549,1585,1676,1948
+src/ui/BroadcasterParts.tsx
+  s_3de11d6077aa5a::t_5be7d6ddbb890b 88
+src/ui/ObserverClosing.tsx
+  s_3de11d6077aa5a::t_e22c2ac9dc99c2 9-11,20-21,23,25
+src/ui/PollClosingGraphic.tsx
+  s_3de11d6077aa5a::t_4a86f8deeabc27 20,27-28,43-44,69
+src/ui/broadcaster-program.tsx
+  s_3de11d6077aa5a::t_e433715e700f48 28,75,78,88,128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8844b4c6e0c9becabaff6e1d14353a327005c7d0",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
