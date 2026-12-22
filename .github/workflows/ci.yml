@@ -12,6 +12,8 @@ name: CI
 #   push to main, or manual run     stages 1-5, website + DEV pre-release
 #   v* tag, or manual with version  stages 1-5, STABLE desktop release (the website already has that commit)
 #
+# Runs on main do not wait for each other: checks and the installer build start at once, and only the release job
+# queues. A run that reaches it after a newer build is already live releases nothing.
 # All or nothing: if any step of the release fails, the website is rolled back and the desktop release removed.
 # All jobs use GitHub-hosted runners. Secrets only reach the package and release jobs, never pull requests.
 on:
@@ -29,8 +31,9 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request replaces its run. Every run on main gets its own group, so none waits to start.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') }}
 
 env:
@@ -421,15 +424,10 @@ jobs:
           fi
           npm --prefix desktop run tauri -- build --config src-tauri/tauri.release.conf.json
 
-      - name: Stage installer, signature and updater manifest
+      - name: Stage the installer and signature
         shell: bash
         env:
           VERSION: ${{ needs.plan.outputs.version }}
-          TAG: ${{ needs.plan.outputs.tag }}
-          BUILD_NUMBER: ${{ needs.plan.outputs.build_number }}
-          BUILD_SHA: ${{ github.sha }}
-          CHANNEL: ${{ needs.plan.outputs.channel }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           installer=$(find desktop/src-tauri/target/release/bundle/nsis -maxdepth 1 -name '*-setup.exe' | head -n 1)
@@ -441,45 +439,17 @@ jobs:
             echo "::error title=Updater signature missing::Tauri did not produce the .sig file next to the installer. Check TAURI_SIGNING_PRIVATE_KEY and the createUpdaterArtifacts override."
             exit 1
           fi
-          # Change notes: CHANGELOG entries added since the last release on this channel.
-          prerelease=$([ "$CHANNEL" = "dev" ] && echo true || echo false)
-          previous=$(gh release list --limit 100 --json tagName,isPrerelease,publishedAt \
-            --jq "[.[] | select(.isPrerelease == $prerelease and (.tagName | startswith(if $prerelease then \"dev-\" else \"v\" end)) and .tagName != \"$TAG\")] | sort_by(.publishedAt) | last | .tagName // empty")
-          if [ -n "$previous" ]; then
-            git fetch --no-tags --depth=1 origin "refs/tags/$previous"
-            git show FETCH_HEAD:CHANGELOG.md > previous-changelog.md
-            node scripts/release-meta.mjs notes CHANGELOG.md previous-changelog.md > release-notes.md
-          else
-            node scripts/release-meta.mjs notes CHANGELOG.md > release-notes.md
-          fi
-          cat release-notes.md
           asset=$(node scripts/release-meta.mjs installer-name "$VERSION")
           mkdir -p release-assets
           cp "$installer" "release-assets/$asset"
           cp "$installer.sig" "release-assets/$asset.sig"
-          node scripts/release-meta.mjs manifest \
-            --version "$VERSION" \
-            --tag "$TAG" \
-            --repo "$GITHUB_REPOSITORY" \
-            --installer "$asset" \
-            --signature-file "release-assets/$asset.sig" \
-            --notes "$(sed 's/^### //' release-notes.md)" \
-            --out release-assets/latest.json
           ls -l release-assets
-          if [ "$CHANNEL" = "dev" ]; then
-            about="Development pre-release for the Dev channel"
-          else
-            about="Stable release for the Stable channel"
-          fi
-          printf '\n\n---\n%s, built by CI run #%s from commit %s.\n' "$about" "$BUILD_NUMBER" "${BUILD_SHA:0:7}" >> release-notes.md
 
       # Held here until everything can ship together.
       - uses: actions/upload-artifact@v4
         with:
           name: release-assets
-          path: |
-            release-assets
-            release-notes.md
+          path: release-assets
           if-no-files-found: error
           retention-days: 7
 
@@ -497,10 +467,11 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
-    # Never run two releases at once, and never cancel one halfway.
+    # Never run two releases at once, and never cancel one halfway. Waiting releases all keep their place.
     concurrency:
       group: deploy-production
       cancel-in-progress: false
+      queue: max
     environment:
       name: production
       url: ${{ env.SITE_URL }}
@@ -512,18 +483,32 @@ jobs:
           node-version: 22
           cache: npm
 
+      # Runs can finish out of order. An older one must not put the site or the Dev channel back.
+      - name: Is a newer build already live?
+        id: guard
+        if: needs.plan.outputs.channel != 'stable'
+        env:
+          BUILD_NUMBER: ${{ needs.plan.outputs.build_number }}
+        run: |
+          live=$(curl -fsS -H 'cache-control: no-cache' "$SITE_URL/version.json" || true)
+          superseded=$(node scripts/release-meta.mjs superseded "$BUILD_NUMBER" "$live")
+          echo "superseded=$superseded" >> "$GITHUB_OUTPUT"
+          if [ "$superseded" = "true" ]; then
+            echo "::notice title=Nothing released::A build newer than #$BUILD_NUMBER is already live."
+          fi
+
       - name: Install
-        if: github.ref == 'refs/heads/main' && !inputs.version
+        if: github.ref == 'refs/heads/main' && !inputs.version && steps.guard.outputs.superseded != 'true'
         run: npm ci
 
       - uses: actions/download-artifact@v4
-        if: github.ref == 'refs/heads/main' && !inputs.version
+        if: github.ref == 'refs/heads/main' && !inputs.version && steps.guard.outputs.superseded != 'true'
         with:
           name: dist
           path: dist
 
       - name: Check deploy credentials
-        if: github.ref == 'refs/heads/main' && !inputs.version
+        if: github.ref == 'refs/heads/main' && !inputs.version && steps.guard.outputs.superseded != 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -540,7 +525,7 @@ jobs:
       # Deploys the Worker, its static assets (dist/) and applies Durable Object migrations.
       - name: Deploy
         id: web
-        if: github.ref == 'refs/heads/main' && !inputs.version
+        if: github.ref == 'refs/heads/main' && !inputs.version && steps.guard.outputs.superseded != 'true'
         run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -548,7 +533,7 @@ jobs:
 
       # The live site must report the build id we just shipped.
       - name: Verify the deployment is live
-        if: github.ref == 'refs/heads/main' && !inputs.version
+        if: github.ref == 'refs/heads/main' && !inputs.version && steps.guard.outputs.superseded != 'true'
         run: |
           expected=$(node -p "require('./dist/version.json').id")
           echo "expecting build $expected at $SITE_URL"
@@ -566,26 +551,67 @@ jobs:
 
       # Real multiplayer rooms against the live Durable Object: lobby, hidden picks, resolution, reconnect.
       - name: Smoke-test multiplayer on the live site
-        if: github.ref == 'refs/heads/main' && !inputs.version
+        if: github.ref == 'refs/heads/main' && !inputs.version && steps.guard.outputs.superseded != 'true'
         run: npm run mp:smoke
         env:
           MP_BASE_URL: ${{ env.SITE_URL }}
 
       - name: Smoke-test primary multiplayer on the live site
-        if: github.ref == 'refs/heads/main' && !inputs.version
+        if: github.ref == 'refs/heads/main' && !inputs.version && steps.guard.outputs.superseded != 'true'
         run: npm run mp:primary-smoke
         env:
           MP_BASE_URL: ${{ env.SITE_URL }}
 
       - uses: actions/download-artifact@v4
-        if: needs.plan.outputs.channel != 'none'
+        if: needs.plan.outputs.channel != 'none' && steps.guard.outputs.superseded != 'true'
         with:
           name: release-assets
-          path: .
+          path: release-assets
+
+      # Written here, one release at a time, so the notes compare against the release that really came before.
+      - name: Write change notes and the updater manifest
+        if: needs.plan.outputs.channel != 'none' && steps.guard.outputs.superseded != 'true'
+        shell: bash
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          BUILD_NUMBER: ${{ needs.plan.outputs.build_number }}
+          BUILD_SHA: ${{ github.sha }}
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Change notes: CHANGELOG entries added since the last release on this channel.
+          prerelease=$([ "$CHANNEL" = "dev" ] && echo true || echo false)
+          previous=$(gh release list --limit 100 --json tagName,isPrerelease,publishedAt \
+            --jq "[.[] | select(.isPrerelease == $prerelease and (.tagName | startswith(if $prerelease then \"dev-\" else \"v\" end)) and .tagName != \"$TAG\")] | sort_by(.publishedAt) | last | .tagName // empty")
+          if [ -n "$previous" ]; then
+            git fetch --no-tags --depth=1 origin "refs/tags/$previous"
+            git show FETCH_HEAD:CHANGELOG.md > previous-changelog.md
+            node scripts/release-meta.mjs notes CHANGELOG.md previous-changelog.md > release-notes.md
+          else
+            node scripts/release-meta.mjs notes CHANGELOG.md > release-notes.md
+          fi
+          cat release-notes.md
+          asset=$(node scripts/release-meta.mjs installer-name "$VERSION")
+          node scripts/release-meta.mjs manifest \
+            --version "$VERSION" \
+            --tag "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --installer "$asset" \
+            --signature-file "release-assets/$asset.sig" \
+            --notes "$(sed 's/^### //' release-notes.md)" \
+            --out release-assets/latest.json
+          if [ "$CHANNEL" = "dev" ]; then
+            about="Development pre-release for the Dev channel"
+          else
+            about="Stable release for the Stable channel"
+          fi
+          printf '\n\n---\n%s, built by CI run #%s from commit %s.\n' "$about" "$BUILD_NUMBER" "${BUILD_SHA:0:7}" >> release-notes.md
 
       - name: Publish release
         id: publish
-        if: needs.plan.outputs.channel != 'none'
+        if: needs.plan.outputs.channel != 'none' && steps.guard.outputs.superseded != 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
