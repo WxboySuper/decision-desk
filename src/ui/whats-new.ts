@@ -18,6 +18,10 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     items: [
       'The decision desk always has races to watch on your broadcast.',
       'The broadcaster control room stops at each primary poll closing for its countdown, like a general election.',
+      'As we stand comes in race bars or President first, and a primary season airs a primary night board in its place.',
+      'The delegate count fits the broadcast screen, with estimates labelled and no scrolling.',
+      'Presidential primaries say "presidential" in race lists and graphics, like "Iowa Democratic presidential primary".',
+      'In a primary season the desk labels primary races and flags a Surprise when the leader was not the pre-night favourite.',
     ],
   },
   {
