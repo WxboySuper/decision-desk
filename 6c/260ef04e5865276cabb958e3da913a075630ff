@@ -1,0 +1,19 @@
+tests/resume-after-update.test.ts
+  s_602c957f3a675e::t_12b2d8ea4aeeb5 19-22,158-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6c260ef04e5865276cabb958e3da913a075630ff",
+  "prompts": {},
+  "sessions": {
+    "s_602c957f3a675e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a04aa8e-a93e-4809-a240-d8732c28bd59",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
