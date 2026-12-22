@@ -1,0 +1,31 @@
+src/ui/BroadcasterDesk.tsx
+  s_12df3916dbf4b3::t_6505c7592549d9 47,1001
+src/ui/broadcaster-play.ts
+  s_12df3916dbf4b3::t_3a772211883cb0 1-8
+tests/broadcaster-primary.test.ts
+  s_3de11d6077aa5a::t_3edc964de9f57a 4-5,110-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8016bb1a939c23f90b910a17e991e608e4c11fbd",
+  "prompts": {},
+  "sessions": {
+    "s_12df3916dbf4b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3760969-2463-41dd-bd4f-20bdda7561a2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

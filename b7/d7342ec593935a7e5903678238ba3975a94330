@@ -1,0 +1,59 @@
+CHANGELOG.md
+  s_bcbdcf9af87c56::t_c75b571fbe1d6a 18-21
+docs/broadcaster-mode.md
+  s_3de11d6077aa5a::t_8e36a9a54c2247 96-100
+src/shared/protocol.ts
+  s_3de11d6077aa5a::t_52c726f80af6d5 99-100,117
+src/ui/BroadcasterDesk.tsx
+  s_3de11d6077aa5a::t_3c7efd3597c5f2 51,109-110,425-426,674-684,688-693,702-711,826,1210,1222-1224,1649-1650
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_3de11d6077aa5a::t_05886786cdec85 45,89-90,208
+src/ui/BroadcasterPrep.tsx
+  s_3de11d6077aa5a::t_1bc790f8944017 74-75,90,94
+src/ui/broadcaster-autofeed.ts
+  s_3de11d6077aa5a::t_5c14423f620ad1 6-10,14-26,28-29,33,35,60-63,69,123-124,144,147-237
+src/ui/broadcaster-types.ts
+  s_3de11d6077aa5a::t_8ac5316c8aa40c 85-86,88-89
+src/ui/whats-new.ts
+  s_bcbdcf9af87c56::t_3b507b6d4f88d1 9-15
+src/worker/broadcast-validation.ts
+  s_3de11d6077aa5a::t_9c44db68565ef4 9,120,122-126
+tests/broadcast-cycle-room.test.mjs
+  s_3de11d6077aa5a::t_a48bd4435625b0 87,151
+tests/broadcast-cycle-validation.test.ts
+  s_3de11d6077aa5a::t_82ba5c1e211e8d 98-108
+tests/broadcast-room.test.mjs
+  s_3de11d6077aa5a::t_f6afcbea73057a 77,98,130-131,181
+tests/broadcaster-autofeed.test.ts
+  s_3de11d6077aa5a::t_ccaf10b86a3020 3-4,73-167
+tests/primary-multiplayer.test.ts
+  s_3de11d6077aa5a::t_5429905f648291 141
+tests/random-night.test.ts
+  s_3de11d6077aa5a::t_06751fdfc28b35 68
+tests/room-report.test.mjs
+  s_3de11d6077aa5a::t_8419595d4ca573 137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7d7342ec593935a7e5903678238ba3975a94330",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_bcbdcf9af87c56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5188a242-a7bc-4891-9e95-a78fc522bb12",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
