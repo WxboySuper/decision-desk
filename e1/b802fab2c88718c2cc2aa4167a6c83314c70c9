@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_3de11d6077aa5a::t_06a6d6fc7a6e92 14
+src/ui/BroadcastBoards.tsx
+  s_3de11d6077aa5a::t_f86ba0db80e42c 4,40-41,215,217,271
+src/ui/broadcast-board-pages.ts
+  s_3de11d6077aa5a::t_81759d1d59a3ee 5-6,49-51
+src/ui/studio-boards-base.css
+  s_3de11d6077aa5a::t_f375579fabb3db 1078-1099
+tests/broadcast-boards.test.tsx
+  s_3de11d6077aa5a::t_2d635a0632ff0a 72-77,79,102,105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1b802fab2c88718c2cc2aa4167a6c83314c70c9",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
