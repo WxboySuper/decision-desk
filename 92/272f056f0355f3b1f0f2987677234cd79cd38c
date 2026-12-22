@@ -1,0 +1,19 @@
+.github/workflows/ci.yml
+  s_e21f514b158b36::t_f20cc5671a0073 186-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "92272f056f0355f3b1f0f2987677234cd79cd38c",
+  "prompts": {},
+  "sessions": {
+    "s_e21f514b158b36": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d63efe94cffeUKHGo6LKwzDwrc",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
