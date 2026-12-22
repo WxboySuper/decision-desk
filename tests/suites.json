@@ -94,6 +94,7 @@
     "tsx tests/broadcaster-prep.test.tsx",
     "tsx tests/broadcaster-night.test.ts",
     "tsx tests/race-lists-marks.test.tsx",
+    "tsx tests/race-read.test.ts",
     "tsx tests/event-cards.test.tsx",
     "tsx tests/broadcaster-feed.test.ts",
     "tsx tests/broadcast-graphics.test.ts",
