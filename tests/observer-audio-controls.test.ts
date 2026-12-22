@@ -252,6 +252,16 @@ console.log('observer pieces tests passed');
       mutedSfx.stinger(kind);
     }
     assert.ok(ctx2.sources.length > sourcesBefore, 'loaded stingers schedule sampled AudioBufferSourceNodes');
+
+    // 5. The projection cue is the recording once it has loaded, and muting effects cuts it off.
+    const inner = mutedSfx as unknown as { projection: unknown; projectionVoice: unknown };
+    inner.projection = { tag: 'projection' };
+    const oscillators = ctx2.oscillators;
+    mutedSfx.stinger('projection');
+    assert.equal(ctx2.sources.at(-1)!.buffer, inner.projection, 'a projection plays the recording');
+    assert.equal(ctx2.oscillators, oscillators, 'and nothing synthesized with it');
+    mutedSfx.setSfxMuted(true);
+    assert.equal(inner.projectionVoice, null, 'muting sound effects stops the recording');
     mutedSfx.stop();
 
     console.log(`observer sample loading tests passed (live fetches: ${orchestraUrls.length}, peak in-flight: ${peakInFlight})`);
