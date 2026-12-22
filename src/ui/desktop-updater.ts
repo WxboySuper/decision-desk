@@ -12,6 +12,14 @@ export const UPDATE_CHANNEL_KEY = 'decision-desk:desktop-update-channel';
 export const UPDATE_REPOSITORY = 'WxboySuper/decision-desk';
 export const STABLE_MANIFEST_URL = `https://github.com/${UPDATE_REPOSITORY}/releases/latest/download/latest.json`;
 export const DEV_RELEASES_URL = `https://api.github.com/repos/${UPDATE_REPOSITORY}/releases?per_page=100`;
+const RELEASE_PAGE_SIZE = 100;
+/** Enough pages for a long Dev history; a longer list gives up and the panel shows the newest notes only. */
+const MAX_RELEASE_PAGES = 5;
+const RELEASE_LIST_TIMEOUT_MS = 8000;
+
+export function releasesPageUrl(page: number): string {
+  return page > 1 ? `${DEV_RELEASES_URL}&page=${page}` : DEV_RELEASES_URL;
+}
 
 export interface StorageLike {
   getItem(key: string): string | null;
@@ -28,6 +36,14 @@ export interface ReleaseInfo {
   draft?: boolean;
   prerelease?: boolean;
   assets?: ReleaseAsset[];
+  /** The CHANGELOG entries this release adds (written by CI from scripts/release-meta.mjs). */
+  body?: string;
+}
+
+/** Change notes grouped by CHANGELOG section, each line once, newest first. */
+export interface ChangeGroup {
+  section: string;
+  items: string[];
 }
 
 export interface UpdaterDeps {
@@ -41,7 +57,11 @@ export interface UpdateCheckResult {
   endpoint?: string;
   currentVersion?: string;
   version?: string;
+  /** The newest release's notes from the updater manifest: what the panel shows when the full list is unavailable. */
   notes?: string;
+  /** Every change between the installed version and this one on this channel, when the release list loaded. */
+  changes?: ChangeGroup[];
+  changesLoaded?: boolean;
   error?: string;
 }
 
@@ -167,21 +187,134 @@ export function manifestUrlForTag(tag: string, repo = UPDATE_REPOSITORY): string
   return `https://github.com/${repo}/releases/download/${encodeURIComponent(tag)}/latest.json`;
 }
 
-type DevEndpoint = { status: 'endpoint'; endpoint: string } | { status: 'current' } | { status: 'offline' };
+/** Releases as far as they could be read. `complete` is false when a later page failed or the list is longer than the cap. */
+export interface ReleaseListing {
+  releases: ReleaseInfo[];
+  complete: boolean;
+}
 
-async function endpointForDev(deps: UpdaterDeps): Promise<DevEndpoint> {
+/** Releases in the repository, newest first, page by page. Null when even the first page fails or fetch is missing. */
+export async function fetchReleaseList(deps: UpdaterDeps = {}): Promise<ReleaseListing | null> {
   const fetchFn = deps.fetch ?? (typeof fetch !== 'undefined' ? fetch.bind(globalThis) : undefined);
-  if (!fetchFn) return { status: 'offline' };
-  try {
-    const response = await fetchFn(DEV_RELEASES_URL, { headers: { Accept: 'application/vnd.github+json' } });
-    if (!response.ok) return { status: 'offline' };
-    const releases = await response.json() as ReleaseInfo[];
-    if (!Array.isArray(releases)) return { status: 'offline' };
-    const selected = selectDevRelease(releases);
-    return selected ? { status: 'endpoint', endpoint: manifestUrlForTag(selected.tag) } : { status: 'current' };
-  } catch {
-    return { status: 'offline' };
+  if (!fetchFn) return null;
+  const releases: ReleaseInfo[] = [];
+  for (let page = 1; page <= MAX_RELEASE_PAGES; page++) {
+    const batch = await fetchReleasePage(fetchFn, releasesPageUrl(page));
+    if (!batch) return page === 1 ? null : { releases, complete: false };
+    releases.push(...batch);
+    if (batch.length < RELEASE_PAGE_SIZE) return { releases, complete: true };
   }
+  return { releases, complete: false };
+}
+
+async function fetchReleasePage(fetchFn: typeof fetch, url: string): Promise<ReleaseInfo[] | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), RELEASE_LIST_TIMEOUT_MS);
+  try {
+    const response = await fetchFn(url, { headers: { Accept: 'application/vnd.github+json' }, signal: controller.signal });
+    if (!response.ok) return null;
+    const batch: unknown = await response.json();
+    return Array.isArray(batch) ? batch as ReleaseInfo[] : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** The version a release stands for on a channel: dev-<version> pre-releases on Dev, v<version> full releases on Stable. */
+export function releaseVersion(item: ReleaseInfo, channel: UpdateChannel): string | null {
+  if (!item || item.draft) return null;
+  const tag = typeof item.tag_name === 'string' ? item.tag_name : '';
+  let version: string;
+  if (channel === 'dev') {
+    if (item.prerelease !== true || !tag.startsWith('dev-')) return null;
+    version = tag.slice('dev-'.length);
+  } else {
+    if (item.prerelease === true || !tag.startsWith('v')) return null;
+    version = tag.slice(1);
+  }
+  return parseVersion(version) ? version : null;
+}
+
+export interface ReleaseChange {
+  version: string;
+  body: string;
+}
+
+/** Releases on `channel` newer than `installed` and up to `target`, newest first. Null if `target` is not on that channel. */
+export function releaseChangesBetween(
+  releases: readonly ReleaseInfo[],
+  channel: UpdateChannel,
+  installed: string,
+  target: string,
+): ReleaseChange[] | null {
+  if (!parseVersion(installed) || !parseVersion(target)) return null;
+  const published: ReleaseChange[] = [];
+  for (const item of releases) {
+    const version = releaseVersion(item, channel);
+    if (version) published.push({ version, body: typeof item.body === 'string' ? item.body : '' });
+  }
+  if (!published.some((item) => item.version === target)) return null;
+  return published
+    .filter((item) => compareVersions(item.version, installed) > 0 && compareVersions(item.version, target) <= 0)
+    .sort((a, b) => compareVersions(b.version, a.version));
+}
+
+/** CHANGELOG entries in one release body. Wrapped lines join their entry; any other text (the CI footer) is ignored. */
+export function parseReleaseBody(body: string): { section: string; text: string }[] {
+  const entries: { section: string; text: string }[] = [];
+  let section = 'Changed';
+  let open: { section: string; text: string } | null = null;
+  for (const line of body.split(/\r?\n/)) {
+    if (line.startsWith('### ')) {
+      section = line.slice(4).trim() || 'Changed';
+      open = null;
+    } else if (line.startsWith('- ')) {
+      open = { section, text: line.slice(2).trim() };
+      entries.push(open);
+    } else if (open && /^\s+\S/.test(line)) {
+      open.text += ` ${line.trim()}`;
+    } else {
+      open = null;
+    }
+  }
+  return entries.filter((entry) => entry.text);
+}
+
+const SECTION_ORDER = ['Added', 'Changed', 'Fixed', 'Sim'];
+
+/** Merges release bodies (newest first) into one list per section. Each line appears once, at its newest release. */
+export function mergeChangeNotes(bodies: readonly string[]): ChangeGroup[] {
+  const seen = new Set<string>();
+  const groups = new Map<string, string[]>();
+  for (const body of bodies) {
+    for (const { section, text } of parseReleaseBody(body)) {
+      const key = text.replace(/\s+/g, ' ').toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      groups.set(section, [...(groups.get(section) ?? []), text]);
+    }
+  }
+  const rank = (section: string) => {
+    const index = SECTION_ORDER.indexOf(section);
+    return index === -1 ? SECTION_ORDER.length : index;
+  };
+  return [...groups]
+    .map(([section, items]) => ({ section, items }))
+    .sort((a, b) => rank(a.section) - rank(b.section));
+}
+
+/** Change groups for the installed-to-target range, or null unless the whole list was read and it contains that range. */
+export function changeGroupsFor(
+  listing: ReleaseListing | null,
+  channel: UpdateChannel,
+  installed: string,
+  target: string,
+): ChangeGroup[] | null {
+  if (!listing?.complete) return null;
+  const between = releaseChangesBetween(listing.releases, channel, installed, target);
+  return between ? mergeChangeNotes(between.map((change) => change.body)) : null;
 }
 
 /** Checks the selected channel. Network or shell failures return "offline" without throwing. */
@@ -189,10 +322,13 @@ export async function checkForUpdate(channel: UpdateChannel, deps: UpdaterDeps =
   const invoke = deps.invoke ?? defaultInvoke();
   if (!invoke) return { status: 'offline', channel };
   let endpoint: string;
+  let listing: ReleaseListing | null = null;
   if (channel === 'dev') {
-    const resolved = await endpointForDev(deps);
-    if (resolved.status !== 'endpoint') return { status: resolved.status, channel };
-    endpoint = resolved.endpoint;
+    listing = await fetchReleaseList(deps);
+    if (!listing) return { status: 'offline', channel };
+    const selected = selectDevRelease(listing.releases);
+    if (!selected) return { status: 'current', channel };
+    endpoint = manifestUrlForTag(selected.tag);
   } else {
     endpoint = STABLE_MANIFEST_URL;
   }
@@ -205,6 +341,8 @@ export async function checkForUpdate(channel: UpdateChannel, deps: UpdaterDeps =
     if (currentVersion && !isNewerVersion(version, currentVersion)) {
       return { status: 'current', channel, currentVersion };
     }
+    // The full list is for the panel only. If it fails, the install still goes ahead with the manifest's notes.
+    const changes = currentVersion ? changeGroupsFor(listing ?? await fetchReleaseList(deps), channel, currentVersion, version) : null;
     return {
       status: 'available',
       channel,
@@ -212,6 +350,8 @@ export async function checkForUpdate(channel: UpdateChannel, deps: UpdaterDeps =
       currentVersion,
       version,
       notes: typeof info.notes === 'string' ? info.notes : undefined,
+      changes: changes ?? undefined,
+      changesLoaded: changes !== null,
     };
   } catch (error) {
     return { status: 'offline', channel, endpoint, error: error instanceof Error ? error.message : String(error) };
