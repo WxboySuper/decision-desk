@@ -1,0 +1,19 @@
+tests/ci-workflows.test.mjs
+  s_e21f514b158b36::t_49132c1330eabc 23-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "341215161b00ce893198c21a654d0ebc89ff48c0",
+  "prompts": {},
+  "sessions": {
+    "s_e21f514b158b36": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d63efe94cffeUKHGo6LKwzDwrc",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
