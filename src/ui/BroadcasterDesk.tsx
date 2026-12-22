@@ -154,7 +154,7 @@ export function BroadcasterRoute({ query }: { query: URLSearchParams }) {
       modes: { pres: chambers.includes('p'), sen: chambers.includes('s'), gov: chambers.includes('g'), hou: chambers.includes('h') },
       observer: { ...(reckless === false ? {} : { reckless }), ...(name || color ? { station: { ...(name ? { name } : {}), ...(color ? { color: color.startsWith('#') ? color : `#${color}` } : {}) } } : {}) },
       difficulty: difficultyParam(query.get('difficulty')),
-      generationVersion: SOLO_GENERATION_VERSION as SetupOptions['generationVersion'], houseGeographyVersion: 2,
+      generationVersion: SOLO_GENERATION_VERSION as SetupOptions['generationVersion'], houseGeographyVersion: 3,
     };
   }, [seed]);
   // A saved night for this seed is offered for resuming before anything starts.

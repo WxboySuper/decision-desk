@@ -53,7 +53,8 @@ function generalSetup(setup: SetupOptions, season: Scenario): SetupOptions {
     ...(setup.observer && season.observer ? { observer: { ...setup.observer, station: season.observer.station } } : {}),
     seed: season.cycleSeason!.generalSeed,
     generationVersion: 5,
-    houseGeographyVersion: 2,
+    // Cycles saved before geography 3 keep the county districts they were built with.
+    houseGeographyVersion: setup.houseGeographyVersion === 3 ? 3 : 2,
     modes: { ...setup.modes, pres: true },
   };
 }

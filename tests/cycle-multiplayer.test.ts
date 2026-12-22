@@ -23,7 +23,9 @@ assert.ok(canJoinRoom(options, MP_PROTOCOL_VERSION));
 for (const version of [undefined, 1, 5, 14, 15]) assert.equal(canJoinRoom(options, version), false, `protocol ${version} cannot join cycle rooms`);
 assert.equal(canJoinRoom({ ...options, collectiveReports: false }, 16), false);
 assert.equal(canJoinRoom({ ...options, primary: { version: 1, party: 'D', candidates: ['A', 'B'] } }, 16), false);
-assert.equal(canJoinRoom({ ...options, watch: { observer: {} as never } }, 16), true, 'a cycle can be watched as a party');
+assert.equal(canJoinRoom({ ...options, houseGeographyVersion: 2, watch: { observer: {} as never } }, 16), true, 'an existing geography 2 cycle can be watched as a party');
+assert.equal(canJoinRoom({ ...options, watch: { observer: {} as never } }, MP_PROTOCOL_VERSION), true, 'a new geography 3 cycle can be watched as a party');
+assert.equal(canJoinRoom({ ...options, watch: { observer: {} as never } }, 17), false, 'protocol 17 clients cannot watch geography 3 cycles');
 
 const a = buildMpCycle(options, players[0], [players[1]]);
 const b = buildMpCycle(options, players[1], [players[0]]);

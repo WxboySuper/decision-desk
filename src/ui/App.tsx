@@ -413,8 +413,8 @@ function AppInner() {
     // let the "building" label paint before the CPU-heavy generation
     setTimeout(() => {
       try {
-        if (o.cycle) { setGame(null); setCycle(CycleGame.start(o)); setBusy(false); return; }
-        setGame(new Game(generateScenario({ ...o, generationVersion: SOLO_GENERATION_VERSION, ...(!o.primary ? { houseGeographyVersion: 2 as const } : {}) })));
+        if (o.cycle) { setGame(null); setCycle(CycleGame.start({ ...o, houseGeographyVersion: 3 })); setBusy(false); return; }
+        setGame(new Game(generateScenario({ ...o, generationVersion: SOLO_GENERATION_VERSION, ...(!o.primary ? { houseGeographyVersion: 3 as const } : {}) })));
       } catch (e) {
         console.error(e);
         setErr(String((e as Error).message ?? e));

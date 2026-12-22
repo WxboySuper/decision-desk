@@ -47,7 +47,7 @@ export function WatchCycleGame({ client, onLeave }: { client: MpClient; onLeave:
     if (!ready || !o?.watch || !o.cycle) return null;
     const cycle = CycleGame.start({
       cycle: o.cycle, seed: o.seed, modes: { ...o.modes, pres: true }, network: 'Watch party', assist: 'analyst', playMode: 'live',
-      difficulty: o.difficulty ?? 'normal', houseGeographyVersion: 2, generationVersion: generationForRoom(o), observer: o.watch.observer,
+      difficulty: o.difficulty ?? 'normal', houseGeographyVersion: o.houseGeographyVersion === 3 ? 3 : 2, generationVersion: generationForRoom(o), observer: o.watch.observer,
     });
     const timeline = buildCycleTimeline(cycle.season);
     // Catch up to the room's clock without airing the past.

@@ -74,7 +74,7 @@ function fixture() {
   async function join(name, credential, connection = 'crew', extra = {}) {
     const socket = new Socket();
     state.sockets.push(socket);
-    await send(socket, { type: 'join', name, protocolVersion: 17, ...(credential ? { broadcast: { connection, credential } } : {}), ...extra });
+    await send(socket, { type: 'join', name, protocolVersion: 18, ...(credential ? { broadcast: { connection, credential } } : {}), ...extra });
     return socket;
   }
   const broadcast = () => state.value.broadcast;
@@ -95,10 +95,10 @@ function fixture() {
 
 try {
   const basic = { broadcast: {}, modes: { pres: false, sen: true, hou: false } };
-  assert.equal(protocol.MP_PROTOCOL_VERSION, 18);
-  assert.equal(protocol.canJoinRoom(protocol.DEFAULT_ROOM_OPTIONS('GENERAL'), 16), true);
-  assert.equal(protocol.canJoinRoom({ ...protocol.DEFAULT_ROOM_OPTIONS('WATCH'), watch: { observer: {} } }, 16), true);
-  const defaults = protocol.DEFAULT_ROOM_OPTIONS('BROADCST');
+  assert.equal(protocol.MP_PROTOCOL_VERSION, 19);
+  assert.equal(protocol.canJoinRoom({ ...protocol.DEFAULT_ROOM_OPTIONS('GENERAL'), houseGeographyVersion: 2 }, 16), true);
+  assert.equal(protocol.canJoinRoom({ ...protocol.DEFAULT_ROOM_OPTIONS('WATCH'), houseGeographyVersion: 2, watch: { observer: {} } }, 16), true);
+  const defaults = { ...protocol.DEFAULT_ROOM_OPTIONS('BROADCST'), houseGeographyVersion: 2 };
   for (const invalid of [
     { broadcast: null }, { broadcast: { version: 2 } }, { broadcast: { deskMode: 'other' } },
     { broadcast: { observer: { station: { name: 'bad\nname' } } } },
@@ -127,7 +127,7 @@ try {
   assert.ok([directorCredential, crewInvite, viewerInvite].every(token => /^[a-f\d]{64}$/.test(token)));
   assert.deepEqual(f.state.value.options.broadcast, { version: 1, observer: {}, deskMode: 'ai' });
   assert.equal(protocol.canJoinRoom(f.state.value.options, 16), false);
-  assert.equal(protocol.canJoinRoom(f.state.value.options, 17), true);
+  assert.equal(protocol.canJoinRoom(f.state.value.options, 18), true);
   const status = await worker.fetch(new Request('https://game/api/rooms/' + code), f.env);
   assert.deepEqual(await status.json(), { exists: true, kind: 'broadcast', started: false, players: 1 });
 
@@ -177,7 +177,7 @@ try {
   director.attachment.protocolVersion = 16;
   await f.op(director, { kind: 'go-live' });
   assert.equal(director.last('error').fatal, true, 'a hibernated v16 socket cannot write');
-  director.attachment.protocolVersion = 17;
+  director.attachment.protocolVersion = 18;
 
   const claim = { kind: 'claim', job: 'graphics' };
   const claimA = f.makeOp(crewA, claim), claimB = f.makeOp(crewB, claim);
@@ -576,8 +576,8 @@ try {
     // Standard multiplayer player and spectator pings also bypass mutate() and do zero storage I/O.
     const stdFix = fixture();
     assert.equal((await stdFix.create(defaults)).status, 201);
-    const stdPlayer = await stdFix.join('Alice', undefined, 'crew', { protocolVersion: 17 });
-    const stdSpectator = await stdFix.join('Watcher', undefined, 'crew', { protocolVersion: 17, spectate: true });
+    const stdPlayer = await stdFix.join('Alice', undefined, 'crew', { protocolVersion: 18 });
+    const stdSpectator = await stdFix.join('Watcher', undefined, 'crew', { protocolVersion: 18, spectate: true });
     let stdGets = 0, stdPuts = 0, stdAlarms = 0;
     const stdOrigGet = stdFix.state.storage.get;
     const stdOrigPut = stdFix.state.storage.put;
@@ -691,7 +691,7 @@ try {
     assert.equal(idleFix.state.value, null, 'room storage is deleted once IDLE_MS passes with no activity');
   }
 
-  console.log('Broadcast rooms passed: normalization, v17 gating, scoped credentials, claims, retries, override, lease handoffs, private streams, invite rotation, epoch eviction, the room clock, the op log and crew jobs.');
+  console.log('Broadcast rooms passed: normalization, v18 gating, scoped credentials, claims, retries, override, lease handoffs, private streams, invite rotation, epoch eviction, the room clock, the op log and crew jobs.');
 } finally {
   // A watch party keeps its station through room creation, for election night and for a full cycle.
 for (const extra of [{}, { cycle: { version: 1, parties: ['D', 'R'], newsLevel: 'normal' }, generationVersion: 5 }]) {

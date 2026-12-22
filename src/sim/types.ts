@@ -239,7 +239,7 @@ export interface Scenario {
   /** V4 after-night summary of active truth-side situation modifiers. */
   modifiers?: SituationModifier[];
   /** Missing/1 preserves legacy House reporting units; 2 uses counties within each district. */
-  houseGeographyVersion?: 1 | 2;
+  houseGeographyVersion?: 1 | 2 | 3;
   /** V4 post-game reveal. */
   lab?: { version: 4; storylines: string[]; storylineDetails?: { kind: string; states: string[]; magnitude: number; description: string; units?: string[] }[]; slowCountStates?: string[]; downBallotSlowCountStates?: string[]; forecastMood: number; natShock: number; regionalShocks: Record<string, number>; truthNat: number; structureStrength?: number; priorModeRegime?: string; modeRegime?: string; regimeSurprise?: boolean };
   presidentialCandidates?: PresidentialCandidateNames;
@@ -277,7 +277,7 @@ export interface SetupOptions {
   /** Independent of desk assist. Used by generation versions 4 and 5. Missing means normal. `random` is resolved from the seed. */
   difficulty?: DifficultyChoice;
   /** Missing/1 preserves legacy House reporting units; new games explicitly request 2. */
-  houseGeographyVersion?: 1 | 2;
+  houseGeographyVersion?: 1 | 2 | 3;
   /** Test hook; affects only the v4 truth stream. */
   labTruthSalt?: string;
   presidentialCandidates?: PresidentialCandidateNames;

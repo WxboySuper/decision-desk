@@ -279,7 +279,7 @@ export class Room extends DurableObject<Env> {
         if (socket.readyState !== 1 || this.closing.has(socket)) return;
         const canFastPath = this.isSpectator(socket)
           || (this.roomOptions
-            ? !((this.roomOptions.primary || this.roomOptions.cycle || this.roomOptions.tooCloseProjections || generationForRoom(this.roomOptions) >= 3 || houseGeographyForRoom(this.roomOptions) === 2) && !canJoinRoom(this.roomOptions, protocol))
+            ? !((this.roomOptions.primary || this.roomOptions.cycle || this.roomOptions.tooCloseProjections || generationForRoom(this.roomOptions) >= 3 || houseGeographyForRoom(this.roomOptions) >= 2) && !canJoinRoom(this.roomOptions, protocol))
             : protocol === MP_PROTOCOL_VERSION);
         if (canFastPath) {
           this.lastPingAt = Math.max(this.lastPingAt, Date.now());
@@ -310,7 +310,7 @@ export class Room extends DurableObject<Env> {
     if (!player) return this.send(socket, { type: 'error', message: 'Join the room first' });
     // Hibernating sockets can survive a code update without joining again. Clients
     // below a room's simulator protocol must refresh before they can advance it.
-    if ((room.options.primary || room.options.cycle || room.options.tooCloseProjections || generationForRoom(room.options) >= 3 || houseGeographyForRoom(room.options) === 2) && !canJoinRoom(room.options, this.protocolVersionFor(socket))) {
+    if ((room.options.primary || room.options.cycle || room.options.tooCloseProjections || generationForRoom(room.options) >= 3 || houseGeographyForRoom(room.options) >= 2) && !canJoinRoom(room.options, this.protocolVersionFor(socket))) {
       return this.send(socket, { type: 'error', message: 'This room uses a newer simulator. Refresh the page to update before joining.', fatal: true });
     }
     if (msg.type === 'ping') {
@@ -364,7 +364,7 @@ export class Room extends DurableObject<Env> {
       if (houseGeographyForRoom(options) !== houseGeographyForRoom(room.options)) return this.send(socket, { type: 'error', message: 'A room’s House geography cannot change. Create a new room instead.' });
       if (!!options.collectiveReports !== !!room.options.collectiveReports) return this.send(socket, { type: 'error', message: 'A room’s shared report mode cannot change. Create a new room instead.' });
       if (!!options.tooCloseProjections !== !!room.options.tooCloseProjections) return this.send(socket, { type: 'error', message: 'A room’s projection options cannot change. Create a new room instead.' });
-      if ((options.primary || options.cycle || options.modes.gov || options.tooCloseProjections || houseGeographyForRoom(options) === 2) && this.state.getWebSockets().some(peer => peer.readyState === 1 && this.playerIdFor(peer) && !canJoinRoom(options, this.protocolVersionFor(peer)))) {
+      if ((options.primary || options.cycle || options.modes.gov || options.tooCloseProjections || houseGeographyForRoom(options) >= 2) && this.state.getWebSockets().some(peer => peer.readyState === 1 && this.playerIdFor(peer) && !canJoinRoom(options, this.protocolVersionFor(peer)))) {
         return this.send(socket, { type: 'error', message: 'Everyone in the room must refresh to the latest simulator before enabling this election format.' });
       }
       room.options = options;
@@ -376,7 +376,7 @@ export class Room extends DurableObject<Env> {
       if (room.started) return this.send(socket, { type: 'error', message: 'Room already started' });
       if (!player.host) return this.send(socket, { type: 'error', message: 'Only the host can start' });
       if (room.players.length < 2) return this.send(socket, { type: 'error', message: 'At least two players are required' });
-      if ((room.options.primary || room.options.cycle || room.options.modes.gov || room.options.tooCloseProjections || houseGeographyForRoom(room.options) === 2) && this.state.getWebSockets().some(peer => peer.readyState === 1 && this.playerIdFor(peer) && !canJoinRoom(room.options, this.protocolVersionFor(peer)))) {
+      if ((room.options.primary || room.options.cycle || room.options.modes.gov || room.options.tooCloseProjections || houseGeographyForRoom(room.options) >= 2) && this.state.getWebSockets().some(peer => peer.readyState === 1 && this.playerIdFor(peer) && !canJoinRoom(room.options, this.protocolVersionFor(peer)))) {
         return this.send(socket, { type: 'error', message: 'Everyone in the room must refresh before starting this election format.' });
       }
       room.started = true;
@@ -1046,7 +1046,7 @@ export class Room extends DurableObject<Env> {
     return calls;
   }
 
-  private normalizeOptions(input: unknown, fallbackGeneration: 1 | 2 | 3 | 4 | 5 = 4, fallbackReports = true, fallbackTooClose = false, fallbackHouseGeography: 1 | 2 = 1, fallbackDifficulty: NonNullable<RoomOptions['difficulty']> = 'normal'): RoomOptions | null {
+  private normalizeOptions(input: unknown, fallbackGeneration: 1 | 2 | 3 | 4 | 5 = 4, fallbackReports = true, fallbackTooClose = false, fallbackHouseGeography: 1 | 2 | 3 = 1, fallbackDifficulty: NonNullable<RoomOptions['difficulty']> = 'normal'): RoomOptions | null {
     if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
     const options = input as Partial<RoomOptions>;
     const broadcast = readBroadcastOptions(options);
@@ -1063,7 +1063,8 @@ export class Room extends DurableObject<Env> {
       : 'normal';
     if (typeof tooCloseProjections !== 'boolean') return null;
     if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5) return null;
-    if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2) return null;
+    if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2 && houseGeographyVersion !== 3) return null;
+    if (houseGeographyVersion === 3 && generationVersion < 4) return null;
     if (typeof collectiveReports !== 'boolean') return null;
     if (!['calm', 'normal', 'wild', 'chaos', 'random'].includes(difficulty)) return null;
     if (typeof seed !== 'string' || !/^[A-Z0-9]{1,16}$/.test(seed)) return null;
