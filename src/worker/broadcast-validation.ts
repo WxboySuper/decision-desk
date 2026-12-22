@@ -119,8 +119,10 @@ function airPatch(value: unknown): boolean {
 function playlistItem(value: unknown): boolean {
   if (!fields(value, 'id source seconds transition raceSeconds') || !id(value.id) || !number(value.seconds, 3, 600) || !oneOf(value.transition, transitions)) return false;
   const source = value.source;
-  const random = fields(source, 'kind slot') && source.kind === 'slot' && source.slot === 'random';
-  // Only the random races item carries a race length, and it stays within the desk's limits.
+  // A random period is the random races slot or a state roundup with no state (the default).
+  const roundup = fields(source, 'kind shot') && source.kind === 'shot' && fields(source.shot, 'kind board closeT office') && source.shot.kind === 'board' && source.shot.board === 'stateRoundup' && source.shot.state === undefined;
+  const random = (fields(source, 'kind slot') && source.kind === 'slot' && source.slot === 'random') || roundup;
+  // Only a random item carries a race length, and it stays within the desk's limits.
   if ('raceSeconds' in value && (!random || !number(value.raceSeconds, 3, 120))) return false;
   return (fields(source, 'kind shot') && source.kind === 'shot' && shot(source.shot))
     || (fields(source, 'kind slot') && source.kind === 'slot' && oneOf(source.slot, slots));

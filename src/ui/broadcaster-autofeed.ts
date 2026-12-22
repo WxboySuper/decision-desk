@@ -3,7 +3,7 @@ import type { Contest } from '../sim/types';
 import { pickSpotlight } from './observer-rundown';
 import type { AutoFeedItem, AutoFeedSource, AutoFeedState, FeedSlot, Shot, TransitionKind } from './broadcaster-types';
 
-/** Random races: seconds per race (the cut) and the period length (the item's own `seconds`). */
+/** Random periods (races or states): seconds per pick (the cut) and the period length (the item's own `seconds`). */
 export const RANDOM_RACE_SECONDS = 15;
 export const RANDOM_PERIOD_SECONDS = 60;
 const RANDOM_RACE_LIMITS = { min: 3, max: 120 } as const;
@@ -11,12 +11,22 @@ const RANDOM_RACE_LIMITS = { min: 3, max: 120 } as const;
 /** Start an empty looping playlist. */
 export function emptyAutoFeed(): AutoFeedState { return { items: [], index: 0, seq: 1 }; }
 
-/** Whether an item is the random races period (its source is the `random` slot). */
-export const isRandomItem = (item: AutoFeedItem | null | undefined): boolean => item?.source.kind === 'slot' && item.source.slot === 'random';
+/** A random period runs over races or over states. */
+export type RandomKind = 'race' | 'state';
+
+/** Random source: the random races slot, or a state roundup with no state picked (that is the default). */
+export function randomKindOf(source: AutoFeedSource): RandomKind | null {
+  if (source.kind === 'slot') return source.slot === 'random' ? 'race' : null;
+  const shot = source.shot;
+  return shot.kind === 'board' && shot.board === 'stateRoundup' && shot.state === undefined ? 'state' : null;
+}
+export const isRandomSource = (source: AutoFeedSource): boolean => randomKindOf(source) !== null;
+/** Whether an item is a random period (races or states). */
+export const isRandomItem = (item: AutoFeedItem | null | undefined): boolean => !!item && isRandomSource(item.source);
 
 /** Append a source with the next stable id. */
 export function addFeedItem(state: AutoFeedState, source: AutoFeedSource, opts: { seconds?: number; transition?: TransitionKind; raceSeconds?: number } = {}): AutoFeedState {
-  const random = source.kind === 'slot' && source.slot === 'random';
+  const random = isRandomSource(source);
   const item: AutoFeedItem = {
     id: `feed-${state.seq}`,
     source: source.kind === 'shot' ? { kind: 'shot', shot: { ...source.shot } } : { ...source },
@@ -191,7 +201,37 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
-/** Next race for the running period: the race to cut to plus the advanced run, or null when none is eligible. */
+/** States a random roundup may show. Primary night: any state with a race that night. Election night: any state
+ *  with a closed poll. */
+export function randomStateCandidates(game: Game): string[] {
+  const primaryNight = game.contests.some(contest => contest.primary);
+  return [...new Set(game.contests
+    .filter(contest => primaryNight ? contest.primary : !contest.primary && contest.closeT <= game.t)
+    .map(contest => contest.state))].sort();
+}
+
+/** Next pick for the running period (a race or a state): the id plus the advanced run, or null when none is eligible. */
+export function nextRandomPick(game: Game, kind: RandomKind, run: RandomRun): { id: string; run: RandomRun } | null {
+  const candidates = kind === 'race' ? randomRaceCandidates(game) : randomStateCandidates(game);
+  const next = pickRandomRace(candidates, run, seededRandom(randomSeed(game.scenario.seed, run)));
+  return next && { id: next.contestId, run: next.run };
+}
+
+/** Next race for the running period (see nextRandomPick). */
 export function nextRandomRace(game: Game, run: RandomRun): { contestId: string; run: RandomRun } | null {
-  return pickRandomRace(randomRaceCandidates(game), run, seededRandom(randomSeed(game.scenario.seed, run)));
+  const next = nextRandomPick(game, 'race', run);
+  return next && { contestId: next.id, run: next.run };
+}
+
+/** The shot a random pick cuts to. */
+export function randomPickShot(kind: RandomKind, id: string): Shot {
+  return kind === 'race' ? { kind: 'race', contestId: id } : { kind: 'board', board: 'stateRoundup', state: id };
+}
+
+/** A state roundup with no state picked, resolved to one state now (for a manual cut or cue). Unchanged when no
+ *  state is eligible yet, so the picture keeps the default closest-race state. */
+export function resolveRoundupShot(game: Game, shot: Shot): Shot {
+  if (shot.kind !== 'board' || shot.board !== 'stateRoundup' || shot.state !== undefined) return shot;
+  const pick = nextRandomPick(game, 'state', startRandomRun(null, `manual-${Math.random().toString(36).slice(2)}`, game.t));
+  return pick ? randomPickShot('state', pick.id) : shot;
 }

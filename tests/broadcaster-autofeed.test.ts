@@ -1,6 +1,7 @@
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
-import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, jumpTo, moveFeedItem, nextRandomRace, pickRandomRace, randomRaceCandidates, randomSeed, removeFeedItem, resolveSource, seededRandom, slotLabel, startRandomRun, stepFeed, updateFeedItem } from '../src/ui/broadcaster-autofeed';
+import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, jumpTo, moveFeedItem, nextRandomPick, nextRandomRace, pickRandomRace, randomKindOf, randomRaceCandidates, randomSeed, randomStateCandidates, removeFeedItem, resolveRoundupShot, resolveSource, seededRandom, slotLabel, startRandomRun, stepFeed, updateFeedItem } from '../src/ui/broadcaster-autofeed';
+import { defaultPrimaryOptions } from '../src/sim/primary';
 import type { AutoFeedState, AutoFeedSource, Shot } from '../src/ui/broadcaster-types';
 
 let checks = 0;
@@ -128,4 +129,40 @@ const first = nextRandomRace(game, startRandomRun(null, 'feed-9', game.t));
 ok(first !== null && closedNow.includes(first.contestId), 'the random cut picks an eligible closed race');
 const repeat = nextRandomRace(game, startRandomRun(null, 'feed-9', game.t));
 ok(repeat?.contestId === first?.contestId, 'the same scenario, item and period start pick the same race');
+
+// ── Random states (state roundup with no state picked) ─────────────────────────────────────────────────────────
+const roundupDefault: AutoFeedSource = { kind: 'shot', shot: { kind: 'board', board: 'stateRoundup' } };
+const roundupFixed: AutoFeedSource = { kind: 'shot', shot: { kind: 'board', board: 'stateRoundup', state: 'OH' } };
+ok(randomKindOf(randomSlot) === 'race' && randomKindOf(roundupDefault) === 'state', 'a roundup with no state is a random state period, the random slot a random race period');
+ok(randomKindOf(roundupFixed) === null && randomKindOf({ kind: 'shot', shot: { kind: 'board', board: 'closest' } }) === null, 'a picked state and other boards are not random');
+const stateLoop = addFeedItem(emptyAutoFeed(), roundupDefault);
+ok(stateLoop.items[0]?.seconds === 60 && stateLoop.items[0]?.raceSeconds === 15 && isRandomItem(stateLoop.items[0]), 'a random state item gets the random period defaults');
+ok(addFeedItem(emptyAutoFeed(), roundupFixed).items[0]?.raceSeconds === undefined, 'a picked state keeps the plain item shape');
+
+const fresh = new Game(generateScenario({ seed: 'BCR-STATE-0', network: 'x', modes: { pres: true, sen: true, hou: true, gov: true }, assist: 'analyst', observer: {} }));
+ok(game.t >= 0 && randomStateCandidates(fresh).length === 0, 'no state is eligible before any poll closes');
+ok(resolveRoundupShot(fresh, roundupDefault.kind === 'shot' ? roundupDefault.shot : { kind: 'chamber', view: 'senate' }).kind === 'board'
+  && (resolveRoundupShot(fresh, { kind: 'board', board: 'stateRoundup' }) as { state?: string }).state === undefined, 'with nothing eligible the default roundup is left as it was');
+const stateCandidates = randomStateCandidates(game);
+const closedStates = new Set(game.contests.filter(c => !c.primary && c.closeT <= game.t).map(c => c.state));
+ok(stateCandidates.length > 0 && stateCandidates.every(code => closedStates.has(code)), 'election night: only states with a closed poll are eligible');
+ok(JSON.stringify(stateCandidates) === JSON.stringify([...new Set(stateCandidates)].sort()), 'state candidates are unique and sorted');
+const statePick = resolveRoundupShot(game, { kind: 'board', board: 'stateRoundup' });
+ok(statePick.kind === 'board' && statePick.board === 'stateRoundup' && stateCandidates.includes(statePick.state ?? ''), 'a random roundup cut resolves to an eligible state');
+ok(resolveRoundupShot(game, { kind: 'board', board: 'stateRoundup', state: 'OH' }).kind === 'board' && (resolveRoundupShot(game, { kind: 'board', board: 'stateRoundup', state: 'OH' }) as { state?: string }).state === 'OH', 'a picked state is never replaced');
+let stateRun = startRandomRun(null, 'feed-state', game.t);
+const seenStates: string[] = [];
+for (let i = 0; i < stateCandidates.length; i++) {
+  const pick = nextRandomPick(game, 'state', stateRun);
+  if (!pick) break;
+  seenStates.push(pick.id);
+  stateRun = pick.run;
+}
+ok(seenStates.length === stateCandidates.length && new Set(seenStates).size === stateCandidates.length, 'every eligible state has a turn before any repeats');
+ok(!seenStates.some((code, i) => i > 0 && code === seenStates[i - 1]), 'a state never plays twice in a row');
+
+// Primary night: any state with a race that night, closed or not.
+const primaryGame = new Game(generateScenario({ seed: 'BCR-STATE-PRIMARY', network: 'x', modes: { pres: true, sen: true, hou: true, gov: true }, assist: 'analyst', observer: {}, primary: defaultPrimaryOptions() }));
+const primaryStates = [...new Set(primaryGame.contests.filter(c => c.primary).map(c => c.state))].sort();
+ok(JSON.stringify(randomStateCandidates(primaryGame)) === JSON.stringify(primaryStates) && primaryStates.length > 0, 'primary night: states with a race that night, whether or not their polls closed');
 console.log(`broadcaster autofeed tests passed (${checks} checks)`);
