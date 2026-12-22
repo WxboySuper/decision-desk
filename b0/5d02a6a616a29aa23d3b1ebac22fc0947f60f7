@@ -1,0 +1,21 @@
+tests/primary-desk-labels.test.ts
+  s_d88cc4689aed5f::t_4cc73b59183ddf 1-68
+tests/suites.json
+  s_d88cc4689aed5f::t_5dee34d3708c21 117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b05d02a6a616a29aa23d3b1ebac22fc0947f60f7",
+  "prompts": {},
+  "sessions": {
+    "s_d88cc4689aed5f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "14272013-1463-4d4f-b1f2-38d46a3e980c",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
