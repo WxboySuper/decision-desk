@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { BoardData, Chamber, ChamberStanding, Party, PickupRow, PrimaryNightData, PrimaryNightState, RaceRow } from './broadcast-graphics-types';
+import type { BoardData, Chamber, ChamberStanding, DelegateCountData, Party, PickupRow, PrimaryNightData, PrimaryNightState, RaceRow } from './broadcast-graphics-types';
 import { boardLabel } from './broadcast-graphics-types';
 import { BOARD_PAGE_SIZE, boardPageCount, clampPage, hourRows, paginate } from './broadcast-board-pages';
 import { useBoardPageClock } from './use-board-page-clock';
@@ -166,6 +166,30 @@ function PrimaryNightBody({ data }: { data: PrimaryNightData }) {
   </main>;
 }
 
+/** The on-air delegate count: both parties on one fitted board. Solid is awarded; striped is an estimate from
+ *  unfinished states, labelled on the row and named in the legend. Nothing scrolls. */
+function DelegateCountBody({ data }: { data: DelegateCountData }) {
+  const awarded = data.parties.some(party => party.allocated > 0);
+  const estimated = data.parties.some(party => party.estimated > 0);
+  return <main className="bb-content bb-primary-night bb-delegate-count">
+    {!awarded && <p className="bb-dc-banner"><b>NO DELEGATES AWARDED YET</b><span>Delegates are awarded when a state's count is complete.</span></p>}
+    <div className="bb-pn-parties">{data.parties.map(party => <section className="bb-pn-party" data-party={party.party} key={party.party}>
+      <header className="bb-pn-head"><h2>{party.party === 'D' ? 'DEMOCRATIC' : 'REPUBLICAN'} DELEGATES</h2>{party.hidden > 0 && <small className="bb-pn-more">+{party.hidden} MORE</small>}<b>{party.needed.toLocaleString()}<small> TO WIN</small></b></header>
+      <div className="bb-pn-rows">{party.rows.map(row => {
+        const won = Math.min(100, row.delegates / Math.max(1, party.needed) * 100);
+        const est = Math.min(100 - won, row.estimated / Math.max(1, party.needed) * 100);
+        return <div className="bb-pn-row bb-dc-row" key={row.index}>
+          <span className="bb-pn-name" title={row.name}>{row.last}</span>
+          <b className="bb-pn-count" data-party={party.party}>{row.delegates.toLocaleString()}</b>
+          <div className="bb-pn-track"><i style={{ width: `${won}%` }} />{row.estimated > 0 && <em className="bb-dc-est" style={{ left: `${won}%`, width: `${est}%` }} />}<s /></div>
+          <span className="bb-dc-est-label">{row.estimated > 0 ? `+${row.estimated.toLocaleString()} EST` : ''}</span>
+        </div>;
+      })}</div>
+    </section>)}</div>
+    {estimated && <p className="bb-dc-legend"><span>SOLID = AWARDED</span><span>STRIPED = ESTIMATED FROM UNFINISHED STATES</span></p>}
+  </main>;
+}
+
 function BoardBody({ board, year, page, layout }: { board: BoardData; year: number; page: number; layout: BalanceLayout }) {
   switch (board.kind) {
     case 'asWeStand': {
@@ -175,6 +199,8 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
     }
     case 'primaryNight':
       return <PrimaryNightBody data={board.data} />;
+    case 'delegateCount':
+      return <DelegateCountBody data={board.data} />;
     case 'pickups': {
       const chambers = (['SEN', 'HOU', 'GOV'] as const).filter(chamber => !board.office || chamber === board.office);
       return <main className={`bb-content bb-pickups${chambers.length ? ' bb-with-net' : ''}`}>{chambers.length > 0 && <div className="bb-net-grid">{chambers.map(chamber => {
@@ -254,6 +280,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
   switch (board.kind) {
     case 'asWeStand': kicker = `BALANCE OF POWER AT ${time(board.data.t, year)}`; break;
     case 'primaryNight': kicker = 'DELEGATES TO WIN AND TONIGHT\u2019S STATES'; break;
+    case 'delegateCount': kicker = 'WHO IS WINNING THE NOMINATION'; break;
     case 'pickups': kicker = 'PARTY GAINS AND LOSSES'; break;
     case 'closest': kicker = 'THE TIGHTEST RACES STILL COUNTING'; break;
     case 'watchlist': kicker = 'FLAGGED BY YOU AND THE DESK'; break;
@@ -267,14 +294,14 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
   const title = board.kind === 'topOfHour' ? 'The last hour' : board.kind === 'justClosed' ? 'Polls just closed' : boardLabel(board.kind, office);
   const style = { '--station': station.color } as CSSProperties;
   return <div className="bb-stage" style={style} data-station={station.name}>
-    <div className={`bb-frame bb-kind-${board.kind}${office ? ' bb-filtered' : ''}${board.kind === 'asWeStand' ? ` bb-stand-${layout}` : ''}${board.kind === 'asWeStand' || board.kind === 'primaryNight' ? ' bb-restyled' : ''}${bars ? ' bb-bars-on' : ''}`}>
+    <div className={`bb-frame bb-kind-${board.kind}${office ? ' bb-filtered' : ''}${board.kind === 'asWeStand' ? ` bb-stand-${layout}` : ''}${board.kind === 'asWeStand' || board.kind === 'primaryNight' || board.kind === 'delegateCount' ? ' bb-restyled' : ''}${bars ? ' bb-bars-on' : ''}`}>
       <div className={`bb-layout${count > 1 ? ' bb-paged' : ''}`}>
         <Header year={year} title={title} kicker={kicker} />
         <BoardBody key={index} board={board} year={year} page={index} layout={layout} />
         {bars
           ? count > 1 && <span className="bb-page-number bb-page-floating" aria-label={`Page ${index + 1} of ${count}`}>{index + 1} / {count}</span>
           : <footer className="bb-footer">
-            <span>{station.name} · {board.kind === 'primaryNight' ? 'PRIMARY SEASON' : 'ELECTION NIGHT'} {year}</span>
+            <span>{station.name} · {board.kind === 'primaryNight' || board.kind === 'delegateCount' ? 'PRIMARY SEASON' : 'ELECTION NIGHT'} {year}</span>
             <span className="bb-credit">DECISION DESK</span>
             {count > 1 && <span className="bb-page-number" aria-label={`Page ${index + 1} of ${count}`}>{index + 1} / {count}</span>}
           </footer>}
