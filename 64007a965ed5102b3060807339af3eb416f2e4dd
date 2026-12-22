@@ -1,0 +1,29 @@
+tests/district-partition.test.ts
+  s_7613385ffc461c::t_46dcca8f7e5cdc 1-72
+src/sim/district-partition.ts
+  s_7613385ffc461c::t_098e9af97b30b9 1-70
+tests/suites.json
+  s_7613385ffc461c::t_64824c74644cf5 132-133
+src/sim/generate.ts
+  s_7613385ffc461c::t_dc0b8709355db6 8-9,386-401,412,578,600,783-786,799-806
+src/sim/house-geography.ts
+  s_7613385ffc461c::t_9e4ee4fa48bc97 3,32-52
+src/worker/room.ts
+  s_7613385ffc461c::t_f8b39ee0ff5304 1049
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "64007a965ed5102b3060807339af3eb416f2e4dd",
+  "prompts": {},
+  "sessions": {
+    "s_7613385ffc461c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c24827a5-9cda-46e3-a7fa-f811acf99739",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
