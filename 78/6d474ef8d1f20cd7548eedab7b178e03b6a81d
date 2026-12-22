@@ -1,0 +1,30 @@
+src/sim/random-night.ts
+  s_354a4d9c206aec::t_45d52dd3a23f7a 37,39-41
+  s_354a4d9c206aec::t_abbf95f2377870 1-36,38,42-47
+src/sim/cycle-game.ts
+  s_354a4d9c206aec::t_484bbf6a2436bf 7,88
+src/sim/generate.ts
+  s_354a4d9c206aec::t_0e50c714a0b0c6 7,393-394,396-402
+src/sim/observer-types.ts
+  s_354a4d9c206aec::t_74abc800d1d6cc 6
+src/sim/types.ts
+  s_354a4d9c206aec::t_ed1cd1e6c79e23 5-6,237-238,277-278
+src/ui/saves.ts
+  s_354a4d9c206aec::t_a3b7e1913e8010 61-62,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "786d474ef8d1f20cd7548eedab7b178e03b6a81d",
+  "prompts": {},
+  "sessions": {
+    "s_354a4d9c206aec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fadc4af8-2e77-48ec-a625-3e4a48cf0e03",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
