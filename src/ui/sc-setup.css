@@ -364,3 +364,4 @@
     height: 46px;
   }
 }
+:root[data-theme] body .setup .ds-footer-link{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;color:var(--sc-cyan-text)}

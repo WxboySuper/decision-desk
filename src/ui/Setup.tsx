@@ -10,6 +10,7 @@ import type { Assist, Difficulty, PlayMode, SetupOptions } from '../sim/types';
 import { LAB_BUILD } from './lab';
 import { DESKTOP_DOWNLOAD_URL, hasTauriShell } from './desktop';
 import type { FriendsWay } from './friends';
+import { WhatsNewLink } from './WhatsNew';
 
 export const CREW_CYCLE_NOTE = 'A crew runs the primaries and election night. Everyone watches the conventions together.';
 
@@ -289,7 +290,7 @@ export function Setup({ onStart, busy, friends, onLoad, onTutorial, onProduce, i
         </form>}
         {together && (nameError || friends.error) && <p className="ds-join-error" role="alert">{nameError || friends.error}</p>}
       </div>
-      <footer className="desk-setup-footer"><span>REAL STATES & COUNTIES</span><span>SIMULATED ELECTION · A NEW NIGHT EVERY TIME</span><span>{!hasTauriShell() && <><a href={DESKTOP_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Get the Windows app (beta)</a> · </>}<a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></span></footer>
+      <footer className="desk-setup-footer"><span>REAL STATES & COUNTIES</span><span>SIMULATED ELECTION · A NEW NIGHT EVERY TIME</span><span>{!hasTauriShell() && <><a href={DESKTOP_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Get the Windows app (beta)</a> · </>}<WhatsNewLink/> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></span></footer>
     </div>
   </div>;
 }

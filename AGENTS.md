@@ -60,6 +60,7 @@ harness.
   a `CHANGELOG.md` change; the `no-changelog` label skips it for the rare case that truly needs no entry.
 - Write what someone would notice, one line each, ending with the PR number (`(#123)`). Anything that changes what a
   replayed night looks like also gets a **Sim** line.
+- When a change is something players would care about, also add a plain line to `src/ui/whats-new.ts`, the hand-picked list shown in the game.
 - Do not put build numbers in the changelog (CI owns them). When changes ship, a maintainer moves the Unreleased entries
   under a dated heading; agents do not invent dates or version numbers.
 - Do not rewrite or delete other people's entries. Keep it terse and factual.
