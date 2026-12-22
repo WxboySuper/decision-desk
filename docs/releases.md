@@ -5,20 +5,20 @@ The public repository is `WxboySuper/decision-desk`. CI keeps the Cloudflare Wor
 and keeps its Durable Object rooms and account storage. Only one repository may deploy to that Worker: disable
 Actions (or archive) the old private repository at switchover.
 
-Both release jobs run only in the public repository: their `if` checks
+Releases happen only in the public repository: the `Plan` job checks
 `github.repository == 'WxboySuper/decision-desk'` and `github.event.repository.private == false`.
-If the public repository uses a different owner or name, update those two guards in
-`.github/workflows/release.yml` and the repository constants in `src/ui/desktop-updater.ts` and
+If the public repository uses a different owner or name, update that check in
+`.github/workflows/ci.yml` and the repository constants in `src/ui/desktop-updater.ts` and
 `desktop/src-tauri/tauri.conf.json` before the first release.
 
 ## Release channels
 
 | Channel | Trigger | Version | GitHub release |
 | --- | --- | --- | --- |
-| Dev | Every push to `main` whose CI run passes (`workflow_run` on `CI and deploy`) | `<base>-dev.<ci run number>` | Pre-release, tag `dev-<version>` |
+| Dev | Every push to `main` whose CI run passes (and the site deploy succeeds) | `<base>-dev.<ci run number>` | Pre-release, tag `dev-<version>` |
 | Stable | Manual `workflow_dispatch` with a `version` input, or pushing a tag that starts with `v` | Full semver without a leading `v` | Full release, tag `v<version>` |
 
-Both jobs run `.github/workflows/release.yml` on `windows-latest`. They build the web bundle with the
+Both channels come from the release stage of `.github/workflows/ci.yml` on `windows-latest`. It builds the web bundle with the
 same `BUILD_NUMBER` and `BUILD_SHA` that CI used for the deployed web build, so the website and the
 desktop app show the same build number. For a stable release the job looks up the successful CI push
 run for the commit and reuses its run number; it fails when no such run exists. Versions are passed to
