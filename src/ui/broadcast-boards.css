@@ -438,7 +438,7 @@
 #root .bb-restyled .bb-pn-row.bb-dc-row { grid-template-columns: calc(14 * var(--graphic-unit)) calc(11 * var(--graphic-unit)) minmax(0, 1fr) calc(14 * var(--graphic-unit)); }
 #root .bb-restyled .bb-pn-track > em.bb-dc-est { background: repeating-linear-gradient(135deg, var(--block) 0 calc(.5 * var(--graphic-unit)), transparent calc(.5 * var(--graphic-unit)) calc(1 * var(--graphic-unit))); opacity: .85; }
 #root .bb-restyled .bb-dc-est-label { font-size: calc(1.6 * var(--graphic-unit)); font-weight: 700; color: var(--bb-muted); white-space: nowrap; }
-#root .bb-restyled .bb-dc-banner { display: flex; flex-direction: column; gap: calc(.4 * var(--graphic-unit)); background: var(--bb-card); border-left: calc(.4 * var(--graphic-unit)) solid var(--bb-cyan); padding: calc(1.2 * var(--graphic-unit)) calc(1.6 * var(--graphic-unit)); }
-#root .bb-restyled .bb-dc-banner b { font-size: calc(3.2 * var(--graphic-unit)); color: var(--bb-ink); }
+#root .bb-restyled .bb-dc-banner { display: flex; flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: calc(1.6 * var(--graphic-unit)); margin: 0; background: var(--bb-card); border-left: calc(.4 * var(--graphic-unit)) solid var(--bb-cyan); padding: calc(.8 * var(--graphic-unit)) calc(1.6 * var(--graphic-unit)); }
+#root .bb-restyled .bb-dc-banner b { font-size: calc(2.6 * var(--graphic-unit)); color: var(--bb-ink); }
 #root .bb-restyled .bb-dc-banner span { font-size: calc(1.7 * var(--graphic-unit)); color: var(--bb-muted); }
 #root .bb-restyled .bb-dc-legend { display: flex; gap: calc(3 * var(--graphic-unit)); margin: 0; font-size: calc(1.5 * var(--graphic-unit)); color: var(--bb-muted); letter-spacing: .08em; }

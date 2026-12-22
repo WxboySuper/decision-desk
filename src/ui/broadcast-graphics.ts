@@ -279,7 +279,7 @@ export function primaryNightData(onAir: GameView): PrimaryNightData {
   return { t: onAir.t, date: tonight?.date ?? '', parties: parts, states: states.slice(0, 6), statesHidden: Math.max(0, states.length - 6) };
 }
 
-/** The on-air delegate count: each party's candidates by delegates, then states won, then votes counted. Four
+/** The on-air delegate count: each party's candidates by delegates, then states won, then votes counted. Three
  *  candidates per party in a cycle, seven for a single party; the rest count as "+N more". */
 export function delegateCountData(onAir: GameView, only?: 'D' | 'R'): DelegateCountData {
   const cycle = onAir.scenario.cycleSeason;
@@ -287,7 +287,7 @@ export function delegateCountData(onAir: GameView, only?: 'D' | 'R'): DelegateCo
   const parts: DelegateCountParty[] = parties.map(party => {
     const standing = cachedPrimaryStandings(onAir, cycle ? party : undefined);
     const rows = [...standing.rows].sort((a, b) => b.allocated - a.allocated || b.wins - a.wins || b.votes - a.votes || a.index - b.index);
-    const shown = rows.slice(0, cycle ? 4 : 7).map(row => ({ index: row.index, name: row.candidate.name, last: row.candidate.last, delegates: row.allocated, estimated: row.projected, wins: row.wins }));
+    const shown = rows.slice(0, cycle ? 3 : 7).map(row => ({ index: row.index, name: row.candidate.name, last: row.candidate.last, delegates: row.allocated, estimated: row.projected, wins: row.wins }));
     return { party, needed: standing.needed, allocated: standing.allocated, estimated: rows.reduce((total, row) => total + row.projected, 0), rows: shown, hidden: rows.length - shown.length };
   });
   return { t: onAir.t, parties: parts };
