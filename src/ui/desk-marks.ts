@@ -30,6 +30,9 @@ export const DESK_MARK_THRESHOLDS = {
   edayMinExpectedShare: 0.15,
   doubtMinCounted: 0.7,
   doubtMinConfidence: 0.8,
+  /** Primaries only: share counted before the surprise label can fire, and how far under expectation the favourite must be. */
+  surpriseMinCounted: 0.2,
+  surpriseUnderShare: 0.1,
 } as const;
 
 const confidenceFor = (contest: Contest): number => contest.model?.callConfidence ?? contest.model?.p ?? 0;
@@ -100,9 +103,36 @@ export function deskStatus(game: Game, contest: Contest, isAired: (id: string) =
   return { key: 'leaning', label: `Leaning ${leader.last} · ${pct}`, detail: `The model favors ${leader.name} at ${pct} confidence.`, tone };
 }
 
+/** The pre-night favourite of a primary: the candidate with the largest expected share (index), or -1. */
+function expectedFavourite(contest: Contest): number {
+  const expected = contest.preExpect ?? [];
+  let best = -1;
+  expected.forEach((share, i) => { if (best < 0 || share > (expected[best] ?? 0)) best = i; });
+  return best;
+}
+
+export interface PrimarySurprise {
+  leader: number;
+  favourite: number;
+  /** The leader is someone other than the pre-night favourite, or the favourite is well under its pre-night share. */
+  kind: 'leader' | 'under';
+}
+
+/** The primary surprise read (primaries only): who leads against who was expected, once enough is counted. */
+export function primarySurprise(contest: Contest): PrimarySurprise | null {
+  if (!contest.primary || contest.total <= 0 || contest.pctIn < DESK_MARK_THRESHOLDS.surpriseMinCounted) return null;
+  const favourite = expectedFavourite(contest);
+  const leader = currentLeader(contest);
+  if (favourite < 0 || leader < 0) return null;
+  if (leader !== favourite) return { leader, favourite, kind: 'leader' };
+  const expected = contest.preExpect[favourite] ?? 0;
+  const counted = (contest.votes[favourite] ?? 0) / contest.total;
+  return counted < expected - DESK_MARK_THRESHOLDS.surpriseUnderShare ? { leader, favourite, kind: 'under' } : null;
+}
+
 /** Return the current producer-facing marks for an unresolved, closed race. */
 export function deskMarksFor(game: Game, contest: Contest): MarkKind[] {
-  if (contest.primary || game.t < contest.closeT || game.deskCallFor(contest.id)) return [];
+  if (game.t < contest.closeT || game.deskCallFor(contest.id)) return [];
 
   const marks: MarkKind[] = [];
   const leader = currentLeader(contest);
@@ -126,6 +156,7 @@ export function deskMarksFor(game: Game, contest: Contest): MarkKind[] {
   if (largeOutstandingUnit && contest.pctIn >= DESK_MARK_THRESHOLDS.waitingMinCounted && confidence >= DESK_MARK_THRESHOLDS.almostMinConfidence) marks.push('waiting');
 
   if (leader >= 0 && projectedLeader !== null && projectedLeader !== leader) marks.push('flip');
+  if (primarySurprise(contest)) marks.push('surprise');
 
   // Batch types explicitly distinguish early/mail (0) from Election Day (1).
   // Mark when early votes have arrived but most expected Election Day votes remain.
@@ -145,11 +176,11 @@ export function deskMarksFor(game: Game, contest: Contest): MarkKind[] {
   return marks;
 }
 
-/** Recompute only closed non-primary races, retaining first-set sim times. */
+/** Recompute the marks of every closed race, retaining first-set sim times. */
 export function updateDeskMarks(prev: DeskMarks, game: Game, isCalled: (contestId: string) => boolean = id => Boolean(game.deskCallFor(id))): DeskMarks {
   const next: DeskMarks = {};
   for (const contest of game.contests) {
-    if (contest.primary || game.t < contest.closeT) continue;
+    if (game.t < contest.closeT) continue;
     const current = isCalled(contest.id) ? [] : deskMarksFor(game, contest);
     if (!current.length) continue;
     const prior = prev[contest.id] ?? {};
@@ -166,6 +197,18 @@ export function updateDeskMarks(prev: DeskMarks, game: Game, isCalled: (contestI
   return same ? prev : next;
 }
 
+/** One line naming the candidates behind a primary surprise. */
+function primarySurpriseReason(contest: Contest): string {
+  const surprise = primarySurprise(contest);
+  if (!surprise) return 'The primary result is running against the pre-night expectation.';
+  const favourite = contest.cands[surprise.favourite]!;
+  const leader = contest.cands[surprise.leader]!;
+  const expectedPct = Math.round((contest.preExpect[surprise.favourite] ?? 0) * 100);
+  if (surprise.kind === 'leader') return `${leader.name} leads, but ${favourite.name} was the pre-night favourite at ${expectedPct}%.`;
+  const countedPct = Math.round(((contest.votes[surprise.favourite] ?? 0) / contest.total) * 100);
+  return `${favourite.name} has ${countedPct}% of the counted vote, well under the ${expectedPct}% expected before the night.`;
+}
+
 /** One short explanation for a visible desk mark. */
 export function deskMarkReason(_game: Game, contest: Contest, mark: MarkKind): string {
   const leader = currentLeader(contest);
@@ -180,5 +223,6 @@ export function deskMarkReason(_game: Game, contest: Contest, mark: MarkKind): s
     case 'eday': return 'Early votes are in, but most expected Election Day ballots have not arrived.';
     case 'counties': return "Fewer than half of the race's reporting units have started reporting.";
     case 'doubt': return 'The model and reported vote disagree late in the count.';
+    case 'surprise': return primarySurpriseReason(contest);
   }
 }

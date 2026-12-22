@@ -213,7 +213,7 @@ function buildContest(seed: string, truthRoot: string, slot: CalendarSlot, party
   const districtResult = allocateDelegates(rule, units.map(unit => unit.batches.reduce((votes, batch) => votes.map((value, candidate) => value + batch.votes[candidate]), Array(count).fill(0))), weights);
   const contest: Contest = {
     id: `PRIMARY-${party}-${slot.state}`, kind: 'PRES', state: slot.state, stateName: STATE_BY_ABBR[slot.state]?.name ?? slot.state,
-    label: slot.state, title: `${STATE_BY_ABBR[slot.state]?.name ?? slot.state} ${partyName(party)} ${slot.format[party]}`,
+    label: slot.state, title: `${STATE_BY_ABBR[slot.state]?.name ?? slot.state} ${partyName(party)} presidential ${slot.format[party]}`,
     ev: 0, closeT, cands: profiles.candidates.map(candidate => ({ ...candidate })), units,
     unitWord: slot.format[party] === 'caucus' ? 'precincts' : 'counties',
     primary: { version: 5, date: slot.date, delegates: rule.statewide + rule.districts.reduce((total, district) => total + district.delegates, 0) + rule.bonus + rule.unpledged, allocation: rule.allocation === 'winner-take-all' ? 'winner-take-all' : 'proportional', threshold: rule.threshold, cycle: { party, format: slot.format[party], territory: slot.territory, rule, districtWeights: weights, cluster: slot.cluster } },

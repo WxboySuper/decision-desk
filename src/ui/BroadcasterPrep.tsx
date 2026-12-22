@@ -7,6 +7,7 @@ import { BOARD_LABEL, type BoardKind } from './broadcast-graphics-types';
 import type { AutoFeedSource, AutoFeedState, ShelfEntry, ShelfItem, Shot } from './broadcaster-types';
 import { addShelfItem, moveShelfItem, removeShelfItem, renameShelfItem, shelfLabel } from './broadcaster-shelf';
 import { slotLabel } from './broadcaster-autofeed';
+import { boardOffered } from './broadcast-graphics';
 import { rotationViews } from './observer-director';
 import { currentPrimaryNight, primaryNights } from './primary-schedule';
 import { delegateCountLabel } from './broadcaster-cue';
@@ -38,8 +39,9 @@ export function BroadcasterPrep(props: {
   const [pinChoice, setPinChoice] = useState('');
   const [feedChoice, setFeedChoice] = useState('');
   const [state, setState] = useState('');
-  const races = props.game.contests.filter(c => !c.primary);
   const isPrimarySeason = props.game.contests.some(c => c.primary);
+  // Primary seasons list their primaries; general seasons list the general races, as before.
+  const races = props.game.contests.filter(c => isPrimarySeason || !c.primary);
   const primaryPartyShots: Shot[] = isPrimarySeason ? [
     { kind: 'primary', view: 'delegates' },
     ...(props.game.scenario.cycleSeason?.parties ?? []).map(party => ({ kind: 'primary', view: 'delegates', party }) as const),
@@ -75,7 +77,7 @@ export function BroadcasterPrep(props: {
   const roundup = state || undefined;
   const shots = [
     ...chambers.map(c => ({ kind: 'chamber', view: c.view }) as const),
-    ...BOARD_KINDS.map(board => ({ kind: 'board', board, ...(board === 'stateRoundup' && roundup ? { state: roundup } : {}) }) as const),
+    ...BOARD_KINDS.filter(board => boardOffered(board, props.game)).map(board => ({ kind: 'board', board, ...(board === 'stateRoundup' && roundup ? { state: roundup } : {}) }) as const),
   ];
   const pins: ShelfEntry[] = [
     ...shots.map(shot => ({ kind: 'shot', shot }) as const),
