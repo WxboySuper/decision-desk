@@ -127,7 +127,8 @@
     "node tests/ci-workflows.test.mjs",
     "tsx tests/accessible-dialog.test.tsx",
     "tsx tests/a11y-native-controls.test.tsx",
-    "tsx tests/a11y-controls.test.tsx"
+    "tsx tests/a11y-controls.test.tsx",
+    "tsx tests/whats-new.test.tsx"
   ],
   "engine": [
     "tsx tests/generator-v4.test.ts",

@@ -1,0 +1,26 @@
+/** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
+export const WHATS_NEW: { title: string; items: string[] }[] = [
+  {
+    title: 'A new look and a desktop app',
+    items: [
+      'A new Studio Command look across the menus, the broadcast boards and the on-air graphics.',
+      'A Windows app (beta) with fullscreen, remembered window size, invite links that open the game and in-app updates.',
+      'Election maps stay smoother during live counting.',
+    ],
+  },
+  {
+    title: 'Playing with friends',
+    items: [
+      'A crew can run the full election cycle together, from the primaries to election night.',
+      'Invite links and room codes get a second player straight into the crew.',
+      'Dropping and rejoining keeps your seat.',
+    ],
+  },
+  {
+    title: 'Easier to use',
+    items: [
+      'Dialogs and buttons work with the keyboard and screen readers.',
+      'Station names and colors stay readable.',
+    ],
+  },
+];
