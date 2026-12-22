@@ -1,0 +1,25 @@
+src/ui/DesktopUpdates.tsx
+  s_4c69402241b126::t_c1d1e16025db77 188
+  s_4c69402241b126::t_d46e1184bd2a49 21-29
+  s_4c69402241b126::t_930abc9e995c9c 69-70
+  s_4c69402241b126::t_691923e4c8803d 187,189-203
+  s_4c69402241b126::t_ff7b7785137c58 12
+src/ui/desktop-updates.css
+  s_4c69402241b126::t_fb93f2db9b9f2a 84-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "24caa76787681e4dcbb33e3d5fbcb29bb2626df8",
+  "prompts": {},
+  "sessions": {
+    "s_4c69402241b126": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "958237c5-48b8-46f8-875d-a48bb507fc15",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

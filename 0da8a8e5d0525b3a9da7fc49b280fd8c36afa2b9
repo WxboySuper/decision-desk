@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_12df3916dbf4b3::t_b6053b1201c3bc 16
+src/ui/whats-new.ts
+  s_12df3916dbf4b3::t_a6d41529b144a6 3-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0da8a8e5d0525b3a9da7fc49b280fd8c36afa2b9",
+  "prompts": {},
+  "sessions": {
+    "s_12df3916dbf4b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3760969-2463-41dd-bd4f-20bdda7561a2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

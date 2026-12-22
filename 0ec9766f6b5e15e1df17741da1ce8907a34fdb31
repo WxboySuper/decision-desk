@@ -1,0 +1,23 @@
+src/shared/protocol.ts
+  s_12df3916dbf4b3::t_3aff8786234094 99-100,117
+src/worker/broadcast-validation.ts
+  s_12df3916dbf4b3::t_b453da9e76333f 9,120,122-124
+tests/broadcast-room.test.mjs
+  s_12df3916dbf4b3::t_f54ae47cfd6fc7 77,98,130-131,181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ec9766f6b5e15e1df17741da1ce8907a34fdb31",
+  "prompts": {},
+  "sessions": {
+    "s_12df3916dbf4b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3760969-2463-41dd-bd4f-20bdda7561a2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
