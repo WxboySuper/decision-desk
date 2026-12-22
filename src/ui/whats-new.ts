@@ -18,6 +18,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     title: 'Broadcast desk',
     items: [
       'The decision desk always has races to watch on your broadcast.',
+      'Each race in the control room\'s race list shows its margin, how it compares with expectations, its counting pace and any lead change.',
       'The broadcaster control room stops at each primary poll closing for its countdown, like a general election.',
       'A countdown, call or card taken with the auto feed running comes in straight away, and the feed\'s picture waits behind it.',
       'Save your broadcast from the control room and resume it from Saves, full election cycles included.',
