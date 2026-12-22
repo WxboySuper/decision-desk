@@ -10,6 +10,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Changed
+- The control room starts each polls-closing countdown by itself, and all five seconds show after the transition clears. Turn it off with "Start poll countdowns automatically".
+
+### Changed
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed

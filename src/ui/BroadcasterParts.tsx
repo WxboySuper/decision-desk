@@ -85,7 +85,7 @@ export const TRANSITIONS: { kind: TransitionKind; label: string; hint: string }[
   { kind: 'stinger', label: 'Stinger', hint: 'Station logo burst, for big moments' },
 ];
 const COVER_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 520 };
-const REVEAL_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 480 };
+export const REVEAL_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 480 };
 export type TransitionPhase = 'idle' | 'cover' | 'reveal';
 
 /** Like the observer's stage wipe, but any transition: cover the picture, swap it while hidden, reveal.
