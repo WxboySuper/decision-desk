@@ -92,3 +92,7 @@ invalid value falls back to Stable. Version comparison follows semver, including
 ## Change notes
 
 Release notes are the `CHANGELOG.md` entries that the previous release on the same channel did not have. A rewritten entry counts as new. The same text is shown in the app's update prompt.
+
+## Website download
+
+The `windows-installer` release holds one file, `Decision-Desk-Setup.exe`, which the website links to. CI replaces it on each dev release until a stable release exists, then only on stable releases.
