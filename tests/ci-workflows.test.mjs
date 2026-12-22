@@ -65,4 +65,7 @@ const tauri = JSON.parse(read('desktop/src-tauri/tauri.conf.json'));
 assert.match(Buffer.from(tauri.plugins.updater.pubkey, 'base64').toString('utf8'), /^untrusted comment: minisign public key: /, 'updater has a real public key');
 assert.ok(tauri.plugins.updater.endpoints[0].startsWith('https://github.com/'));
 
+assert.match(release, /gh release upload windows-installer Decision-Desk-Setup\.exe --clobber/, 'website download file is refreshed');
+assert.match(readFileSync(new URL('../src/ui/desktop.ts', import.meta.url), 'utf8'), /releases\/download\/windows-installer\/Decision-Desk-Setup\.exe/, 'site links the installer directly');
+
 console.log('CI and release workflows: passed');
