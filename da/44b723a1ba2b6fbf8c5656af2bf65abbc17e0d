@@ -1,0 +1,63 @@
+CHANGELOG.md
+  s_e45fe0606084a3::t_38c1baea2a2cc0 13-24
+src/sim/primary-v5.ts
+  s_e45fe0606084a3::t_38b26b3a599d08 216
+src/ui/BroadcastBoards.tsx
+  s_e45fe0606084a3::t_5bd7491f2c74ea 2,6,10,79-193,195-203,273-275,282-283,297,300-307,312-319
+src/ui/BroadcasterDesk.tsx
+  s_e45fe0606084a3::t_dffc06ae127e31 9,65,385-387,389,423-426,1443,1897
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_e45fe0606084a3::t_cdbfb693dd3065 9,72,144
+src/ui/BroadcasterPrep.tsx
+  s_e45fe0606084a3::t_6a2bc6b2d36acf 10,80
+src/ui/ObserverDesk.tsx
+  s_e45fe0606084a3::t_7cf68a009bd224 4,200
+src/ui/balance-layout.ts
+  s_e45fe0606084a3::t_e8ba07cfd67236 1-38
+src/ui/broadcast-board-pages.ts
+  s_e45fe0606084a3::t_c94f0aaf568035 41-43
+src/ui/broadcast-boards.css
+  s_e45fe0606084a3::t_0231cd9e1e7293 297-444
+src/ui/broadcast-graphics-types.ts
+  s_e45fe0606084a3::t_d092132b4dce9b 73,96-106,141-142,153
+src/ui/broadcast-graphics.ts
+  s_e45fe0606084a3::t_c051b882e86977 4-7,265-319,456-457
+src/ui/broadcaster-autofeed.ts
+  s_e45fe0606084a3::t_8d8a33e6bcde86 4,103
+src/ui/broadcaster-program.tsx
+  s_e45fe0606084a3::t_47ef693795d30b 15-16,45-46,49-54,56
+src/ui/observer-director.ts
+  s_e45fe0606084a3::t_6a1edcc1a4fe16 4,68-70,77
+src/ui/whats-new.ts
+  s_e45fe0606084a3::t_c7df6fd762ae7e 21-23
+src/worker/broadcast-validation.ts
+  s_e45fe0606084a3::t_9517572768dd6d 57
+tests/broadcast-delegate-count.test.tsx
+  s_e45fe0606084a3::t_be96f6e6e83197 1-88
+tests/broadcast-primary-seats.test.ts
+  s_e45fe0606084a3::t_7a92f43c66e024 1-66
+tests/broadcast-stand-layout.test.tsx
+  s_e45fe0606084a3::t_7adb913a03e594 1-151
+tests/broadcaster-graphics-library.test.tsx
+  s_e45fe0606084a3::t_bc2f1d3d3b05a9 31-35
+tests/primary-race-titles.test.ts
+  s_e45fe0606084a3::t_b1db087c890ae4 1-36
+tests/suites.json
+  s_e45fe0606084a3::t_2900128af9c83b 42,104,121-122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "da44b723a1ba2b6fbf8c5656af2bf65abbc17e0d",
+  "prompts": {},
+  "sessions": {
+    "s_e45fe0606084a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49fb6d14-811c-4c78-90ad-b54aafb606bd",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
