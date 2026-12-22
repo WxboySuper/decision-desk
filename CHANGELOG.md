@@ -15,6 +15,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Added
 - The broadcaster's auto feed loop has a Random races item: set how long each race shows and how long the period runs, and it cuts between closed races without repeating one until the others have had a turn. Crew rooms share it. (#61)
+- A state roundup with no state picked is Random: it shows an eligible state (on a primary night, a state with a race; on election night, a state with a closed poll), never repeats until every eligible state has had a turn, and can run as a loop item with its own period and seconds per state. (#65)
 - An in-app desktop update saves your night first and brings you back to it after the restart: the desk, station view, cycle, broadcaster control room, crew room or multiplayer room. A failed save blocks the update. Broadcast screens show the update as a small corner notice, and the on-air output window stays clean. (#60)
 - The website's Get the Windows app link downloads the installer directly. (#52)
 - Night difficulty and the station's decision desk accept Random. The seed picks them, the night stays hidden until its report, and the same seed replays the same night. (#51)

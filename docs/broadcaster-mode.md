@@ -97,6 +97,8 @@ The Auto feed library shows the graphics that can run in the loop, including **C
 
 **Random races** cuts to a random closed race every few seconds for the period set on the item. A race is not shown again until the others have had a turn, and the same race never plays twice in a row. Set the period length and seconds per race in the loop list. It uses the item's transition, and the picks are seeded so crew browsers in one room show the same races.
 
+**Random states**: a state roundup with no state picked is random, and it is the default in the library and Prep pickers. A manual cut or cue picks one eligible state before it goes out. On a primary night the states are those with a race that night; on election night, those with a closed poll. The loop item uses the same period and seconds-per-state controls as random races.
+
 ## Poll closings, any time
 The Graphics library's **Poll closings** filter and the Graphics view list **every poll closing of the night**, past and
 upcoming, each cueable:
