@@ -3,7 +3,11 @@
 
 export type UpdateChannel = 'stable' | 'dev';
 
-export const DEFAULT_UPDATE_CHANNEL: UpdateChannel = 'stable';
+/** A dev build follows Dev until the player chooses; anything else follows Stable. CI sets the build's channel. */
+export function defaultChannel(build: string | undefined): UpdateChannel {
+  return build === 'dev' ? 'dev' : 'stable';
+}
+export const DEFAULT_UPDATE_CHANNEL: UpdateChannel = defaultChannel((import.meta as { env?: { VITE_UPDATE_CHANNEL?: string } }).env?.VITE_UPDATE_CHANNEL);
 export const UPDATE_CHANNEL_KEY = 'decision-desk:desktop-update-channel';
 export const UPDATE_REPOSITORY = 'WxboySuper/decision-desk';
 export const STABLE_MANIFEST_URL = `https://github.com/${UPDATE_REPOSITORY}/releases/latest/download/latest.json`;
@@ -70,7 +74,7 @@ const defaultInvoke = (): UpdaterDeps['invoke'] => {
 };
 
 export function parseChannel(value: string | null | undefined): UpdateChannel {
-  return value === 'dev' ? 'dev' : DEFAULT_UPDATE_CHANNEL;
+  return value === 'dev' || value === 'stable' ? value : DEFAULT_UPDATE_CHANNEL;
 }
 
 export function loadChannel(store: StorageLike | null = browserStorage()): UpdateChannel {
