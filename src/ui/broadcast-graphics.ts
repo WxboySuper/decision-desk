@@ -3,7 +3,6 @@ import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
 import { cachedPrimaryStandings } from '../sim/primary';
 import { partyOf } from '../shared/primary-schedule';
-import { currentPrimaryNight, primaryNights } from './primary-schedule';
 import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
 import type { Shot } from './broadcaster-types';
 import { deskMarkReason, deskMarksFor, deskStatus, type DeskMarks } from './desk-marks';
