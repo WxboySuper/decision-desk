@@ -4,6 +4,7 @@ import type { Candidate, Contest, Env, Kind, Party, Poll, Rival, Scenario, Setup
 import { applyPresidentialNames, normalizePresidentialNames } from './candidate-names';
 import { generatePrimaryScenario } from './primary';
 import { applyV4SituationModifiers } from './modifiers-v4';
+import { resolveRandomSetup, type ResolvedSetupOptions } from './random-night';
 import { countyReportingParts } from './reporting';
 import { houseCountySpecs } from './house-geography';
 import { basisFor, conservedTypeShares, countyTilts, expectedModeTilts, fieldAt, makeModeRegime, makeSwingField, persistModeRegime, type ModeRegime, type SwingField } from './structure';
@@ -389,8 +390,16 @@ export function generateScenario(opts:SetupOptions):Scenario {
   return step.value;
 }
 
-/** The same generation, yielding at safe boundaries so callers can build a scenario off the frame budget. */
+/** The same generation, yielding at safe boundaries so callers can build a scenario off the frame budget. Random
+ *  settings are resolved from the seed first, so the scenario matches the same night chosen explicitly. */
 export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenario,void> {
+  const { options, randomized } = resolveRandomSetup(opts);
+  const scenario = yield* generateResolvedScenarioSteps(options);
+  if (randomized) scenario.randomized = randomized;
+  return scenario;
+}
+
+function* generateResolvedScenarioSteps(opts:ResolvedSetupOptions):Generator<void,Scenario,void> {
   if(opts.houseGeographyVersion!==undefined&&opts.houseGeographyVersion!==1&&opts.houseGeographyVersion!==2)throw new Error('Unsupported House geography version');
   if (opts.primary) {
     const scenario = generatePrimaryScenario(opts);

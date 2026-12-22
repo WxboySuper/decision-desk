@@ -2,6 +2,8 @@ export type Party = 'D' | 'R' | 'I' | 'L' | 'G' | 'O';
 export type Kind = 'PRES' | 'PRES_CD' | 'SEN' | 'HOU' | 'GOV';
 export type Assist = 'rookie' | 'analyst' | 'veteran';
 export type Difficulty = 'calm' | 'normal' | 'wild' | 'chaos';
+/** A difficulty a player can pick. `random` is resolved from the seed (see random-night.ts) and stays hidden until the report. */
+export type DifficultyChoice = Difficulty | 'random';
 export interface SituationModifier { id: string; label: string; detail: string }
 
 export interface Candidate {
@@ -232,6 +234,8 @@ export interface Scenario {
   };
   /** V4/V5 scenario difficulty. Older and omitted settings behave as normal. */
   difficulty?: Difficulty;
+  /** Settings the player left on Random. The sim resolved them from the seed; the UI shows Random until the report. */
+  randomized?: { difficulty?: true; desk?: true };
   /** V4 after-night summary of active truth-side situation modifiers. */
   modifiers?: SituationModifier[];
   /** Missing/1 preserves legacy House reporting units; 2 uses counties within each district. */
@@ -270,8 +274,8 @@ export interface SetupOptions {
   cycle?: CycleOptions;
   /** Omit for the current generator. Version 1 is retained only for original saved games. */
   generationVersion?: 1 | 2 | 3 | 4 | 5;
-  /** Independent of desk assist. Used by generation versions 4 and 5. Missing means normal. */
-  difficulty?: Difficulty;
+  /** Independent of desk assist. Used by generation versions 4 and 5. Missing means normal. `random` is resolved from the seed. */
+  difficulty?: DifficultyChoice;
   /** Missing/1 preserves legacy House reporting units; new games explicitly request 2. */
   houseGeographyVersion?: 1 | 2;
   /** Test hook; affects only the v4 truth stream. */

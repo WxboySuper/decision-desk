@@ -58,9 +58,10 @@ export function setupOf(game: Game): SetupOptions {
     seed: sc.seed,
     generationVersion: sc.generationVersion ?? 1,
     houseGeographyVersion: sc.houseGeographyVersion ?? 1,
-    ...(sc.difficulty && sc.difficulty !== 'normal' ? { difficulty: sc.difficulty } : {}),
+    // A Random choice is saved as Random, so the save reloads the same night and still hides it.
+    ...(sc.randomized?.difficulty ? { difficulty: 'random' as const } : sc.difficulty && sc.difficulty !== 'normal' ? { difficulty: sc.difficulty } : {}),
     ...(sc.presidentialCandidates ? { presidentialCandidates: sc.presidentialCandidates } : {}),
-    ...(sc.observer ? { observer: { station: { ...sc.observer.station }, reckless: sc.observer.reckless } } : {}),
+    ...(sc.observer ? { observer: { station: { ...sc.observer.station }, reckless: sc.randomized?.desk ? 'random' as const : sc.observer.reckless } } : {}),
     ...(sc.primary ? { primary: { ...sc.primary.config, candidates: [...sc.primary.config.candidates] } } : {}),
     modes: sc.modes,
     network: sc.network,

@@ -3,7 +3,7 @@
 export type StationSpec = { name: string; color: string; accent?: string };
 
 /** Setup flag. Absent = normal game. Added alongside existing options; never changes their semantics. */
-export type ObserverOptions = { station?: Partial<StationSpec>; reckless?: boolean; stationMode?: 'ai' | 'human';
+export type ObserverOptions = { station?: Partial<StationSpec>; /** `random` is resolved from the seed and stays hidden until the report. */ reckless?: boolean | 'random'; stationMode?: 'ai' | 'human';
   /** A full-cycle night run from the control room (Broadcast → Producer). Only the UI reads it: the sim ignores it. */
   producing?: boolean };
 
