@@ -63,6 +63,7 @@
     "tsx tests/governor-ui.test.tsx",
     "tsx tests/election-bulletins.test.tsx",
     "tsx tests/election-bulletin-queue.test.ts",
+    "tsx tests/primary-poll-closings.test.ts",
     "tsx tests/too-close-projections.test.ts",
     "tsx tests/lab.test.tsx",
     "tsx tests/lab-pipeline.test.ts",
