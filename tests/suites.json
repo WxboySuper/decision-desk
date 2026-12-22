@@ -119,6 +119,7 @@
     "tsx tests/primary-desk-labels.test.ts",
     "tsx tests/broadcast-boards.test.tsx",
     "tsx tests/broadcast-stand-layout.test.tsx",
+    "tsx tests/broadcast-race-picture.test.tsx",
     "tsx tests/broadcast-delegate-count.test.tsx",
     "tsx tests/broadcaster-keys.test.tsx",
     "tsx tests/desktop-networking.test.ts",
