@@ -12,7 +12,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ### Fixed
 - On air, a single race picture fills the 16:9 frame at any window size and drops the map zoom controls, so no "Whole US" button shows on the program output. (#77)
 - A finished primary night stays on the board until the next night opens, instead of dropping back to the pre-night view. (#77)
-- The "NEXT POLLS CLOSE" box on the lower bar cuts a long state name short instead of running it out of the box. (#77)
+- On air, the picture stops above the lower bars instead of running under them, and the "NEXT POLLS CLOSE" box keeps long state names such as New Hampshire and North Carolina whole. (#77)
+- On air, candidate names keep a gap between first and last name, and lower-bar labels no longer run together. (#77)
 - As we stand stays off air during a primary, where it read delegate counts as seats and showed zeros and "1990 D NEEDED". It is not offered in the control room, auto feed or observer rotation. (#59)
 
 ### Changed
