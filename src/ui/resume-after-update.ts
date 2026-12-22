@@ -156,6 +156,11 @@ export function armStageResume(cycleSeed: string): void { armedCycles.add(cycleS
 export function isStageResumeArmed(cycleSeed: string): boolean { return armedCycles.has(cycleSeed); }
 export function consumeStageResume(cycleSeed: string): void { armedCycles.delete(cycleSeed); }
 
+/** Whether the control room writes its session now. A night that is not on air yet is not offered for resuming. */
+export function sessionDue(gameT: number, _reason: 'timer' | 'update'): boolean {
+  return gameT >= 0;
+}
+
 /** A session can be used only if it was saved at the same sim minute as the restored cycle's game. */
 export function stageSessionAgrees(snapshot: GameSnapshot, gameT: number): boolean {
   const t = (snapshot as { t?: unknown }).t;
