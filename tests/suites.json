@@ -48,6 +48,7 @@
     "tsx tests/cycle-producer.test.tsx",
     "tsx tests/broadcaster-primary-ui.test.tsx",
     "tsx tests/broadcaster-primary.test.ts",
+    "tsx tests/broadcaster-primary-closings.test.ts",
     "tsx tests/broadcaster-link-catchup.test.ts",
     "tsx tests/broadcaster-primary-desk.test.tsx",
     "tsx tests/setup-ui.test.tsx",
