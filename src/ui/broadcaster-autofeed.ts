@@ -1,6 +1,7 @@
 import type { Game } from '../sim/engine';
 import type { Contest } from '../sim/types';
 import { pickSpotlight } from './observer-rundown';
+import { airableShot } from './broadcast-graphics';
 import type { AutoFeedItem, AutoFeedSource, AutoFeedState, FeedSlot, Shot, TransitionKind } from './broadcaster-types';
 
 /** Random periods (races or states): seconds per pick (the cut) and the period length (the item's own `seconds`). */
@@ -99,7 +100,7 @@ function importance(game: Game, contestId: string): number {
 
 /** Resolve a smart slot against the current game state. */
 export function resolveSource(game: Game, source: AutoFeedSource, avoid?: Shot | null): Shot | null {
-  if (source.kind === 'shot') return source.shot;
+  if (source.kind === 'shot') return airableShot(source.shot, game);
   const avoidId = avoid?.kind === 'race' ? avoid.contestId : null;
   if (source.slot === 'closest') {
     if (game.contests.some(contest => contest.primary)) {
