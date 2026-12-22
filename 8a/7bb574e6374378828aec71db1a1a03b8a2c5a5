@@ -1,0 +1,99 @@
+CHANGELOG.md
+  s_cb03a0fb99eac3::t_ccca06aef0d8f6 22-40
+desktop/src-tauri/tauri.conf.json
+  s_3de11d6077aa5a::t_557cab9c0ee014 20
+docs/broadcaster-mode.md
+  s_3de11d6077aa5a::t_dfe50401f6b96d 96-100
+src/shared/protocol.ts
+  s_3de11d6077aa5a::t_aed90ca8fb46bf 99-100,117
+src/sim/primary-v5.ts
+  s_3de11d6077aa5a::t_2777034c7dde8d 216
+src/ui/BroadcastBoards.tsx
+  s_3de11d6077aa5a::t_4a56652bcc8438 60
+src/ui/BroadcasterDesk.tsx
+  s_3de11d6077aa5a::t_31468e6d1c3428 45,47,51,110-111,291,430-431,679-689,693-698,707-716,831,1035,1037,1169,1173,1215,1227-1229,1501,1654-1655,1713,1796
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_3de11d6077aa5a::t_be8f3c25232c40 46,90-91,209
+src/ui/BroadcasterPrep.tsx
+  s_3de11d6077aa5a::t_13427e54f44786 43-44,76-77,92,96
+src/ui/DesktopUpdates.tsx
+  s_3de11d6077aa5a::t_bb637883f8cef2 12,21-29,69-70,187-203
+src/ui/broadcast-graphics-types.ts
+  s_3de11d6077aa5a::t_f7bdb7bee2911f 115-116
+src/ui/broadcast-graphics.ts
+  s_3de11d6077aa5a::t_938f81d22ce33a 14,16,33-49,51-53,55,58,73-77,80,83,101,426,443
+src/ui/broadcaster-autofeed.ts
+  s_3de11d6077aa5a::t_fd9008d7e12a9d 7-11,15-27,29-30,34,36,61-64,70,124-125,145,148-238
+src/ui/broadcaster-play.ts
+  s_3de11d6077aa5a::t_8e9445c60fcaf8 1-12
+src/ui/broadcaster-types.ts
+  s_3de11d6077aa5a::t_e2c555b6c60130 85-86,88-89
+src/ui/desk-marks.ts
+  s_3de11d6077aa5a::t_04406214cac59b 33-35,106-132,135,159,179,183,200-211,226
+src/ui/desktop-updater.ts
+  s_3de11d6077aa5a::t_1204bc34099c1a 15-22,39-46,60,62-64,190-194,196-197,199-212,214-217,219-280,282-317,325,327-331,344-345,353-354
+src/ui/desktop-updates.css
+  s_3de11d6077aa5a::t_3c6627e3e61882 84-99
+src/ui/local-music.ts
+  s_3de11d6077aa5a::t_48e8621c3e02d2 26
+src/ui/race-notes.ts
+  s_3de11d6077aa5a::t_d424a357b4f980 8,11
+src/ui/resume-after-update.ts
+  s_3de11d6077aa5a::t_b6d0dac1bed61d 159-164
+src/ui/whats-new.ts
+  s_cb03a0fb99eac3::t_5da77635f555a5 3-15,22-23,38
+src/worker/broadcast-validation.ts
+  s_3de11d6077aa5a::t_c31f0a382bd0fa 9,120,122-126
+tests/broadcast-cycle-room.test.mjs
+  s_3de11d6077aa5a::t_892f612ca6c8fe 87,151
+tests/broadcast-cycle-validation.test.ts
+  s_3de11d6077aa5a::t_d67222ef786d30 98-108
+tests/broadcast-room.test.mjs
+  s_3de11d6077aa5a::t_526c0e52e54d8a 77,98,130-131,181
+tests/broadcaster-autofeed.test.ts
+  s_3de11d6077aa5a::t_d5cea95cf1e8f4 3-4,73-167
+tests/broadcaster-primary.test.ts
+  s_3de11d6077aa5a::t_84c0bb0155d732 4-5,110-121
+tests/desktop-updater.test.ts
+  s_3de11d6077aa5a::t_183c92b577c47e 6,8-9,11-14,103,106,191-295
+tests/local-music.test.ts
+  s_3de11d6077aa5a::t_7200a8fd6eeb46 2-7,12-16
+tests/primary-desk-labels.test.ts
+  s_3de11d6077aa5a::t_c33bf7a29fc80d 1-69
+tests/primary-multiplayer.test.ts
+  s_3de11d6077aa5a::t_4e676e11db7264 141
+tests/primary-race-titles.test.ts
+  s_3de11d6077aa5a::t_33f708146eaabe 1-36
+tests/random-night.test.ts
+  s_3de11d6077aa5a::t_a9622f928a149d 68
+tests/resume-after-update.test.ts
+  s_3de11d6077aa5a::t_a86702568fdca2 23,201-205
+tests/room-report.test.mjs
+  s_3de11d6077aa5a::t_8b0acca3260284 137
+tests/suites.json
+  s_3de11d6077aa5a::t_889db650db4b9b 42,119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a7bb574e6374378828aec71db1a1a03b8a2c5a5",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_cb03a0fb99eac3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1da4e3fb-2516-4bc7-b3aa-2c5d97a58c21",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

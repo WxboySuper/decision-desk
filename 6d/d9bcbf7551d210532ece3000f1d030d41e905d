@@ -1,0 +1,23 @@
+tests/resume-after-update.test.ts
+  s_e45fe0606084a3::t_ab6d922a7726ff 122-123
+tests/broadcast-saves.test.ts
+  s_e45fe0606084a3::t_3be342e44ffa92 1-7,9-11,18,20-25,27,30-34,36,39-119
+tests/suites.json
+  s_e45fe0606084a3::t_5df83a1cbf350d 123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6dd9bcbf7551d210532ece3000f1d030d41e905d",
+  "prompts": {},
+  "sessions": {
+    "s_e45fe0606084a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49fb6d14-811c-4c78-90ad-b54aafb606bd",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
