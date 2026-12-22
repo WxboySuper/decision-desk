@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Changed
-- Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse.
+- Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed
 - "Unread only" in the broadcast notifications stays checked when you switch views. (#78)
