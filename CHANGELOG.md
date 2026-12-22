@@ -1,4 +1,5 @@
-# Changelog
+# Changel- On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#PENDING)
+og
 
 All notable changes to Decision Desk Simulator. Newest first. Every pull request that changes behavior, the
 simulation, the UI or the build adds an entry under **Unreleased** (see `AGENTS.md`). Entries say what a player or
