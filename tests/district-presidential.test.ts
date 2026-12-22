@@ -1,4 +1,5 @@
 import { strict as assert } from 'node:assert';
+import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
 import type { Contest, Scenario, SetupOptions } from '../src/sim/types';
 import { contestDigest, scenarioDigest } from './support/scenario-digest';
@@ -134,6 +135,21 @@ check('version 2 output is unchanged', () => {
   for (const [seed, digest] of Object.entries(recorded)) {
     assert.equal(scenarioDigest(scenarioFor(seed, 2)), digest, `${seed}: version 2 digest`);
   }
+});
+
+check('version 3 saves restore and continue identically, even against an older layout', () => {
+  const options = setup('DIST-11', 3);
+  const game = new Game(generateScenario(options));
+  game.jumpTo(330);
+  const snapshot = JSON.parse(JSON.stringify(game.snapshot()));
+  assert.equal(snapshot.houseGeographyVersion, 3, 'the snapshot records geography 3');
+  const observed = (run: Game) => run.contests.map(race => [race.id, race.votes, race.total, race.pctIn]);
+  // The old layout is handed in on purpose: restore must rebuild the geography the snapshot recorded.
+  const restored = Game.restore(generateScenario({ ...options, houseGeographyVersion: 2 }), snapshot);
+  assert.equal(restored.scenario.houseGeographyVersion, 3);
+  game.jumpTo(1440);
+  restored.jumpTo(1440);
+  assert.equal(JSON.stringify(observed(restored)), JSON.stringify(observed(game)), 'version 3 save continues identically');
 });
 
 console.log(`${checks} district presidential checks passed`);
