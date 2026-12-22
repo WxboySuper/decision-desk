@@ -5,9 +5,10 @@ import { leaderIdx } from './format';
 import { noteLabEvent } from './lab-telemetry';
 
 /** Lab prototype: your own marks and timestamped notes on races. Kept in the browser, per seed. Never part of a save. */
-export type MarkKind = 'close' | 'long' | 'almost' | 'waiting' | 'doubt' | 'flip' | 'eday' | 'counties';
+export type MarkKind = 'close' | 'long' | 'almost' | 'waiting' | 'doubt' | 'flip' | 'eday' | 'counties' | 'surprise';
 export const MARKS: { kind: MarkKind; label: string; hint: string }[] = [
   { kind: 'close', label: 'Close race', hint: 'Margin is tight right now; track it as a close race' },
+  { kind: 'surprise', label: 'Surprise', hint: 'Primary: the leader is not the pre-night favourite, or the favourite is well under expectation' },
   { kind: 'long', label: 'Long haul', hint: 'Close race to keep watching for hours or days' },
   { kind: 'almost', label: 'Almost ready', hint: 'Close to calling; needs one more batch or one more thing' },
   { kind: 'waiting', label: 'Waiting on a batch', hint: 'Waiting for a specific county, vote type or block' },

@@ -7,8 +7,9 @@ import { MARKS } from './race-notes';
 import { broadcasterRaceTag } from './broadcaster-race-tag';
 import { gameRaceDeskStatus, closingsAt } from './election-bulletins';
 import { ratingLabel } from './format';
+import { currentPrimaryNight, primaryNights } from '../shared/primary-schedule';
 
-export const DESK_WATCH_MARKS = ['close', 'long', 'flip', 'doubt'] as const;
+export const DESK_WATCH_MARKS = ['close', 'long', 'flip', 'doubt', 'surprise'] as const;
 const HOUSE_FLAG_MAX_MARGIN_POINTS = 2;
 const HOUSE_FLAG_MIN_COUNTED = 0.3;
 const WATCH_CHAMBER_ORDER: Record<Chamber, number> = { PRES: 0, SEN: 1, GOV: 2, HOU: 3 };
@@ -25,12 +26,32 @@ function watchOrder(a: Contest, b: Contest) {
     || a.id.localeCompare(b.id);
 }
 
+/** A primary season's desk works one night at a time: the night counting now, else the next to vote. */
+interface PrimaryWatchContext { t: number; night?: string; flagged: ReadonlySet<string> }
+const isPrimarySeason = (game: Game) => game.contests.some(c => c.primary);
+const isPresidentialPrimaryRace = (c: Contest) => c.kind === 'PRES' && !c.primary?.downBallot;
+function primaryWatchContext(game: Game, flagged: ReadonlySet<string>): PrimaryWatchContext {
+  return { t: game.t, night: currentPrimaryNight(primaryNights(game))?.date, flagged };
+}
+/** Flagged first; then races closed or voting tonight; then presidential before down-ballot; then pre-night closeness. */
+function primaryWatchOrder(a: Contest, b: Contest, ctx: PrimaryWatchContext) {
+  const closingTonight = (c: Contest) => c.closeT <= ctx.t || c.primary?.date === ctx.night;
+  return Number(!ctx.flagged.has(a.id)) - Number(!ctx.flagged.has(b.id))
+    || Number(!closingTonight(a)) - Number(!closingTonight(b))
+    || Number(!isPresidentialPrimaryRace(a)) - Number(!isPresidentialPrimaryRace(b))
+    || closeness(a) - closeness(b)
+    || a.id.localeCompare(b.id);
+}
+
 export function preShowWatch(game: Game): { contestId: string; rating: string }[] {
+  const primary = isPrimarySeason(game);
+  const night = primary ? currentPrimaryNight(primaryNights(game))?.date : undefined;
+  const ctx = primary ? primaryWatchContext(game, new Set()) : undefined;
   return game.contests
-    .filter(c => eligible(c) && c.kind !== 'PRES_CD')
+    .filter(c => (!primary || c.primary?.date === night) && c.kind !== 'PRES_CD')
     .map(c => ({ contest: c, rating: ratingLabel(c) }))
     .filter(({ contest, rating }) => rating === 'Toss-up' || (contest.kind !== 'HOU' && rating.startsWith('Lean')))
-    .sort((a, b) => watchOrder(a.contest, b.contest))
+    .sort((a, b) => ctx ? primaryWatchOrder(a.contest, b.contest, ctx) : watchOrder(a.contest, b.contest))
     .map(({ contest, rating }) => ({ contestId: contest.id, rating }));
 }
 
@@ -45,13 +66,17 @@ function closeness(c: Contest) {
 
 export function deskWatchIds(marks: DeskMarks, onAir: Game, opts: { preShow?: readonly string[]; game?: Game; hidden?: ReadonlySet<string> } = {}): string[] {
   const preShow = new Set(opts.preShow);
-  const open = (opts.game ?? onAir).contests.filter(c => eligible(c) && !callFor(onAir, c) && !opts.hidden?.has(c.id));
+  const game = opts.game ?? onAir;
+  const open = game.contests.filter(c => !callFor(onAir, c) && !opts.hidden?.has(c.id));
+  const primary = isPrimarySeason(game);
+  const ctx = primary ? primaryWatchContext(game, new Set(open.filter(c => topWatchMark(marks[c.id])).map(c => c.id))) : undefined;
+  const order = ctx ? (a: Contest, b: Contest) => primaryWatchOrder(a, b, ctx) : watchOrder;
   const picks = open.filter(c => topWatchMark(marks[c.id]) || (preShow.has(c.id) && (c.pctIn < .3 || marginPoints(c) < 10)));
   if (opts.preShow && picks.length < DESK_WATCH_MINIMUM) {
-    const rest = open.filter(c => c.kind !== 'PRES_CD' && !picks.includes(c)).sort((a, b) => closeness(a) - closeness(b) || watchOrder(a, b));
+    const rest = open.filter(c => c.kind !== 'PRES_CD' && !picks.includes(c)).sort(ctx ? order : (a, b) => closeness(a) - closeness(b) || watchOrder(a, b));
     picks.push(...rest.slice(0, DESK_WATCH_MINIMUM - picks.length));
   }
-  return picks.sort(watchOrder).map(c => c.id);
+  return picks.sort(order).map(c => c.id);
 }
 
 export function preShowSummaryEvent(game: Game, ids: readonly string[]): NightEvent {
@@ -69,7 +94,7 @@ export function deskFlagEvents(prev: DeskMarks, next: DeskMarks, game: Game, onA
   const events: NightEvent[] = [];
   for (const c of game.contests) {
     const mark = topWatchMark(next[c.id]);
-    if (!mark || topWatchMark(prev[c.id]) || !eligible(c) || callFor(onAir, c)) continue;
+    if (!mark || topWatchMark(prev[c.id]) || callFor(onAir, c)) continue;
     if (c.kind === 'HOU' && !game.starred.has(c.id)
       && (c.pctIn < HOUSE_FLAG_MIN_COUNTED || marginPoints(c) >= HOUSE_FLAG_MAX_MARGIN_POINTS)) continue;
     events.push({
@@ -339,7 +364,7 @@ export function watchlist(game: GameView, onAir: GameView, contestIds: string[],
   const rows: RaceRow[] = [];
   for (const id of new Set([...starred, ...desk])) {
     const c = game.byId.get(id);
-    if (!c || !eligible(c) || (office && chamberOf(c) !== office)) continue;
+    if (!c || (office && chamberOf(c) !== office)) continue;
     const called = Boolean(callFor(onAir, c));
     const flaggedBy: NonNullable<RaceRow['flaggedBy']> = [];
     if (starred.has(id)) flaggedBy.push('you');
@@ -356,6 +381,7 @@ export function watchlist(game: GameView, onAir: GameView, contestIds: string[],
         const label = MARKS.find(m => m.kind === mark)?.label;
         if (label !== row.deskStatus.label) row.deskMark = label;
       }
+      if (c.primary) row.deskReason = mark ? deskMarkReason(game, c, mark) : `Pre-night rating: ${ratingLabel(c)}.`;
     }
     rows.push(row);
   }

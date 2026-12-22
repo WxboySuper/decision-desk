@@ -96,8 +96,8 @@ export type ServerMsg =
 /** Multiplayer rooms always run exactly this many AI networks alongside the human players. */
 export const MP_AI_RIVALS = 2;
 export const MAX_PLAYERS = 4;
-/** Protocol 11 supports v4 general rooms, 12 adds v4 primaries, 13 adds district-based House counties, 14 adds v4 difficulty, 15 adds v5 shake-ups, 16 adds cycle rooms, 17 adds broadcaster rooms, 18 adds district-based presidential counties (House geography 3), 19 adds Random difficulty and Random station desks. */
-export const MP_PROTOCOL_VERSION = 19;
+/** Protocol 11 supports v4 general rooms, 12 adds v4 primaries, 13 adds district-based House counties, 14 adds v4 difficulty, 15 adds v5 shake-ups, 16 adds cycle rooms, 17 adds broadcaster rooms, 18 adds district-based presidential counties (House geography 3), 19 adds Random difficulty and Random station desks, 20 adds random races in the auto feed loop (old clients would show them as a just-closed race, so they may not join a broadcast room). */
+export const MP_PROTOCOL_VERSION = 20;
 export const generationForRoom = (options: RoomOptions): 1 | 2 | 3 | 4 | 5 => options.generationVersion ?? (options.cycle ? 5 : options.primary ? 3 : 1);
 export const houseGeographyForRoom = (options: RoomOptions): 1 | 2 | 3 => options.houseGeographyVersion === undefined ? 1 : options.houseGeographyVersion;
 export function canJoinRoom(options: RoomOptions, protocolVersion: unknown): boolean {
@@ -114,7 +114,7 @@ export function canJoinRoom(options: RoomOptions, protocolVersion: unknown): boo
   const primaryMinimum = options.primary ? options.primary.version + 5 : 6;
   // Old clients would resolve Random differently or not at all, so they may not join a room that uses it.
   const usesRandom = difficulty === 'random' || options.broadcast?.observer?.reckless === 'random' || options.watch?.observer.reckless === 'random';
-  return (!usesRandom || supported >= 19) && (houseGeography < 2 || supported >= 13) && (houseGeography < 3 || (generation >= 4 && supported >= 18)) && (generation < 4 || difficulty === 'normal' || supported >= 14) && generation <= 5 && supported >= generation && (generation < 3 || supported >= 5) && (generation < 4 || supported >= 11) && (generation < 5 || supported >= 15) && (!options.primary || generation < 4 || supported >= 12) && (!options.collectiveReports || supported >= 3) && (!options.primary || supported >= primaryMinimum) && (!options.cycle || supported >= 16) && (!options.broadcast || supported >= 17) && (!options.modes.gov || supported >= 9) && (!options.tooCloseProjections || !!options.primary || supported >= 10);
+  return (!usesRandom || supported >= 19) && (!options.broadcast || supported >= 20) && (houseGeography < 2 || supported >= 13) && (houseGeography < 3 || (generation >= 4 && supported >= 18)) && (generation < 4 || difficulty === 'normal' || supported >= 14) && generation <= 5 && supported >= generation && (generation < 3 || supported >= 5) && (generation < 4 || supported >= 11) && (generation < 5 || supported >= 15) && (!options.primary || generation < 4 || supported >= 12) && (!options.collectiveReports || supported >= 3) && (!options.primary || supported >= primaryMinimum) && (!options.cycle || supported >= 16) && (!options.broadcast || supported >= 17) && (!options.modes.gov || supported >= 9) && (!options.tooCloseProjections || !!options.primary || supported >= 10);
 }
 
 export function readCycleOptions(value: unknown): CycleOptions | null {
