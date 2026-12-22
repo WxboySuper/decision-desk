@@ -28,7 +28,9 @@ export function crewUrl(o: SetupOptions, base = typeof location !== 'undefined' 
   const station = o.observer?.station;
   if (station?.name) params.set('station', station.name);
   if (station?.color) params.set('color', station.color.replace(/^#/, ''));
-  if (o.observer?.reckless) params.set('reckless', '1');
+  if (o.observer?.reckless === 'random') params.set('reckless', 'random');
+  else if (o.observer?.reckless) params.set('reckless', '1');
+  if (o.difficulty && o.difficulty !== 'normal') params.set('difficulty', o.difficulty);
   if (o.cycle) {
     params.set('cycle', '1');
     params.set('parties', o.cycle.parties.join(''));

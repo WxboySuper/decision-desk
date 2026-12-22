@@ -11,6 +11,7 @@ import { BroadcasterDesk } from './BroadcasterDesk';
 import { Popover } from './BroadcasterParts';
 import { SOLO_GENERATION_VERSION } from './lab';
 import { cycleOptionsFromParams } from './friends';
+import { difficultyParam, recklessParam } from './broadcaster-night';
 import { opsForStage, type DeskLink } from './broadcaster-link';
 import { ConventionBroadcast } from './ConventionBroadcast';
 import { CycleRecap, ObserverCycleFrame } from './CycleDesk';
@@ -73,16 +74,18 @@ function CreateRoom({ query }: { query: URLSearchParams }) {
     const name = query.get('station')?.trim();
     const color = query.get('color')?.trim();
     const cycle = cycleOptionsFromParams(query);
+    const reckless = recklessParam(query.get('reckless'));
     const roomOptions = {
       ...DEFAULT_ROOM_OPTIONS(seed),
       generationVersion: SOLO_GENERATION_VERSION as 5,
+      difficulty: difficultyParam(query.get('difficulty')) ?? 'normal',
       ...(cycle ? { cycle, turnMinutes: 10 } : {}),
       modes: { pres: cycle ? true : chambers.includes('p'), sen: chambers.includes('s'), gov: chambers.includes('g'), hou: chambers.includes('h') },
     };
     const broadcast = {
       // A cycle crew room uses the AI desk for the primaries in this version.
       version: 1 as const, deskMode: !cycle && query.get('desk') === 'human' ? 'human' as const : 'ai' as const,
-      observer: { ...(query.get('reckless') === '1' ? { reckless: true } : {}), ...(name || color ? { station: { ...(name ? { name } : {}), ...(color ? { color: color.startsWith('#') ? color : `#${color}` } : {}) } } : {}) },
+      observer: { ...(reckless === false ? {} : { reckless }), ...(name || color ? { station: { ...(name ? { name } : {}), ...(color ? { color: color.startsWith('#') ? color : `#${color}` } : {}) } } : {}) },
     };
     BroadcastClient.create({ name: savedName() || 'Director', broadcast, roomOptions }).then(({ client, credentials }) => {
       client.close();

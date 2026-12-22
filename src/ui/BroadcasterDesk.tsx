@@ -40,6 +40,7 @@ import { useGameVersion } from './store';
 import { SOLO_GENERATION_VERSION } from './lab';
 import { makeOnAir, snapshotOnAir } from './broadcaster-onair';
 import type { SetupOptions, GameSnapshot } from '../sim/types';
+import { difficultyParam, recklessParam } from './broadcaster-night';
 import { clearSession, loadSession, saveSession, type BroadcasterSessionState } from './broadcaster-session';
 import { localMusic } from './local-music';
 import { closingAt, nextClosingStop, speedAfterFastForward, stepClock, fastForwardStop, FAST_FORWARD_SPEED } from './broadcaster-clock';
@@ -147,10 +148,12 @@ export function BroadcasterRoute({ query }: { query: URLSearchParams }) {
     const chambers = query.get('chambers') ?? 'psgh';
     const name = query.get('station')?.trim();
     const color = query.get('color')?.trim();
+    const reckless = recklessParam(query.get('reckless'));
     return {
       seed, network: 'Decision Desk', assist: 'analyst', playMode: 'live',
       modes: { pres: chambers.includes('p'), sen: chambers.includes('s'), gov: chambers.includes('g'), hou: chambers.includes('h') },
-      observer: { ...(query.get('reckless') === '1' ? { reckless: true } : {}), ...(name || color ? { station: { ...(name ? { name } : {}), ...(color ? { color: color.startsWith('#') ? color : `#${color}` } : {}) } } : {}) },
+      observer: { ...(reckless === false ? {} : { reckless }), ...(name || color ? { station: { ...(name ? { name } : {}), ...(color ? { color: color.startsWith('#') ? color : `#${color}` } : {}) } } : {}) },
+      difficulty: difficultyParam(query.get('difficulty')),
       generationVersion: SOLO_GENERATION_VERSION as SetupOptions['generationVersion'], houseGeographyVersion: 2,
     };
   }, [seed]);

@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from 'react';
 import type { Game } from '../sim/engine';
 import type { BroadcastRole } from '../shared/broadcast';
+import type { DifficultyChoice } from '../sim/types';
 import { nightUrl, settingsFromGame } from './broadcaster-night';
 import { shareUrl } from './desktop';
 
@@ -37,7 +38,12 @@ export function TonightsNight({ game, live, roomRole, onRestart }: {
       <label>Station name<input value={settings.station ?? ''} disabled={locked} onChange={e => update({ station: e.target.value })}/></label>
       <label>Station color<input type="color" value={settings.color ? `#${settings.color.replace(/^#/, '')}` : '#c8102e'} disabled={locked} onChange={e => update({ color: e.target.value })}/></label>
       <fieldset disabled={locked}><legend>Chambers</legend>{(['pres', 'sen', 'gov', 'hou'] as const).map((key, i) => <label key={key}><input type="checkbox" checked={settings.chambers[key]} disabled={locked} onChange={e => update({ chambers: { ...settings.chambers, [key]: e.target.checked } })}/>{['President', 'Senate', 'Governors', 'House'][i]}</label>)}</fieldset>
-      <label><input type="checkbox" checked={!!settings.reckless} disabled={locked} onChange={e => update({ reckless: e.target.checked })}/> Shaky desk (retracts calls sometimes)</label>
+      <label>What kind of night?<select value={settings.difficulty ?? 'normal'} disabled={locked} onChange={e => update({ difficulty: e.target.value as DifficultyChoice })}>
+        <option value="calm">Calm</option><option value="normal">Normal</option><option value="wild">Wild</option><option value="chaos">Chaos</option><option value="random">Random (hidden until the report)</option>
+      </select></label>
+      <label>Station decision desk<select value={settings.reckless === 'random' ? 'random' : settings.reckless ? 'shaky' : 'careful'} disabled={locked} onChange={e => update({ reckless: e.target.value === 'random' ? 'random' : e.target.value === 'shaky' })}>
+        <option value="careful">Careful</option><option value="shaky">Shaky (retracts calls sometimes)</option><option value="random">Random (hidden until the report)</option>
+      </select></label>
       {inRoom && <p className="bpr-room-note" role="note">{canRestart ? ROOM_RESTART_WARNING : ROOM_READ_ONLY}</p>}
       {(!inRoom || canRestart) && <button type="button" className="btn primary" disabled={!Object.values(settings.chambers).some(Boolean)} onClick={start}>Start this night</button>}
     </div>

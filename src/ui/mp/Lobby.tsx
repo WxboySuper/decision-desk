@@ -167,7 +167,22 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
               <input type="color" disabled={!host} value={o.watch.observer.station?.color ?? '#c8102e'} onChange={e => patch({ watch: { observer: { ...o.watch!.observer, station: { ...o.watch!.observer.station, color: e.target.value } } } })} />
             </label>
             <label>
-              <span><input type="checkbox" disabled={!host} checked={!!o.watch.observer.reckless} onChange={e => patch({ watch: { observer: { ...o.watch!.observer, reckless: e.target.checked } } })} /> Reckless desk</span>
+              Station decision desk
+              <select disabled={!host} value={o.watch.observer.reckless === 'random' ? 'random' : o.watch.observer.reckless ? 'reckless' : 'careful'} onChange={e => patch({ watch: { observer: { ...o.watch!.observer, reckless: e.target.value === 'random' ? 'random' : e.target.value === 'reckless' } } })}>
+                <option value="careful">Careful</option>
+                <option value="reckless">Reckless</option>
+                <option value="random">Random — hidden until the report</option>
+              </select>
+            </label>
+            <label>
+              What kind of night?
+              <select disabled={!host} value={o.difficulty ?? 'normal'} onChange={(e) => patch({ difficulty: e.target.value as NonNullable<RoomOptions['difficulty']> })}>
+                <option value="calm">Calm — a few awkward races</option>
+                <option value="normal">Normal</option>
+                <option value="wild">Wild — mirages and late surprises</option>
+                <option value="chaos">Chaos — expect reversals</option>
+                <option value="random">Random — hidden until the report</option>
+              </select>
             </label>
             <label>
               Seed
@@ -212,6 +227,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
                   <option value="normal">Normal</option>
                   <option value="wild">Wild — mirages and late surprises</option>
                   <option value="chaos">Chaos — expect reversals</option>
+                  <option value="random">Random — hidden until the report</option>
                 </select>
               </label>
             )}

@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Surprise nights',
+    items: [
+      'Pick Random for the night\'s difficulty or the station\'s desk and the seed decides, with the surprise kept until the report.',
+    ],
+  },
+  {
     title: 'A new look and a desktop app',
     items: [
       'A new Studio Command look across the menus, the broadcast boards and the on-air graphics.',

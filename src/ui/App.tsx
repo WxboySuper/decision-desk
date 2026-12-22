@@ -428,7 +428,7 @@ function AppInner() {
     if (o.cycle) { start({ ...o, observer: { ...o.observer, producing: true } }); return; }
     if (o.primary) { start(o); return; }
     const station = o.observer?.station;
-    location.assign(nightUrl({ seed: o.seed ?? '', station: station?.name, color: station?.color, chambers: { pres: !!o.modes.pres, sen: !!o.modes.sen, gov: !!o.modes.gov, hou: !!o.modes.hou }, reckless: o.observer?.reckless }).url);
+    location.assign(nightUrl({ seed: o.seed ?? '', station: station?.name, color: station?.color, chambers: { pres: !!o.modes.pres, sen: !!o.modes.sen, gov: !!o.modes.gov, hou: !!o.modes.hou }, reckless: o.observer?.reckless, difficulty: o.difficulty }).url);
   };
   const [friendsBusy, setFriendsBusy] = useState(false);
   const [friendsError, setFriendsError] = useState('');
