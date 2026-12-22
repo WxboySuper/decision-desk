@@ -148,7 +148,7 @@ const hasLabel = (r: RaceRead, text: string) => labels(r).some(label => label.in
 {
   const stalled = race([[540, 460], [540, 460]], { pctIn: 0.2, drops: [{ t: NOW - 80, unit: 0, type: 0, votes: [100, 100] }] });
   const r = read(stalled);
-  ok(hasLabel(r, 'Stalled · no new votes in 30 min'), `no drops in the window while counting is stalled: ${labels(r)}`);
+  ok(hasLabel(r, 'Stalled · no votes in 30 min'), `no drops in the window while counting is stalled: ${labels(r)}`);
 
   const expectedTurnout = EXPECTED_PER_UNIT * stalled.units.length;
   const fastVotes = Math.round(0.03 * expectedTurnout);

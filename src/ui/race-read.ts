@@ -265,7 +265,7 @@ export function raceRead(input: RaceReadInput): RaceRead {
     const counting = recentCounting(c, now);
     const windowMin = RACE_READ.windowMinutes;
     if (counting.drops === 0) {
-      chips.push(chip('stalled', `Stalled · no new votes in ${windowMin} min`, `No batch has come in for ${windowMin} minutes with ${pct(c.pctIn)} counted.`, 'pace', 7));
+      chips.push(chip('stalled', `Stalled · no votes in ${windowMin} min`, `No batch has come in for ${windowMin} minutes with ${pct(c.pctIn)} counted.`, 'pace', 7));
     } else if (typicalRate !== null && typicalRate > 0) {
       const ratio = counting.share / typicalRate;
       if (ratio >= RACE_READ.fastRatio) chips.push(chip('fast', 'Counting fast', `${pct(counting.share, 1)} of expected turnout came in during the last ${windowMin} min; the night's typical is ${pct(typicalRate, 1)}.`, 'pace', 9));
