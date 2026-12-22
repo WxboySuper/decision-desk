@@ -42,8 +42,9 @@ import { makeOnAir, snapshotOnAir } from './broadcaster-onair';
 import type { SetupOptions, GameSnapshot } from '../sim/types';
 import { difficultyParam, recklessParam } from './broadcaster-night';
 import { clearSession, loadSession, saveSession, type BroadcasterSessionState } from './broadcaster-session';
-import { browserResumeStore, clearActivity, recordActivity, registerSaver, stripResumedParam } from './resume-after-update';
+import { browserResumeStore, clearActivity, recordActivity, registerSaver, sessionDue, stripResumedParam } from './resume-after-update';
 import { localMusic } from './local-music';
+import { releaseHoldForPlay } from './broadcaster-play';
 import { closingAt, nextClosingStop, speedAfterFastForward, stepClock, fastForwardStop, FAST_FORWARD_SPEED } from './broadcaster-clock';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
@@ -997,9 +998,9 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     resume.current = false;
     // Pressing Play at a held closing plays through it.
     if (!game.playing) {
-      const at = closingAt(game, released.current);
-      if (at !== null) released.current.add(at);
+      releaseHoldForPlay(game, released.current, releasedNights.current);
       heldClosing.current = null;
+      heldNight.current = null;
     }
     if (!live) setLive(true);
     game.setPlaying(!game.playing);
@@ -1131,11 +1132,11 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   sessionRef.current = sessionState;
   useEffect(() => {
     // Returns whether the session was written. An update waits on this: a failed write blocks the install.
-    const save = (): boolean => (game.t >= 0 && !link ? saveSession({ seed: game.scenario.seed, clock: (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time, snapshot: game.snapshot(), state: sessionRef.current() }) : true);
+    const save = (reason: 'timer' | 'update' = 'timer'): boolean => (sessionDue(game.t, reason) && !link ? saveSession({ seed: game.scenario.seed, clock: (game.scenario.primary ? primaryClock(game) : clockParts(game.t, game.scenario.env.year)).time, snapshot: game.snapshot(), state: sessionRef.current() }) : true);
     const timer = window.setInterval(() => { save(); }, SESSION_SAVE_MS);
     const onHide = () => { save(); };
     window.addEventListener('pagehide', onHide);
-    const unregister = link ? () => undefined : registerSaver('control-room', save);
+    const unregister = link ? () => undefined : registerSaver('control-room', () => save('update'));
     return () => { window.clearInterval(timer); window.removeEventListener('pagehide', onHide); unregister(); };
   }, [game, link]);
   const finished = game.isFinished();

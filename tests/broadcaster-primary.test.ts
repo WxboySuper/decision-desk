@@ -1,6 +1,8 @@
 import { CycleGame } from '../src/sim/cycle-game';
 import { cyclePartyStandings } from '../src/sim/primary';
 import { emptyFeed } from '../src/ui/broadcaster-feed';
+import { releaseHoldForPlay } from '../src/ui/broadcaster-play';
+import { stepClock } from '../src/ui/broadcaster-clock';
 import { expireNights, nextNightStop, nextPrimaryNightJump, nightAt, primaryFeedItems, skipDeadTime } from '../src/ui/broadcaster-primary';
 import { NIGHT_OPEN_LEAD_MIN, primaryNights } from '../src/ui/primary-schedule';
 import { resolveSource } from '../src/ui/broadcaster-autofeed';
@@ -104,5 +106,17 @@ for (const item of nominations) {
 }
 ok(primaryFeedItems(finishedFeed, game).items.filter(item => item.kind === 'nomination').length === nominations.length,
   'nomination items are idempotent');
+
+// Pressing Play while the clock is held at a primary night's opening must play through it.
+{
+  const held = makeGame();
+  const nightsReleased = new Set<string>();
+  const stop = nextNightStop(held, nightsReleased)!;
+  held.runTo(stop);
+  releaseHoldForPlay(held, new Set(), nightsReleased);
+  held.setPlaying(true);
+  const step = stepClock(held, 0.1, { holdAt: nextNightStop(held, nightsReleased), stopAt: null });
+  ok(step === 'ran' && held.playing && held.t > stop, 'Play at a primary night hold leaves the clock held');
+}
 
 console.log(`broadcaster primary tests passed (${checks} checks)`);
