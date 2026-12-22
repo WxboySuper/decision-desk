@@ -1,0 +1,71 @@
+CHANGELOG.md
+  s_e45fe0606084a3::t_bed7d9474fe4b1 15-16,22-24,27-30
+desktop/src-tauri/tauri.conf.json
+  s_e45fe0606084a3::t_d87c0de0825668 20
+docs/broadcaster-mode.md
+  s_e45fe0606084a3::t_15a7087c889a5c 96-100
+src/shared/protocol.ts
+  s_e45fe0606084a3::t_ed2e28d2930537 99-100,117
+src/ui/BroadcastBoards.tsx
+  s_e45fe0606084a3::t_cd481c6d4d5888 59
+src/ui/BroadcasterDesk.tsx
+  s_e45fe0606084a3::t_96b2f715ba9d76 55,113-114,296,431-432,680-690,694-699,708-717,832,1291,1303-1305,1577,1730-1731,1789,1874
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_e45fe0606084a3::t_6c476f096be4bc 45,89-90,208
+src/ui/BroadcasterPrep.tsx
+  s_e45fe0606084a3::t_caa3dedbb4559b 42-43,75-76,91,95
+src/ui/broadcast-graphics-types.ts
+  s_e45fe0606084a3::t_4b81762e0c2353 104-105
+src/ui/broadcast-graphics.ts
+  s_e45fe0606084a3::t_16b46f802ae8ac 10,12,29-45,47-49,51,54,69-73,76,79,97,367,384
+src/ui/broadcaster-autofeed.ts
+  s_e45fe0606084a3::t_1cef792f4215b7 6-10,14-26,28-29,33,35,60-63,69,123-124,144,147-237
+src/ui/broadcaster-types.ts
+  s_e45fe0606084a3::t_be5b6dcc2d3f30 85-86,88-89
+src/ui/desk-marks.ts
+  s_e45fe0606084a3::t_766b9d283053bb 33-35,106-132,135,159,179,183,200-211,226
+src/ui/local-music.ts
+  s_e45fe0606084a3::t_e5a0df15f6a2ce 26
+src/ui/race-notes.ts
+  s_e45fe0606084a3::t_bb1adf37028745 8,11
+src/ui/whats-new.ts
+  s_e45fe0606084a3::t_b46a88a601d11c 3-15,21
+src/worker/broadcast-validation.ts
+  s_e45fe0606084a3::t_8449daa6af3c1d 9,120,122-126
+tests/broadcast-cycle-room.test.mjs
+  s_e45fe0606084a3::t_014f1dfd0f7128 87,151
+tests/broadcast-cycle-validation.test.ts
+  s_e45fe0606084a3::t_c4bd511a8d5451 98-108
+tests/broadcast-room.test.mjs
+  s_e45fe0606084a3::t_0c9094375e5e24 77,98,130-131,181
+tests/broadcaster-autofeed.test.ts
+  s_e45fe0606084a3::t_54de8f1fc84e27 3-4,73-167
+tests/local-music.test.ts
+  s_e45fe0606084a3::t_123c2c14c09238 2-7,12-16
+tests/primary-desk-labels.test.ts
+  s_e45fe0606084a3::t_77d5514a6441ca 1-69
+tests/primary-multiplayer.test.ts
+  s_e45fe0606084a3::t_171bdc7320a6bb 141
+tests/random-night.test.ts
+  s_e45fe0606084a3::t_365d4e47a14261 68
+tests/room-report.test.mjs
+  s_e45fe0606084a3::t_ab24fc0d274ad5 137
+tests/suites.json
+  s_e45fe0606084a3::t_a508302fa5a911 117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b1d3f360b51712ecf5d60d4b88f676eed52500aa",
+  "prompts": {},
+  "sessions": {
+    "s_e45fe0606084a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49fb6d14-811c-4c78-90ad-b54aafb606bd",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
