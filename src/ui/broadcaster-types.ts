@@ -82,9 +82,11 @@ export type TransitionKind = 'cut' | 'wipe' | 'push' | 'dissolve' | 'stinger';
 
 /** The auto feed: a looping playlist the producer programs (boards, races and smart slots, each with a length and a
  *  transition). It always runs; the director can switch program to it when things are quiet. */
-export type FeedSlot = 'closest' | 'latestCall' | 'justClosed';
+/** `random` cuts between randomly chosen closed races; its item carries `raceSeconds` (see broadcaster-autofeed.ts). */
+export type FeedSlot = 'closest' | 'latestCall' | 'justClosed' | 'random';
 export type AutoFeedSource = { kind: 'shot'; shot: Shot } | { kind: 'slot'; slot: FeedSlot };
-export type AutoFeedItem = { id: string; source: AutoFeedSource; /** wall-clock seconds on screen */ seconds: number; transition: TransitionKind };
+export type AutoFeedItem = { id: string; source: AutoFeedSource; /** wall-clock seconds on screen (for `random`, the whole period) */ seconds: number; transition: TransitionKind;
+  /** `random` only: wall-clock seconds on each race before the next cut. */ raceSeconds?: number };
 export type AutoFeedState = { items: AutoFeedItem[]; /** index of the item now playing */ index: number; /** next id number */ seq: number };
 
 // ── Cue, then TAKE (see docs/broadcaster-mode.md) ────────────────────────────────────────────────────────────────

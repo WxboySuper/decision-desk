@@ -114,6 +114,7 @@
     "tsx tests/poll-closings-panel.test.tsx",
     "tsx tests/observer-graphics.test.tsx",
     "tsx tests/desk-marks.test.ts",
+    "tsx tests/primary-desk-labels.test.ts",
     "tsx tests/broadcast-boards.test.tsx",
     "tsx tests/broadcaster-keys.test.tsx",
     "tsx tests/desktop-networking.test.ts",

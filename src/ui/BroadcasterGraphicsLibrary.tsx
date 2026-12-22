@@ -42,7 +42,7 @@ const CHAMBERS = [
 ] as const;
 const BOARDS = Object.keys(BOARD_LABEL) as BoardKind[];
 const FILTERABLE_BOARDS = new Set<BoardKind>(['watchlist', 'closest', 'pickups']);
-const SLOTS: FeedSlot[] = ['closest', 'latestCall', 'justClosed'];
+const SLOTS: FeedSlot[] = ['closest', 'latestCall', 'justClosed', 'random'];
 const BANNER_TAGS: { tag: string; tone: BannerSpec['tone'] }[] = [
   { tag: 'BREAKING NEWS', tone: 'first' },
   { tag: 'JUST IN', tone: 'rival' },
@@ -86,7 +86,8 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
   const results = useRef<HTMLDivElement>(null);
   const states = useMemo(() => [...new Map(game.contests.map(c => [c.state, c.stateName]))]
     .sort((a, b) => a[1].localeCompare(b[1])), [game]);
-  const state = selectedState || states[0]?.[0];
+  // No state picked means Random: the state roundup picks one (see resolveRoundupShot).
+  const state = selectedState || undefined;
   const needle = query.trim().toLowerCase();
   const matches = (text: string) => text.toLowerCase().includes(needle);
   const show = (label: typeof FILTERS[number]) => filter === label;
@@ -204,6 +205,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
             const { board } = shot;
             const picker = board === 'stateRoundup'
               ? <select aria-label="State roundup state" value={state ?? ''} onChange={event => setSelectedState(event.target.value)}>
+                <option value="">Random state</option>
                 {states.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
               </select>
               : FILTERABLE_BOARDS.has(board) && <select aria-label={`${BOARD_LABEL[board]} office`} value={shot.office ?? ''} onChange={event => {
