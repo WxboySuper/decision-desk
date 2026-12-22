@@ -1,0 +1,21 @@
+src/worker/broadcast-validation.ts
+  s_789d55b3ee325c::t_a173fc0a6d91c1 119-125,127,134-136
+tests/broadcast-cycle-validation.test.ts
+  s_789d55b3ee325c::t_27673fc53c7cba 104-112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4342a007e79c7e3a76ed7d731520f1e235c58bd3",
+  "prompts": {},
+  "sessions": {
+    "s_789d55b3ee325c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc80fb19-cc23-49b9-9861-7257059bbf36",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
