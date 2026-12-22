@@ -13,7 +13,11 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - As we stand stays off air during a primary, where it read delegate counts as seats and showed zeros and "1990 D NEEDED". It is not offered in the control room, auto feed or observer rotation. (#59)
 - A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 
+### Changed
+- As we stand comes in two layouts, race bars (default) or President first, chosen with the Balance graphic setting in the control room and the observer broadcast. (#63)
+
 ### Added
+- Primary season broadcasts air a Primary night board in place of As we stand: each party’s delegates against the number to win, and tonight’s states (called, leading, still to close). (#63)
 - The website's Get the Windows app link downloads the installer directly. (#52)
 - Night difficulty and the station's decision desk accept Random. The seed picks them, the night stays hidden until its report, and the same seed replays the same night. (#51)
 - A What's new list on the start screen shows recent highlights for players. (#48)
