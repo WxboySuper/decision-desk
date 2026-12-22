@@ -41,7 +41,8 @@ export function ShotPicture({ board, picture, page, shot, primarySeason, station
   board: BoardData | null; picture: Game; page?: number; shot?: Shot | null; primarySeason: boolean;
   station: StationSpec; year: number; primaryParties: readonly ('D' | 'R')[];
 }): ReactNode {
-  if (board) return <BoardGraphic board={board} station={station} year={year} page={page} />;
+  // The program always carries the lower scroll bar (the ticker), so boards drop their station footer here.
+  if (board) return <BoardGraphic board={board} station={station} year={year} page={page} bars />;
   if (!primarySeason) return <Broadcast game={picture} clean />;
   const contest = shot?.kind === 'race' ? picture.byId.get(shot.contestId) : undefined;
   const party: PrimaryParty | undefined = shot?.kind === 'primary' ? shot.party : contest?.primary?.cycle?.party;

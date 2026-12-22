@@ -427,3 +427,6 @@
 #root .bb-restyled .bb-summary-footer { background: #0a0f2c; color: var(--bb-soft); border-top: calc(.25 * var(--graphic-unit)) solid var(--bb-track); font-family: var(--bb-font); font-weight: 700; font-size: calc(1.8 * var(--graphic-unit)); letter-spacing: .06em; padding: 0 calc(2.5 * var(--graphic-unit)); }
 #root .bb-restyled .bb-summary-footer b strong { color: inherit; }
 #root .bb-restyled .bb-stand-body > .bb-summary-footer { flex: none; margin: auto calc(-2.5 * var(--graphic-unit)) calc(-2.2 * var(--graphic-unit)); height: calc(5 * var(--graphic-unit)); }
+
+/* With the lower scroll bar on air the station footer is gone; the page count floats in the corner instead. */
+.bb-page-floating { position: absolute; top: 1.2cqh; right: 1.2cqw; z-index: 3; }

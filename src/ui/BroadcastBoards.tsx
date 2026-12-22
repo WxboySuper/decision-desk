@@ -7,7 +7,7 @@ import { BALANCE_LAYOUTS, useBalanceLayout, type BalanceLayout } from './balance
 import { clockParts, fmtCompact, fmtPct, kindLabel, partyColor } from './format';
 
 type Station = { name: string; color: string; accent?: string };
-type BoardProps = { board: BoardData; station: Station; year: number; page?: number; /** Overrides the saved As we stand layout (the preview uses this). */ layout?: BalanceLayout };
+type BoardProps = { board: BoardData; station: Station; year: number; page?: number; /** Overrides the saved As we stand layout (the preview uses this). */ layout?: BalanceLayout; /** The lower scroll bar is on air under this board. It names the station, so the board drops its footer. */ bars?: boolean };
 
 const chamberName: Record<Chamber, string> = { PRES: 'PRESIDENT', SEN: 'SENATE', HOU: 'HOUSE', GOV: 'GOVERNORS' };
 const pct = (n: number) => fmtPct(Math.max(0, Math.min(1, n)));
@@ -245,7 +245,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
   }
 }
 
-export function BoardGraphic({ board, station, year, page, layout: layoutOverride }: BoardProps) {
+export function BoardGraphic({ board, station, year, page, layout: layoutOverride, bars = false }: BoardProps) {
   const [savedLayout] = useBalanceLayout();
   const layout = layoutOverride ?? savedLayout;
   const count = boardPageCount(board);
@@ -268,15 +268,17 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
   const title = board.kind === 'topOfHour' ? 'The last hour' : board.kind === 'justClosed' ? 'Polls just closed' : boardLabel(board.kind, office);
   const style = { '--station': station.color } as CSSProperties;
   return <div className="bb-stage" style={style} data-station={station.name}>
-    <div className={`bb-frame bb-kind-${board.kind}${office ? ' bb-filtered' : ''}${board.kind === 'asWeStand' ? ` bb-stand-${layout}` : ''}${board.kind === 'asWeStand' || board.kind === 'primaryNight' ? ' bb-restyled' : ''}`}>
+    <div className={`bb-frame bb-kind-${board.kind}${office ? ' bb-filtered' : ''}${board.kind === 'asWeStand' ? ` bb-stand-${layout}` : ''}${board.kind === 'asWeStand' || board.kind === 'primaryNight' ? ' bb-restyled' : ''}${bars ? ' bb-bars-on' : ''}`}>
       <div className={`bb-layout${count > 1 ? ' bb-paged' : ''}`}>
         <Header year={year} title={title} kicker={kicker} />
         <BoardBody key={index} board={board} year={year} page={index} layout={layout} />
-        <footer className="bb-footer">
-          <span>{station.name} · {board.kind === 'primaryNight' ? 'PRIMARY SEASON' : 'ELECTION NIGHT'} {year}</span>
-          <span className="bb-credit">DECISION DESK</span>
-          {count > 1 && <span className="bb-page-number" aria-label={`Page ${index + 1} of ${count}`}>{index + 1} / {count}</span>}
-        </footer>
+        {bars
+          ? count > 1 && <span className="bb-page-number bb-page-floating" aria-label={`Page ${index + 1} of ${count}`}>{index + 1} / {count}</span>
+          : <footer className="bb-footer">
+            <span>{station.name} · {board.kind === 'primaryNight' ? 'PRIMARY SEASON' : 'ELECTION NIGHT'} {year}</span>
+            <span className="bb-credit">DECISION DESK</span>
+            {count > 1 && <span className="bb-page-number" aria-label={`Page ${index + 1} of ${count}`}>{index + 1} / {count}</span>}
+          </footer>}
       </div>
     </div>
   </div>;

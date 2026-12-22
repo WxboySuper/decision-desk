@@ -274,7 +274,8 @@ export function primaryNightData(onAir: GameView): PrimaryNightData {
     const status: PrimaryNightState['status'] = call ? 'called' : onAir.t < contest.closeT ? 'toClose' : leaderIndex >= 0 ? 'leading' : 'counting';
     return { contestId: contest.id, state: contest.state, stateName: contest.stateName, party: partyOf(contest) ?? null, status, leader };
   });
-  return { t: onAir.t, date: tonight?.date ?? '', parties: parts, states: states.slice(0, 12), statesHidden: Math.max(0, states.length - 12) };
+  // Six state chips keep both party panels whole on the frame; the rest count as "+N MORE".
+  return { t: onAir.t, date: tonight?.date ?? '', parties: parts, states: states.slice(0, 6), statesHidden: Math.max(0, states.length - 6) };
 }
 
 export function asWeStand(onAir: GameView) {
