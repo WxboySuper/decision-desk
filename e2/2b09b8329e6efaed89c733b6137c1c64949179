@@ -1,0 +1,105 @@
+.github/workflows/ci.yml
+  s_3de11d6077aa5a::t_e624d280a414dd 15-16,34,36,427,452,470,474,486-499,501,505,511,528,536,554,560,566,569-610,614
+CHANGELOG.md
+  s_3de11d6077aa5a::t_dbfd8f32490a37 12-27,45-46
+docs/releases.md
+  s_3de11d6077aa5a::t_95b0aba87f9a28 100-105
+public/audio/CREDITS.md
+  s_3de11d6077aa5a::t_9d546dab85e8d2 1-4
+scripts/release-meta.mjs
+  s_3de11d6077aa5a::t_1124b53f84d065 104-112,172-175,206
+src/ui/Broadcast.tsx
+  s_3de11d6077aa5a::t_d6e87dd1b20e21 105
+src/ui/BroadcastBoards.tsx
+  s_3de11d6077aa5a::t_0136e4aa6dbd8d 4,40-41,215,217,271
+src/ui/BroadcasterDesk.tsx
+  s_3de11d6077aa5a::t_be5f129038c877 56,59,428,432-435,452-454,462-463,466-473,476,478-482,487-491,509-510,586,588-594,599,613-619,682-684,763-764,766-774,780,816,821,1199,1660,1742,1752,1855,1871
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_3de11d6077aa5a::t_502a037df62c72 246
+src/ui/BroadcasterParts.tsx
+  s_3de11d6077aa5a::t_93179d92693805 1,122-136
+src/ui/BroadcasterPrep.tsx
+  s_3de11d6077aa5a::t_d9abfb807547b7 1,16-20,37-38,45-49,116-118,122-123
+src/ui/HouseDistrictMap.tsx
+  s_3de11d6077aa5a::t_c4e633844a1b79 8,273
+src/ui/LiveSidebar.tsx
+  s_3de11d6077aa5a::t_60815ba5ce17c1 15-17,22-23,44-45,74-75,78,82-87,109-110,116,123,128,151,156,170-172,178,192,197-198
+src/ui/MapResults.tsx
+  s_3de11d6077aa5a::t_63a9f06d2f3360 93
+src/ui/RaceReadChips.tsx
+  s_3de11d6077aa5a::t_6c66277751f6d7 1-9
+src/ui/bcr-studio-chrome.css
+  s_3de11d6077aa5a::t_5b0add94b2dc8c 654-663
+src/ui/broadcast-board-pages.ts
+  s_3de11d6077aa5a::t_a249f89efdd557 5-6,49-51
+src/ui/broadcaster-cue.ts
+  s_3de11d6077aa5a::t_ff7530cb16935a 169-175
+src/ui/broadcaster.css
+  s_3de11d6077aa5a::t_9332043cef4523 82
+src/ui/house-county-results.css
+  s_3de11d6077aa5a::t_6834fc6ee07f15 74
+src/ui/houseCityLabels.ts
+  s_3de11d6077aa5a::t_9ce565adf3b398 52-81
+src/ui/observer-audio.ts
+  s_3de11d6077aa5a::t_675547af88f16f 13,27-29,110-111,147,180-210,314,330,545
+src/ui/race-read.ts
+  s_3de11d6077aa5a::t_49156685678627 1-294
+src/ui/studio-boards-base.css
+  s_3de11d6077aa5a::t_fd494a515e3508 1078-1099
+src/ui/studio-boards-calls.css
+  s_3de11d6077aa5a::t_f94021037d8737 343-344,349
+src/ui/whats-new.ts
+  s_3de11d6077aa5a::t_fc8a9ba164570c 20,22
+tests/broadcast-boards.test.tsx
+  s_3de11d6077aa5a::t_58b162de2f333d 72-77,79,102,105
+tests/broadcast-on-air-map-tools.test.ts
+  s_3de11d6077aa5a::t_2460957900b87c 1-13
+tests/broadcaster-take-order.test.ts
+  s_3de11d6077aa5a::t_8c6df95bb9ffaf 1-20
+tests/ci-workflows.test.mjs
+  s_3de11d6077aa5a::t_26de26c6ebe24c 57,66-77
+tests/feed-monitor-transition.test.tsx
+  s_3de11d6077aa5a::t_a567a4a7379168 1-11
+tests/house-county-fills.test.ts
+  s_3de11d6077aa5a::t_4b5151305ee343 1-12
+tests/house-map-cities.test.ts
+  s_3de11d6077aa5a::t_2340ada82ed72a 1-21
+tests/observer-audio-controls.test.ts
+  s_3de11d6077aa5a::t_adc71b2bc2b51d 255-264
+tests/projection-name-strip.test.ts
+  s_3de11d6077aa5a::t_06843835b1a99a 1-27
+tests/race-read-ui.test.tsx
+  s_3de11d6077aa5a::t_50b2d7cced6be8 1-42
+tests/race-read.test.ts
+  s_3de11d6077aa5a::t_a242dcdad867f8 1-239
+tests/release-meta.test.mjs
+  s_3de11d6077aa5a::t_38609404f5f65c 88-95
+tests/suites.json
+  s_3de11d6077aa5a::t_165eb0b6c9bbe8 8-9,99-100,112,152-155
+tsconfig.tsbuildinfo
+  s_789d55b3ee325c::t_9f81504c33e672 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e22b09b8329e6efaed89c733b6137c1c64949179",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_789d55b3ee325c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc80fb19-cc23-49b9-9861-7257059bbf36",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
