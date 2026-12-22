@@ -1,12 +1,13 @@
 import { CycleGame } from '../src/sim/cycle-game';
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
-import { mostRecentClosing } from '../src/ui/broadcast-graphics';
+import { boardOffered, mostRecentClosing } from '../src/ui/broadcast-graphics';
 import { resolveSource } from '../src/ui/broadcaster-autofeed';
 import { emptyObserverBoardRotation, pickObserverBoard, type ObserverBoardRotation } from '../src/ui/observer-director';
 
-// As we stand counts seats. During a primary, game.tally() returns delegates, so the board
-// must never be offered, auto-aired or picked by the observer rotation.
+// As we stand counts seats. During a primary, game.tally() returns delegates, so As we stand
+// becomes the primary night board wherever it would air: observer rotation, auto feed, pins and cues.
+// The primary night board is never offered on an election night.
 
 let checks = 0;
 function ok(value: unknown, message: string) { checks++; if (!value) throw new Error(message); }
@@ -41,13 +42,15 @@ function generalNight(): Game {
     kinds.push(picked.kind);
   }
   ok(!kinds.includes('asWeStand'), `observer rotation airs As we stand during a primary: ${kinds.join(',')}`);
+  ok(kinds.includes('primaryNight'), `observer rotation never airs the primary night board: ${kinds.join(',')}`);
 }
 
-// Autofeed: a saved playlist entry for As we stand resolves to nothing during a primary.
+// Autofeed: a saved playlist entry for As we stand airs the primary night board during a primary.
 {
   const game = primaryNight();
   const resolved = resolveSource(game, { kind: 'shot', shot: { kind: 'board', board: 'asWeStand' } });
-  ok(resolved === null, `autofeed resolved As we stand during a primary: ${JSON.stringify(resolved)}`);
+  ok(resolved?.kind === 'board' && resolved.board === 'primaryNight', `autofeed did not resolve As we stand to the primary board: ${JSON.stringify(resolved)}`);
+  ok(boardOffered('primaryNight', game) && !boardOffered('asWeStand', game), 'pickers offer the primary board, not As we stand, during a primary');
 }
 
 // General election: As we stand is still offered and airs.
@@ -56,6 +59,8 @@ function generalNight(): Game {
   const rotation: ObserverBoardRotation = { ...emptyObserverBoardRotation(), lastClosingShown: mostRecentClosing(game) };
   ok(pickObserverBoard(game, rotation).kind === 'asWeStand', 'general-election observer rotation still airs As we stand first');
   ok(resolveSource(game, { kind: 'shot', shot: { kind: 'board', board: 'asWeStand' } })?.kind === 'board', 'general-election autofeed keeps As we stand');
+  ok(resolveSource(game, { kind: 'shot', shot: { kind: 'board', board: 'primaryNight' } }) === null, 'the primary night board never airs on an election night');
+  ok(boardOffered('asWeStand', game) && !boardOffered('primaryNight', game), 'pickers offer As we stand, not the primary board, on an election night');
 }
 
 console.log(`broadcast primary seats: ${checks} checks passed`);

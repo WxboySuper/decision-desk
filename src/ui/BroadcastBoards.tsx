@@ -1,12 +1,13 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { BoardData, Chamber, ChamberStanding, Party, PickupRow, RaceRow } from './broadcast-graphics-types';
+import type { BoardData, Chamber, ChamberStanding, DelegateCountData, Party, PickupRow, PrimaryNightData, PrimaryNightState, RaceRow } from './broadcast-graphics-types';
 import { boardLabel } from './broadcast-graphics-types';
 import { BOARD_PAGE_SIZE, boardPageCount, clampPage, hourRows, paginate } from './broadcast-board-pages';
 import { useBoardPageClock } from './use-board-page-clock';
+import { BALANCE_LAYOUTS, useBalanceLayout, type BalanceLayout } from './balance-layout';
 import { clockParts, fmtCompact, fmtPct, kindLabel, partyColor } from './format';
 
 type Station = { name: string; color: string; accent?: string };
-type BoardProps = { board: BoardData; station: Station; year: number; page?: number };
+type BoardProps = { board: BoardData; station: Station; year: number; page?: number; /** Overrides the saved As we stand layout (the preview uses this). */ layout?: BalanceLayout; /** The lower scroll bar is on air under this board. It names the station, so the board drops its footer. */ bars?: boolean };
 
 const chamberName: Record<Chamber, string> = { PRES: 'PRESIDENT', SEN: 'SENATE', HOU: 'HOUSE', GOV: 'GOVERNORS' };
 const pct = (n: number) => fmtPct(Math.max(0, Math.min(1, n)));
@@ -62,30 +63,6 @@ function RaceTable({ rows, empty }: { rows: RaceRow[]; empty: string }) {
   </div>;
 }
 
-function StandingTile({ chamber }: { chamber: ChamberStanding }) {
-  const sum = Math.max(chamber.total, chamber.d + chamber.r + chamber.other, 1);
-  const hasMajority = chamber.chamber !== 'GOV' && chamber.needed > 0 && chamber.total >= chamber.needed;
-  const target = chamber.needed / sum * 100;
-  return <Panel className="bb-standing">
-    <div className="bb-standing-title"><h2>{chamber.label}</h2>{hasMajority && chamber.clinched && <strong className="bb-clinched">CLINCHED · {chamber.clinched}</strong>}</div>
-    <div className="bb-standing-counts">
-      <div data-party="D" style={partyStyle('D')}><b>{chamber.d}</b><span>DEMOCRATS</span></div>
-      <div data-party="R" style={partyStyle('R')}><b>{chamber.r}</b><span>REPUBLICANS</span></div>
-      {chamber.other > 0 && <div data-party="I" style={partyStyle('I')}><b>{chamber.other}</b><span>OTHER</span></div>}
-    </div>
-    <div className="bb-balance" aria-hidden="true">
-      {(['D', 'I', 'R'] as const).map(p => <i key={p} style={{ ...partyStyle(p), width: `${(p === 'D' ? chamber.d : p === 'R' ? chamber.r : chamber.other) / sum * 100}%` }} />)}
-      {hasMajority && <span className="bb-majority-marker" style={{ left: `${target}%` }} />}
-    </div>
-    <div className="bb-standing-foot">
-      {hasMajority && (chamber.chamber === 'SEN'
-        ? <b>50 WITH TIEBREAKER · 51 FOR MAJORITY</b>
-        : <><b>{Math.max(0, chamber.needed - chamber.d)} D NEEDED</b><b>{Math.max(0, chamber.needed - chamber.r)} R NEEDED</b></>)}
-      <span>{chamber.uncalled} UNCALLED</span>
-    </div>
-  </Panel>;
-}
-
 function PickupList({ rows, year }: { rows: PickupRow[]; year: number }) {
   if (!rows.length) return <div className="bb-empty">NO SEATS HAVE CHANGED HANDS YET</div>;
   return <div className="bb-pickup-list bb-list">{rows.map(row => <article key={row.contestId}>
@@ -99,10 +76,131 @@ function BalanceFooter({ callsAired, pickups }: { callsAired: number; pickups: {
   return <div className="bb-summary-footer"><span>{callsAired} CALLS AIRED</span><b style={partyStyle('D')}>D PICKUPS <strong>+{pickups.D}</strong></b><b style={partyStyle('R')}>R PICKUPS <strong>+{pickups.R}</strong></b></div>;
 }
 
-function BoardBody({ board, year, page }: { board: BoardData; year: number; page: number }) {
+/** The seat majority line. The Senate line sits at 51: 50 seats with the tiebreaker is 51 to be sure of control. */
+const standMajority = (chamber: ChamberStanding) => chamber.chamber === 'SEN' ? chamber.needed + 1 : chamber.needed;
+const standTotal = (chamber: ChamberStanding) => Math.max(chamber.total, chamber.d + chamber.r + chamber.other, 1);
+const standUncalled = (chamber: ChamberStanding) => Math.max(0, standTotal(chamber) - chamber.d - chamber.r - chamber.other);
+const standNote = (chamber: ChamberStanding) => {
+  if (chamber.chamber === 'GOV') return `${chamber.total} RACES`;
+  if (chamber.chamber === 'PRES') return `${chamber.needed} TO WIN`;
+  if (chamber.chamber === 'SEN') return '50 WITH TIEBREAKER / 51';
+  return `${standMajority(chamber)} FOR CONTROL`;
+};
+
+/** A seat meter: D from the left, other seats, the uncalled gap, R from the right. The line marks the majority. */
+function StandMeter({ chamber, className = '' }: { chamber: ChamberStanding; className?: string }) {
+  const total = standTotal(chamber);
+  const share = (n: number) => `${n / total * 100}%`;
+  return <div className={`bb-stand-meter ${className}`} role="img" aria-label={`${chamber.label}: ${chamber.d} Democratic, ${chamber.r} Republican, ${chamber.other} other, ${standUncalled(chamber)} uncalled of ${total}`}>
+    <i data-party="D" style={{ width: share(chamber.d) }} />
+    {chamber.other > 0 && <i data-party="I" style={{ width: share(chamber.other) }} />}
+    <i className="bb-stand-gap" />
+    <i data-party="R" style={{ width: share(chamber.r) }} />
+    {chamber.needed > 0 && <s style={{ left: share(standMajority(chamber)) }} />}
+  </div>;
+}
+
+function StandClinched({ chamber }: { chamber: ChamberStanding }) {
+  return chamber.clinched ? <strong className="bb-stand-clinched" data-party={chamber.clinched}>CLINCHED · {chamber.clinched}</strong> : null;
+}
+
+/** Layout A, race bars: one equal row per chamber. */
+function StandBars({ chambers, summary }: { chambers: ChamberStanding[]; summary: ReactNode }) {
+  return <main className="bb-content bb-stand-body bb-stand-bars">{chambers.map(chamber => <div className="bb-stand-row" data-chamber={chamber.chamber} key={chamber.chamber}>
+    <div className="bb-stand-name"><b>{chamber.label}</b><small>{standNote(chamber)}</small><StandClinched chamber={chamber} /></div>
+    <div className="bb-stand-block" data-party="D"><b>{chamber.d}</b></div>
+    <div className="bb-stand-track"><StandMeter chamber={chamber} /><small>{standUncalled(chamber)} UNCALLED{chamber.other > 0 ? ` · ${chamber.other} OTHER` : ''}</small></div>
+    <div className="bb-stand-block" data-party="R"><b>{chamber.r}</b></div>
+  </div>)}{summary}</main>;
+}
+
+/** Layout B, President first: the presidency large in the middle, the other chambers as cards below. */
+function StandPresident({ chambers, summary }: { chambers: ChamberStanding[]; summary: ReactNode }) {
+  const pres = chambers.find(chamber => chamber.chamber === 'PRES');
+  const others = chambers.filter(chamber => chamber.chamber !== 'PRES');
+  if (!pres) return <main className="bb-content bb-stand-body"><div className="bb-empty">NO PRESIDENTIAL RESULTS REPORTED</div></main>;
+  const toWin = (votes: number) => Math.max(0, pres.needed - votes);
+  return <main className="bb-content bb-stand-body bb-stand-president">
+    <section className="bb-stand-hero">
+      <div className="bb-stand-side" data-party="D"><span>DEMOCRATS</span><b>{pres.d}</b><em>{toWin(pres.d)} to win</em><StandClinched chamber={pres} /></div>
+      <div className="bb-stand-centre">
+        <small>PRESIDENT · {pres.needed} TO WIN</small>
+        <StandMeter chamber={pres} className="bb-stand-meter-big" />
+        <small>{standUncalled(pres)} ELECTORAL VOTES UNCALLED{pres.other > 0 ? ` · ${pres.other} OTHER` : ''}</small>
+      </div>
+      <div className="bb-stand-side bb-stand-side-r" data-party="R"><span>REPUBLICANS</span><b>{pres.r}</b><em>{toWin(pres.r)} to win</em><StandClinched chamber={pres} /></div>
+    </section>
+    <section className="bb-stand-cards">{others.map(chamber => <article className="bb-stand-card" data-chamber={chamber.chamber} key={chamber.chamber}>
+      <h4><span>{chamber.label}</span><small>{standNote(chamber)}</small></h4>
+      <div className="bb-stand-card-counts"><b data-party="D">{chamber.d}</b><b data-party="R">{chamber.r}</b></div>
+      <StandMeter chamber={chamber} />
+      <small>{standUncalled(chamber)} UNCALLED</small>
+      <StandClinched chamber={chamber} />
+    </article>)}</section>{summary}
+  </main>;
+}
+
+/** Primary night: each party's delegates against the number to win, then tonight's states. */
+function PrimaryNightBody({ data }: { data: PrimaryNightData }) {
+  const stateStatus = (state: PrimaryNightState) => state.status === 'called' ? `CALLED · ${state.leader}`
+    : state.status === 'leading' && state.leader ? `${state.leader} LEADS`
+      : state.status === 'toClose' ? 'TO CLOSE' : 'COUNTING';
+  return <main className="bb-content bb-primary-night">
+    <div className="bb-pn-parties">{data.parties.map(party => <section className="bb-pn-party" data-party={party.party} key={party.party}>
+      <header className="bb-pn-head"><h2>{party.party === 'D' ? 'DEMOCRATIC' : 'REPUBLICAN'} DELEGATES</h2>{party.hidden > 0 && <small className="bb-pn-more">+{party.hidden} MORE</small>}<b>{party.needed.toLocaleString()}<small> TO WIN</small></b></header>
+      <div className="bb-pn-rows">{party.rows.map(row => {
+        const won = Math.min(100, row.delegates / Math.max(1, party.needed) * 100);
+        return <div className="bb-pn-row" key={row.index}>
+          <span className="bb-pn-name" title={row.name}>{row.last}</span>
+          <b className="bb-pn-count" data-party={party.party}>{row.delegates.toLocaleString()}</b>
+          <div className="bb-pn-track"><i style={{ width: `${won}%` }} /><s /></div>
+        </div>;
+      })}</div>
+    </section>)}</div>
+    <section className="bb-pn-states">
+      <h2>TONIGHT'S STATES{' '}{data.statesHidden > 0 && <small className="bb-pn-more">+{data.statesHidden} MORE</small>}</h2>
+      <div className="bb-pn-chips">{data.states.map(state => <article className="bb-pn-chip" data-status={state.status} data-party={state.party ?? undefined} key={state.contestId}>
+        <b>{state.state}</b>{state.party && <em>{state.party}</em>}<small title={state.stateName}>{stateStatus(state)}</small>
+      </article>)}</div>
+    </section>
+  </main>;
+}
+
+/** The on-air delegate count: both parties on one fitted board. Solid is awarded; striped is an estimate from
+ *  unfinished states, labelled on the row and named in the legend. Nothing scrolls. */
+function DelegateCountBody({ data }: { data: DelegateCountData }) {
+  const awarded = data.parties.some(party => party.allocated > 0);
+  const estimated = data.parties.some(party => party.estimated > 0);
+  return <main className="bb-content bb-primary-night bb-delegate-count">
+    {!awarded && <p className="bb-dc-banner"><b>NO DELEGATES AWARDED YET</b><span>Delegates are awarded when a state's count is complete.</span></p>}
+    <div className="bb-pn-parties">{data.parties.map(party => <section className="bb-pn-party" data-party={party.party} key={party.party}>
+      <header className="bb-pn-head"><h2>{party.party === 'D' ? 'DEMOCRATIC' : 'REPUBLICAN'} DELEGATES</h2>{party.hidden > 0 && <small className="bb-pn-more">+{party.hidden} MORE</small>}<b>{party.needed.toLocaleString()}<small> TO WIN</small></b></header>
+      <div className="bb-pn-rows">{party.rows.map(row => {
+        const won = Math.min(100, row.delegates / Math.max(1, party.needed) * 100);
+        const est = Math.min(100 - won, row.estimated / Math.max(1, party.needed) * 100);
+        return <div className="bb-pn-row bb-dc-row" key={row.index}>
+          <span className="bb-pn-name" title={row.name}>{row.last}</span>
+          <b className="bb-pn-count" data-party={party.party}>{row.delegates.toLocaleString()}</b>
+          <div className="bb-pn-track"><i style={{ width: `${won}%` }} />{row.estimated > 0 && <em className="bb-dc-est" style={{ left: `${won}%`, width: `${est}%` }} />}<s /></div>
+          <span className="bb-dc-est-label">{row.estimated > 0 ? `+${row.estimated.toLocaleString()} EST` : ''}</span>
+        </div>;
+      })}</div>
+    </section>)}</div>
+    {estimated && <p className="bb-dc-legend"><span>SOLID = AWARDED</span><span>STRIPED = ESTIMATED FROM UNFINISHED STATES</span></p>}
+  </main>;
+}
+
+function BoardBody({ board, year, page, layout }: { board: BoardData; year: number; page: number; layout: BalanceLayout }) {
   switch (board.kind) {
-    case 'asWeStand':
-      return <><main className="bb-content bb-standing-grid">{board.data.chambers.length ? board.data.chambers.map(chamber => <StandingTile key={chamber.chamber} chamber={chamber} />) : <div className="bb-empty">NO CHAMBER RESULTS REPORTED</div>}</main><BalanceFooter callsAired={board.data.callsAired} pickups={board.data.pickups} /></>;
+    case 'asWeStand': {
+      const summary = <BalanceFooter callsAired={board.data.callsAired} pickups={board.data.pickups} />;
+      if (!board.data.chambers.length) return <main className="bb-content bb-stand-body"><div className="bb-empty">NO CHAMBER RESULTS REPORTED</div>{summary}</main>;
+      return layout === 'president' ? <StandPresident chambers={board.data.chambers} summary={summary} /> : <StandBars chambers={board.data.chambers} summary={summary} />;
+    }
+    case 'primaryNight':
+      return <PrimaryNightBody data={board.data} />;
+    case 'delegateCount':
+      return <DelegateCountBody data={board.data} />;
     case 'pickups': {
       const chambers = (['SEN', 'HOU', 'GOV'] as const).filter(chamber => !board.office || chamber === board.office);
       return <main className={`bb-content bb-pickups${chambers.length ? ' bb-with-net' : ''}`}>{chambers.length > 0 && <div className="bb-net-grid">{chambers.map(chamber => {
@@ -172,13 +270,17 @@ function BoardBody({ board, year, page }: { board: BoardData; year: number; page
   }
 }
 
-export function BoardGraphic({ board, station, year, page }: BoardProps) {
+export function BoardGraphic({ board, station, year, page, layout: layoutOverride, bars = false }: BoardProps) {
+  const [savedLayout] = useBalanceLayout();
+  const layout = layoutOverride ?? savedLayout;
   const count = boardPageCount(board);
   const clock = useBoardPageClock(count, { running: page === undefined, identity: board.kind });
   const index = page === undefined ? clock.index : clampPage(page, count);
   let kicker: string;
   switch (board.kind) {
     case 'asWeStand': kicker = `BALANCE OF POWER AT ${time(board.data.t, year)}`; break;
+    case 'primaryNight': kicker = 'DELEGATES TO WIN AND TONIGHT\u2019S STATES'; break;
+    case 'delegateCount': kicker = 'WHO IS WINNING THE NOMINATION'; break;
     case 'pickups': kicker = 'PARTY GAINS AND LOSSES'; break;
     case 'closest': kicker = 'THE TIGHTEST RACES STILL COUNTING'; break;
     case 'watchlist': kicker = 'FLAGGED BY YOU AND THE DESK'; break;
@@ -192,16 +294,26 @@ export function BoardGraphic({ board, station, year, page }: BoardProps) {
   const title = board.kind === 'topOfHour' ? 'The last hour' : board.kind === 'justClosed' ? 'Polls just closed' : boardLabel(board.kind, office);
   const style = { '--station': station.color } as CSSProperties;
   return <div className="bb-stage" style={style} data-station={station.name}>
-    <div className={`bb-frame bb-kind-${board.kind}${office ? ' bb-filtered' : ''}`}>
+    <div className={`bb-frame bb-kind-${board.kind}${office ? ' bb-filtered' : ''}${board.kind === 'asWeStand' ? ` bb-stand-${layout}` : ''}${board.kind === 'asWeStand' || board.kind === 'primaryNight' || board.kind === 'delegateCount' ? ' bb-restyled' : ''}${bars ? ' bb-bars-on' : ''}`}>
       <div className={`bb-layout${count > 1 ? ' bb-paged' : ''}`}>
         <Header year={year} title={title} kicker={kicker} />
-        <BoardBody key={index} board={board} year={year} page={index} />
-        <footer className="bb-footer">
-          <span>{station.name} · ELECTION NIGHT {year}</span>
-          <span className="bb-credit">DECISION DESK</span>
-          {count > 1 && <span className="bb-page-number" aria-label={`Page ${index + 1} of ${count}`}>{index + 1} / {count}</span>}
-        </footer>
+        <BoardBody key={index} board={board} year={year} page={index} layout={layout} />
+        {bars
+          ? count > 1 && <span className="bb-page-number bb-page-floating" aria-label={`Page ${index + 1} of ${count}`}>{index + 1} / {count}</span>
+          : <footer className="bb-footer">
+            <span>{station.name} · {board.kind === 'primaryNight' || board.kind === 'delegateCount' ? 'PRIMARY SEASON' : 'ELECTION NIGHT'} {year}</span>
+            <span className="bb-credit">DECISION DESK</span>
+            {count > 1 && <span className="bb-page-number" aria-label={`Page ${index + 1} of ${count}`}>{index + 1} / {count}</span>}
+          </footer>}
       </div>
     </div>
   </div>;
+}
+
+/** The broadcast setting for As we stand: race bars or President first. Saved for every board in this browser. */
+export function BalanceLayoutSelect({ className = 'desk-speed' }: { className?: string }) {
+  const [layout, setLayout] = useBalanceLayout();
+  return <select aria-label="Balance graphic" className={className} value={layout} onChange={event => setLayout(event.target.value as BalanceLayout)}>
+    {BALANCE_LAYOUTS.map(option => <option key={option.value} value={option.value}>{`Balance graphic: ${option.label}`}</option>)}
+  </select>;
 }

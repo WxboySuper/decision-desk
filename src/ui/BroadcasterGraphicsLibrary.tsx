@@ -6,7 +6,7 @@ import { ShotContext } from './BroadcasterParts';
 import { PollClosingsPanel } from './PollClosingsPanel';
 import { BOARD_LABEL, BOARD_OFFICE_LABEL, boardLabel, type BoardKind, type Chamber } from './broadcast-graphics-types';
 import { slotLabel } from './broadcaster-autofeed';
-import { boardAvailable, shotAvailable } from './broadcast-graphics';
+import { airableShot, boardOffered } from './broadcast-graphics';
 import { delegateCountLabel, pollClosingCue, pollClosingReadyLabel } from './broadcaster-cue';
 import { sameEntry, shelfLabel } from './broadcaster-shelf';
 import type { AutoFeedSource, BannerSpec, CueAction, FeedSlot, LowerThirdSpec, ShelfEntry, ShelfItem, Shot } from './broadcaster-types';
@@ -69,7 +69,7 @@ export function activateGraphic(props: Pick<Extract<LibraryProps, { mode: 'cue' 
     if (entry.kind === 'shot' || entry.kind === 'slot') props.onAddToFeed(entry);
   } else if (entry.kind === 'pollClosing') {
     props.onCue(pollClosingCue(entry.closeT, props.game.t, props.heldCloseT));
-  } else if (entry.kind !== 'slot' && (entry.kind !== 'shot' || shotAvailable(entry.shot, props.game))) {
+  } else if (entry.kind !== 'slot' && (entry.kind !== 'shot' || airableShot(entry.shot, props.game) !== null)) {
     props.onCue(entry);
   }
 }
@@ -140,7 +140,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
   const delegateGraphics: Graphic[] = delegateShots.map(shot => shotGraphic(delegateCountLabel(shot.kind === 'primary' ? shot.party : undefined), shot));
   const fullScreen = [
     ...(isPrimary ? delegateGraphics : chambers.map(({ view, label }) => shotGraphic(label, { kind: 'chamber', view }) as Graphic)),
-    ...BOARDS.filter(board => boardAvailable(board, game)).map(board => {
+    ...BOARDS.filter(board => boardOffered(board, game)).map(board => {
       const office = boardOffices[board] || undefined;
       return shotGraphic(boardLabel(board, office), {
         kind: 'board', board,

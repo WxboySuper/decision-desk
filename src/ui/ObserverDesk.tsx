@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Game } from '../sim/engine';
 import { Broadcast } from './Broadcast';
-import { BoardGraphic } from './BroadcastBoards';
+import { BalanceLayoutSelect, BoardGraphic } from './BroadcastBoards';
 import { BOARD_PAGE_MS, boardPageCount } from './broadcast-board-pages';
 import { EventCard } from './EventCards';
 import { boardData } from './broadcast-graphics';
@@ -197,6 +197,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
           <button type="button" aria-pressed={!exploring} className={!exploring ? 'on' : ''} onClick={() => setMode('broadcast')}>Broadcast</button>
           <button type="button" aria-pressed={exploring} className={exploring ? 'on' : ''} onClick={() => { setMode('explore'); setSelected(null); setView('broadcast'); }}>Explore</button>
         </div>
+        <BalanceLayoutSelect />
         <select aria-label="How minor calls air" className="desk-speed" value={callMode} onChange={e => setCallMode(e.target.value as CallMode)}><option value="each">Every call on air</option><option value="batch">Batch minor calls</option></select>
       </>}
       headerActions={<button type="button" className="btn ghost" onClick={() => setSaves(true)}>Save</button>}

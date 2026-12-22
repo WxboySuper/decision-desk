@@ -1,13 +1,16 @@
 import type { Game } from '../sim/engine';
 import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
-import type { BoardData, BoardKind, Chamber, ChamberStanding, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PickupRow, PickupsData, RaceRow, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
+import { cachedPrimaryStandings } from '../sim/primary';
+import { partyOf } from '../shared/primary-schedule';
+import { currentPrimaryNight, primaryNights } from './primary-schedule';
+import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
+import type { Shot } from './broadcaster-types';
 import { deskMarkReason, deskMarksFor, deskStatus, type DeskMarks } from './desk-marks';
 import { MARKS } from './race-notes';
 import { broadcasterRaceTag } from './broadcaster-race-tag';
 import { gameRaceDeskStatus, closingsAt } from './election-bulletins';
 import { ratingLabel } from './format';
-import type { Shot } from './broadcaster-types';
 
 export const DESK_WATCH_MARKS = ['close', 'long', 'flip', 'doubt'] as const;
 const HOUSE_FLAG_MAX_MARGIN_POINTS = 2;
@@ -235,16 +238,59 @@ export function scanEvents(previous: EventTracker, game: GameView, onAir: GameVi
   return { tracker, events };
 }
 
-/** A primary night's `tally` counts delegates, not seats, so the seat boards must stay off air. */
+/** A primary season's `tally` counts delegates, not seats, so the seat board is replaced by the primary night board. */
 export function isPrimaryNight(game: Game): boolean {
   return Boolean(game.scenario.primary || game.scenario.cycleSeason || game.contests.some(c => c.primary));
 }
-/** Boards that count seats are never offered during a primary. */
-export function boardAvailable(kind: BoardKind, game: Game): boolean {
-  return kind !== 'asWeStand' || !isPrimaryNight(game);
+/** Pickers offer As we stand on election nights and the primary night board during a primary season. */
+export function boardOffered(kind: BoardKind, game: Game): boolean {
+  if (kind === 'delegateCount') return isPrimaryNight(game);
+  return isPrimaryNight(game) ? kind !== 'asWeStand' : kind !== 'primaryNight';
 }
-export function shotAvailable(shot: Shot, game: Game): boolean {
-  return shot.kind !== 'board' || boardAvailable(shot.board, game);
+/** The shot that actually airs for a request, or null. In a primary As we stand airs as the primary night board,
+ *  so saved playlists, pins and cues keep working. The primary board never airs on an election night. */
+export function airableShot(shot: Shot, game: Game): Shot | null {
+  if (shot.kind !== 'board') return shot;
+  if (isPrimaryNight(game)) return shot.board === 'asWeStand' ? { ...shot, board: 'primaryNight' } : shot;
+  return shot.board === 'primaryNight' ? null : shot;
+}
+
+export function primaryNightData(onAir: GameView): PrimaryNightData {
+  const cycle = onAir.scenario.cycleSeason;
+  const parties: ('D' | 'R')[] = cycle ? cycle.parties : [onAir.scenario.primary!.config.party];
+  const parts: PrimaryNightParty[] = parties.map(party => {
+    const standing = cachedPrimaryStandings(onAir, cycle ? party : undefined);
+    // Delegates first, then states won, then votes counted. Projections never rank a candidate.
+    const rows = [...standing.rows].sort((a, b) => b.allocated - a.allocated || b.wins - a.wins || b.votes - a.votes || a.index - b.index);
+    // Two parties share the frame, so each shows fewer candidates; the rest count as "more".
+    const shown = rows.slice(0, cycle ? 3 : 5).map(row => ({ index: row.index, name: row.candidate.name, last: row.candidate.last, delegates: row.allocated, wins: row.wins }));
+    return { party, needed: standing.needed, total: standing.total, allocated: standing.allocated, rows: shown, hidden: rows.length - shown.length, complete: standing.complete };
+  });
+  const tonight = currentPrimaryNight(primaryNights(onAir));
+  const races = [...(tonight?.contests ?? [])].sort((a, b) => a.closeT - b.closeT || a.state.localeCompare(b.state));
+  const states: PrimaryNightState[] = races.map(contest => {
+    const call = callFor(onAir, contest);
+    const leaderIndex = contest.total > 0 ? contest.votes.indexOf(Math.max(...contest.votes)) : -1;
+    const leader = call ? winnerName(contest, call.cand) : leaderIndex >= 0 ? contest.cands[leaderIndex]?.last ?? '' : '';
+    const status: PrimaryNightState['status'] = call ? 'called' : onAir.t < contest.closeT ? 'toClose' : leaderIndex >= 0 ? 'leading' : 'counting';
+    return { contestId: contest.id, state: contest.state, stateName: contest.stateName, party: partyOf(contest) ?? null, status, leader };
+  });
+  // Six state chips keep both party panels whole on the frame; the rest count as "+N MORE".
+  return { t: onAir.t, date: tonight?.date ?? '', parties: parts, states: states.slice(0, 6), statesHidden: Math.max(0, states.length - 6) };
+}
+
+/** The on-air delegate count: each party's candidates by delegates, then states won, then votes counted. Three
+ *  candidates per party in a cycle, seven for a single party; the rest count as "+N more". */
+export function delegateCountData(onAir: GameView, only?: 'D' | 'R'): DelegateCountData {
+  const cycle = onAir.scenario.cycleSeason;
+  const parties: ('D' | 'R')[] = (cycle ? cycle.parties : [onAir.scenario.primary!.config.party]).filter(party => !only || party === only);
+  const parts: DelegateCountParty[] = parties.map(party => {
+    const standing = cachedPrimaryStandings(onAir, cycle ? party : undefined);
+    const rows = [...standing.rows].sort((a, b) => b.allocated - a.allocated || b.wins - a.wins || b.votes - a.votes || a.index - b.index);
+    const shown = rows.slice(0, cycle ? 3 : 7).map(row => ({ index: row.index, name: row.candidate.name, last: row.candidate.last, delegates: row.allocated, estimated: row.projected, wins: row.wins }));
+    return { party, needed: standing.needed, allocated: standing.allocated, estimated: rows.reduce((total, row) => total + row.projected, 0), rows: shown, hidden: rows.length - shown.length };
+  });
+  return { t: onAir.t, parties: parts };
 }
 
 export function asWeStand(onAir: GameView) {
@@ -382,6 +428,8 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
   const { office } = opts;
   switch (kind) {
     case 'asWeStand': return { kind, data: asWeStand(onAir) };
+    case 'primaryNight': return { kind, data: primaryNightData(onAir) };
+    case 'delegateCount': return { kind, data: delegateCountData(onAir) };
     case 'pickups': return { kind, office, data: pickupsData(onAir, office) };
     case 'closest': return { kind, office, data: closestRaces(game, onAir, Infinity, office) };
     case 'stillCounting': return { kind, data: stillCounting(game, onAir, Infinity) };

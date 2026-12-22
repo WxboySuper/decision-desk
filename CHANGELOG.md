@@ -14,7 +14,13 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The broadcast decision desk always keeps at least five uncalled races on its watchlist. (#62)
 - A dev (beta) desktop build checks the Dev update channel unless you pick another. (#53)
 
+### Changed
+- As we stand comes in two layouts, race bars (default) or President first, chosen with the Balance graphic setting in the control room and the observer broadcast. (#63)
+- Primary night bars show only delegates won, candidates rank by delegates, then states won, then votes, and the board names primary season, not election night. Boards drop their station footer while the lower scroll bar is on air. (#63)
+- The on-air delegate count fits the broadcast screen: awarded delegates are solid, estimates are striped and labelled, and it drops its footer under the lower scroll bar. (#73)
+
 ### Added
+- Primary season broadcasts air a Primary night board in place of As we stand: each party’s delegates against the number to win, and tonight’s states (called, leading, still to close). (#63)
 - An in-app desktop update saves your night first and brings you back to it after the restart: the desk, station view, cycle, broadcaster control room, crew room or multiplayer room. A failed save blocks the update. Broadcast screens show the update as a small corner notice, and the on-air output window stays clean. (#60)
 - The website's Get the Windows app link downloads the installer directly. (#52)
 - Night difficulty and the station's decision desk accept Random. The seed picks them, the night stays hidden until its report, and the same seed replays the same night. (#51)

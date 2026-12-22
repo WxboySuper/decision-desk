@@ -12,7 +12,8 @@ import type { PrimaryParty } from './primary-party';
 import { Broadcast } from './Broadcast';
 import { BoardGraphic } from './BroadcastBoards';
 import { CallGraphic } from './CallGraphic';
-import { PrimaryBroadcast, PrimaryDelegates } from './PrimaryBroadcast';
+import { PrimaryBroadcast } from './PrimaryBroadcast';
+import { delegateCountData } from './broadcast-graphics';
 import { PrimaryNominationProjection, PrimaryRetractionGraphic, PrimaryStateProjection } from './PrimaryProjection';
 import { PrimaryNightOpen } from './PrimaryNightOpen';
 import { PrimaryRundown } from './ObserverPrimaryRundown';
@@ -41,14 +42,18 @@ export function ShotPicture({ board, picture, page, shot, primarySeason, station
   board: BoardData | null; picture: Game; page?: number; shot?: Shot | null; primarySeason: boolean;
   station: StationSpec; year: number; primaryParties: readonly ('D' | 'R')[];
 }): ReactNode {
-  if (board) return <BoardGraphic board={board} station={station} year={year} page={page} />;
+  // The program always carries the lower scroll bar (the ticker), so boards drop their station footer here.
+  if (board) return <BoardGraphic board={board} station={station} year={year} page={page} bars />;
   if (!primarySeason) return <Broadcast game={picture} clean />;
   const contest = shot?.kind === 'race' ? picture.byId.get(shot.contestId) : undefined;
-  const party: PrimaryParty | undefined = shot?.kind === 'primary' ? shot.party : contest?.primary?.cycle?.party;
+  // The delegate count airs as a fitted board on the same frame as every other board; race shots keep their own graphic.
+  if (shot?.kind === 'primary' || !contest) {
+    const only = shot?.kind === 'primary' ? shot.party : undefined;
+    return <BoardGraphic board={{ kind: 'delegateCount', data: delegateCountData(picture, only) }} station={station} year={year} bars />;
+  }
+  const party: PrimaryParty | undefined = contest.primary?.cycle?.party;
   return <PrimaryPartyContext.Provider value={party}>
-    {shot?.kind === 'primary' || !contest
-      ? <div className="observer-explore-body"><div className="observer-races primary-workspace">{(shot?.kind === 'primary' && shot.party ? [shot.party] : primaryParties.length ? primaryParties : [undefined]).map(p => <PrimaryDelegates key={p ?? 'all'} game={picture} party={p} />)}</div></div>
-      : <PrimaryBroadcast game={picture} contest={contest} stateZoom={contest.state} />}
+    <PrimaryBroadcast game={picture} contest={contest} stateZoom={contest.state} />
   </PrimaryPartyContext.Provider>;
 }
 
