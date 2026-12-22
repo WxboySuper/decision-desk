@@ -283,7 +283,7 @@ export function Setup({ onStart, busy, friends, onLoad, onTutorial, onProduce, i
       </div>
       <div className={'ds-actions' + (together ? ' ds-actions-friends' : '')}>
         <button type="button" className="btn primary huge desk-start-button" disabled={!anyRace || waiting} onClick={start}>{startLabel}<span aria-hidden="true">{waiting ? '…' : '→'}</span></button>
-        {onLoad && !together && <button type="button" className="btn ghost" onClick={onLoad}>Load a saved night</button>}
+        {onLoad && !together && <button type="button" className="btn ghost" onClick={onLoad}>Saves</button>}
         {together && <form className="ds-join" onSubmit={e => { e.preventDefault(); if (invite.trim() && !waiting) join(false); }}>
           <label htmlFor="desk-invite">Friend sent you a link or code?</label>
           <input id="desk-invite" value={invite} onChange={e => setInvite(e.target.value)} placeholder="Paste it here" autoComplete="off"/>

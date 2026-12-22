@@ -35,7 +35,17 @@ export type BroadcasterSessionState = {
   honored: string[];
 };
 
-export type BroadcasterSession = { version: number; seed: string; savedAt: number; clock: string; snapshot: GameSnapshot; state: BroadcasterSessionState };
+export type BroadcasterSession = {
+  version: number; seed: string; savedAt: number; clock: string; snapshot: GameSnapshot; state: BroadcasterSessionState;
+  /** A standalone night's control-room URL (its options), so it reopens as it was. Not set on older sessions. */
+  url?: string;
+  /** A name given in the save manager. */
+  name?: string;
+  /** A primary season, for the list's type. */
+  primaries?: boolean;
+  /** A produced cycle's stage: the cycle it belongs to. Such a session is listed through the cycle's save instead. */
+  cycleSeed?: string;
+};
 
 const key = (seed: string) => `decision-desk:broadcaster:session:${seed}`;
 const storage = (): Storage | null => { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; } };

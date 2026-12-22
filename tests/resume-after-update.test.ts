@@ -120,7 +120,8 @@ async function main() {
     const store = memory();
     recordActivity(MODES[2], store);
     const noSession = await saveForUpdate(MODES[2], store, () => undefined, () => false);
-    eq(noSession, false, 'an unmounted control room with no saved session blocks the install');
+    // A control room that never went on air has no session. Nothing is lost by installing, and it reopens from its URL.
+    eq(noSession, true, 'an unmounted control room with no saved session (not yet on air) can install');
     const withSession = await saveForUpdate(MODES[2], store, () => undefined, () => true);
     eq(withSession, true, 'an unmounted control room with a saved session can install');
   }
