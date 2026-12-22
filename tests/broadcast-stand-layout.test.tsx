@@ -132,11 +132,15 @@ const clinchedSenate = asWeStand([presidency(214, 187), senate(51, 45, 'D'), hou
       ok(JSON.stringify(party.rows.map(row => row.index)) === JSON.stringify(expectedOrder),
         `primary night ranks ${party.party} by delegates, states won, then votes at t=${t}: shown ${party.rows.map(row => row.last).join(',')}`);
       orderChecks++;
+      ok(data.states.length <= 6, `primary night shows at most six states so both party panels fit: ${data.states.length}`);
     }
     if (barChecks === 0 && data.parties.some(party => party.rows.some(row => row.delegates === 0))) {
       const markup = renderToStaticMarkup(<BoardGraphic board={{ kind: 'primaryNight', data }} station={station} year={2028} />);
       ok(!markup.includes('<em style'), 'primary night bars show delegates only, with no striped estimate segment');
       ok(!markup.includes('ELECTION NIGHT'), 'primary night footer does not say election night');
+      const withBars = renderToStaticMarkup(<BoardGraphic board={{ kind: 'primaryNight', data }} station={station} year={2028} bars />);
+      ok(!withBars.includes('bb-footer'), 'with the lower scroll bar on air, the board drops its station footer');
+      ok(markup.includes('bb-footer'), 'with the lower scroll bar off, the board keeps its station footer');
       includes(markup, 'PRIMARY SEASON', 'primary night footer says primary season');
       barChecks++;
     }
