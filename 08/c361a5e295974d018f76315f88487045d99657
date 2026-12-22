@@ -1,0 +1,31 @@
+src/ui/HouseDistrictMap.tsx
+  s_cbdca71c56ba7e::t_e3add0aad6df6b 8,273
+src/ui/house-county-results.css
+  s_ca374410269285::t_169cf36a4273a7 74
+src/ui/houseCityLabels.ts
+  s_cbdca71c56ba7e::t_e416e0a83382ed 52-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "08c361a5e295974d018f76315f88487045d99657",
+  "prompts": {},
+  "sessions": {
+    "s_ca374410269285": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f252ea92-6b14-4c81-9584-eb16da94fded",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_cbdca71c56ba7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68afae9c-4f5a-4aa9-8259-7f67159a9a38",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

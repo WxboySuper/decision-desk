@@ -1,0 +1,19 @@
+.github/workflows/ci.yml
+  s_f3f5710dadde57::t_17a5a8a6cf979a 569
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "224287d1edc57da5fdb49ba5c3fc3549566c49a5",
+  "prompts": {},
+  "sessions": {
+    "s_f3f5710dadde57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a878e2bb-ae82-401c-b557-c42aeb8889c8",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
