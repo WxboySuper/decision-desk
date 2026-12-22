@@ -1,0 +1,47 @@
+tests/sim.test.ts
+  s_7613385ffc461c::t_ab36cdf6e5de0b 28,30-32
+src/shared/protocol.ts
+  s_7613385ffc461c::t_219d7c5ad96bfb 99-100,115,143
+src/sim/cycle-game.ts
+  s_7613385ffc461c::t_54116f1c7b73ae 55-56
+src/ui/App.tsx
+  s_7613385ffc461c::t_49637576228ab2 416-417
+src/ui/BroadcasterDesk.tsx
+  s_7613385ffc461c::t_2b210ba6dd09a9 154
+src/ui/mp/WatchCycleGame.tsx
+  s_7613385ffc461c::t_91bd7e13a792d5 50
+src/ui/mp/replay.ts
+  s_7613385ffc461c::t_2d435c7631b0d9 31
+src/worker/index.ts
+  s_7613385ffc461c::t_a4a70076b0d23c 58-59,66
+src/worker/room.ts
+  s_7613385ffc461c::t_745470c2ff4e46 1067
+tests/broadcast-cycle-room.test.mjs
+  s_7613385ffc461c::t_9bce386cfa0a30 87,151
+tests/broadcast-room.test.mjs
+  s_7613385ffc461c::t_d1602d3f27bc10 77,98-102,131,181,580-581,695
+tests/cycle-multiplayer.test.ts
+  s_7613385ffc461c::t_dc86065f407abf 26-28
+tests/house-county-generation.test.ts
+  s_7613385ffc461c::t_695621ccd750f0 102
+tests/primary-multiplayer.test.ts
+  s_7613385ffc461c::t_8b47ed76c140c1 141
+tests/room-report.test.mjs
+  s_7613385ffc461c::t_7a876932a5a089 73,115-116,128-131,137,201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fc962e5bc77014d5d2f7fccde84050fae5c51b80",
+  "prompts": {},
+  "sessions": {
+    "s_7613385ffc461c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c24827a5-9cda-46e3-a7fa-f811acf99739",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

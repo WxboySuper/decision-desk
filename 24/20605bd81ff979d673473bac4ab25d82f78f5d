@@ -1,0 +1,19 @@
+tests/district-presidential.test.ts
+  s_7613385ffc461c::t_830a4784f21b7d 2,140-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2420605bd81ff979d673473bac4ab25d82f78f5d",
+  "prompts": {},
+  "sessions": {
+    "s_7613385ffc461c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c24827a5-9cda-46e3-a7fa-f811acf99739",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
