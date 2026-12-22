@@ -25,8 +25,11 @@ function ok(value: unknown, message = 'assertion failed') { if (!value) throw ne
   equal(canJoinRoom(currentRoom, 3), false, 'protocol 3 clients cannot generate v4 rooms');
   equal(canJoinRoom(currentRoom, 4), false, 'new rooms require compatible simulation clients');
   equal(canJoinRoom(currentRoom, 9), false, 'new rooms require compatible simulation clients');
-  equal(currentRoom.houseGeographyVersion, 2, 'new rooms use district-based counties');
+  equal(currentRoom.houseGeographyVersion, 3, 'new rooms use district-based presidential counties');
   equal(canJoinRoom(currentRoom, 12), false, 'older clients cannot generate district-based House counties');
+  equal(canJoinRoom(currentRoom, 17), false, 'protocol 17 clients cannot join geography 3 rooms');
+  equal(canJoinRoom({ ...currentRoom, houseGeographyVersion: 2 }, 17), true, 'protocol 17 clients still join geography 2 rooms');
+  equal(canJoinRoom({ ...currentRoom, houseGeographyVersion: 2 }, 15), true, 'existing geography 2 rooms still join protocol 15 clients');
   const v3Room = { ...currentRoom, generationVersion: 3 as const, houseGeographyVersion: 1 as const };
   equal(canJoinRoom(v3Room, 10), true, 'existing v3 rooms retain protocol 10 support');
   equal(canJoinRoom({ ...v3Room, tooCloseProjections: false }, 5), true, 'older general-election rooms retain calibrated model compatibility');

@@ -96,8 +96,8 @@ export type ServerMsg =
 /** Multiplayer rooms always run exactly this many AI networks alongside the human players. */
 export const MP_AI_RIVALS = 2;
 export const MAX_PLAYERS = 4;
-/** Protocol 11 supports v4 general rooms, 12 adds v4 primaries, 13 adds district-based House counties, 14 adds v4 difficulty, 15 adds v5 shake-ups, 16 adds cycle rooms, 17 adds broadcaster rooms. */
-export const MP_PROTOCOL_VERSION = 17;
+/** Protocol 11 supports v4 general rooms, 12 adds v4 primaries, 13 adds district-based House counties, 14 adds v4 difficulty, 15 adds v5 shake-ups, 16 adds cycle rooms, 17 adds broadcaster rooms, 18 adds district-based presidential counties (House geography 3). */
+export const MP_PROTOCOL_VERSION = 18;
 export const generationForRoom = (options: RoomOptions): 1 | 2 | 3 | 4 | 5 => options.generationVersion ?? (options.cycle ? 5 : options.primary ? 3 : 1);
 export const houseGeographyForRoom = (options: RoomOptions): 1 | 2 | 3 => options.houseGeographyVersion === undefined ? 1 : options.houseGeographyVersion;
 export function canJoinRoom(options: RoomOptions, protocolVersion: unknown): boolean {
@@ -112,7 +112,7 @@ export function canJoinRoom(options: RoomOptions, protocolVersion: unknown): boo
   if (options.cycle && (!readCycleOptions(options.cycle) || generation !== 5 || !options.collectiveReports || options.primary)) return false;
   const supported = protocolVersion === undefined || protocolVersion === 1 ? 1 : Number.isInteger(protocolVersion) && (protocolVersion as number) >= 2 && (protocolVersion as number) <= MP_PROTOCOL_VERSION ? protocolVersion as number : 0;
   const primaryMinimum = options.primary ? options.primary.version + 5 : 6;
-  return (houseGeography < 2 || supported >= 13) && (generation < 4 || difficulty === 'normal' || supported >= 14) && generation <= 5 && supported >= generation && (generation < 3 || supported >= 5) && (generation < 4 || supported >= 11) && (generation < 5 || supported >= 15) && (!options.primary || generation < 4 || supported >= 12) && (!options.collectiveReports || supported >= 3) && (!options.primary || supported >= primaryMinimum) && (!options.cycle || supported >= 16) && (!options.broadcast || supported >= 17) && (!options.modes.gov || supported >= 9) && (!options.tooCloseProjections || !!options.primary || supported >= 10);
+  return (houseGeography < 2 || supported >= 13) && (houseGeography < 3 || (generation >= 4 && supported >= 18)) && (generation < 4 || difficulty === 'normal' || supported >= 14) && generation <= 5 && supported >= generation && (generation < 3 || supported >= 5) && (generation < 4 || supported >= 11) && (generation < 5 || supported >= 15) && (!options.primary || generation < 4 || supported >= 12) && (!options.collectiveReports || supported >= 3) && (!options.primary || supported >= primaryMinimum) && (!options.cycle || supported >= 16) && (!options.broadcast || supported >= 17) && (!options.modes.gov || supported >= 9) && (!options.tooCloseProjections || !!options.primary || supported >= 10);
 }
 
 export function readCycleOptions(value: unknown): CycleOptions | null {
@@ -140,7 +140,7 @@ export function readPrimaryOptions(value: unknown): PrimaryOptions | null {
 }
 export const DEFAULT_ROOM_OPTIONS = (seed: string): RoomOptions => ({
   generationVersion: 5,
-  houseGeographyVersion: 2,
+  houseGeographyVersion: 3,
   collectiveReports: true,
   tooCloseProjections: true,
   seed,

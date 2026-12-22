@@ -70,7 +70,7 @@ async function fixture({ reports = true, timer = 30, legacy = false, start = tru
   assert.equal(created.status, 201);
   if (legacy) { delete state.value.options.collectiveReports; delete state.value.options.difficulty; }
   const tokens = new Map();
-  const join = async (name, id, version = houseGeographyVersion === 2 ? 14 : generationVersion === 4 ? primary ? 12 : 11 : tooCloseProjections && !primary ? 10 : primary ? primary.version + 5 : 5) => {
+  const join = async (name, id, version = houseGeographyVersion === 3 ? 18 : houseGeographyVersion === 2 ? 14 : generationVersion === 4 ? primary ? 12 : 11 : tooCloseProjections && !primary ? 10 : primary ? primary.version + 5 : 5) => {
     const socket = new Socket(state); state.sockets.push(socket);
     const resumeToken = id ? tokens.get(id) : undefined;
     await room.webSocketMessage(socket, JSON.stringify({ type: 'join', name, playerId: id, ...(resumeToken ? { resumeToken } : {}), protocolVersion: version }));
@@ -112,7 +112,8 @@ try {
     assert.equal(response.status, 201, `public API accepts ${JSON.stringify(options) ?? 'default'} options`);
     assert.equal(states.length, 1);
     assert.equal(states[0].value.options.generationVersion, options?.generationVersion ?? 5);
-    assert.equal(states[0].value.options.houseGeographyVersion, 2);
+    // Generation 4 and newer rooms use district presidential counties; older generations keep version 2.
+    assert.equal(states[0].value.options.houseGeographyVersion, (options?.generationVersion ?? 5) >= 4 ? 3 : 2);
     assert.equal(states[0].value.options.collectiveReports, options?.collectiveReports ?? true);
     assert.equal(states[0].value.options.difficulty, 'normal', 'missing room difficulty defaults to normal');
   }
@@ -124,14 +125,16 @@ try {
   const invalidDifficulty = await createViaApi({ difficulty: 'impossible' });
   assert.equal(invalidDifficulty.response.status, 400, 'v4 room creation rejects unknown difficulty');
   const currentDefaults = protocol.DEFAULT_ROOM_OPTIONS('COMPAT');
-  assert.equal(currentDefaults.houseGeographyVersion, 2);
-  assert.equal(protocol.canJoinRoom(currentDefaults, 15), true);
+  assert.equal(currentDefaults.houseGeographyVersion, 3);
+  assert.equal(protocol.canJoinRoom(currentDefaults, 18), true);
+  assert.equal(protocol.canJoinRoom(currentDefaults, 17), false, 'protocol 17 clients cannot join geography 3 rooms');
+  assert.equal(protocol.canJoinRoom({ ...currentDefaults, houseGeographyVersion: 2 }, 15), true);
   assert.equal(protocol.canJoinRoom(currentDefaults, 14), false);
   const { houseGeographyVersion: _geography, ...currentDefaultsNoGeography } = currentDefaults;
   assert.equal(currentDefaultsNoGeography.collectiveReports, true);
   assert.equal(currentDefaultsNoGeography.generationVersion, 5, 'new general rooms default to generation 5');
   const defaults = { ...currentDefaultsNoGeography, generationVersion: 4 };
-  assert.equal(protocol.MP_PROTOCOL_VERSION, 17);
+  assert.equal(protocol.MP_PROTOCOL_VERSION, 18);
   assert.equal(defaults.tooCloseProjections, true);
   assert.equal(protocol.canJoinRoom(defaults, 11), true);
   assert.equal(protocol.canJoinRoom(defaults, 12), true);
@@ -195,7 +198,7 @@ try {
   assert.deepEqual(v4Room.state.value.report, { turn: 1, ready: [] }, 'v4 resolutions retain the collective report barrier');
   assert.equal(v4Room.state.value.deadline, null, 'the shared report pauses the v4 turn timer');
   // House reporting geography is a persisted simulation choice, never a lobby edit.
-  for (const houseGeographyVersion of [0, 3, null, '2', false]) {
+  for (const houseGeographyVersion of [0, 4, null, '2', false]) {
     const invalid = await createViaApi({ houseGeographyVersion });
     assert.equal(invalid.response.status, 400, 'the API rejects malformed House geography versions');
     assert.equal(invalid.states.length, 0);

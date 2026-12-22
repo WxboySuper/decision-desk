@@ -151,7 +151,7 @@ export function BroadcasterRoute({ query }: { query: URLSearchParams }) {
       seed, network: 'Decision Desk', assist: 'analyst', playMode: 'live',
       modes: { pres: chambers.includes('p'), sen: chambers.includes('s'), gov: chambers.includes('g'), hou: chambers.includes('h') },
       observer: { ...(query.get('reckless') === '1' ? { reckless: true } : {}), ...(name || color ? { station: { ...(name ? { name } : {}), ...(color ? { color: color.startsWith('#') ? color : `#${color}` } : {}) } } : {}) },
-      generationVersion: SOLO_GENERATION_VERSION as SetupOptions['generationVersion'], houseGeographyVersion: 2,
+      generationVersion: SOLO_GENERATION_VERSION as SetupOptions['generationVersion'], houseGeographyVersion: 3,
     };
   }, [seed]);
   // A saved night for this seed is offered for resuming before anything starts.

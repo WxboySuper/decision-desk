@@ -28,7 +28,7 @@ export function buildMpGame(o: RoomOptions, me: PlayerInfo, others: PlayerInfo[]
 
 export function buildMpCycle(o: RoomOptions, me: PlayerInfo, others: PlayerInfo[]): CycleGame {
   if (!o.cycle) throw new Error('Cycle room options are required');
-  return CycleGame.start({ cycle: o.cycle, seed: o.seed, modes: { ...o.modes, pres: true }, network: me.name, assist: o.assist, playMode: 'turn', turnMinutes: o.turnMinutes, difficulty: o.difficulty ?? 'normal', humanRivals: others.map(p => p.name), aiRivalCount: MP_AI_RIVALS, houseGeographyVersion: 2, generationVersion: 5 });
+  return CycleGame.start({ cycle: o.cycle, seed: o.seed, modes: { ...o.modes, pres: true }, network: me.name, assist: o.assist, playMode: 'turn', turnMinutes: o.turnMinutes, difficulty: o.difficulty ?? 'normal', humanRivals: others.map(p => p.name), aiRivalCount: MP_AI_RIVALS, houseGeographyVersion: o.houseGeographyVersion === 3 ? 3 : 2, generationVersion: 5 });
 }
 
 export function currentCycleGame(cycle: CycleGame): Game {

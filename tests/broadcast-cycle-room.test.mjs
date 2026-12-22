@@ -84,7 +84,7 @@ function fixture() {
   async function join(name, credential, connection = 'crew', extra = {}) {
     const socket = new Socket();
     state.sockets.push(socket);
-    await send(socket, { type: 'join', name, protocolVersion: 17, ...(credential ? { broadcast: { connection, credential } } : {}), ...extra });
+    await send(socket, { type: 'join', name, protocolVersion: 18, ...(credential ? { broadcast: { connection, credential } } : {}), ...extra });
     return socket;
   }
   const broadcast = () => state.value.broadcast;
@@ -148,7 +148,7 @@ try {
   assert.deepEqual(f.state.value.options.cycle, { version: 1, parties: ['D', 'R'], newsLevel: 'normal' });
   assert.ok(f.state.value.options.broadcast, 'the room keeps its broadcast options');
   assert.equal(f.broadcast().program.stage, 'primaries', 'a cycle room starts in primaries');
-  assert.equal(protocol.canJoinRoom(f.state.value.options, 17), true);
+  assert.equal(protocol.canJoinRoom(f.state.value.options, 18), true);
   assert.equal(protocol.canJoinRoom(f.state.value.options, 16), false);
 
   // Both stage scenarios are pure functions of the frozen options.
