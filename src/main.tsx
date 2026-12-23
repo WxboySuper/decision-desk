@@ -44,6 +44,8 @@ import './ui/studio-boards-calls.css';
 import './ui/studio-boards-projections.css';
 import './ui/onair-race.css';
 import './ui/onair-primary.css';
+import './ui/onair-cards.css';
+import './ui/onair-polish.css';
 import './ui/sc-menus-common.css';
 import './ui/sc-setup.css';
 import './ui/sc-lobby.css';

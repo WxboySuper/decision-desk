@@ -1,0 +1,147 @@
+/* On-air polish: fill the picture and read from across a room. Program picture only (.bcr-stage). */
+
+/* ── Race view: cards share the whole panel, with larger portraits, votes and labels ─────── */
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-candidates { flex: 1 1 auto; min-height: 0; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-candidates > .mr-candidate { flex: 1 1 0; max-height: none; min-height: 0; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-candidate .mr-portrait { width: 9cqw; height: 100%; max-height: 12cqw; align-self: end; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-person > small { font-size: 1.8cqw; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-votes { font-size: 2.3cqw; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-difference { font-size: 1.6cqw; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-difference b { font-size: 2.2cqw; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-candidate .mr-numbers b { font-size: 4.6cqw !important; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-statewide,
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-map-heading { font-size: 1.35cqw; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-status,
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-projected-banner { font-size: 1.8cqw; }
+#root .bcr-frame .bcr-stage .bc-map-results .mr-footer { font-size: 1.6cqw; }
+#root .bcr-frame .bcr-stage .bc-stage.bc-map-results { --mr-footer-height: 3.4cqw; }
+
+/* Three or more candidates: the cards are shorter, so the type steps down to stay inside them. */
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-has-others .mr-person > small { font-size: 1.35cqw; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-has-others .mr-person > strong { font-size: calc(var(--mr-name-size) * 1.05); }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-has-others .mr-votes { font-size: 1.6cqw; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-has-others .mr-difference,
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-has-others .mr-difference b { font-size: 1.4cqw; }
+
+/* ── Road to 270 ─────────────────────────────────────────────────────────────────────────── */
+#root .bcr-frame .bcr-stage .mr-national .mr-national-brand b { font-size: 2.4cqw; }
+#root .bcr-frame .bcr-stage .mr-national .mr-national-brand span { font-size: 1.15cqw; }
+#root .bcr-frame .bcr-stage .mr-national .mr-national-brand img { width: 4.6cqw; height: 4.6cqw; }
+#root .bcr-frame .bcr-stage .mr-national .mr-road-brand { width: 18cqw; height: 7.2cqw; }
+#root .bcr-frame .bcr-stage .mr-national .mr-national-target span { font-size: 1.15cqw; }
+#root .bcr-frame .bcr-stage .mr-national .mr-national-target b { font-size: 3.2cqw; }
+#root .bcr-frame .bcr-stage .mr-national .mr-candidate .mr-person > strong { font-size: min(var(--mr-name-size), 2.3cqw) !important; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-national .mr-candidate .mr-numbers b { font-size: 4.8cqw !important; }
+
+/* ── As we stand and delegate boards: the same navy frame as every other board ───────────── */
+#root .bcr-frame .bcr-stage .bb-restyled {
+  --bb-field: var(--sb-field);
+  --bb-card: var(--sb-panel, var(--sc-surface));
+  --bb-track: var(--sc-surface-raised);
+  --bb-cyan: var(--sc-cyan);
+  --bb-muted: var(--sc-text-secondary);
+  --bb-foot: var(--sc-canvas);
+}
+#root .bcr-frame .bcr-stage .bb-restyled .bb-layout { background: var(--sb-field); background-size: var(--sb-field-size); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-header { background: var(--sb-header) !important; border-bottom: 2px solid var(--sc-cyan); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-header > i { display: block; background: var(--sc-line-strong); width: 2px; align-self: center; height: 55%; }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-kicker { border-left: 3px solid var(--station); padding-left: 1cqw; color: var(--sc-gold-text); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-stand-row { max-height: none; background: var(--bb-card); border: 1px solid var(--sc-line); border-radius: var(--sc-radius-control); padding: calc(.9 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-stand-body small { font-size: calc(2.1 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-stand-name b { font-size: calc(4 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-summary-footer { background: var(--sc-surface); border-top: 1px solid var(--sc-line); font-size: calc(2.6 * var(--graphic-unit)); height: calc(6.4 * var(--graphic-unit)); }
+
+/* ── Closing lists: sized by how many states there are, names never cut ──────────────────── */
+#root .bcr-frame .bcr-stage .bb-closing-list { gap: calc(1 * var(--graphic-unit)); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+#root .bcr-frame .bcr-stage .bb-closing-list[data-count='1'] { grid-template-columns: minmax(0, 1fr); }
+#root .bcr-frame .bcr-stage .bb-closing-list:not(.bb-just-closed)[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#root .bcr-frame .bcr-stage .bb-closing-list article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'name ev' 'races races';
+  align-content: center;
+  align-items: baseline;
+  column-gap: calc(1 * var(--graphic-unit));
+  row-gap: calc(.6 * var(--graphic-unit));
+  min-height: 0;
+  padding: calc(.5 * var(--graphic-unit)) calc(1.4 * var(--graphic-unit));
+  background: color-mix(in srgb, var(--sc-surface-raised) 60%, transparent);
+  border: 0;
+  border-left: calc(.45 * var(--graphic-unit)) solid var(--sc-cyan);
+  border-radius: 6px;
+}
+#root .bcr-frame .bcr-stage .bb-closing-list article > strong { grid-area: name; font-size: calc(3.8 * var(--graphic-unit)); line-height: 1; white-space: normal; overflow: visible; text-overflow: clip; }
+#root .bcr-frame .bcr-stage .bb-closing-list article > b { grid-area: ev; font: 700 calc(3 * var(--graphic-unit))/1 var(--sc-font-display); }
+#root .bcr-frame .bcr-stage .bb-closing-list article > small,
+#root .bcr-frame .bcr-stage .bb-closing-list .bb-closing-races { grid-area: races; font: 700 calc(2.3 * var(--graphic-unit))/1.15 var(--sc-font-display); letter-spacing: .03em; white-space: normal; overflow: visible; text-transform: uppercase; }
+#root .bcr-frame .bcr-stage .bb-closing-list .bb-closing-races { display: flex; flex-wrap: wrap; gap: calc(.3 * var(--graphic-unit)) calc(1.6 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-closing-list .bb-closing-races small { font: inherit; white-space: nowrap; }
+#root .bcr-frame .bcr-stage .bb-closing-list:is([data-count='1'], [data-count='2'], .bb-closing-list:not(.bb-just-closed):is([data-count='3'], [data-count='4'])) article { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'name' 'ev' 'races'; justify-items: center; text-align: center; row-gap: calc(1.4 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-closing-list:is([data-count='1'], [data-count='2'], .bb-closing-list:not(.bb-just-closed):is([data-count='3'], [data-count='4'])) article > strong { font-size: calc(5.4 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-closing-list:is([data-count='1'], [data-count='2'], [data-count='3']):not(.bb-just-closed[data-count='3']) article > b { font-size: calc(6 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-closing-list:is([data-count='1'], [data-count='2'], [data-count='3']):not(.bb-just-closed[data-count='3']) :is(article > small, .bb-closing-races) { font-size: calc(2.8 * var(--graphic-unit)); justify-content: center; }
+#root .bcr-frame .bcr-stage .bb-at-stake b { font-size: calc(4.4 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage :is(.bb-at-stake span, .bb-next-close span) { font: 700 calc(1.9 * var(--graphic-unit))/1.1 var(--sc-font-display); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ── Pickups ─────────────────────────────────────────────────────────────────────────────── */
+#root .bcr-frame .bcr-stage .bb-net h2 { font-size: calc(3.2 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-net b { font-size: calc(5 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: calc(1.4 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet .bb-net-grid { height: 100%; align-items: stretch; }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet .bb-net { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(3 * var(--graphic-unit)); text-align: center; }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet .bb-net h2 { font-size: calc(5 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet .bb-net > div { display: flex; flex-direction: column; align-items: center; gap: calc(1 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet .bb-net b { font-size: calc(7 * var(--graphic-unit)); line-height: 1; }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet .bb-net > span { font-size: calc(2.2 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet .bb-flips > h2 { display: none; }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet .bb-flips .bb-empty { background: none; border: 0; min-height: 0; padding: calc(2 * var(--graphic-unit)); font: 700 calc(3.4 * var(--graphic-unit))/1 var(--sc-font-display); letter-spacing: .04em; }
+
+/* ── The last hour ───────────────────────────────────────────────────────────────────────── */
+#root .bcr-frame .bcr-stage .bb-hour-balance > div { font-size: calc(2.6 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-hour-balance > div > b { font: 700 calc(3.2 * var(--graphic-unit))/1 var(--sc-font-display); }
+#root .bcr-frame .bcr-stage .bb-hour-next span { font-size: calc(2 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-hour-next b { font-size: calc(4 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-hour-quiet { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: none; gap: calc(1.4 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-hour-quiet > .bb-panel { grid-area: auto; grid-column: 1; grid-row: auto; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-calls > h2 { display: none; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-calls .bb-empty { background: none; border: 0; min-height: 0; padding: calc(1.6 * var(--graphic-unit)); font: 700 calc(3.4 * var(--graphic-unit))/1 var(--sc-font-display); letter-spacing: .04em; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); gap: calc(1.2 * var(--graphic-unit)); min-height: 0; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance > h2 { grid-column: 1 / -1; font-size: calc(3 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(2 * var(--graphic-unit)); border: 1px solid var(--sc-line); border-radius: 8px; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance > div > span { font: 700 calc(3.4 * var(--graphic-unit))/1 var(--sc-font-display); }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance > div > b { font-size: calc(7 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-next { display: flex; flex-direction: row; justify-content: center; align-items: baseline; gap: calc(2 * var(--graphic-unit)); padding: calc(1.2 * var(--graphic-unit)); }
+
+/* ── Poll closings: a countdown that owns the picture, and big cards when few states close ─ */
+#root .bcr-frame .bcr-stage .poll-closing-countdown-title { font-size: 7cqw; }
+#root .bcr-frame .bcr-stage .poll-closing-time > b,
+#root .bcr-frame .bcr-stage .poll-closing-digits { font-size: 24cqw; }
+#root .bcr-frame .bcr-stage .poll-closing-time strong { font-size: 9cqw; }
+#root .bcr-frame .bcr-stage .poll-closing-time em { font-size: 6cqw; }
+#root .bcr-frame .bcr-stage .poll-closing-state-list:is([data-count='2'], [data-count='3'], [data-count='4'], [data-count='5'], [data-count='6']) { inset: 37% 3% 9%; gap: 1.4cqw; align-content: stretch; }
+#root .bcr-frame .bcr-stage .poll-closing-state-list:is([data-count='3'], [data-count='5'], [data-count='6']) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#root .bcr-frame .bcr-stage .poll-closing-state-list:is([data-count='2'], [data-count='3'], [data-count='4']) article { flex-direction: column; justify-content: center; text-align: center; gap: 0.6cqw; }
+#root .bcr-frame .bcr-stage .poll-closing-state-list:is([data-count='2'], [data-count='3'], [data-count='4']) article > span { border: 0; padding: 0; font-size: 4cqw; }
+#root .bcr-frame .bcr-stage .poll-closing-state-list:is([data-count='2'], [data-count='3']) h3 { font-size: 5.4cqw; white-space: normal; }
+#root .bcr-frame .bcr-stage .poll-closing-state-list:is([data-count='2'], [data-count='3']) p { font-size: 2.3cqw; }
+#root .bcr-frame .bcr-stage .poll-closing-state-list[data-count='4'] h3 { font-size: 3.8cqw; }
+#root .bcr-frame .bcr-stage .poll-closing-state-list[data-count='4'] p { font-size: 1.7cqw; }
+#root .bcr-frame .bcr-stage .poll-closing-results-footer { font-size: 2cqw; }
+
+/* As we stand keeps the whole Senate note; pickup figures and labels are one size with their letters. */
+#root .bcr-frame .bcr-stage .bb-restyled .bb-stand-row { grid-template-columns: calc(23 * var(--graphic-unit)) calc(12 * var(--graphic-unit)) minmax(0, 1fr) calc(12 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-net b strong { font: inherit; }
+#root .bcr-frame .bcr-stage .bb-pickups-quiet .bb-net > span { font: 700 calc(2.4 * var(--graphic-unit))/1 var(--sc-font-display); letter-spacing: .1em; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; align-content: center; justify-items: center; gap: calc(3 * var(--graphic-unit)) 0; min-height: 0; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance > div > span { grid-column: 1 / -1; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance > div > b { font-size: calc(5 * var(--graphic-unit)); white-space: nowrap; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance > div > strong { grid-column: 1 / -1; }
+#root .bcr-frame .bcr-stage .bb-hour-quiet .bb-hour-balance > h2 { margin: 0; line-height: 1.1; }
+
+/* The map heading has its own strip, so it never sits on top of the district map. */
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-map { box-sizing: border-box; padding-top: 3cqw; min-height: 0; }
+#root .bcr-frame .bcr-stage .bc-map-results.mr-race .mr-map-heading { top: 0.6cqw; }
+
+/* Year brand reads as one number, and pickup totals use the broadcast face. */
+#root .bcr-frame .bcr-stage .bb-year { gap: 0; column-gap: 0; }
+#root .bcr-frame .bcr-stage .bb-net b { font-family: var(--sc-font-display); font-weight: 800; }

@@ -165,7 +165,9 @@
     "tsx tests/house-county-fills.test.ts",
     "tsx tests/broadcast-on-air-map-tools.test.ts",
     "tsx tests/onair-cards.test.tsx",
-    "tsx tests/onair-primary-style.test.ts"
+    "tsx tests/onair-primary-style.test.ts",
+    "tsx tests/onair-css-order.test.ts",
+    "tsx tests/onair-polish.test.tsx"
   ],
   "engine": [
     "tsx tests/generator-v4.test.ts",
