@@ -15,6 +15,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Random races in the control room's auto feed take filters on each item: offices, close races (within 2, 5 or 10 points) and a minimum vote in (5, 10, 25 or 50 percent). When nothing matches, the pick widens and the producer sees a note. (#89)
 
 ### Fixed
+- Call and other on-air animations fill the whole screen in the viewer and the output window: no header, lower third, ticker or side bands until they end. (#107)
 - A race call now starts straight on the call animation; the picture behind it no longer shows through first (#107)
 - Watch-only screen: the name bar, ticker and toolbar now fit small windows, Explore shows its map again, and the desktop updates button no longer covers the ticker. (#104)
 - In a small window the on-air picture now scales instead of breaking: the lower bar keeps names and figures, and the night-over, races-called, delegate and correction screens stay readable. Also fixed: a covered percentage on crowded primary projections, a clipped party label on pickup cards, a cut-off district map in House primaries and a stray grey block at the start of projections. (#103)

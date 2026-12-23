@@ -261,8 +261,8 @@ html:not([data-theme=dark]) .bcr-app .bcr-frame .primary-workspace{color:#17232e
 /* Every animation takes over the whole output: while a projection, 270, alert card, batch card, poll-closing
    graphic or event card is up, the lower
    third, ticker and banners step aside and the stage fills the full frame (program and Up next alike). */
-.bcr-frame:has(.call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card) > :is(.lower-rail, .observer-chyron){display:none}
-.bcr-frame:has(.call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card) > .observer-main{flex:1 1 auto}
+#root .bcr-frame:has(.call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card, .primary-night-open-layer) > :is(.lower-rail, .observer-chyron){display:none}
+.bcr-frame:has(.call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card, .primary-night-open-layer) > .observer-main{flex:1 1 auto}
 
 /* Resume prompt shown before a saved night starts. */
 .bcr-resume{position:fixed;inset:0;display:grid;place-items:center;background:#0b0f16;color:#e8edf5;z-index:50}

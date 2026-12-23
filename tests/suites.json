@@ -1,6 +1,7 @@
 {
   "test": [
     "tsx tests/observer-call-picture-hold.test.ts",
+    "tsx tests/animation-takeover.test.ts",
     "tsx tests/observer-rundown.test.ts",
     "tsx tests/observer-ticker.test.ts",
     "tsx tests/observer-ui.test.tsx",

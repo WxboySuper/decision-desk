@@ -58,7 +58,7 @@ export function BroadcastOutputView({ frame, scenario }: { frame: BroadcastOutpu
   }, [stagePhase, stageKind, stageStartedAt]);
   if (!frame || !scenario || !picture) return <div ref={root} className="bcr-app bcr-output is-standby" data-output-window="standby" aria-hidden="true" />;
   return <div ref={root} className="bcr-app bcr-output" data-output-window="picture">
-    <Fit className="bcr-output-fit">
+    <Fit className="bcr-output-fit" fill={!!frame.presented && frame.presented.kind !== 'alert'}>
       <ProgramPicture
         game={picture.game}
         air={picture.air}
