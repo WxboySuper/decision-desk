@@ -1006,3 +1006,12 @@
   .bcr-app .bcr-tally { animation: none; }
   .bcr-app .bcr-alert { animation: none; }
 }
+
+/* Random races filters under a playlist row: compact selects and toggle chips, readable on the dark desk. */
+.bcr-app .bcr-seg-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.bcr-app .bcr-seg-filters select { background: var(--sc-surface); color: var(--sc-text); border: 1px solid var(--sc-line-strong); border-radius: 7px; font-family: var(--sc-font-ui); }
+.bcr-app .bcr-seg-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.bcr-app .bcr-seg-chip { background: var(--sc-surface); color: var(--sc-text-secondary); border: 1px solid var(--sc-line-strong); border-radius: 999px; padding: 1px 8px; font: 600 11px var(--sc-font-ui); cursor: pointer; }
+.bcr-app .bcr-seg-chip[aria-pressed="true"] { background: var(--sc-cyan); color: var(--sc-ink-on-cyan); border-color: var(--sc-cyan); }
+.bcr-app .bcr-seg-chip:focus-visible, .bcr-app .bcr-seg-filters select:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 1px; }
+.bcr-app .bcr-seg-note { color: var(--sc-warn); font: 600 11px var(--sc-font-ui); line-height: 1.35; }

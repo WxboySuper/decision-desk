@@ -75,6 +75,15 @@
 .bcr-frame .obr-clock i,
 .bcr-frame .obr-clock em { font-family: var(--sc-font-mono); font-weight: 600; }
 .bcr-frame .obr-clock em { border-left-color: color-mix(in srgb, var(--sc-ink-on-gold) 40%, transparent); }
+/* Lower-bar labels keep a gap from the text after them. */
+.bcr-frame .observer-rundown .obr-tag b { margin-right: 0.6em; }
+.bcr-frame .observer-rundown .obr-cand > span:not(.obr-pct) { margin-right: 0.6em; }
+/* Long state names (NEW HAMPSHIRE, NORTH CAROLINA) stay whole on one line: the box is sized for them, never cut with an ellipsis. */
+.bcr-frame .obr-clock { min-width: 0; overflow: hidden; }
+.bcr-frame .obr-clock b { white-space: nowrap; }
+.bcr-frame .obr-clock span { min-width: 0; gap: 0.5em; }
+.bcr-frame .obr-clock i { min-width: 0; white-space: nowrap; }
+.bcr-frame .obr-clock em { flex-shrink: 0; white-space: nowrap; }
 
 /* ── Ticker ───────────────────────────────────────────────────────────────────────────────────────────────── */
 .bcr-frame .observer-ticker {
@@ -105,6 +114,7 @@
 @media (prefers-reduced-motion: reduce) { .bcr-frame .observer-ticker-track { animation: none; } }
 
 /* ── On-air banners ───────────────────────────────────────────────────────────────────────────────────────── */
+.bcr-frame .bcr-stage > .observer-chyron { top: auto; height: auto; bottom: 1.2rem; align-content: end; z-index: 9; }
 .bcr-frame .observer-chyron-banner {
   background: linear-gradient(100deg, var(--sc-surface-raised), var(--sc-surface));
   color: var(--sc-text);

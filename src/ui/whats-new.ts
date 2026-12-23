@@ -12,6 +12,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'The control room\'s auto feed can cut between random closed races for a set period, with a length you pick for each race.',
       'Projection graphics reveal the winner on the alert hit, then leave the called race and its current results on air.',
       'A state roundup with no state picked shows a random state, and the loop can run random states for a set period.',
+      'Random races favour races that have not been called: called ones get a check-in now and then, and each random races item can narrow to offices, close races or a minimum vote in.',
     ],
   },
   {
@@ -25,6 +26,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'Primary nights get the polls-closing graphic too, naming each party\'s primary.',
       'As we stand comes in race bars or President first, and a primary season airs a primary night board in its place.',
       'The delegate count fits the broadcast screen, with estimates labelled and no scrolling.',
+      'The on-air race picture fills the screen with no map zoom controls, and a finished primary night stays up until the next one opens.',
       'Presidential primaries say "presidential" in race lists and graphics, like "Iowa Democratic presidential primary".',
       'In a primary season the desk labels primary races and flags a Surprise when the leader was not the pre-night favourite.',
     ],

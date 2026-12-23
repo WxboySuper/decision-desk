@@ -1,6 +1,6 @@
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
-import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, jumpTo, moveFeedItem, nextRandomPick, nextRandomRace, pickRandomRace, randomKindOf, randomRaceCandidates, randomSeed, randomStateCandidates, removeFeedItem, resolveRoundupShot, resolveSource, seededRandom, slotLabel, startRandomRun, stepFeed, updateFeedItem } from '../src/ui/broadcaster-autofeed';
+import { addFeedItem, currentFeedItem, emptyAutoFeed, isCloseRace, isRandomItem, jumpTo, moveFeedItem, nextRandomPick, nextRandomRace, officeOf, pickRandomRace, randomKindOf, randomRaceCandidates, randomRaceOptionsOf, randomRacePick, RANDOM_RACE_DEFAULTS, randomSeed, randomStateCandidates, removeFeedItem, resolveRoundupShot, resolveSource, seededRandom, slotLabel, startRandomRun, stepFeed, updateFeedItem } from '../src/ui/broadcaster-autofeed';
 import { defaultPrimaryOptions } from '../src/sim/primary';
 import type { AutoFeedState, AutoFeedSource, Shot } from '../src/ui/broadcaster-types';
 
@@ -165,4 +165,96 @@ ok(!seenStates.some((code, i) => i > 0 && code === seenStates[i - 1]), 'a state 
 const primaryGame = new Game(generateScenario({ seed: 'BCR-STATE-PRIMARY', network: 'x', modes: { pres: true, sen: true, hou: true, gov: true }, assist: 'analyst', observer: {}, primary: defaultPrimaryOptions() }));
 const primaryStates = [...new Set(primaryGame.contests.filter(c => c.primary).map(c => c.state))].sort();
 ok(JSON.stringify(randomStateCandidates(primaryGame)) === JSON.stringify(primaryStates) && primaryStates.length > 0, 'primary night: states with a race that night, whether or not their polls closed');
+// Called races: a race the desk has called gets only an occasional check-in (1 in 5 picks by default). It never airs
+// back to back while an uncalled race is ready. Three uncalled races and the rest called.
+const callable = randomRaceCandidates(game);
+ok(callable.length >= 4, 'the called-race check has several closed races to choose from');
+const uncalledRaces = new Set(callable.slice(0, 3));
+for (const id of callable.slice(3)) game.calls.set(id, { contestId: id, cand: 0, t: game.t, pctIn: 1, verdict: 'confirmed', points: 0 });
+let callRun = startRandomRun(null, 'feed-called', game.t);
+let calledShown = 0;
+let previousCalled = false;
+let calledBackToBack = false;
+const CALL_PICKS = 2000;
+for (let i = 0; i < CALL_PICKS; i++) {
+  const pick = nextRandomRace(game, callRun)!;
+  const called = !uncalledRaces.has(pick.contestId);
+  if (called) calledShown++;
+  if (called && previousCalled) calledBackToBack = true;
+  previousCalled = called;
+  callRun = pick.run;
+}
+ok(!calledBackToBack, 'a called race never airs back to back while an uncalled race is ready');
+const calledShare = calledShown / CALL_PICKS;
+ok(calledShare > 0.16 && calledShare < 0.24, `about one pick in five is a called race by default (got ${calledShare.toFixed(3)})`);
+for (const id of callable.slice(3)) game.calls.delete(id);
+
+// Random races filters: each one is a preference, widened only when nothing better is ready.
+const defaults = RANDOM_RACE_DEFAULTS;
+const pickNext = nextRandomPick;
+ok(JSON.stringify(randomRaceOptionsOf({})) === JSON.stringify(defaults) && defaults.calledChance === 'occasional', 'a saved random races item without filters loads the defaults');
+ok(JSON.stringify(randomRaceOptionsOf({ randomRaces: { ...defaults, closeWithin: 5 } })) === JSON.stringify({ ...defaults, closeWithin: 5 }), 'saved filters are read back');
+ok(JSON.stringify(addFeedItem(emptyAutoFeed(), { kind: 'slot', slot: 'random' }).items[0]?.randomRaces) === JSON.stringify(defaults), 'a new random races item starts on the defaults');
+ok(addFeedItem(emptyAutoFeed(), { kind: 'shot', shot: { kind: 'board', board: 'stateRoundup' } }).items[0]?.randomRaces === undefined, 'a random state period has no race filters');
+const patched = updateFeedItem(addFeedItem(emptyAutoFeed(), { kind: 'slot', slot: 'random' }), 'feed-1', { randomRaces: { minVoteIn: 25 } });
+ok(patched.items[0]?.randomRaces?.minVoteIn === 25 && patched.items[0]?.randomRaces?.calledChance === 'occasional', 'a filter update changes only its own setting');
+ok(updateFeedItem(addFeedItem(emptyAutoFeed(), source('race-a')), 'feed-1', { randomRaces: { minVoteIn: 25 } }).items[0]?.randomRaces === undefined, 'a plain race item takes no race filters');
+
+const pickRun = startRandomRun(null, 'feed-filters', game.t);
+const eligibleNow = randomRaceCandidates(game);
+const closeTwo = eligibleNow.filter(id => isCloseRace(game.byId.get(id)!, 2));
+const senate = eligibleNow.filter(id => officeOf(game.byId.get(id)!.kind) === 'SEN');
+let filterRun = pickRun;
+let closeOnly = true;
+let widenedWithClose = false;
+for (let i = 0; i < 200; i++) {
+  const pick = randomRacePick(game, { ...defaults, closeWithin: 2 }, filterRun, seededRandom(`close-${i}`))!;
+  if (pick.tier === 1 && !isCloseRace(game.byId.get(pick.contestId)!, 2)) closeOnly = false;
+  if (pick.tier > 1) widenedWithClose = true;
+  filterRun = pick.run;
+}
+ok(closeOnly, 'close races only: a pick that stays on the first tier is within 2 points');
+ok(closeTwo.length > 0 || widenedWithClose, 'close races only: with none close, the pick widens instead of stopping');
+const noClose = pickNext(game, 'race', pickRun, { ...defaults, closeWithin: 2 });
+ok(noClose !== null && (closeTwo.length > 0 ? noClose.tier === 1 : noClose.tier > 1 && noClose.note !== null), 'close races only: the note names the widening only when it happens');
+const senOnly = pickNext(game, 'race', pickRun, { ...defaults, offices: ['SEN'] });
+ok(senOnly !== null && (senate.length > 0 ? officeOf(game.byId.get(senOnly.id)!.kind) === 'SEN' && senOnly.tier === 1 : senOnly.tier >= 3 && senOnly.note !== null), 'an office filter keeps to its offices, or widens to any office with a note');
+const frequent = Array.from({ length: 1500 }, (_, i) => i);
+let frequentRun = startRandomRun(null, 'feed-frequent', game.t);
+let frequentCalled = 0;
+for (const _ of frequent) {
+  const pick = pickNext(game, 'race', frequentRun, { ...defaults, calledChance: 'frequent' })!;
+  if (!randomRaceCandidates(game).length) break;
+  if (isCalledRaceForTest(game, pick.id)) frequentCalled++;
+  frequentRun = pick.run;
+}
+const frequentShare = frequentCalled / frequent.length;
+ok(frequentShare > 0.28 && frequentShare < 0.38, `frequent check-ins are about one pick in three (got ${frequentShare.toFixed(3)})`);
+function isCalledRaceForTest(g: Game, id: string): boolean { return g.calls.has(id) || g.deskCallFor(id) !== null; }
+// Off: called races are only cut when no uncalled race is ready at all.
+const offRun = { ...startRandomRun(null, 'feed-off', game.t) };
+for (let i = 0; i < 300; i++) {
+  const pick = pickNext(game, 'race', offRun, { ...defaults, calledChance: 'off' });
+  if (!pick) break;
+  if (pick.tier < 4 && isCalledRaceForTest(game, pick.id)) { ok(false, 'off: a called race only airs when nothing uncalled is ready'); }
+  Object.assign(offRun, pick.run);
+}
+// Every race called: the last tier still shows one, with a note.
+for (const id of eligibleNow) game.calls.set(id, { contestId: id, cand: 0, t: game.t, pctIn: 1, verdict: 'confirmed', points: 0 });
+const allCalled = pickNext(game, 'race', startRandomRun(null, 'feed-all-called', game.t), { ...defaults, calledChance: 'off' });
+ok(allCalled !== null && allCalled.tier === 4 && allCalled.note !== null && isCalledRaceForTest(game, allCalled.id), 'with every race called, one still shows and says so');
+for (const id of eligibleNow) game.calls.delete(id);
+// Nothing closed yet: no pick, so the feed can skip the item.
+const earlyGame = new Game(generateScenario({ seed: 'BCR-AUTO-EARLY', network: 'x', modes: { pres: true, sen: true, hou: true, gov: true }, assist: 'analyst', observer: {} }));
+ok(nextRandomRace(earlyGame, startRandomRun(null, 'feed-early', 0)) === null, 'with nothing to show, no race is picked');
+// Back to back: with several races ready, the same race never airs twice in a row.
+let repeatRun = startRandomRun(null, 'feed-repeat', game.t);
+let repeated = false;
+for (let i = 0; i < 300; i++) {
+  const pick = pickNext(game, 'race', repeatRun);
+  if (!pick) break;
+  if (pick.id === repeatRun.last && eligibleNow.length > 1) repeated = true;
+  repeatRun = pick.run;
+}
+ok(!repeated, 'the race that just aired is not cut again while another race is ready');
 console.log(`broadcaster autofeed tests passed (${checks} checks)`);

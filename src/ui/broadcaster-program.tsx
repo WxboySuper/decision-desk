@@ -53,7 +53,7 @@ export function ShotPicture({ board, picture, page, shot, primarySeason, station
   }
   const party: PrimaryParty | undefined = contest.primary?.cycle?.party;
   return <PrimaryPartyContext.Provider value={party}>
-    <PrimaryBroadcast game={picture} contest={contest} stateZoom={contest.state} />
+    <PrimaryBroadcast game={picture} contest={contest} stateZoom={contest.state} onAir />
   </PrimaryPartyContext.Provider>;
 }
 
@@ -128,9 +128,9 @@ export function ProgramPicture({ game, air, station, year, primarySeason, primar
           <ShotPicture board={programBoard} picture={air} page={page} shot={program} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />
           <OnAirGraphicView presented={presented} game={game} air={air} station={station} primarySeason={primarySeason} leadIn={leadIn} overlayHeld={overlayHeld} animationStartedAt={animationStartedAt} closingDelayMs={stage.phase === 'idle' ? 0 : REVEAL_MS[stage.kind]} onLeadInDone={onLeadInDone} onClosingDone={onClosingDone} onGraphicDone={onGraphicDone} />
         </div>
+        {!presented && <ObserverChyron banners={banners} />}
         <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
       </main>
-      {!presented && <ObserverChyron banners={banners} />}
       <LowerThirdView which={lt} shot={program} picture={air} still={false} primarySeason={primarySeason} />
       <Ticker game={air} station={station.name} headline={headline} auto={crawlAuto} lines={crawlLines} />
     </div>

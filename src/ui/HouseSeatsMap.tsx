@@ -31,7 +31,7 @@ function description(state: Delegation) {
 }
 
 /** National state delegations drill into Census reference district boundaries. */
-export function HouseSeatsMap({ game }: { game: Game }) {
+export function HouseSeatsMap({ game, clean = false }: { game: Game; clean?: boolean }) {
   const version = useGameVersion(game);
   const ui = useUi();
   const zoomRequest = useMapZoomRequest();
@@ -82,7 +82,7 @@ export function HouseSeatsMap({ game }: { game: Game }) {
   const keyDown = (event: KeyboardEvent<SVGGElement>, state: string) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); zoomTo(state); } };
   return <div className="house-seats-map">
     <div className="house-seats-geography" ref={geography}>
-      <div className="house-seats-map-heading"><b>{zoomState && selected ? `${selected.name.toUpperCase()} · HOUSE DISTRICTS` : 'HOUSE SEATS BY STATE'}</b>{zoomState ? <button type="button" onClick={returnToStates}>← Whole US</button> : <span>Double-click a state to zoom into its districts.</span>}</div>
+      <div className="house-seats-map-heading"><b>{zoomState && selected ? `${selected.name.toUpperCase()} · HOUSE DISTRICTS` : 'HOUSE SEATS BY STATE'}</b>{clean ? null : zoomState ? <button type="button" onClick={returnToStates}>← Whole US</button> : <span>Double-click a state to zoom into its districts.</span>}</div>
       {zoomState && selected ? <HouseDistrictMap game={game} state={zoomState} stateName={selected.name} races={selected.races} selectedDistrictId={selectedDistrictId} onSelect={selectDistrict} onBack={returnToStates} externalZoom={zoomRequest}/> : !geo ? <p role="status">{error || 'Loading House map…'}</p> : <svg viewBox="-75 -8 1150 640" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Called House seats by state. Double-click a state, or press Enter, to zoom into its congressional districts.">
         {Object.entries(geo.states).filter(([state]) => state !== 'DC').map(([state, shape]) => {
           const delegation = delegations.get(state), anchor = anchors.get(state)!;
@@ -111,8 +111,8 @@ export function HouseSeatsMap({ game }: { game: Game }) {
       </> : selected ? <><header><h3>{selected.name}</h3><span>{selected.races.length} HOUSE {selected.races.length === 1 ? 'SEAT' : 'SEATS'}</span></header>
         {!zoomState && <button type="button" className="house-map-zoom" onClick={() => zoomTo(selected.state)}>Zoom to districts →</button>}
         <div className="house-delegation-counts"><span className="house-count-dem"><b>{selected.counts.D}</b>DEM</span><span className="house-count-rep"><b>{selected.counts.R}</b>REP</span>{selected.counts.O > 0 && <span><b>{selected.counts.O}</b>OTHER</span>}<span><b>{selected.counts.U}</b>UNCALLED</span></div>
-      </> : <div className="house-map-prompt"><b>SELECT A STATE</b><p>Double-click a state to zoom into its districts, then choose a district to review the returns.</p></div>}
-      {selected && <p>Double-click a district to see its counties.</p>}
+      </> : clean ? null : <div className="house-map-prompt"><b>SELECT A STATE</b><p>Double-click a state to zoom into its districts, then choose a district to review the returns.</p></div>}
+      {selected && !clean && <p>Double-click a district to see its counties.</p>}
     </aside>
   </div>;
 }

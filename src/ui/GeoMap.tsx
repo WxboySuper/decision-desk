@@ -163,6 +163,8 @@ interface Props {
   /** Kept for saved UI integrations; overview is statewide and zoom reveals counties. */
   detail?: 'county' | 'state';
   broadcast?: boolean; fillContainer?: boolean; onZoomChange?: (state: string | null) => void;
+  /** On air: no zoom or reset buttons on the picture. */
+  hideControls?: boolean;
   /** Opt-in national board artwork; ordinary county and projection maps are unchanged. */
   nationalArtwork?: boolean; showLabels?: boolean; callsOnly?: boolean;
   /** National county overview uses reported county returns, never statewide projections. */
@@ -278,7 +280,7 @@ export function mapTipLines(e: Entry, game: Game): string[] {
   return lines;
 }
 
-export function GeoMap({ game, kind, layer = 'results', closedOnly = false, broadcast = true, fillContainer = false, onZoomChange, initialZoomState, externalZoom, reportedOnly = false, nationalArtwork = false, showLabels = true, callsOnly = false, nationalDetail = 'states', isolatedState = false, focusStates }: Props) {
+export function GeoMap({ game, kind, layer = 'results', closedOnly = false, broadcast = true, fillContainer = false, onZoomChange, initialZoomState, hideControls = false, externalZoom, reportedOnly = false, nationalArtwork = false, showLabels = true, callsOnly = false, nationalDetail = 'states', isolatedState = false, focusStates }: Props) {
   if (game.scenario.primary) layer = 'results';
   const { selected, select } = useUi();
   const reliefId = useId();
@@ -511,7 +513,7 @@ export function GeoMap({ game, kind, layer = 'results', closedOnly = false, broa
         </g>)}</g>}
       </>}
     </svg>
-    {zoomState ? <button type="button" className="btn mapreset" style={controlStyle} onClick={back}>← Whole US</button>
+    {hideControls ? null : zoomState ? <button type="button" className="btn mapreset" style={controlStyle} onClick={back}>← Whole US</button>
       : <button type="button" className="btn mapzoom" style={{ ...controlStyle, opacity: selectedState ? 1 : .65, cursor: selectedState ? 'pointer' : 'default' }} disabled={!selectedState} onClick={() => { if (selectedState) void zoomTo(selectedState); }}>{selectedState ? `Zoom ${selectedState} counties` : 'Select a state to zoom'}</button>}
     {error && <div role="status" style={{ position: 'absolute', bottom: 12, left: 12, right: 12, padding: 10, color: '#fff', background: '#152131ee', fontSize: 13 }}>{error}</div>}
     <MapTooltipOverlay tipStore={tipStore} game={game} index={index} states={states} detail={detail} zoomState={zoomState} size={size} />

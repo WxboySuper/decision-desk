@@ -9,11 +9,20 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Added
+- Random races in the control room's auto feed take filters on each item: offices, close races (within 2, 5 or 10 points) and a minimum vote in (5, 10, 25 or 50 percent). When nothing matches, the pick widens and the producer sees a note. (#89)
+
+### Fixed
+- On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
+
 ### Changed
 - Broadcast call animations reveal on the alert beats, keep projection text readable, and leave the called race on air with its current results. The build-up shows the state's counties blank, or lights the House district while zooming to it. (#91)
 - The control room starts each polls-closing countdown by itself, and all five seconds show after the transition clears. Turn it off with "Start poll countdowns automatically". (#88)
 - State roundup, closest races and watchlist boards show six larger race cards a page, with bigger names and figures that use the whole card. (#87)
 - The auto feed monitor shows each cut with its transition, instead of jumping to the next picture. (#84)
+
+### Changed
+- Random races favour races nobody has called: a called race gets a check-in about 1 pick in 5 by default, and never airs back to back while an uncalled race is ready. (#89)
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed
@@ -24,6 +33,13 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Fixed
 - A countdown, call or card taken while the auto feed runs no longer shows the feed's picture first: the graphic comes in from the take and the picture waits behind it. A graphic leaving for the next take, or for the picture behind it, changes in one transition instead of a hard cut. (#79)
+
+### Fixed
+- On air, a single race picture fills the 16:9 frame at any window size and drops the map zoom controls, so no "Whole US" button shows on the program output. (#77)
+- A finished primary night stays on the board until the next night opens, instead of dropping back to the pre-night view. (#77)
+- On air, the picture stops above the lower bars instead of running under them, and the "NEXT POLLS CLOSE" box keeps long state names such as New Hampshire and North Carolina whole. (#77)
+- On air, candidate names keep a gap between first and last name, and lower-bar labels no longer run together. (#77)
+- On air, no map shows a Whole US, zoom or reset button, on general-election statewide, House, governor and primary pictures alike, and the House seats map drops its select-a-state prompts. (#77)
 - "Unread only" in the broadcast notifications stays checked when you switch views. (#78)
 - The broadcaster control room holds the clock at each primary night's poll closings, runs the countdown and closing graphic for each one, and names the party primary, the same as a general election. Play at a hold lets the night run on. (#75)
 - Primary nights show the polls-closing graphic and its notice on the playing desk and in turn reports, labelled by each party's primary instead of President. (#72)
