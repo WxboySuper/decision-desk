@@ -15,11 +15,11 @@ ok(b.slamMs === 1970, 'the winner reveal lands on the sound cue slam at 1.97 sec
 const order = [b.riserMs, b.slamMs, b.factOneMs, b.factTwoMs, b.resultsMs, b.settledMs];
 ok(order.every((ms, i) => i === 0 || ms > order[i - 1]), 'riser, slam, facts, results and settle run in order');
 
-// Every office, including the presidential comparison, uses the same beats: results at 3.7 s, settled at 6.6 s.
+// Every office, including the presidential comparison, uses the same beats: results at 7.4 s, settled at 12 s.
 for (const kind of ['SEN', 'HOU', 'PRES', 'PRES_CD', 'GOV'] as const) {
   const timing = callGraphicTiming({ kind } as Pick<Contest, 'kind' | 'primary'>);
-  ok(timing.resultsMs === 3_700, `${kind}: the results picture arrives at the chord, 3.7 seconds`);
-  ok(timing.autoAdvanceMs === 6_600, `${kind}: the projection settles and ends at 6.6 seconds`);
+  ok(timing.resultsMs === 7_400, `${kind}: the results picture arrives at the chord, 7.4 seconds`);
+  ok(timing.autoAdvanceMs === 12_000, `${kind}: the projection settles and ends at 12 seconds`);
 }
 
 // The program does not go back to the picture it covered: the race the projection called stays on air.

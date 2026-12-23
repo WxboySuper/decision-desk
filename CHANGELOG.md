@@ -10,6 +10,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- The House and state heading stays inside its band on ultrawide race calls. (#113)
+- Race call projections reveal the results at 7.4 seconds and end at 12 seconds, giving the call more time on screen. (#113)
 - In the viewer, animations and transitions fill the broadcast picture only; the app header and controls stay visible (#108)
 - In Explore, picking an office in the race list switches the board beside it to the same office (#111)
 - Event cards no longer show "0.0%" for a candidate before any votes are in (#111)

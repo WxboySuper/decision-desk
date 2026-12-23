@@ -34,6 +34,7 @@
     "tsx tests/house-county-results.test.ts",
     "tsx tests/house-county-generation.test.ts",
     "tsx tests/map-results-layout.test.tsx",
+    "tsx tests/map-results-header-fit.test.ts",
     "tsx tests/original-boards-fixes.test.tsx",
     "tsx tests/national-county-map.test.tsx",
     "tsx tests/geomap-perf.test.tsx",
