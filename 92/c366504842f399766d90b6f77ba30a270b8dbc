@@ -1,0 +1,23 @@
+tests/broadcast-race-card-fit-style.test.ts
+  s_d9018765f6b287::t_c4b2194af980b6 1-28
+tests/broadcast-still-counting-empty.test.tsx
+  s_d9018765f6b287::t_9948e78646d58d 1-17
+tests/suites.json
+  s_d9018765f6b287::t_1fc3accd1427a3 157-158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "92c366504842f399766d90b6f77ba30a270b8dbc",
+  "prompts": {},
+  "sessions": {
+    "s_d9018765f6b287": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ee68f6e-7250-4d0b-a76b-73f511621fe2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
