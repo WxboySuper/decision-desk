@@ -1,0 +1,21 @@
+src/ui/RoadTo270Mark.tsx
+  s_55a6ce4d6e8c2d::t_1c150882d6564b 4-6
+src/ui/onair-race.css
+  s_55a6ce4d6e8c2d::t_6c50d55e4ab707 44-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0239ba1f86f1afe397047bd057886a511719b886",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
