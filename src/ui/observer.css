@@ -159,3 +159,17 @@
 
 /* The header menus show their whole choice instead of cutting it off. */
 .observer-app .desk-speed:is([aria-label="Balance graphic"],[aria-label="How minor calls air"]){max-width:230px;min-width:0}
+/* Explore stays on the dark broadcast surface in both app themes. */
+#root .observer-app .observer-explore-body{background:var(--sc-surface,#0f172a)}
+#root .observer-explore-body .observer-tabs button{color:var(--sc-text-secondary)}
+#root .observer-explore-body .observer-tabs button.on{color:var(--sc-cyan-text)}
+#root .explore-race-workspace :is(.chip,.btn,select,input.search){background:var(--sc-surface-raised);color:var(--sc-text);border:1px solid var(--sc-line-strong);border-radius:var(--sc-radius-control)}
+#root .explore-race-workspace .chip.on{background:var(--sc-cyan);border-color:var(--sc-cyan);color:var(--sc-ink-on-cyan)}
+#root .explore-race-workspace :is(.muted,label,footer){color:var(--sc-text-secondary)}
+#root .explore-race-workspace .tablewrap{background:var(--sc-surface);border:1px solid var(--sc-line)}
+#root .explore-race-workspace :is(.tbl,.tbl thead,.tbl tbody,.tbl tr,.tbl th,.tbl td){background:transparent;color:var(--sc-text);border-color:var(--sc-line)}
+#root .explore-race-workspace .tbl th{background:var(--sc-surface-raised);color:var(--sc-text-secondary)}
+#root .explore-race-workspace .tbl tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sc-surface-raised) 55%,transparent)}
+#root .explore-race-workspace .tbl tbody tr:is(:hover,.sel) td{background:var(--sc-surface-raised)}
+#root .explore-race-workspace .tbl :is(.race-title-button,.race-desk-status,small){color:var(--sc-text)}
+#root .explore-race-workspace{color-scheme:dark}

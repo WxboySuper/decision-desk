@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Changed
-- The viewer uses the producer's broadcast picture and a redesigned Explore workspace for live boards and races. (#115)
+- The viewer uses the producer's broadcast picture and a redesigned Explore workspace for live boards and races. (#116)
 
 ### Added
 - A Keyboard shortcuts button, and the ? key, in the playing desk, watch-only screen and primaries, listing that screen's keys (#112)
