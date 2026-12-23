@@ -1,0 +1,172 @@
+/* On-air primary graphics (ProgramPicture, .bcr-frame .bcr-stage): the primary race view, state and nomination
+   projections, the retraction, the delegate standings and the night opener. Loaded after onair-race.css. Every rule is
+   scoped to #root .bcr-stage, so the desk and observer boards keep their own look.
+
+   Rules: figures use the heavy condensed display face (the mono token maps there, see onair-race.css); labels are big
+   enough to read from across a room; each graphic fills the picture with no empty band; no row scrolls or runs past its
+   panel; and no desk control is visible on air. */
+
+/* ── Race view (PrimaryBroadcast, not a projection): the candidate card holds the surname at a readable size ─────── */
+#root .bcr-stage .primary-broadcast .primary-bc-field { overflow: hidden; }
+#root .bcr-stage .primary-broadcast .primary-bc-candidate { min-height: 0; }
+#root .bcr-stage .primary-broadcast .primary-bc-name {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2cqw;
+  min-width: 0;
+  padding: 0.2cqw 0.7cqw;
+  line-height: 1;
+}
+#root .bcr-stage .primary-broadcast .primary-bc-name small { font: 700 1.15cqw/1 var(--sc-font-ui); letter-spacing: 0.08em; }
+#root .bcr-stage .primary-broadcast .primary-bc-name strong { display: block; line-height: 0.95; white-space: nowrap; }
+#root .bcr-stage .primary-broadcast .primary-bc-value b { line-height: 1; }
+
+/* ── Projections on the picture (state call, retraction): the candidate cards share the panel height ───────────── */
+/* Five classes deep, so these beat onair-race.css's 10cqw minimum and 15cqw cap on the race card. */
+#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates { min-height: 0; }
+#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates > .mr-candidate { flex: 1 1 0; min-height: 0; max-height: none; }
+
+/* Projections take the whole picture and no desk control shows on them. */
+#root .bcr-stage :is(.primary-state-projection, .primary-nomination-projection, .primary-retraction) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  animation: none;
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+}
+#root .bcr-stage :is(.primary-state-projection, .primary-nomination-projection, .primary-retraction) .call-graphic-controls { display: none !important; }
+#root .bcr-stage .primary-state-projection .primary-state-results .bc-map-results { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; }
+
+/* ── Retraction: banner, results and the correction sentence each get a fixed row, so nothing is cut at top or bottom ─ */
+#root .bcr-stage .primary-retraction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  justify-items: stretch;
+  gap: 0;
+}
+#root .bcr-stage .primary-retraction-banner {
+  grid-row: 1;
+  padding: 14px 24px;
+  font: 700 34px/1.1 var(--sc-font-display);
+  letter-spacing: 0.08em;
+  text-align: center;
+  border-radius: 0;
+}
+#root .bcr-stage .primary-retraction > .bc-map-results { grid-row: 2; width: 100%; height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; }
+#root .bcr-stage .primary-retraction > p {
+  grid-row: 3;
+  margin: 0;
+  padding: 16px 24px;
+  font: 600 26px/1.3 var(--sc-font-ui);
+  color: var(--sc-text);
+  background: var(--sc-surface-raised);
+  border-top: 1px solid var(--sc-line);
+}
+
+/* ── Delegate standings (nomination projection): the board fills the picture and every candidate row fits ─────── */
+#root .bcr-stage .primary-delegate-projection-results {
+  height: 100%;
+  overflow: hidden;
+  padding: 26px 44px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+#root .bcr-stage .primary-delegates { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+#root .bcr-stage .primary-delegates > header { flex: none; }
+#root .bcr-stage .primary-delegates > header small { font: 700 18px/1.2 var(--sc-font-ui); letter-spacing: 0.14em; }
+#root .bcr-stage .primary-delegates > header h1 { font-size: 46px; line-height: 1.05; margin: 6px 0; }
+#root .bcr-stage .primary-delegates > header p { font-size: 20px; line-height: 1.3; margin: 0; }
+#root .bcr-stage .primary-delegate-board { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#root .bcr-stage .primary-delegate-heading { flex: none; padding: 12px 22px; font-size: 20px; }
+#root .bcr-stage .primary-delegate-heading b { font-size: 40px; line-height: 1; }
+#root .bcr-stage .primary-delegate-heading b small { font-size: 18px; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(var(--field-count, 1), minmax(0, 1fr));
+  padding: 0;
+}
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article { min-height: 0; padding: 6px 22px; gap: 4px 18px; }
+#root .bcr-stage .primary-delegate-person .bc-portrait { width: 50px; height: 50px; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person small { font-size: 15px; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person h2 { font-size: 30px; line-height: 1; margin: 2px 0 0; }
+#root .bcr-stage .primary-delegate-number { font-size: 50px; }
+#root .bcr-stage .primary-delegate-secured { font-size: 14px; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-track { height: 10px; margin: 6px 0 0; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article p { font-size: 17px; line-height: 1.25; }
+#root .bcr-stage .primary-delegate-board > footer { flex: none; padding: 10px 22px; font-size: 17px; }
+
+/* ── Night opener: fills the picture; the columns stretch to the picture rather than centring a short list ─────── */
+#root .bcr-stage .primary-night-open-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+  cursor: default;
+}
+#root .bcr-stage .primary-night-open {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+}
+#root .bcr-stage .primary-night-open .pno-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#root .bcr-stage .primary-night-open .pno-columns { flex: 1; min-height: 0; align-items: stretch; padding: 1.4cqw 1.6cqw; }
+#root .bcr-stage .primary-night-open .pno-party { min-height: 0; }
+#root .bcr-stage .primary-night-open .pno-party ol { max-height: none; min-height: 0; }
+#root .bcr-stage .primary-night-open .pno-state b { font-size: calc(2.3cqw * var(--pno-scale, 1)); }
+#root .bcr-stage .primary-night-open .pno-races span { font-size: calc(1.4cqw * var(--pno-scale, 1)); }
+
+/* Delegate standings on air: one full-width row per candidate (name, delegates, meter, distance to a majority).
+   The rules explainer is for the desk, not the picture. */
+#root .bcr-stage .primary-delegates .primary-rules { display: none; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; overflow: hidden; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article {
+  display: grid; grid-template-columns: 19cqw 7cqw minmax(0, 1fr) 17cqw; grid-template-rows: minmax(0, 1fr); align-items: center; width: auto; max-width: none;
+  border: 0; border-left: 6px solid var(--contender); border-bottom: 1px solid var(--sc-line); overflow: hidden; text-align: left;
+}
+#root .bcr-stage .primary-delegate-board .primary-delegate-person { display: flex; align-items: center; gap: 0.8cqw; min-width: 0; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person h2 { white-space: nowrap; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-number { margin: 0; padding: 0.1em 0; text-align: center; background: var(--contender); color: #fff; font: 700 min(2.8cqw, 44px)/1 var(--sc-font-display); }
+#root .bcr-stage .primary-delegate-board .primary-delegate-secured { display: none; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-track { margin: 0; height: 18px; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article p { margin: 0; text-align: right; font: 700 1.15cqw/1.2 var(--sc-font-display); }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article p span:last-child { display: none; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article p > * { display: block; }
+
+/* A crowded field on a projection or retraction: each card carries the surname and share only, so nothing is cut. */
+#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) :is(.mr-first-name, .mr-votes, .mr-badges, .mr-difference) { display: none; }
+#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) .mr-person > strong { line-height: 1; white-space: nowrap; font-size: min(var(--mr-name-size), 2.2cqw); }
+#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) .mr-numbers b { font-size: 2.2cqw !important; padding-block: 0.04em; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > * { grid-area: auto; grid-row: 1; min-width: 0; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-person { grid-column: 1; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-number { grid-column: 2; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-track { grid-column: 3; margin: 0 1.2cqw; position: relative; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > p { grid-column: 4; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person small { display: none; }
+
+/* Retraction: edge to edge, and the title fits the shorter header between the two bands. */
+#root .bcr-stage .primary-retraction { padding: 0; }
+#root .bcr-stage .primary-retraction > p { width: auto; max-width: none; justify-self: stretch; text-align: center; }
+#root .bcr-stage .primary-retraction .bc-map-results .mr-location h1 { font-size: 3.6cqw; line-height: 1; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-person { flex-direction: row; justify-content: flex-start; align-items: center; margin: 0; padding: 0; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person .bc-portrait { flex: none; width: 2.6cqw; height: 2.6cqw; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person h2 { font-size: 2.2cqw; margin: 0; text-align: left; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article p strong { font: 700 1.4cqw/1.2 var(--sc-font-display); }
+
+/* Race view: no empty band under the board (room is kept only while a banner is up), and shares are party blocks. */
+#root .bcr-stage:not(:has(> .observer-chyron .observer-chyron-banner)) .primary-broadcast.bc-stage.bc-clean { padding-bottom: 0; }
+#root .bcr-stage .primary-broadcast .primary-bc-candidate .primary-bc-value > b { display: inline-block; min-width: 3em; padding: 0.06em 0.15em; text-align: center; background: var(--contender); color: #fff; }
+
+/* A retracted projection carries no winner marks: the banner above says the call is withdrawn. */
+#root .bcr-stage .primary-retraction :is(.mr-projected-banner, .mr-header-check) { display: none; }
+#root .bcr-stage .primary-retraction .mr-candidate.mr-winner { border-color: var(--sc-line) !important; box-shadow: none !important; }

@@ -129,6 +129,7 @@
     "tsx tests/broadcast-stand-layout.test.tsx",
     "tsx tests/broadcast-race-picture.test.tsx",
     "tsx tests/broadcast-on-air-controls.test.tsx",
+    "tsx tests/chamber-on-air.test.tsx",
     "tsx tests/primary-night-current.test.ts",
     "tsx tests/broadcast-delegate-count.test.tsx",
     "tsx tests/broadcaster-keys.test.tsx",
@@ -158,10 +159,13 @@
     "tsx tests/broadcast-board-fit-style.test.ts",
     "tsx tests/broadcast-race-card-fit-style.test.ts",
     "tsx tests/broadcast-race-card-lines.test.ts",
+    "tsx tests/onair-race-style.test.ts",
     "tsx tests/broadcast-still-counting-empty.test.tsx",
     "tsx tests/house-map-cities.test.ts",
     "tsx tests/house-county-fills.test.ts",
-    "tsx tests/broadcast-on-air-map-tools.test.ts"
+    "tsx tests/broadcast-on-air-map-tools.test.ts",
+    "tsx tests/onair-cards.test.tsx",
+    "tsx tests/onair-primary-style.test.ts"
   ],
   "engine": [
     "tsx tests/generator-v4.test.ts",
