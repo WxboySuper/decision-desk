@@ -57,17 +57,19 @@ const lowerGraphic = (label: string, spec: LowerThirdSpec): Graphic => ({ label,
 function category(entry: ShelfEntry) {
   switch (entry.kind) {
     case 'shot': return entry.shot.kind === 'race' ? 'Races' : 'Full screen';
-    case 'slot': return 'Full screen';
+    case 'slot': case 'autofeed': return 'Full screen';
     case 'lowerThird': return 'Lower thirds';
     case 'banner': return 'Banners';
     case 'pollClosing': return 'Poll closings';
   }
 }
 
-export function activateGraphic(props: Pick<Extract<LibraryProps, { mode: 'cue' }>, 'mode' | 'onCue' | 'game' | 'heldCloseT'>
+export function activateGraphic(props: (Pick<Extract<LibraryProps, { mode: 'cue' }>, 'mode' | 'onCue' | 'game' | 'heldCloseT'> & { onReadyAuto?: () => void })
   | Pick<Extract<LibraryProps, { mode: 'autofeed' }>, 'mode' | 'onAddToFeed'>, entry: ShelfEntry): void {
   if (props.mode === 'autofeed') {
     if (entry.kind === 'shot' || entry.kind === 'slot') props.onAddToFeed(entry);
+  } else if (entry.kind === 'autofeed') {
+    props.onReadyAuto?.();
   } else if (entry.kind === 'pollClosing') {
     props.onCue(pollClosingCue(entry.closeT, props.game.t, props.heldCloseT));
   } else if (entry.kind !== 'slot' && (entry.kind !== 'shot' || airableShot(entry.shot, props.game) !== null)) {
@@ -115,6 +117,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
   };
   const tile = (item: Graphic, key = item.label, picker?: ReactNode) => {
     const { entry, label } = item;
+    if (entry.kind === 'autofeed') return props.mode === 'cue' && props.autoSource ? autoItem(props.autoSource, key) : null;
     const closingAction = props.mode === 'cue' && entry.kind === 'pollClosing'
       ? pollClosingReadyLabel(pollClosingCue(entry.closeT, game.t, props.heldCloseT).overlay.mode) : null;
     const cued = cueMode && (entry.kind === 'shot' ? props.cued?.shot && sameEntry(entry, { kind: 'shot', shot: props.cued.shot })
@@ -159,6 +162,10 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
     aria-pressed={source.ready} disabled={!source.available} onClick={source.onReady}>
     <span>Auto feed</span>{!source.available && <small>Loop is empty</small>}
   </button>;
+  const autoItem = (source: NonNullable<typeof auto>, key?: string) => <div className="bsb-item" key={key}>
+    {autoTile(source)}
+    {pinButton({ label: 'Auto feed', entry: { kind: 'autofeed' } })}
+  </div>;
   const lowerThirds: Graphic[] = [];
   if (cueMode && show('Lower thirds')) {
     lowerThirds.push(lowerGraphic('Auto loop', { kind: 'auto' }), lowerGraphic('Off', { kind: 'off' }));
@@ -195,7 +202,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
       </div>
     </header>
     {autoBar && <div className="bsb-auto">
-      {autoTile(autoBar)}
+      {autoItem(autoBar)}
       <button type="button" className="btn" onClick={autoBar.onEdit}>Edit loop</button>
     </div>}
     <div ref={results} className="bsb-content">
@@ -205,7 +212,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
       </section>}
       {show('Full screen') && (fullScreen.length > 0 || filter === 'Full screen') && <section className="bsb-section">
         {fullScreen.length || autoSource ? <div className="bsb-grid">
-          {autoSource && <div className="bsb-item">{autoTile(autoSource)}</div>}
+          {autoSource && autoItem(autoSource)}
           {fullScreen.map(item => {
             const shot = item.entry.kind === 'shot' ? item.entry.shot : null;
             if (shot?.kind !== 'board') return tile(item);

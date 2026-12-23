@@ -53,6 +53,7 @@ export function shelfLabel(entry: ShelfEntry, labelShot: (shot: Extract<ShelfEnt
   }
   if (entry.kind === 'banner') return entry.spec.tag.trim() || entry.spec.text.trim() || 'Banner';
   if (entry.kind === 'slot') return slotLabel(entry.slot);
+  if (entry.kind === 'autofeed') return 'Auto feed';
   if (entry.kind === 'pollClosing') return `Polls closing · ${fmtCloseHour(entry.closeT)}`;
   const spec = entry.spec;
   if (spec.kind === 'auto') return 'Auto lower third';

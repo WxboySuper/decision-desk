@@ -134,5 +134,6 @@ export type TakeStep =
 /** Pinned graphics are stored per election, including Auto feed's smart slots. */
 export type ShelfEntry = Extract<CueAction, { kind: 'shot' | 'lowerThird' | 'banner' }>
   | { kind: 'pollClosing'; closeT: number }
-  | { kind: 'slot'; slot: FeedSlot };
+  | { kind: 'slot'; slot: FeedSlot }
+  | { kind: 'autofeed' };
 export type ShelfItem = { id: string; label: string; entry: ShelfEntry };
