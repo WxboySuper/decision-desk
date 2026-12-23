@@ -154,26 +154,35 @@ async function handleRooms(request: Request, env: Env, url: URL): Promise<Respon
   return env.ASSETS.fetch(request);
 }
 
+async function handleAccounts(request: Request, env: Env, url: URL): Promise<Response> {
+  if (env.SYNC_ENABLED === 'false') return json({ error: 'disabled' }, 503);
+  const auth = await authRoute(request, env);
+  if (auth) return auth;
+  if (!hasAuthConfig(env)) return json({ error: 'disabled' }, 503);
+  const profile = await readSession(request, env.SESSION_SECRET);
+  if (!profile) return json({ error: 'unauthorized' }, 401);
+  if (request.method !== 'GET' && !hasValidCsrfHeaders(request, url)) return json({ error: 'csrf' }, 403);
+  const syncPath = url.pathname.replace(/^\/api\/sync/, '');
+  if (syncPath.split('/').some(segment => segment.startsWith('__'))) return json({ error: 'not_found' }, 404);
+  const id = env.USERS.idFromName(profile.uid);
+  const store = env.USERS.get(id);
+  if (syncPath === '/account' && request.method === 'DELETE') {
+    await store.fetch('https://user/__delete', { method: 'POST' });
+    return new Response(null, { status: 204, headers: { 'Set-Cookie': clearSessionCookie() } });
+  }
+  return store.fetch(new Request(`https://user${syncPath}${url.search}`, request));
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/api/auth/') || url.pathname.startsWith('/api/sync/')) {
-      if (env.SYNC_ENABLED === 'false') return json({ error: 'disabled' }, 503);
-      const auth = await authRoute(request, env);
-      if (auth) return auth;
-      if (!hasAuthConfig(env)) return json({ error: 'disabled' }, 503);
-      const profile = await readSession(request, env.SESSION_SECRET);
-      if (!profile) return json({ error: 'unauthorized' }, 401);
-      if (request.method !== 'GET' && !hasValidCsrfHeaders(request, url)) return json({ error: 'csrf' }, 403);
-      const syncPath = url.pathname.replace(/^\/api\/sync/, '');
-      if (syncPath.split('/').some(segment => segment.startsWith('__'))) return json({ error: 'not_found' }, 404);
-      const id = env.USERS.idFromName(profile.uid);
-      const store = env.USERS.get(id);
-      if (syncPath === '/account' && request.method === 'DELETE') {
-        await store.fetch('https://user/__delete', { method: 'POST' });
-        return new Response(null, { status: 204, headers: { 'Set-Cookie': clearSessionCookie() } });
+      const origin = request.headers.get('Origin');
+      if (request.method === 'OPTIONS') {
+        const preflight = desktopPreflight(origin);
+        if (preflight) return preflight;
       }
-      return store.fetch(new Request(`https://user${syncPath}${url.search}`, request));
+      return withDesktopCors(origin, await handleAccounts(request, env, url));
     }
     if (url.pathname === '/api/rooms' || url.pathname.startsWith('/api/rooms/')) {
       // WebSocket upgrades are not CORS requests; pass the 101 response through untouched.

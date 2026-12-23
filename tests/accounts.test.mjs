@@ -11,7 +11,7 @@ function load(path, deps = {}) {
   new Function('require', 'exports', js)(name => { if (!(name in deps)) throw Error(`Unexpected import ${name}`); return deps[name]; }, exports);
   return exports;
 }
-const { authRoute, readSession, hasAuthConfig, hasValidCsrfHeaders } = load('../src/worker/auth.ts');
+const { authRoute, readSession, hasAuthConfig, hasValidCsrfHeaders } = load('../src/worker/auth.ts', { '../shared/desktop-cors': load('../src/shared/desktop-cors.ts') });
 class Sql {
   saves = new Map(); portraits = new Map(); daily = new Map();
   lastQuery = '';
@@ -123,6 +123,40 @@ assert.equal(internalAttempt.status,404,'internal delete paths cannot be called 
 const deletedAccount = await worker.fetch(new Request('https://game/api/sync/account',{method:'DELETE',headers:{Cookie:sessionCookie,Origin:'https://game','X-DD-Sync':'1'}}),apiEnv);
 assert.equal(deletedAccount.status,204);
 assert.deepEqual(await (await worker.fetch(new Request('https://game/api/sync/saves',{headers:{Cookie:sessionCookie}}),apiEnv)).json(),[],'account deletion leaves the existing user store empty');
+
+// Desktop app: sign in through the system browser, return with a one-time code, then use a bearer token.
+const verifier = 'v'.repeat(43);
+const challenge = Buffer.from(await webcrypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))).toString('base64url');
+assert.equal((await authRoute(new Request('https://game/api/auth/login/github?app_challenge=short&app_state=x'), env)).status, 400, 'malformed app sign-in request is rejected');
+const appLogin = await authRoute(new Request(`https://game/api/auth/login/github?app_challenge=${challenge}&app_state=appstate12345678`), env);
+assert.equal(new URL(appLogin.headers.get('Location')).searchParams.get('redirect_uri'), 'https://game/api/auth/callback/github', 'provider still returns to the registered website callback');
+const appCallback = await authRoute(new Request(`https://game/api/auth/callback/github?code=x&state=${new URL(appLogin.headers.get('Location')).searchParams.get('state')}`, {headers:{Cookie:appLogin.headers.get('Set-Cookie').split(';')[0]}}), env);
+assert.equal(appCallback.status, 200);
+assert.ok(!(appCallback.headers.get('Set-Cookie') ?? '').includes('dd_session='), 'app sign-in does not sign the browser in');
+const appLink = new URL((await appCallback.text()).match(/href="(decisiondesk:[^"]+)"/)[1].replaceAll('&amp;', '&'));
+assert.equal(appLink.host, 'auth');
+assert.equal(appLink.searchParams.get('state'), 'appstate12345678');
+const appCode = appLink.searchParams.get('code');
+const exchange = (body) => worker.fetch(new Request('https://game/api/auth/desktop/token', {method:'POST',headers:{Origin:'http://tauri.localhost','Content-Type':'application/json'},body:JSON.stringify(body)}), apiEnv);
+assert.equal((await exchange({code:appCode,verifier:'w'.repeat(43)})).status, 400, 'a stolen code is useless without the verifier');
+assert.equal(await readSession(new Request('https://game/', {headers:{Authorization:`Bearer ${appCode}`}}), env.SESSION_SECRET), null, 'a one-time code is not a session');
+const exchanged = await exchange({code:appCode,verifier});
+assert.equal(exchanged.status, 200);
+assert.equal(exchanged.headers.get('access-control-allow-origin'), 'http://tauri.localhost');
+const { token } = await exchanged.json();
+const appHeaders = {Origin:'http://tauri.localhost', Authorization:`Bearer ${token}`};
+const appMe = await worker.fetch(new Request('https://game/api/auth/me', {headers:appHeaders}), apiEnv);
+assert.equal((await appMe.json()).name, 'Player');
+assert.equal(appMe.headers.get('access-control-allow-origin'), 'http://tauri.localhost');
+const appPut = await worker.fetch(new Request('https://game/api/sync/saves/app1', {method:'PUT',headers:{...appHeaders,'X-DD-Sync':'1'},body:JSON.stringify({id:'app1',name:'n',savedAt:1,auto:false,clock:'8',turn:null,points:1,calls:0,mode:'live',seed:'x',setup:{},snapshot:{}})}), apiEnv);
+assert.equal(appPut.status, 201);
+assert.equal(appPut.headers.get('access-control-allow-origin'), 'http://tauri.localhost');
+assert.equal((await worker.fetch(new Request('https://game/api/sync/saves', {headers:{Origin:'http://tauri.localhost'}}), apiEnv)).status, 401);
+assert.equal((await worker.fetch(new Request('https://game/api/sync/saves/a', {method:'DELETE',headers:{Cookie:sessionCookie,Origin:'http://tauri.localhost','X-DD-Sync':'1'}}), apiEnv)).status, 403, 'cookie writes stay same-origin only');
+const preflight = await worker.fetch(new Request('https://game/api/sync/saves/a', {method:'OPTIONS',headers:{Origin:'http://tauri.localhost'}}), apiEnv);
+assert.equal(preflight.status, 204);
+for (const h of ['authorization','x-dd-sync','if-none-match']) assert.ok(preflight.headers.get('access-control-allow-headers').includes(h), h);
+assert.ok(preflight.headers.get('access-control-allow-methods').includes('DELETE'));
 
 const {sql,store} = storeFixture();
 const record = (id='save1', savedAt=1000) => ({id,name:'night',savedAt,auto:false,clock:'8:00 PM ET',turn:null,points:0,calls:0,mode:'live',seed:'TEST',setup:{seed:'TEST'},snapshot:{t:1}});

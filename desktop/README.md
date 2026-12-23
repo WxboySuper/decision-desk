@@ -41,8 +41,8 @@ see [docs/releases.md](../docs/releases.md) for channels, one-time signing setup
   desktop app point at that public site so web players can join. The Worker allows requests from
   the Tauri origin for `/api/rooms` only; those CORS headers ship when the Worker change is merged
   and CI deploys `main`.
-- Not yet available in the desktop shell: GitHub/Google sign-in and account sync. The web app's
-  same-origin OAuth callback and cookie flow needs a desktop auth bridge, which is phase 2 work.
+- Online, optional: GitHub/Google sign-in and account sync. The app opens the website's sign-in in the
+  system browser and returns through `decisiondesk://auth` (see [docs/accounts.md](../docs/accounts.md)).
 
 ## Fullscreen and remembered window
 

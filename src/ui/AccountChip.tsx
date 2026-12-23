@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { currentMe, refreshMe, signInUrl, signOut, useMe } from './cloud';
+import { currentMe, refreshMe, signOut, useMe } from './cloud';
+import { LegalLink, SignInButtons } from './SignInButtons';
 
 const label = (p: string) => (p === 'google' ? 'Google' : 'GitHub');
 
@@ -39,8 +40,8 @@ export function AccountChip({ onOpenSaves, className = '' }: { onOpenSaves?: () 
           ) : (
             <>
               <b>Sign in to sync across devices</b>
-              {(me.providers ?? ['github']).map(p => <a key={p} className="btn primary" href={signInUrl(p)}>Sign in with {label(p)}</a>)}
-              <span className="muted small">Optional. No password. See the <a href="/terms" target="_blank" rel="noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</span>
+              <SignInButtons providers={me.providers ?? ['github']} />
+              <span className="muted small">Optional. No password. See the <LegalLink path="/terms">Terms</LegalLink> and <LegalLink path="/privacy">Privacy Policy</LegalLink>.</span>
             </>
           )}
         </div>

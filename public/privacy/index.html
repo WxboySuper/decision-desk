@@ -12,7 +12,7 @@ hr{border:0;border-top:1px solid rgba(127,127,127,.35);margin:2rem 0}
 <nav><a href="/">← Decision Desk</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
 <h1>Privacy Policy</h1>
 <p><strong>Decision Desk</strong> (“Decision Desk,” “the Service,” “we,” or “I”) is a free election-night game operated by <strong>Alex Miller</strong>, an individual, as a personal project. The Service is offered at <a href="https://decisiondesk.weatherboysuper.com">https://decisiondesk.weatherboysuper.com</a>.</p>
-<p><strong>Effective date:</strong> December 21, 2026</p>
+<p><strong>Effective date:</strong> December 23, 2026</p>
 <p>This policy describes what information the Service handles and why. It is based on how the software works today. It is not legal advice.</p>
 <h2>1. A short summary</h2>
 <p>Decision Desk is a free election-night game with fictional candidates. Playing as a guest stores everything in your own browser, unless you join a multiplayer room. The Windows desktop app stores its local data on your computer and checks GitHub for updates.</p>
@@ -32,7 +32,7 @@ hr{border:0;border-top:1px solid rgba(127,127,127,.35);margin:2rem 0}
 </ul>
 <p>This data is stored in this browser (IndexedDB and localStorage). It never leaves the device unless you export a save file, sign in and sync, or join a multiplayer room. You can clear it by clearing this site’s data in your browser. Signing out or deleting cloud data does <strong>not</strong> erase these local copies.</p>
 <h3>The desktop app</h3>
-<p>The Windows desktop app runs the game locally and keeps its saves, portraits, notes and preferences in the app's local storage on your computer. It does not send this local data anywhere unless you join a multiplayer or broadcast room. Current desktop builds do not include GitHub or Google sign-in or cloud sync; those features are available on the website. When you are online, the desktop app connects to the same Cloudflare Worker for multiplayer and broadcast rooms, and it checks for updates as described below.</p>
+<p>The Windows desktop app runs the game locally and keeps its saves, portraits, notes and preferences in the app's local storage on your computer. It does not send this local data anywhere unless you join a multiplayer or broadcast room. You can optionally sign in from the desktop app with GitHub or Google to sync saves and portraits, as described below; sign-in happens in your system browser. When you are online, the desktop app connects to the same Cloudflare Worker for multiplayer and broadcast rooms, and it checks for updates as described below.</p>
 <h3>If you sign in</h3>
 <p>Sign-in is optional. It uses a third-party account you already have:</p>
 <ul>
@@ -40,7 +40,7 @@ hr{border:0;border-top:1px solid rgba(127,127,127,.35);margin:2rem 0}
 <li><strong>Google</strong>, when that button is offered, with the <code>openid</code> and <code>profile</code> scopes (your Google account id, name, and profile photo). The app does not request the email scope.</li>
 </ul>
 <p>From the provider we receive only a stable account id, a display name, and a profile photo URL. We do <strong>not</strong> read or store your email address, password, repositories, contacts, or any other provider data. We do <strong>not</strong> keep the provider’s access token after sign-in finishes. There is no password on our side. Sign-in uses OAuth with state and PKCE.</p>
-<p>We put the account id, display name, profile photo URL, and provider name in a signed session cookie. Your storage account is keyed by the provider and that provider user id (for example, <code>github:123</code>). Signing in again reaches the same synced data.</p>
+<p>We put the account id, display name, profile photo URL, and provider name in a signed session cookie. The desktop app has no sign-in cookie: it keeps the same signed session (valid for 30 days) in its local storage on your computer and removes it when you sign out. Your storage account is keyed by the provider and that provider user id (for example, <code>github:123</code>). Signing in again reaches the same synced data.</p>
 <h3>Cloud saves and portraits (signed-in players only)</h3>
 <p>If you sign in, you can sync saved games and portrait images to our servers so they are available on another device. That stored data can include:</p>
 <ul>
