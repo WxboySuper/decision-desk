@@ -1,0 +1,14 @@
+CHANGELOG.md
+  h_47d0a2826d5f8b 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "beedfa38e722374a6e14d046994dc1097a4e2782",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
