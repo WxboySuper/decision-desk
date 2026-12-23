@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Added
+- Random races in the control room's auto feed take filters on each item: offices, close races (within 2, 5 or 10 points) and a minimum vote in (5, 10, 25 or 50 percent). When nothing matches, the pick widens and the producer sees a note. (#89)
+
 ### Fixed
 - On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
 
@@ -18,6 +21,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The auto feed monitor shows each cut with its transition, instead of jumping to the next picture. (#84)
 
 ### Changed
+- Random races favour races nobody has called: a called race gets a check-in about 1 pick in 5 by default, and never airs back to back while an uncalled race is ready. (#89)
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed

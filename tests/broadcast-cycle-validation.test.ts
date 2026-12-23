@@ -101,6 +101,15 @@ ok(!valid({ kind: 'playlist', items: [{ ...randomItem, raceSeconds: 500 }] } as 
 ok(!valid({ kind: 'playlist', items: [{ id: 'feed-8', source: { kind: 'slot', slot: 'closest' }, seconds: 15, transition: 'cut', raceSeconds: 15 }] } as BroadcastOp), 'only the random races item may carry a race length');
 ok(valid({ kind: 'playlist', items: [{ id: 'feed-9', source: { kind: 'slot', slot: 'justClosed' }, seconds: 15, transition: 'cut' }] } as BroadcastOp), 'the other smart slots still validate without a race length');
 
+const raceFilters = { calledChance: 'occasional', offices: ['PRES', 'HOU'], closeWithin: 5, minVoteIn: 25 };
+ok(valid({ kind: 'playlist', items: [{ ...randomItem, randomRaces: raceFilters }] } as unknown as BroadcastOp), 'a shared loop accepts random races filters on a random races item');
+ok(!valid({ kind: 'playlist', items: [{ ...randomItem, randomRaces: { ...raceFilters, closeWithin: 3 } }] } as unknown as BroadcastOp), 'a close-race margin outside the offered choices is rejected');
+ok(!valid({ kind: 'playlist', items: [{ ...randomItem, randomRaces: { ...raceFilters, minVoteIn: 40 } }] } as unknown as BroadcastOp), 'a vote-in minimum outside the offered choices is rejected');
+ok(!valid({ kind: 'playlist', items: [{ ...randomItem, randomRaces: { ...raceFilters, offices: ['PRES', 'MAYOR'] } }] } as unknown as BroadcastOp), 'an unknown office is rejected');
+ok(!valid({ kind: 'playlist', items: [{ ...randomItem, randomRaces: { ...raceFilters, calledChance: 'never' } }] } as unknown as BroadcastOp), 'an unknown called-race setting is rejected');
+ok(!valid({ kind: 'playlist', items: [{ ...randomItem, randomRaces: { ...raceFilters, extra: true } }] } as unknown as BroadcastOp), 'extra fields in random races filters are rejected');
+ok(!valid({ kind: 'playlist', items: [{ id: 'feed-12', source: { kind: 'slot', slot: 'closest' }, seconds: 15, transition: 'cut', randomRaces: raceFilters }] } as unknown as BroadcastOp), 'only the random races item may carry race filters');
+
 const stateRandom = { id: 'feed-10', source: { kind: 'shot', shot: { kind: 'board', board: 'stateRoundup' } }, seconds: 180, transition: 'wipe', raceSeconds: 20 };
 ok(valid({ kind: 'playlist', items: [stateRandom] } as BroadcastOp), 'a shared loop accepts a state roundup with no state as a random state period');
 ok(!valid({ kind: 'playlist', items: [{ ...stateRandom, source: { kind: 'shot', shot: { kind: 'board', board: 'stateRoundup', state: 'OH' } } }] } as BroadcastOp), 'a state roundup with a picked state cannot carry a race length');
