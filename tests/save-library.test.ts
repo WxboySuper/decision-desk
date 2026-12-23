@@ -58,4 +58,5 @@ assert.equal(parseSaveFile(JSON.stringify({ app: 'decision-desk', version: 1, sa
 assert.throws(() => parseSaveFile('not json'), /not a Decision Desk save/);
 assert.throws(() => parseSaveFile('{"app":"other"}'), /not a Decision Desk save/);
 assert.throws(() => parseSaveFile('{"app":"decision-desk","saves":[]}'), /no saves/);
+assert.doesNotThrow(() => contentsOf(meta('odd', { setup: { difficulty: 5, network: {}, modes: 'x' } as never })), 'odd settings in a file never break the list');
 console.log('save library: ok');

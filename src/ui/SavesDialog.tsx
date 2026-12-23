@@ -62,7 +62,8 @@ export function SavesDialog({ game, onLoad, onClose, only }: { game: Game | null
     else { setAccount([]); setPlace('all'); }
   }, [signedIn]);
 
-  const all = buildEntries(local?.metas ?? [], local?.sessions ?? [], signedIn ? account : []).filter((e) => only !== 'broadcast' || e.kind === 'broadcast');
+  const every = buildEntries(local?.metas ?? [], local?.sessions ?? [], signedIn ? account : []);
+  const all = every.filter((e) => only !== 'broadcast' || e.kind === 'broadcast');
   const shown = queryEntries(all, { search, kind: only ? 'all' : kind, place, sort });
 
   /** Runs one action at a time and reports what went wrong. */
@@ -104,20 +105,26 @@ export function SavesDialog({ game, onLoad, onClose, only }: { game: Game | null
     return rec;
   };
 
+  /** Brings an account-only save onto this device. A copy that arrived here since the list was read is kept as it is. */
+  const adopt = async (e: SaveEntry): Promise<SaveRecord> => {
+    const mine = await getSave(e.id!);
+    if (mine) return mine;
+    const rec = await recordOf(e);
+    await putSave(rec);
+    return rec;
+  };
+
   const open = (e: SaveEntry) => run('Could not open', async () => {
     if (e.session) {
       // A session resumes by opening its control room, which reads the session on load.
       location.assign(restoreUrl(e.session.url ?? `${location.pathname}?broadcaster=${e.seed}`));
       return;
     }
-    const rec = await recordOf(e);
-    // An account-only save is new to this device, so keeping it replaces nothing.
-    if (e.where === 'account') await putSave(rec);
-    onLoad(rec);
+    onLoad(e.where === 'account' ? await adopt(e) : await recordOf(e));
   });
 
   const duplicate = (e: SaveEntry) => run('Could not duplicate', async () => {
-    const copy = copyOf(await recordOf(e), copyName(e.name, all.map((x) => x.name)));
+    const copy = copyOf(await recordOf(e), copyName(e.name, every.map((x) => x.name)));
     await putSave(copy);
     say(`Made “${copy.name}” on this device.`);
     await refreshLocal();
@@ -126,14 +133,14 @@ export function SavesDialog({ game, onLoad, onClose, only }: { game: Game | null
   /** For copies that differ: the account's version comes in as its own save, so neither one is replaced. */
   const takeAccountCopy = (e: SaveEntry) => run('Could not get the account copy', async () => {
     const rec = await cloudPull(e.id!);
-    const copy = { ...rec, id: newSaveId(), name: copyName(rec.name, all.map((x) => x.name)), auto: false };
+    const copy = { ...rec, id: newSaveId(), name: copyName(rec.name, every.map((x) => x.name)), auto: false };
     await putSave(copy);
     say(`Added the account version as “${copy.name}”.`);
     await refreshLocal();
   });
 
   const keepHere = (e: SaveEntry) => run('Could not download', async () => {
-    await putSave(await recordOf(e));
+    await adopt(e);
     say(`“${e.name}” is now on this device too.`);
     await refreshLocal();
   });

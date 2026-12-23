@@ -50,9 +50,9 @@ export function contentsOf(m: AnyMeta): string {
     m.cycle ? 'Full election cycle' : setup.primary ? 'Primary season' : offices.length ? offices.join(', ') : 'Election night',
     m.mode === 'turn' ? `Turn-based${m.turn ? `, turn ${m.turn}` : ''}` : 'Live clock',
   ];
-  if (setup.difficulty) parts.push(`${capital(setup.difficulty)} difficulty`);
+  if (typeof setup.difficulty === 'string') parts.push(`${capital(setup.difficulty)} difficulty`);
   if (setup.observer) parts.push('Observer');
-  if (setup.network) parts.push(setup.network);
+  if (typeof setup.network === 'string' && setup.network) parts.push(setup.network);
   return parts.join(' · ');
 }
 
