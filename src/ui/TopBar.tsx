@@ -4,6 +4,7 @@ import { clockParts, SPEED_LABELS } from './format';
 import { useUi } from './store';
 import { ThemeToggle } from './ThemeToggle';
 import { AccountChip } from './AccountChip';
+import { modeShortcuts, ShortcutHelp } from './ShortcutHelp';
 
 export function TopBar({ game, onNew, hidden = false, onTutorial }: { game: Game; onNew: () => void; hidden?: boolean; onTutorial?: () => void }) {
   const { openReport, openSaves, setView, mp } = useUi();
@@ -62,6 +63,7 @@ export function TopBar({ game, onNew, hidden = false, onTutorial }: { game: Game
     </div>
     <div className="desk-utilities">
       <ThemeToggle />
+      <ShortcutHelp rows={modeShortcuts(game.scenario.playMode === 'turn' ? 'turn' : 'live', !!mp)} />
       {!mp && <AccountChip onOpenSaves={openSaves} />}
       <button className="scorebox" onClick={() => setView('scoreboard')} title="Your calls and score"><b>{Math.round(s.points)}</b><small>POINTS</small></button>
       <div className="menuwrap"><button className="btn" aria-expanded={menu === 'game'} onClick={() => setMenu(menu === 'game' ? null : 'game')}>Game ▾</button>{menu === 'game' && <div className="menu desk-popover desk-game-menu">

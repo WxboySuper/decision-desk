@@ -53,6 +53,7 @@ import './ui/sc-rooms.css';
 import './ui/sc-settings.css';
 import './ui/sc-tutorial.css';
 import './ui/sc-dialogs.css';
+import './ui/bcr-shortcuts.css';
 
 initTheme();
 installDesktopDeepLinks();
