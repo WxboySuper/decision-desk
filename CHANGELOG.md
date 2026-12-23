@@ -10,8 +10,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Changed
-- The House desk, broadcast and producer graphics share national, paged state and county views. (#110)
-- House race lists now identify the lead figure as the margin. (#NNN)
+- The House desk, broadcast and producer graphics share national, paged state and county views. (#115)
+- House race lists now identify the lead figure as the margin. (#115)
 
 ### Fixed
 - In the viewer, animations and transitions fill the broadcast picture only; the app header and controls stay visible (#108)
