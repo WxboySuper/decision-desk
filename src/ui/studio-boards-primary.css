@@ -57,6 +57,10 @@
 #root .primary-broadcast .primary-bc-value { background: transparent; color: var(--sc-text); }
 #root .primary-broadcast .primary-bc-value > b { color: var(--sc-text); font-family: var(--sc-font-mono); font-weight: 600; }
 #root .primary-broadcast .primary-bc-value > span { color: var(--sc-text-secondary); border-top-color: var(--sc-line); }
+/* The candidate figure is heavy condensed type sized to its card, so the value column fits the card and the portrait stays inside it (#94). */
+#root .primary-broadcast .primary-bc-value b { font-family: var(--sc-font-display); line-height: 1; }
+/* The lower bars sit under the picture: the primary board keeps a band at the bottom for the banner (#94). */
+#root .primary-broadcast.bc-stage.bc-clean { padding-bottom: 6cqh; box-sizing: border-box; }
 #root .primary-broadcast .bc-footer { flex: none; padding: 0.5cqw 0.7cqw; border-radius: 8px; border-top: 1px solid var(--sc-line); }
 #root .primary-map-legend { background: color-mix(in srgb, var(--sc-surface) 88%, transparent); color: var(--sc-text); border-top: 1px solid var(--sc-line); font-family: var(--sc-font-ui); }
 #root .primary-map-legend i { border-color: var(--sc-line-strong); }

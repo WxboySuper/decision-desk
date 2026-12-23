@@ -43,7 +43,7 @@ includes(pollsClosed, 'ALL POLLS HAVE CLOSED', 'coming up handles closed polls')
 const emptyPickups = renders({ kind: 'pickups', data: { rows: [], net: {} } });
 includes(emptyPickups, 'NO SEATS HAVE CHANGED HANDS YET', 'pickups has an empty state');
 const zeroCounting = renders({ kind: 'stillCounting', data: { nationalPctIn: 0, rows: [] } });
-includes(zeroCounting, 'NOTHING LEFT THAT COULD CHANGE THE PICTURE', 'still-counting handles no race rows');
+includes(zeroCounting, 'NO VOTES COUNTED YET', 'still-counting with no votes says none are counted yet');
 const governors = renders({ kind: 'asWeStand', data: {
   t: 0, chambers: [{ ...standing, chamber: 'GOV', label: 'GOVERNORS', d: 2, r: 1, other: 0, needed: 0, total: 11, uncalled: 8 }],
   callsAired: 3, contests: 11, pickups: { D: 0, R: 0 },
