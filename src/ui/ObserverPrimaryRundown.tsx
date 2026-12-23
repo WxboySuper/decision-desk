@@ -11,16 +11,16 @@ import { partyOf, type PrimaryParty } from './primary-party';
 const SLIDE_MS = 7_000;
 
 /** Minutes for tonight, hours for later today, the date beyond that. */
-function untilClose(game: Game, closeT: number) {
+export function untilClose(game: Game, closeT: number) {
   const minutes = Math.max(0, Math.round(closeT - game.t));
   if (minutes < 120) return `${minutes} MIN`;
   if (minutes < 18 * 60) return `${Math.round(minutes / 60)} HRS`;
   return primaryClock(game, closeT).day.toUpperCase();
 }
 
-type Slide = { id: string; kind: 'delegates'; party?: PrimaryParty } | { id: string; kind: 'race' | 'winner'; contestId: string };
+export type Slide = { id: string; kind: 'delegates'; party?: PrimaryParty } | { id: string; kind: 'race' | 'winner'; contestId: string };
 
-function slidesFor(game: Game, featured: string | null, party?: PrimaryParty): Slide[] {
+export function slidesFor(game: Game, featured: string | null, party?: PrimaryParty): Slide[] {
   const parties = game.scenario.cycleSeason?.parties ?? [undefined];
   // Results first: races still counting, then the latest projections. Delegate balances wait until no state is counting.
   const slides: Slide[] = [];

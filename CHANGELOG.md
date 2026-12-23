@@ -18,6 +18,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
 
 ### Changed
+- On air, the lower third and ticker are one slim rail at today's height: a race block with every candidate of a three-way race, a thin vote meter, the poll-closing box, and a balance meter pinned on the ticker row. Figures roll to new results and meters slide. (#98)
 - On-air boards set their figures in the heavy condensed display face instead of monospace. Coming up and just closed fill their panel. (#97)
 - The on-air lower third and ticker read from across a room: heavy condensed figures, solid party blocks with white figures, and bigger names and labels, in the same space on screen. (#96)
 - Broadcast call animations reveal on the alert beats, keep projection text readable, and leave the called race on air with its current results. The build-up shows the state's counties blank, or lights the House district while zooming to it. (#91)
