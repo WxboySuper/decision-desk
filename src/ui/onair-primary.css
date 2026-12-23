@@ -125,3 +125,40 @@
 #root .bcr-stage .primary-night-open .pno-party ol { max-height: none; min-height: 0; }
 #root .bcr-stage .primary-night-open .pno-state b { font-size: calc(2.3cqw * var(--pno-scale, 1)); }
 #root .bcr-stage .primary-night-open .pno-races span { font-size: calc(1.4cqw * var(--pno-scale, 1)); }
+
+/* Delegate standings on air: one full-width row per candidate (name, delegates, meter, distance to a majority).
+   The rules explainer is for the desk, not the picture. */
+#root .bcr-stage .primary-delegates .primary-rules { display: none; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; overflow: hidden; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article {
+  display: grid; grid-template-columns: 19cqw 7cqw minmax(0, 1fr) 17cqw; grid-template-rows: minmax(0, 1fr); align-items: center; width: auto; max-width: none;
+  border: 0; border-left: 6px solid var(--contender); border-bottom: 1px solid var(--sc-line); overflow: hidden; text-align: left;
+}
+#root .bcr-stage .primary-delegate-board .primary-delegate-person { display: flex; align-items: center; gap: 0.8cqw; min-width: 0; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person h2 { white-space: nowrap; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-number { margin: 0; padding: 0.1em 0; text-align: center; background: var(--contender); color: #fff; font: 700 min(2.8cqw, 44px)/1 var(--sc-font-display); }
+#root .bcr-stage .primary-delegate-board .primary-delegate-secured { display: none; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-track { margin: 0; height: 18px; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article p { margin: 0; text-align: right; font: 700 1.15cqw/1.2 var(--sc-font-display); }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article p span:last-child { display: none; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article p > * { display: block; }
+
+/* A crowded field on a projection or retraction: each card carries the surname and share only, so nothing is cut. */
+#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) :is(.mr-first-name, .mr-votes, .mr-badges, .mr-difference) { display: none; }
+#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) .mr-person > strong { line-height: 1; white-space: nowrap; font-size: min(var(--mr-name-size), 2.2cqw); }
+#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) .mr-numbers b { font-size: 2.2cqw !important; padding-block: 0.04em; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > * { grid-area: auto; grid-row: 1; min-width: 0; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-person { grid-column: 1; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-number { grid-column: 2; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-track { grid-column: 3; margin: 0 1.2cqw; position: relative; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > p { grid-column: 4; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person small { display: none; }
+
+/* Retraction: edge to edge, and the title fits the shorter header between the two bands. */
+#root .bcr-stage .primary-retraction { padding: 0; }
+#root .bcr-stage .primary-retraction > p { width: auto; max-width: none; justify-self: stretch; text-align: center; }
+#root .bcr-stage .primary-retraction .bc-map-results .mr-location h1 { font-size: 3.6cqw; line-height: 1; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-person { flex-direction: row; justify-content: flex-start; align-items: center; margin: 0; padding: 0; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person .bc-portrait { flex: none; width: 2.6cqw; height: 2.6cqw; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-person h2 { font-size: 2.2cqw; margin: 0; text-align: left; }
+#root .bcr-stage .primary-delegate-board .primary-delegate-cards article p strong { font: 700 1.4cqw/1.2 var(--sc-font-display); }
