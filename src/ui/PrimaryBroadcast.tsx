@@ -108,8 +108,10 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
       <div className="primary-bc-field">{order.map((index, _, all) => {
         // The field shares 60% of the stage height: shrink type so six or more candidates still fit their rows.
         const row = 33.4 / Math.max(1, all.length);
-        const nameSize = Math.min(fitNameCqw(candidate(index).last, 3.4, 24), Math.max(1.2, (row - 3) / 1.15));
-        const valueSize = Math.min(3.5, Math.max(1.4, (row - (row < 6 ? 0.6 : 2.6)) / 1.2));
+        // Capped so the name, its office line and the figure fit inside the card (the portrait stays in its frame, #94).
+        const nameSize = Math.min(fitNameCqw(candidate(index).last, 2.7, 24), Math.max(1.2, (row - 3) / 1.15));
+        // Capped so the figure and its vote line fit the candidate card: a taller figure pushes the portrait past its frame (#94).
+        const valueSize = Math.min(2.8, Math.max(1.4, (row - (row < 6 ? 0.6 : 2.6)) / 1.2));
         const person = cands[index];
         const tally = standing.rows.find(r => r.index === index)!;
         const share = contest && contest.total ? contest.votes[index] / contest.total : 0;

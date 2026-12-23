@@ -885,6 +885,21 @@
 #root .bb-state-total > small { color: var(--sc-text-secondary); }
 #root .bb-state-total > .bb-meter { margin-left: auto; }
 
+/* ── Full-screen boards on air: figures and the lower bars (#58 PR 2, #94) ──────────────────────────────────────
+   Figures on air use the heavy condensed display face, never the monospace face. With the lower bars on, a board
+   keeps a band at the bottom for the banner, and its page number sits in that band, so no content runs under the
+   banner or the bars. Lists fill their panels instead of leaving an empty band. */
+#root .bb-stage { --sc-font-mono: var(--sc-font-display); }
+#root .bb-frame.bb-bars-on .bb-layout { grid-template-rows: 13cqh minmax(0, 1fr) 8cqh; }
+#root .bb-frame.bb-bars-on .bb-page-floating { top: auto; bottom: 1.6cqh; right: 1.6cqw; }
+#root .bb-closing-states { display: flex; flex-direction: column; min-height: 0; }
+#root .bb-closing-states > .bb-closing-list { flex: 1 1 auto; min-height: 0; grid-auto-rows: 1fr; align-content: stretch; }
+#root .bb-restyled .bb-pn-rows > .bb-pn-row { flex: 1 1 0; min-height: 0; }
+#root .primary-broadcast .primary-bc-candidate .bc-portrait { height: 100%; min-height: 0; overflow: hidden; }
+#root .bb-closing-list article { align-content: center; }
+#root .bb-closing-list article > strong { font-size: calc(3.1 * var(--graphic-unit)); font-family: var(--sc-font-display); font-weight: 700; }
+#root .bb-closing-list article > b { font-size: calc(1.9 * var(--graphic-unit)); }
+
 /* ── Event cards ───────────────────────────────────────────────────────────────────────────────────────────── */
 #root .ec-card { color-scheme: dark; }
 #root .ec-layout {
