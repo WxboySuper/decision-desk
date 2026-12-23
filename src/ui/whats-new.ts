@@ -1,9 +1,9 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
-    title: 'Calls take the whole screen',
+    title: 'Calls fill the broadcast picture',
     items: [
-      'Race calls and other on-air animations now fill the screen, and the race no longer flashes up before its call.',
+      'Race calls and other on-air animations now fill the broadcast picture while the app controls stay visible, and the race no longer flashes up before its call.',
     ],
   },
   {
