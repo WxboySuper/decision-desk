@@ -1,0 +1,39 @@
+CHANGELOG.md
+  s_bcd3e39fda9ae7::t_3f9ff2b7192eeb 12-15
+src/ui/Broadcast.tsx
+  s_bcd3e39fda9ae7::t_0b9c217fb28b7c 1,20,50-54
+src/ui/EventCards.tsx
+  s_bcd3e39fda9ae7::t_b550b048946c21 35,44
+src/ui/LiveSidebar.tsx
+  s_bcd3e39fda9ae7::t_b3dc1d45264f43 10,147
+src/ui/live-zoom.ts
+  s_bcd3e39fda9ae7::t_be967956873f94 22-32
+tests/suites.json
+  s_bcd3e39fda9ae7::t_5e5be1cad5054c 6
+tests/explore-board-filter.test.tsx
+  s_07922e104db424::t_fe47c97377deff 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f8b91b5557aaa615d717b86cda0bcc8275f1e7f3",
+  "prompts": {},
+  "sessions": {
+    "s_07922e104db424": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d0041c3c-ae98-41f3-bf3e-a03bbca93586",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_bcd3e39fda9ae7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a424-6a02-7a90-8cd5-cadd7b3ea5d8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
