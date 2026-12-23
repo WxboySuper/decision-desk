@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usePortraitSource } from './portrait-store';
 import type { Game } from '../sim/engine';
 import type { Candidate, Contest } from '../sim/types';
@@ -17,7 +17,7 @@ import { PresidentialTotals } from './PresidentialTotals';
 import { GovernorGraphic } from './GovernorGraphic';
 import { gameRaceDeskStatus } from './election-bulletins';
 import { useGameVersion, useUi } from './store';
-import { requestHouseDistrictZoom, useMapZoomRequest } from './live-zoom';
+import { useBoardKindRequest, ZOOM_REQUEST_MAX_AGE_MS, requestHouseDistrictZoom, useMapZoomRequest } from './live-zoom';
 import { MapResults } from './MapResults';
 import { LazyBoundary, LazyPortraitEditor } from './lazy-screens';
 
@@ -47,6 +47,11 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
   const [nationalCallsOnly, setNationalCallsOnly] = useState(!game.scenario.observer);
   const [nationalDetail, setNationalDetail] = useState<'states' | 'counties'>('states');
   const houseResultsView = useHouseResultsView();
+  const boardKindRequest = useBoardKindRequest();
+  useEffect(() => {
+    if (!boardKindRequest || Date.now() - boardKindRequest.at > ZOOM_REQUEST_MAX_AGE_MS) return;
+    setKindOverride(boardKindRequest.kind); select(null);
+  }, [boardKindRequest]); // eslint-disable-line react-hooks/exhaustive-deps
   const selectedContest = selected ? game.byId.get(selected) : undefined;
   const kind: 'PRES' | 'SEN' | 'HOU' | 'GOV' = selectedContest ? selectedContest.kind === 'PRES_CD' ? 'PRES' : selectedContest.kind : kindOverride ?? (view === 'senate' ? 'SEN' : view === 'house' ? 'HOU' : view === 'governors' ? 'GOV' : game.scenario.modes.pres ? 'PRES' : game.scenario.modes.sen ? 'SEN' : game.scenario.modes.hou ? 'HOU' : 'GOV');
   const contest: Contest | undefined = selectedContest;
