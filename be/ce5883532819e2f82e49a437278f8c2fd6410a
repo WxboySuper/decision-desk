@@ -1,0 +1,19 @@
+src/ui/bcr-studio-chyrons.css
+  s_2868695fbfebd1::t_79315a7ca934f4 5-12,14,16-18,21-32,34,37-42,45-63,65-77,79-89,91-99,101-107,109-122,125-152,154-155,157-161,164-168,170,173-175,177-184,187,189-197,199,201-202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bece5883532819e2f82e49a437278f8c2fd6410a",
+  "prompts": {},
+  "sessions": {
+    "s_2868695fbfebd1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f4e8f98-7a8f-4a1b-8cde-a6273a1ca214",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
