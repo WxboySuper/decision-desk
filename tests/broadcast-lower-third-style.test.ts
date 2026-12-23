@@ -34,15 +34,15 @@ for (const part of ['.obr-pct', '.obr-votes', '.obr-side b', '.obr-note b', '.ob
   ok(bodies.some(body => body.includes('--sc-font-display')), `${part} figures use the heavy condensed display face`);
 }
 
-// Readable sizes, in rem (16px = 1rem).
+// Readable floors, in rem (16px = 1rem). The bars keep their footprint, so these are the floors of the set sizes.
 const minimums: Record<string, number> = {
-  '.obr-tag small': 1.2,
-  '.obr-votes': 1.2,
-  '.obr-name': 2,
-  '.obr-pct': 4,
-  '.obr-clock b': 1.2,
-  '.observer-ticker-headline': 1.6,
-  '.observer-ticker-crawl': 1.3,
+  '.obr-tag small': 0.9,
+  '.obr-votes': 0.95,
+  '.obr-name': 1.5,
+  '.obr-pct': 2.75,
+  '.obr-clock b': 0.95,
+  '.observer-ticker-headline': 1.4,
+  '.observer-ticker-crawl': 1.05,
 };
 for (const [part, min] of Object.entries(minimums)) {
   const size = remFor(part);
@@ -50,9 +50,16 @@ for (const [part, min] of Object.entries(minimums)) {
   ok((size ?? 0) >= min, `${part} is at least ${min}rem (it is ${size}rem)`);
 }
 
-// The rundown has a fixed, taller height than the old 4.3rem strip.
-const rundownHeight = rules.find(r => r.selector.includes('.bcr-frame') && r.selector.endsWith('.observer-rundown'));
-const height = rundownHeight && /height\s*:\s*([\d.]+)rem/.exec(rundownHeight.body)?.[1];
-ok(height !== undefined && Number(height) >= 8, `the rundown is at least 8rem tall (it is ${height ?? 'unset'}rem)`);
+// The lower area (rundown plus ticker) keeps the footprint the full-screen boards are sized for: at most 8rem (128px).
+// A taller lower area clips the four-candidate primary board, which is not yet aware of the bars.
+const heightOf = (selector: string) => {
+  const rule = rules.find(r => r.selector === selector);
+  const value = rule && /height\s*:\s*([\d.]+)rem/.exec(rule.body)?.[1];
+  return value === undefined ? null : Number(value);
+};
+const rundown = heightOf('#root .bcr-frame .observer-rundown');
+const ticker = heightOf('#root .bcr-frame .observer-ticker');
+ok(rundown !== null && ticker !== null, 'the rundown and the ticker set fixed heights');
+ok((rundown ?? 0) + (ticker ?? 0) <= 8, `the lower area stays within 8rem (it is ${(rundown ?? 0) + (ticker ?? 0)}rem)`);
 
 console.log(`broadcast lower third style: ${checks} checks passed`);
