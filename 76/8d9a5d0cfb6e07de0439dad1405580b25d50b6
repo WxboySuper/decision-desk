@@ -1,0 +1,31 @@
+tests/map-results-header-fit.test.ts
+  s_87429489ed0674::t_e601043dadeb50 4-7
+src/ui/map-results.css
+  s_8f27c26e6edba7::t_144e53c0b3004f 9,111
+src/ui/studio-boards-base.css
+  s_8f27c26e6edba7::t_d698cccd8e6f8e 525
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "768d9a5d0cfb6e07de0439dad1405580b25d50b6",
+  "prompts": {},
+  "sessions": {
+    "s_87429489ed0674": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a497-bfeb-77c2-b3d8-717ef2f3db7b",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_8f27c26e6edba7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a4a1-40ac-7d11-ae4a-5f8bc99cdbfa",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
