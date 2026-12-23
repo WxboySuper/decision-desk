@@ -1,0 +1,19 @@
+src/ui/whats-new.ts
+  s_2868695fbfebd1::t_029e406fcc510c 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d2ab3b422881dbb092c47621a13db17944dc5fd",
+  "prompts": {},
+  "sessions": {
+    "s_2868695fbfebd1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f4e8f98-7a8f-4a1b-8cde-a6273a1ca214",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
