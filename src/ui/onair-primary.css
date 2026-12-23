@@ -169,4 +169,4 @@
 
 /* A retracted projection carries no winner marks: the banner above says the call is withdrawn. */
 #root .bcr-stage .primary-retraction :is(.mr-projected-banner, .mr-header-check) { display: none; }
-#root .bcr-stage .primary-retraction .mr-candidate.mr-winner { border-color: var(--sc-line); }
+#root .bcr-stage .primary-retraction .mr-candidate.mr-winner { border-color: var(--sc-line) !important; box-shadow: none !important; }
