@@ -7,7 +7,7 @@ export function isDesktopOrigin(origin: string | null | undefined): origin is st
 
 export function desktopCorsHeaders(origin: string | null | undefined): Record<string, string> | null {
   if (!isDesktopOrigin(origin)) return null;
-  return { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' };
+  return { 'Access-Control-Allow-Origin': origin, 'Access-Control-Expose-Headers': 'ETag', Vary: 'Origin' };
 }
 
 export function desktopPreflight(origin: string | null | undefined): Response | null {
@@ -17,8 +17,8 @@ export function desktopPreflight(origin: string | null | undefined): Response | 
     status: 204,
     headers: {
       ...cors,
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'content-type',
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'content-type, authorization, x-dd-sync, if-none-match',
       'Access-Control-Max-Age': '86400',
     },
   });

@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Sign in on desktop',
+    items: [
+      'The Windows app can now sign in with the same GitHub or Google account as the website and sync your saves.',
+    ],
+  },
+  {
     title: 'Your own music',
     items: [
       'Adding music files works again, and the broadcast control room has a Local music button.',

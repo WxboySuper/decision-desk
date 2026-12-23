@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Me, SyncSaveMeta } from '../shared/sync';
+import { apiUrl } from './desktop';
+import { clearDesktopToken, desktopToken } from './desktop-auth';
 import { deleteSave, getSave, listSaves, putSave, type SaveMeta, type SaveRecord } from './saves';
 
 /**
@@ -7,8 +9,17 @@ import { deleteSave, getSave, listSaves, putSave, type SaveMeta, type SaveRecord
  * monthly request allowance, so there is no polling and no per-turn traffic (see docs/accounts.md).
  */
 type Fetcher = (input: string, init?: RequestInit) => Promise<Response>;
-let doFetch: Fetcher = (input, init) => fetch(input, { credentials: 'same-origin', ...init });
-export function setCloudFetch(next: Fetcher | null) { doFetch = next ?? ((input, init) => fetch(input, { credentials: 'same-origin', ...init })); }
+// The website sends its cookie; the desktop app calls the live site with its own session token.
+const defaultFetch: Fetcher = (input, init) => {
+  if (!publicOriginIsRemote()) return fetch(input, { credentials: 'same-origin', ...init });
+  const headers = new Headers(init?.headers);
+  const token = desktopToken();
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  return fetch(apiUrl(input), { ...init, headers, credentials: 'omit' });
+};
+const publicOriginIsRemote = () => apiUrl('/') !== '/';
+let doFetch: Fetcher = defaultFetch;
+export function setCloudFetch(next: Fetcher | null) { doFetch = next ?? defaultFetch; }
 
 export class CloudError extends Error {
   constructor(public code: string, message: string) { super(message); }
@@ -57,7 +68,8 @@ export function useMe(): State {
 export const currentMe = () => state.me;
 export const signInUrl = (provider: 'github' | 'google') => `/api/auth/login/${provider}`;
 export async function signOut(): Promise<void> {
-  await doFetch('/api/auth/logout', { method: 'POST', headers: WRITE });
+  if (desktopToken()) clearDesktopToken();
+  else await doFetch('/api/auth/logout', { method: 'POST', headers: WRITE });
   etags.clear();
   publish({ me: { signedIn: false, available: true }, loading: false });
 }
@@ -65,6 +77,7 @@ export async function deleteAccount(): Promise<void> {
   const response = await doFetch('/api/sync/account', { method: 'DELETE', headers: WRITE });
   if (!response.ok && response.status !== 204) await fail(response);
   etags.clear();
+  clearDesktopToken();
   publish({ me: { signedIn: false, available: true }, loading: false });
 }
 

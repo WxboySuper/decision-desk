@@ -119,6 +119,23 @@ async fn open_broadcast_output(app: tauri::AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+/// Only our own website may be opened from the app (sign-in, terms, privacy).
+fn is_site_url(url: &url::Url) -> bool {
+    url.scheme() == "https"
+        && url.host_str() == Some("decision-desk-simulator.alex-miller-6464.workers.dev")
+        && url.port().is_none()
+}
+
+/// Opens a page of the website in the system default browser; sign-in never runs inside the app.
+#[tauri::command]
+fn desktop_open_external(url: String) -> Result<(), String> {
+    let parsed = url::Url::parse(&url).map_err(|error| error.to_string())?;
+    if !is_site_url(&parsed) {
+        return Err("Address not allowed.".into());
+    }
+    tauri_plugin_opener::open_url(parsed.as_str(), None::<&str>).map_err(|error| error.to_string())
+}
+
 /// Returns and clears the deep-link URLs received since the frontend last asked. The frontend
 /// validates them before navigating inside the app; raw invite links are never logged.
 #[tauri::command]
@@ -169,6 +186,7 @@ pub fn run() {
         .manage(PendingDeepLinks::default())
         .invoke_handler(tauri::generate_handler![
             open_broadcast_output,
+            desktop_open_external,
             desktop_check_update,
             desktop_install_update,
             desktop_take_deep_links,
@@ -207,4 +225,18 @@ pub fn run() {
         })
         .run(tauri::generate_context!())
         .expect("error while running Decision Desk");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_the_website_can_be_opened() {
+        let ok = |u: &str| is_site_url(&url::Url::parse(u).unwrap());
+        assert!(ok("https://decision-desk-simulator.alex-miller-6464.workers.dev/api/auth/login/google?app_state=x"));
+        assert!(!ok("http://decision-desk-simulator.alex-miller-6464.workers.dev/"));
+        assert!(!ok("https://decision-desk-simulator.alex-miller-6464.workers.dev.evil.example/"));
+        assert!(!ok("file:///C:/Windows/System32/calc.exe"));
+    }
 }

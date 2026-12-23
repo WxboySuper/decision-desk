@@ -1,5 +1,7 @@
 import { hasTauriShell } from './desktop';
 import { routeForDeepLink } from './desktop-invite';
+import { completeDesktopSignIn, parseAuthLink } from './desktop-auth';
+import { refreshMe } from './cloud';
 
 type DeepLinkScope = {
   __TAURI__?: {
@@ -35,6 +37,11 @@ export async function drainDesktopDeepLinks(
   const links = await takePendingLinks(scope);
   let route: string | null = null;
   for (const link of links) {
+    const auth = parseAuthLink(link);
+    if (auth) {
+      if (await completeDesktopSignIn(auth)) await refreshMe();
+      continue;
+    }
     const next = routeForDeepLink(link);
     if (next) route = next;
   }

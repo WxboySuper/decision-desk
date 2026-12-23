@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { Game } from '../sim/engine';
 import { AccessibleDialog } from './AccessibleDialog';
 import { IconButton } from './common';
-import { cloudList, deleteAccount, removeEverywhere, refreshMe, signInUrl, signOut, syncPortraits, syncSaves, useMe } from './cloud';
+import { cloudList, deleteAccount, removeEverywhere, refreshMe, signOut, syncPortraits, syncSaves, useMe } from './cloud';
+import { LegalLink, SignInButtons } from './SignInButtons';
 import { broadcastTypeLabel, sessionRows, renameSessionIn, type SessionRow } from './broadcast-saves';
 import { browserSessionStore } from './broadcast-resume';
 import { clearSession } from './broadcaster-session';
@@ -175,8 +176,8 @@ export function SavesDialog({ game, onLoad, onClose, only }: { game: Game | null
             ) : (
               <>
                 <span>Play on more than one device?</span>
-                {(me.providers ?? ['github']).map(p => <a key={p} className="btn primary" href={signInUrl(p)}>Sign in with {p === 'google' ? 'Google' : 'GitHub'}</a>)}
-                <span className="muted small">Optional. No password; we store only your saves and portraits. By signing in you agree to the <a href="/terms" target="_blank" rel="noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</span>
+                <SignInButtons providers={me.providers ?? ['github']} />
+                <span className="muted small">Optional. No password; we store only your saves and portraits. By signing in you agree to the <LegalLink path="/terms">Terms</LegalLink> and <LegalLink path="/privacy">Privacy Policy</LegalLink>.</span>
               </>
             )}
           </div>

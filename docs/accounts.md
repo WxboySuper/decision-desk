@@ -49,3 +49,16 @@ DO duration depends on actual time each object remains active. For a planning ex
 These estimates describe sync use only. They do not include multiplayer rooms or other Workers on the account. Cloudflare bills overage rather than hard-stopping at an included allowance, so the estimates and per-user write limit reduce risk but do not guarantee the total bill stays at $5. Keep the kill switch available and check account usage before enabling sync broadly.
 
 The `SYNC_ENABLED=false` Worker variable is a kill switch. It makes all `/api/auth/*` and `/api/sync/*` routes return 503 before any Durable Object call.
+
+## Desktop app sign-in
+
+The Windows app uses the same accounts and the same provider callbacks, so the provider dashboards need no
+desktop-specific settings. Sign-in follows RFC 8252: it runs in the system browser, never in the app window.
+
+1. The app makes a random verifier and state, and opens `/api/auth/login/{provider}?app_challenge=&app_state=`.
+2. The normal provider sign-in runs. The callback returns a page that opens `decisiondesk://auth?code=&state=`
+   instead of setting a browser session. The code is signed and expires after two minutes.
+3. The app checks the state and posts the code and verifier to `POST /api/auth/desktop/token`, which returns a
+   30-day session token. Without the verifier the code is useless.
+4. The app sends `Authorization: Bearer <token>`. CORS allows only the Tauri origins, and writes still need
+   `X-DD-Sync: 1`. Signing out deletes the token from the app.
