@@ -138,9 +138,9 @@
 /* Full-screen closing artwork follows the output window, including 16:10 laptop displays. */
 .observer-closing-frame{width:100%;height:100%;aspect-ratio:auto}
 
-/* Viewer: every animation covers the whole screen. Header, lower third, ticker and rundown return when it ends. */
-.observer-app:not(.bcr-frame) :is(.call-graphic.is-embedded,.observer-leadin,.observer-batch,.observer-closing,.primary-night-open-layer,.ec-card){position:fixed;inset:0;z-index:10000}
-.observer-app:not(.bcr-frame) .observer-wipe{position:fixed;z-index:10001}
+/* Viewer: every animation and transition fills the broadcast output, under the app header. Lower third, ticker and rundown return when it ends. */
+.observer-app:not(.bcr-frame) :is(.call-graphic.is-embedded,.observer-leadin,.observer-batch,.observer-closing,.primary-night-open-layer,.ec-card){position:fixed;inset:var(--obs-top,0) 0 0 0;z-index:10000}
+.observer-app:not(.bcr-frame) .observer-wipe{position:fixed;top:var(--obs-top,0);z-index:10001}
 
 /* The header menus show their whole choice instead of cutting it off. */
 .observer-app .desk-speed:is([aria-label="Balance graphic"],[aria-label="How minor calls air"]){max-width:230px;min-width:0}

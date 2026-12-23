@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Game, SLOW_SPEEDS, SPEEDS } from '../sim/engine';
 import { speedLabel } from './format';
 import type { TickerItem } from './observer-broadcast-types';
@@ -35,6 +35,20 @@ export interface ObserverShellProps {
   dialogs?: ReactNode;
 }
 
+/** Where the broadcast output starts: under the app header. Animations and transitions fill from here down. */
+export function useOutputTop(app: RefObject<HTMLDivElement | null>) {
+  useLayoutEffect(() => {
+    const root = app.current;
+    const header = root?.querySelector<HTMLElement>(':scope > header');
+    if (!root || !header || typeof ResizeObserver === 'undefined') return;
+    const measure = () => root.style.setProperty('--obs-top', `${header.getBoundingClientRect().bottom}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, [app]);
+}
+
 /** Shared broadcast chrome for general and primary observer desks: station theme, header bar, stage wipe, chyron, and ticker. */
 export function ObserverShell({
   game,
@@ -63,6 +77,7 @@ export function ObserverShell({
 }: ObserverShellProps) {
   const station = game.scenario.observer!.station;
   const appRef = useRef<HTMLDivElement>(null);
+  useOutputTop(appRef);
   const playing = party ? party.playing : game.playing;
   const speedIdx = party ? party.speedIdx : game.speedIdx;
   const togglePlaying = () => (party ? party.setPlaying(!party.playing) : game.setPlaying(!game.playing));
