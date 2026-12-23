@@ -153,6 +153,7 @@
     "tsx tests/district-partition.test.ts",
     "tsx tests/broadcast-program-chyron.test.tsx",
     "tsx tests/broadcast-lower-third-style.test.ts",
+    "tsx tests/broadcast-board-fit-style.test.ts",
     "tsx tests/house-map-cities.test.ts",
     "tsx tests/house-county-fills.test.ts",
     "tsx tests/broadcast-on-air-map-tools.test.ts"
