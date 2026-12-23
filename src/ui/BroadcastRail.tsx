@@ -3,12 +3,12 @@ import type { Game } from '../sim/engine';
 import type { Contest } from '../sim/types';
 import { cyclePartyStandings, primaryStandings } from '../sim/primary';
 import { Ticker, type Line } from './BroadcasterParts';
-import { balanceShares, RAIL_MAX_CANDIDATES, railCandidates, raceMeter, rollValue } from './broadcast-rail';
+import { balanceShares, RAIL_MAX_CANDIDATES, railCandidates, raceMeter, railFitRem, railNameSize, rollValue } from './broadcast-rail';
 import type { LowerThird } from './broadcaster-program';
 import type { Shot } from './broadcaster-types';
 import { gameRaceDeskStatus } from './election-bulletins';
-import { fmtPct, partyColor } from './format';
-import { nextClosing, raceTag, rundownSlides } from './observer-rundown-slides';
+import { fmtPct, kindLabel, partyColor } from './format';
+import { nextClosing, rundownSlides } from './observer-rundown-slides';
 import { slidesFor, untilClose } from './ObserverPrimaryRundown';
 import { primaryClock, primaryColor, raceOffice } from './PrimaryBroadcast';
 import { partyOf, type PrimaryParty } from './primary-party';
@@ -120,8 +120,20 @@ function RailCand({ name, color, party, value, count = false, won = false }: {
   const text = value === null ? '—' : count ? Math.round(shown).toLocaleString('en-US') : fmtPct(shown);
   return <div className={'rail-cand' + (won ? ' is-won' : '')} style={{ '--party': color } as CSSProperties} data-party={party}>
     <i className="rail-stripe" aria-hidden="true" />
-    <span className="rail-name">{won ? '✓ ' : ''}{name}</span>
+    <span className="rail-name" style={{ fontSize: railNameSize(name, 2.1, 11.3) }}>{won ? '✓ ' : ''}{name}</span>
     <b className="rail-figure">{text}</b>
+  </div>;
+}
+
+/** The race block, stacked: the place on its own line, the office and the count below it, then the status. Each line
+ *  shrinks to fit the block, so nothing is cut off with an ellipsis. */
+const RACE_AVAIL_REM = 13.6;
+function RaceHead({ place, sub, status }: { place: string; sub: string; status: string }): ReactNode {
+  const fit = (text: string, maxRem: number, avail = RACE_AVAIL_REM) => ({ fontSize: `${railFitRem(text, maxRem, avail)}rem` });
+  return <div className="rail-race">
+    <b style={fit(place, 1.45)}>{place}</b>
+    <small style={fit(sub, 0.98)}>{sub}</small>
+    <em style={fit(status, 0.9, RACE_AVAIL_REM - 0.8)}>{status}</em>
   </div>;
 }
 
@@ -132,11 +144,12 @@ function RaceSlide({ game, contest, winner, primary }: { game: Game; contest: Co
   const shown = railCandidates(contest, lead);
   const status = gameRaceDeskStatus(game, contest, !!call && call.verdict !== 'retracted');
   const side = primary ? partyOf(contest) : undefined;
-  const title = primary ? `${contest.kind === 'HOU' ? contest.label : contest.state} ${raceOffice(contest)}${side ? ` (${side})` : ''}` : raceTag(contest);
+  const place = primary ? (contest.kind === 'HOU' ? contest.label : contest.state) : (contest.kind === 'HOU' || contest.kind === 'PRES_CD' ? contest.label : contest.stateName);
+  const office = primary ? `${raceOffice(contest)}${side ? ` (${side})` : ''}` : kindLabel(contest.kind);
   const counted = total > 0 ? `${Math.round(contest.pctIn * 100)}% IN` : primary && contest.closeT > game.t ? `POLLS CLOSE ${primaryClock(game, contest.closeT).time}` : 'NO VOTES YET';
   const colorOf = (i: number) => primary ? primaryColor(contest.cands[i]?.color, i) : partyColor(contest.cands[i]?.party ?? 'O');
   return <>
-    <div className="rail-race"><b>{title}</b><small>{counted}</small><em>{winner ? 'PROJECTED WINNER' : status.label}</em></div>
+    <RaceHead place={place.toUpperCase()} sub={`${office} · ${counted}`.toUpperCase()} status={(winner ? 'PROJECTED WINNER' : status.label).toUpperCase()} />
     <div className="rail-cands">
       {shown.map(i => {
         const cand = contest.cands[i]!;
@@ -157,7 +170,7 @@ function RaceSlide({ game, contest, winner, primary }: { game: Game; contest: Co
 function BalanceSlide({ game, chamber }: { game: Game; chamber: Chamber }): ReactNode {
   const shares = chamberShares(game, chamber);
   return <>
-    <div className="rail-race"><b>{CHAMBER_TITLE[chamber]}</b><small>AT THIS HOUR</small><em>{shares.uncalled} UNCALLED</em></div>
+    <RaceHead place={CHAMBER_TITLE[chamber]} sub="AT THIS HOUR" status={`${shares.uncalled} UNCALLED`} />
     <div className="rail-cands">
       <RailCand name="DEMOCRATS" color={partyColor('D')} party="D" value={shares.d} count />
       <RailCand name="REPUBLICANS" color={partyColor('R')} party="R" value={shares.r} count />
@@ -172,7 +185,7 @@ function DelegateSlide({ game, party }: { game: Game; party?: PrimaryParty }): R
   const rows = [...standing.rows].sort((a, b) => b.allocated - a.allocated || b.projected - a.projected).slice(0, RAIL_MAX_CANDIDATES);
   const title = party === 'D' ? 'DEMOCRATIC DELEGATES' : party === 'R' ? 'REPUBLICAN DELEGATES' : 'DELEGATES';
   return <>
-    <div className="rail-race"><b>{title}</b><small>AT THIS HOUR</small><em>{standing.needed.toLocaleString('en-US')} TO WIN</em></div>
+    <RaceHead place={title} sub="AT THIS HOUR" status={`${standing.needed.toLocaleString('en-US')} TO WIN`} />
     <div className="rail-cands">
       {rows.map(row => <RailCand key={`${party ?? 'all'}:${row.index}`} name={row.candidate.last.toUpperCase()} color={primaryColor(row.candidate.color, row.index)}
         value={row.allocated} count won={standing.nominee === row.index} />)}
@@ -180,15 +193,21 @@ function DelegateSlide({ game, party }: { game: Game; party?: PrimaryParty }): R
   </>;
 }
 
+/** The state (or race) line in the closing box: sized to fit the box's width, so the name shows whole. */
+function PollName({ text }: { text: string }): ReactNode {
+  const name = text.toUpperCase();
+  return <i style={{ fontSize: railNameSize(name, 1.8, 0) }}>{name}</i>;
+}
+
 /** The yellow box: the next poll closing and its countdown, or call progress once every poll has closed. */
 function PollBox({ game, primary }: { game: Game; primary: boolean }): ReactNode {
   const called = <><b>RACES CALLED</b><span><i>{game.calls.size}</i><em>OF {game.contests.length}</em></span></>;
   if (primary) {
     const next = game.contests.filter(c => c.closeT > game.t).sort((a, b) => a.closeT - b.closeT)[0];
-    return <div className="rail-poll">{next ? <><b>NEXT POLLS CLOSE</b><span><i>{next.stateName}</i><em>{untilClose(game, next.closeT)}</em></span></> : called}</div>;
+    return <div className="rail-poll">{next ? <><b>NEXT POLLS CLOSE</b><span><PollName text={next.stateName} /><em>{untilClose(game, next.closeT)}</em></span></> : called}</div>;
   }
   const closing = nextClosing(game);
-  return <div className="rail-poll">{closing ? <><b>POLL CLOSINGS</b><span><i>{closing.label}</i><em>{closing.mmss}</em></span></> : called}</div>;
+  return <div className="rail-poll">{closing ? <><b>POLL CLOSINGS</b><span><PollName text={closing.label} /><em>{closing.mmss}</em></span></> : called}</div>;
 }
 
 /** The pinned balance meter on the ticker row: D seats block, the two-sided meter with uncalled seats in the middle, R seats block. */

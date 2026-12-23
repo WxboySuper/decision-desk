@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Game } from '../sim/engine';
 import { AccessibleDialog } from './AccessibleDialog';
+import { railNameSize } from './broadcast-rail';
 import { crawlItems } from './observer-ticker';
 import { raceTag } from './observer-rundown-slides';
 import { Ctx, type View } from './store';
@@ -71,7 +72,7 @@ export function Ticker({ game, station, headline, auto, lines, still = false, pi
     <div className="observer-ticker-tag"><b>{station}</b><small>DECISION DESK</small></div>
     {pinned}
     <div className="observer-ticker-body">
-      {headline && <div className="observer-ticker-headline" key={headline.id}>{headline.text}</div>}
+      {headline && <div className="observer-ticker-headline" key={headline.id}><span style={{ fontSize: railNameSize(headline.text, 1.05, 0) }}>{headline.text}</span></div>}
       {text && <div ref={crawlBody} className="observer-ticker-crawl" aria-hidden="true"><div className={`observer-ticker-track${loop ? '' : ' is-static'}`} style={{ animationDuration: `${seconds}s` }}><span ref={crawlSpan}>{text}</span>{loop && <span>{text}</span>}</div></div>}
     </div>
   </footer>;

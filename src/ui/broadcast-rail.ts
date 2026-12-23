@@ -1,5 +1,6 @@
 import type { Contest } from '../sim/types';
 import { ranked } from './format';
+import { displayNameEm } from './name-fit';
 
 /** The race block shows up to this many candidates: every candidate of a three-way race, the top three of a bigger field. */
 export const RAIL_MAX_CANDIDATES = 3;
@@ -36,6 +37,22 @@ export function balanceShares(d: number, r: number, total: number): BalanceShare
   const dShare = clamp01(d / whole);
   const rShare = clamp01(r / whole);
   return { d, r, left: whole - d - r, dShare, rShare, leftShare: 1 - dShare - rShare };
+}
+
+/** Shrink-to-fit size, in rem, for one line of display text: no bigger than maxRem and no wider than availRem (with
+ *  room to spare). Text is never truncated: a long state name or headline gets smaller rather than losing letters. */
+export function railFitRem(text: string, maxRem: number, availRem: number, safety = 0.94): number {
+  const width = displayNameEm(text);
+  if (!width) return maxRem;
+  return Math.round(Math.max(0.1, Math.min(maxRem, availRem * safety / width)) * 1000) / 1000;
+}
+
+/** The same fit as a CSS font-size, for text inside a container-type box (100cqw is that box's width). reserveRem is
+ *  room kept clear beside the text, such as a figure and padding. */
+export function railNameSize(text: string, maxRem: number, reserveRem: number, safety = 0.94): string {
+  const width = displayNameEm(text);
+  if (!width) return `${maxRem}rem`;
+  return `min(${maxRem}rem, calc((100cqw - ${reserveRem}rem) * ${safety} / ${Math.round(width * 1000) / 1000}))`;
 }
 
 /** A figure partway through a roll from `from` to `to`, `p` in [0, 1]. Ease-out: the count slows as it lands. */

@@ -35,12 +35,12 @@
   background: var(--sc-surface);
   border-right: 2px solid var(--sc-line-strong);
 }
-#root .bcr-frame .rail-race b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 1.45rem/1 var(--sc-font-display); letter-spacing: 0.01em; color: var(--sc-text); }
-#root .bcr-frame .rail-race small { font: 700 0.98rem/1 var(--sc-font-display); letter-spacing: 0.06em; color: var(--sc-cyan-text); white-space: nowrap; }
+/* Each line of the race block is sized to fit it (inline font-size, see RaceHead): the place, then the office and the
+   count, then the status. Nothing is truncated, so no line carries an ellipsis. */
+#root .bcr-frame .rail-race b { max-width: 100%; white-space: nowrap; font: 700 1.45rem/1 var(--sc-font-display); letter-spacing: 0.01em; color: var(--sc-text); }
+#root .bcr-frame .rail-race small { max-width: 100%; font: 700 0.98rem/1 var(--sc-font-display); letter-spacing: 0.06em; color: var(--sc-cyan-text); white-space: nowrap; }
 #root .bcr-frame .rail-race em {
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
   background: var(--sc-gold);
@@ -62,12 +62,14 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0 1rem 0 1.2rem;
+  /* A container, so a surname sizes against its own segment (see railNameSize). */
+  container-type: inline-size;
   background: linear-gradient(90deg, color-mix(in srgb, var(--party) 40%, transparent), transparent 78%), var(--sc-surface);
   border-right: 2px solid var(--sc-canvas);
 }
 #root .bcr-frame .rail-stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 0.5rem; background: var(--party); }
 #root .bcr-frame .rail-cand.is-won { box-shadow: inset 0 0 0 0.18rem var(--sc-gold); }
-#root .bcr-frame .rail-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 2.1rem/1 var(--sc-font-display); letter-spacing: 0.02em; color: var(--sc-text); }
+#root .bcr-frame .rail-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; font: 700 2.1rem/1 var(--sc-font-display); letter-spacing: 0.02em; color: var(--sc-text); }
 #root .bcr-frame .rail-figure { flex: none; font: 700 3.4rem/0.85 var(--sc-font-display); letter-spacing: -0.01em; color: var(--sc-text); font-variant-numeric: tabular-nums; }
 
 /* The poll-closing box: the next close and its countdown, or call progress once every poll has closed. */
@@ -80,6 +82,8 @@
   gap: 0.15rem;
   min-width: 0;
   overflow: hidden;
+  /* A container, so the state name in the box sizes against the box width (see railNameSize). */
+  container-type: inline-size;
   padding: 0.3rem 0.6rem;
   background: linear-gradient(115deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 76%, var(--sc-canvas)));
   color: var(--sc-ink-on-gold);
@@ -87,10 +91,10 @@
   text-align: center;
 }
 #root .bcr-frame .rail-poll b { font: 700 0.98rem/1 var(--sc-font-display); letter-spacing: 0.05em; white-space: nowrap; }
-#root .bcr-frame .rail-poll span { display: flex; align-items: baseline; justify-content: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
-/* Long state names (NEW HAMPSHIRE, NORTH CAROLINA) stay whole on one line: the box is sized for them. */
-#root .bcr-frame .rail-poll i { font: 700 1.4rem/1 var(--sc-font-display); font-style: normal; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-#root .bcr-frame .rail-poll em { font: 700 2.4rem/0.95 var(--sc-font-display); font-style: normal; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+/* The state (or race) stacks over its countdown. A long state name is sized to the box (see PollName), never cut off. */
+#root .bcr-frame .rail-poll span { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; min-width: 0; max-width: 100%; }
+#root .bcr-frame .rail-poll i { font: 700 1.8rem/1 var(--sc-font-display); font-style: normal; white-space: nowrap; max-width: 100%; }
+#root .bcr-frame .rail-poll em { font: 700 2.2rem/0.95 var(--sc-font-display); font-style: normal; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 
 /* The race's vote meter: thin, along the foot of the main row. Shares are candidates, the rest of the counted vote,
    and the track behind them is what is still uncounted. */
@@ -150,7 +154,7 @@
 
 /* The headline and the crawl share the row; the crawl takes the rest. */
 #root .bcr-frame .observer-ticker-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: row; align-items: center; gap: 0.9rem; padding: 0 0.9rem; }
-#root .bcr-frame .observer-ticker-headline { flex: 0 0 auto; max-width: 34%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 1.05rem/1 var(--sc-font-display); letter-spacing: 0.02em; color: var(--sc-text); }
+#root .bcr-frame .observer-ticker-headline { flex: 0 0 34%; min-width: 0; container-type: inline-size; overflow: hidden; white-space: nowrap; font: 700 1.05rem/1 var(--sc-font-display); letter-spacing: 0.02em; color: var(--sc-text); }
 #root .bcr-frame .observer-ticker-crawl { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; font: 700 1.1rem/1 var(--sc-font-display); letter-spacing: 0.02em; color: var(--sc-cyan-text); }
 @media (prefers-reduced-motion: reduce) {
   #root .bcr-frame .observer-ticker-track { animation: none; }
