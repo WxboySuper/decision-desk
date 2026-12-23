@@ -1533,6 +1533,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (entry.kind === 'shot') return !autoReady && !!cue.shot && sameEntry(entry, { kind: 'shot', shot: cue.shot });
     if (entry.kind === 'lowerThird') return !!cue.lowerThird && sameEntry(entry, { kind: 'lowerThird', spec: cue.lowerThird });
     if (entry.kind === 'banner') return !!cue.banner && sameEntry(entry, { kind: 'banner', spec: cue.banner });
+    if (entry.kind === 'autofeed') return autoReady;
     return entry.kind === 'pollClosing' && cuedCloseTs.includes(entry.closeT);
   };
   const unread = visibleNotifications.filter(item => !item.read).length;
@@ -1553,7 +1554,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   }, [unread]);
 
   const inboxButton = useRef<HTMLButtonElement>(null);
-  const readyPin = (item: ShelfItem) => activateGraphic({ mode: 'cue', onCue: putCue, game, heldCloseT }, item.entry);
+  const readyPin = (item: ShelfItem) => activateGraphic({ mode: 'cue', onCue: putCue, game, heldCloseT, onReadyAuto: () => { if (autoFeed.items.length) readyAuto(); } }, item.entry);
   /** Hold, resume, skip to the next graphic or take graphics off. In a room every browser does it together. */
   const applyOverlayAction = (action: 'hold' | 'resume' | 'next' | 'off') => {
     if (action === 'hold') setOverlayHeld(true);

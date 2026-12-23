@@ -95,7 +95,7 @@ export function BroadcasterPrep(props: {
     ...shots.map(shot => ({ kind: 'shot', shot }) as const),
     ...primaryPartyShots.map(shot => ({ kind: 'shot', shot }) as const),
     ...chambers.map(c => ({ kind: 'lowerThird', spec: { kind: 'balance', chamber: c.chamber } }) as const),
-    { kind: 'lowerThird', spec: { kind: 'auto' } },
+    { kind: 'lowerThird', spec: { kind: 'auto' } }, { kind: 'autofeed' },
   ];
   const feedChoices: AutoFeedSource[] = [
     ...watched.map(c => ({ kind: 'shot', shot: { kind: 'race', contestId: c.id } }) as const),

@@ -77,4 +77,15 @@ for (const filter of ['Lower thirds', 'Banners', 'Full screen'] as const) {
   assert.match(html, />Edit loop</, `${filter} can open the auto feed loop`);
 }
 
+// The auto feed can be pinned like any other graphic, and the pin readies it.
+const autoPins = toggleShelfItem([], { label: 'Auto feed', entry: { kind: 'autofeed' } });
+const full = { available: true, ready: false, onAir: false, onReady: noop };
+const withAuto = renderToStaticMarkup(<BroadcasterGraphicsLibrary {...shared} mode="cue" onCue={noop} heldCloseT={null} autoSource={full} />);
+assert.match(withAuto, /aria-label="Pin Auto feed"/, 'the auto feed tile has a pin button');
+const pinnedAuto = renderToStaticMarkup(<BroadcasterGraphicsLibrary {...shared} shelf={autoPins} mode="cue" initialFilter="★ Pinned" onCue={noop} heldCloseT={null} autoSource={full} />);
+assert.match(pinnedAuto, /aria-label="Unpin Auto feed"/, 'a pinned auto feed is listed under Pinned');
+let readied = 0;
+activateGraphic({ mode: 'cue', game, heldCloseT: null, onCue: () => assert.fail('not a cue action'), onReadyAuto: () => { readied++; } }, autoPins[0]!.entry);
+assert.equal(readied, 1, 'the pin readies the auto feed');
+
 console.log('broadcaster graphics library tests passed');
