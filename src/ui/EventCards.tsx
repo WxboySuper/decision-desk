@@ -32,7 +32,7 @@ function candidateForParty(contest: Contest, party: Party | undefined): Candidat
 }
 
 function percent(contest: Contest, candidate: Candidate | undefined): string {
-  if (!candidate || contest.total <= 0) return '0.0%';
+  if (!candidate) return '0.0%';
   const i = contest.cands.indexOf(candidate);
   return fmtPct((contest.votes[i] ?? 0) / contest.total);
 }
@@ -41,7 +41,7 @@ function CandidateLine({ candidate, contest, label }: { candidate?: Candidate; c
   if (!candidate) return <div className="ec-candidate ec-candidate-empty"><b>{label ?? 'RESULTS'}</b><span>Awaiting returns</span></div>;
   return <div className="ec-candidate" style={{ '--ec-party': partyColor(candidate.party) } as CSSProperties} data-party={candidate.party}>
     <div className="ec-portrait"><Portrait candidate={candidate} editable={false}/></div>
-    <div className="ec-candidate-copy"><small>{label ?? fullParty(candidate.party)}</small><b title={candidate.name}>{candidate.name}</b><span>{label && <em>{fullParty(candidate.party)}</em>}<b className="ec-pct">{percent(contest, candidate)}</b></span></div>
+    <div className="ec-candidate-copy"><small>{label ?? fullParty(candidate.party)}</small><b title={candidate.name}>{candidate.name}</b><span>{label && <em>{fullParty(candidate.party)}</em>}{contest.total > 0 && <b className="ec-pct">{percent(contest, candidate)}</b>}</span></div>
   </div>;
 }
 

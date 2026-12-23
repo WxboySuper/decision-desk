@@ -7,7 +7,7 @@ import { activeCall, IconButton, pLabel, PctBar, rivalCalledCount } from './comm
 import { fmtCloseHour, fmtPct, kindLabel, leaderIdx, leadMargin, partyColor } from './format';
 import { gameRaceDeskStatus } from './election-bulletins';
 import { useGameVersion, useUi } from './store';
-import { requestHouseDistrictZoom, requestMapZoom } from './live-zoom';
+import { requestBoardKind, requestHouseDistrictZoom, requestMapZoom } from './live-zoom';
 import { setHouseResultsView } from './house-results-view';
 import { hasNewVotes, isUnread, markSeen, useReadTurns } from './race-seen';
 import { MARKS, useRaceNotes, type MarkKind } from './race-notes';
@@ -144,7 +144,7 @@ export function LiveSidebar({ game, side, onSide, marks, markReason, deskWatch, 
       </header>
       <div className="live-sidebar-filters">
         <div className="live-sidebar-chips">
-          {kinds.map(k => <button key={k} type="button" className={'chip' + (kind === k ? ' on' : '')} onClick={() => { setKind(k); setLimit(STEP); }}>{k === 'ALL' ? 'All' : kindLabel(k)}</button>)}
+          {kinds.map(k => <button key={k} type="button" className={'chip' + (kind === k ? ' on' : '')} onClick={() => { setKind(k); setLimit(STEP); if (onSide && k !== 'ALL') requestBoardKind(k); }}>{k === 'ALL' ? 'All' : kindLabel(k)}</button>)}
         </div>
         <div className="live-sidebar-selects">
           <select aria-label="Race status" value={status} onChange={e => { setStatus(e.target.value as Status); setLimit(STEP); }}>

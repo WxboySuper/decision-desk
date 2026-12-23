@@ -11,6 +11,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Fixed
 - In the viewer, animations and transitions fill the broadcast picture only; the app header and controls stay visible (#108)
+- In Explore, picking an office in the race list switches the board beside it to the same office (#111)
+- Event cards no longer show "0.0%" for a candidate before any votes are in (#111)
 
 ### Added
 - A save manager: each save shows its kind, races, settings, score and dates, with search, sort and kind filters, duplicate, delete with undo, and export or import of several saves at once. When signed in, saves are marked as on this device, in your account or both, and differing copies are flagged. (#106)
