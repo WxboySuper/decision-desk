@@ -570,13 +570,13 @@
   cursor: pointer; font: 600 13px var(--sc-font-ui); padding: 7px 14px;
 }
 :root[data-theme] body .modal .savekind small { color: var(--sc-text-muted); font-family: var(--sc-font-mono); margin-left: 4px; }
-:root[data-theme] body .modal .savekind[aria-pressed="true"] { background: var(--sc-blue); border-color: var(--sc-blue); color: #fff; }
-:root[data-theme] body .modal .savekind[aria-pressed="true"] small { color: #fff; }
+:root[data-theme] body .modal .savekind[aria-pressed="true"] { background: var(--sc-blue); border-color: var(--sc-blue); color: var(--sc-ink-on-blue); }
+:root[data-theme] body .modal .savekind[aria-pressed="true"] small { color: var(--sc-ink-on-blue); }
 :root[data-theme] body .modal .saveundo {
   display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 8px 8px 8px 14px;
   background: var(--sc-surface-raised); border: 1px solid var(--sc-gold); border-radius: var(--sc-radius-control);
 }
-:root[data-theme] body .modal .saveundo span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+:root[data-theme] body .modal .saveundo span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :root[data-theme] body .modal .savelist {
   list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px;
   max-height: 46vh; min-height: 140px; overflow: auto;
@@ -607,7 +607,7 @@
 :root[data-theme] body .modal .savefacts b { color: var(--sc-text-secondary); font-weight: 600; }
 :root[data-theme] body .modal .saveactions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-left: auto; }
 :root[data-theme] body .modal .saveactions .btn { font-size: 13px; padding: 8px 12px; }
-:root[data-theme] body .modal .saveactions .btn.danger { background: var(--sc-red); border-color: var(--sc-red); color: #fff; }
+:root[data-theme] body .modal .saveactions .btn.danger { background: var(--sc-red); border-color: var(--sc-red); color: var(--sc-ink-on-red); }
 :root[data-theme] body .modal .saverename { display: flex; flex-wrap: wrap; gap: 6px; }
 :root[data-theme] body .modal .saverename input {
   flex: 1 1 200px; min-width: 0; background: var(--sc-canvas); border: 1px solid var(--sc-cyan);
