@@ -16,6 +16,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
 
 ### Changed
+- Broadcast call animations reveal on the alert beats, keep projection text readable, and leave the called race on air with its current results. The build-up shows the state's counties blank, or lights the House district while zooming to it. (#91)
 - The control room starts each polls-closing countdown by itself, and all five seconds show after the transition clears. Turn it off with "Start poll countdowns automatically". (#88)
 - State roundup, closest races and watchlist boards show six larger race cards a page, with bigger names and figures that use the whole card. (#87)
 - The auto feed monitor shows each cut with its transition, instead of jumping to the next picture. (#84)

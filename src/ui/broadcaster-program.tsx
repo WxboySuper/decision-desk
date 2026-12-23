@@ -95,7 +95,8 @@ export function OnAirGraphicView({ presented, game, air, station, primarySeason,
     case 'call': case 'retraction':
       if (primarySeason && presented.kind === 'call') return <PrimaryStateProjection key={presented.id} game={air} call={{ id: presented.contestId, index: presented.cand, network: station.name }} auto={advance} next={finish ?? (() => {})} />;
       if (primarySeason && presented.kind === 'retraction') return <PrimaryRetractionGraphic key={presented.id} game={air} call={{ id: presented.contestId, index: presented.cand, network: station.name }} next={finish ?? (() => {})} />;
-      return <CallGraphic embedded game={air} contestId={presented.contestId} displayCall={{ candidateIndex: presented.cand, network: station.name, incorrect: presented.kind === 'retraction' }} autoAdvance={advance} continueLabel="Continue →" onContinue={finish ?? (() => {})} />;
+      // Keyed by the graphic, so each queued projection starts its own beats (and its sound) from the top.
+      return <CallGraphic key={presented.id} embedded game={air} contestId={presented.contestId} displayCall={{ candidateIndex: presented.cand, network: station.name, incorrect: presented.kind === 'retraction' }} autoAdvance={advance} continueLabel="Continue →" onContinue={finish ?? (() => {})} />;
     case 'batch':
       return <ObserverBatchCard embedded game={air} contestIds={presented.contestIds} station={station.name} onDone={finish} />;
     case 'event':

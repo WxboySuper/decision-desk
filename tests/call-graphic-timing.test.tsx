@@ -3,7 +3,7 @@ import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
 import type { Contest } from '../src/sim/types';
 import { CallGraphic } from '../src/ui/CallGraphic';
-import { callGraphicTiming, PRESIDENTIAL_STATE_REVEAL_MS } from '../src/ui/call-graphic-timing';
+import { callGraphicTiming } from '../src/ui/call-graphic-timing';
 import { Ctx } from '../src/ui/store';
 import { captureStateCallResults, type StateCallResults } from '../src/ui/state-call-results';
 
@@ -15,32 +15,26 @@ const pres = game.contests.find(contest => contest.kind === 'PRES')!;
 const district = game.contests.find(contest => contest.kind === 'PRES_CD')!;
 const senate = game.contests.find(contest => contest.kind === 'SEN')!;
 const house = game.contests.find(contest => contest.kind === 'HOU')!;
-for (const contest of [pres, district]) {
+// Every office runs the same beats: the results picture at the 3.7 second chord, the projection settled at 6.6 seconds.
+for (const contest of [pres, district, senate, house, { ...pres, primary: { version: 1, date: '2028-02-01', delegates: 40, allocation: 'proportional', threshold: .15 } } as Contest]) {
   const timing = callGraphicTiming(contest);
-  ok(timing.resultsMs === 12_700, `${contest.kind}: county map lands after the completed comparison hold`);
-  ok(timing.resultsMs - PRESIDENTIAL_STATE_REVEAL_MS >= 10_000, `${contest.kind}: intro time does not consume the ten-second comparison hold`);
-  ok(timing.autoAdvanceMs === 16_000, `${contest.kind}: multiplayer and decisive-state auto advance wait for the longer presentation`);
-  ok(timing.autoAdvanceMs - timing.resultsMs >= 3_300, `${contest.kind}: the county result remains visible before the next projection`);
-}
-for (const contest of [senate, house, { ...pres, primary: { version: 1, date: '2028-02-01', delegates: 40, allocation: 'proportional', threshold: .15 } } as Contest]) {
-  const timing = callGraphicTiming(contest);
-  ok(timing.resultsMs === 4_700 && timing.autoAdvanceMs === 7_500, `${contest.primary ? 'primary' : contest.kind}: existing timing is unchanged`);
+  ok(timing.resultsMs === 3_700 && timing.autoAdvanceMs === 6_600, `${contest.primary ? 'primary' : contest.kind}: shared projection beats`);
 }
 
 function render(contest: Contest, candidateIndex = 0, incorrect = false, autoAdvance = false, results?: StateCallResults) {
   return renderToStaticMarkup(<Ctx.Provider value={{ game, mp: null, selected: contest.id, select: noop, view: 'broadcast', setView: noop, openReport: noop, openSaves: noop }}><CallGraphic game={game} contestId={contest.id} results={results} displayCall={{ candidateIndex, network: 'Other Network', incorrect }} autoAdvance={autoAdvance} onContinue={noop}/></Ctx.Provider>);
 }
 const stateMarkup = render(pres);
-ok(stateMarkup.includes('animation-delay:12400ms'), 'the actual presidential overlay stays visible until the county-map fade at 12.4 seconds');
+ok(stateMarkup.includes('--beat-results:3700ms'), 'the presidential projection hands off to the results picture at the 3.7 second chord');
 ok(stateMarkup.includes('Show results') && stateMarkup.includes('Replay animation'), 'players can skip directly to map results or replay the longer presentation');
 ok(stateMarkup.includes('Return to game'), 'manual return remains available during a state call');
 ok(stateMarkup.includes('data-landed="false"'), 'the overlay starts in the animation state before readiness');
 const multiplayerMarkup = render(pres, 0, false, true);
-ok(multiplayerMarkup.includes('animation-delay:12400ms') && multiplayerMarkup.includes('Show results'), 'shared report calls use the same long hold and manual results control');
+ok(multiplayerMarkup.includes('--beat-results:3700ms') && multiplayerMarkup.includes('Show results'), 'shared report calls use the same beats and manual results control');
 const senateMarkup = render(senate);
-ok(senateMarkup.includes('animation-delay:4400ms') && !senateMarkup.includes('Show results'), 'Senate calls retain their existing fade and controls');
+ok(senateMarkup.includes('--beat-results:3700ms') && !senateMarkup.includes('Show results'), 'Senate calls use the shared beats and no manual results control');
 const houseMarkup = render(house, 0, false, true);
-ok(houseMarkup.includes('data-house-call-art') && houseMarkup.includes('animation-delay:4400ms'), 'House calls use their own animation and the shared results fade');
+ok(houseMarkup.includes('data-house-call-art') && houseMarkup.includes('--beat-results:3700ms'), 'House calls use their own animation on the shared beats');
 ok(houseMarkup.includes('data-landed="false"') && houseMarkup.includes('Replay animation'), 'House projections start before results land and can be replayed');
 ok(!render(house, 0, true).includes('state-call-animation-layer'), 'House corrections go directly to corrected results');
 const correctionMarkup = render(pres, 0, true);
@@ -59,7 +53,7 @@ const comparison = districtMarkup.slice(districtMarkup.indexOf('data-presidentia
 ok(comparison.includes('Alice National, 40.0 percent, 40 votes, projected winner'), 'a normalized district winner keeps the explicit called index despite differing local names');
 ok(comparison.includes('Martin Federal, 60.0 percent, 60 votes'), 'the opponent column also uses the national ticket');
 ok(!comparison.includes('Local Democrat') && !comparison.includes('Local Republican'), 'local split-district identities cannot leak into the presidential comparison');
-ok(districtMarkup.includes('animation-delay:12400ms'), 'split districts receive the same longer presentation as statewide calls');
+ok(districtMarkup.includes('--beat-results:3700ms'), 'split districts receive the same beats as statewide calls');
 
 // A queued card/replay must use its accepted-call snapshot while the map can show newer returns.
 district.pctIn = .1234;

@@ -110,6 +110,7 @@
     "tsx tests/broadcast-primary-seats.test.ts",
     "tsx tests/broadcaster-cue.test.ts",
     "tsx tests/broadcaster-take-order.test.ts",
+    "tsx tests/projection-beats.test.ts",
     "tsx tests/broadcaster-session.test.ts",
     "tsx tests/broadcast-clock.test.ts",
     "tsx tests/broadcast-client.test.ts",

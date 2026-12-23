@@ -57,6 +57,7 @@ import { RandomRaceFilters } from './broadcaster-random-filters';
 import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionedPicture, TransitionSelect, useStageTransition, useUltrawide, type Line, REVEAL_MS } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
 import type { AirMethod, AutoFeedItem, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
+import { projectionLandingShot, readyPreviousShot } from './projection-beats';
 import { emptyCue, clearCue, cueAction, cueLabels, planTake, takePictureTiming, dropFeedIds, removeShot, removeLowerThird, removeBanner, removeCrawl, removeOverlay, hasGraphics, isEmptyCue } from './broadcaster-cue';
 import type { Cue, TakeStep, ShelfItem, OverlaySpec } from './broadcaster-types';
 import { addShelfItem, loadShelf, sameEntry, saveShelf, toggleShelfItem } from './broadcaster-shelf';
@@ -461,7 +462,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   queueRef.current = queue;
   /** A shot taken together with graphics lands underneath as the last graphic leaves (graphics first, then the
    *  new picture), instead of cutting to the shot before the graphics. */
-  const afterGraphics = useRef<{ shot: Shot; page: BoardPage; how: TransitionKind } | null>(null);
+  const afterGraphics = useRef<{ shot: Shot; page: BoardPage; how: TransitionKind; source: 'feed' | 'shot' | 'projection' } | null>(null);
   /** True while a take's own transition covers the screen: the picture and graphics it carries land inside it. */
   const covering = useRef(false);
   const txFor = useRef(new Map<string, TransitionKind>());
@@ -496,14 +497,21 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const leave = useCallback(() => {
     if (leaving.current) return;
     leaving.current = true;
-    // The picture waiting behind the graphic lands in the same transition that takes the graphic off.
+    // The picture waiting behind the graphic lands in the same transition that takes the graphic off. A graphic
+    // queued behind it enters in that transition too, so nothing behind either one shows between them.
     const landing = queueRef.current.length <= 1 ? afterGraphics.current : null;
-    const started = transition(landing ? landing.how : 'cut', () => {
-      graphicOff();
+    const next = queueRef.current[1];
+    const how = landing ? landing.how : next ? (txFor.current.get(next.id) ?? 'wipe') : 'cut';
+    const started = transition(how, () => {
       if (landing) {
+        graphicOff();
         afterGraphics.current = null;
+        if (landing.source === 'projection') setSource('manual');
         setProgram(landing.shot); resetProgramPage(landing.page); setShots(s => [...s, { t: game.t, shot: landing.shot }]);
-      }
+      } else if (next) {
+        covering.current = true;
+        try { graphicOff(); presentFor(next); } finally { covering.current = false; }
+      } else graphicOff();
     }, () => { leaving.current = false; });
     if (!started) { leaving.current = false; window.setTimeout(leave, 150); }
   }, [transition, game, resetProgramPage]);
@@ -547,6 +555,14 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       const text = callText(i.contestId, i.cand);
       headline(i.id, text);
       if (method === 'banner') pushBanner(bannerFor(i.id, i.first ? 'FIRST TO CALL' : 'PROJECTION', text, 'first'));
+    }
+    // A projection on air: the picture it covers goes to Up next when that is empty, and once it settles the race it
+    // called stays on air. A take that already set a picture to land (its own shot) keeps it.
+    if (method === 'graphic' && style === 'cutscene' && items.length === 1 && !quiet.current) {
+      setCue(current => readyPreviousShot(current, program));
+      if (!afterGraphics.current || afterGraphics.current.source === 'feed') {
+        afterGraphics.current = { shot: projectionLandingShot(items[0]!.contestId), page: FIRST_BOARD_PAGE, how: tx, source: 'projection' };
+      }
     }
     enqueue(out, tx);
   };
@@ -601,14 +617,14 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       if (auto.quiet) setSource('auto');
       // The feed's picture waits behind the graphics in this take, like a shot does.
       else if (takePictureTiming(steps, true) === 'after-graphics') {
-        if (autoFeed.items.length && feedShot) { setSource('auto'); afterGraphics.current = { shot: feedShot, page: auto.page ?? page, how: auto.how }; }
+        if (autoFeed.items.length && feedShot) { setSource('auto'); afterGraphics.current = { shot: feedShot, page: auto.page ?? page, how: auto.how, source: 'feed' }; }
       } else goAuto(auto.how, auto.page);
     }
     let overlayIndex = 0;
     runTakeSteps(steps, step => {
       if (step.kind === 'shot') {
         setSource('manual');
-        if (withGraphics) afterGraphics.current = { shot: step.shot, page, how: override || cutTx };
+        if (withGraphics) afterGraphics.current = { shot: step.shot, page, how: override || cutTx, source: 'shot' };
         else take(step.shot, override || cutTx, page);
       }
       else if (step.kind === 'lowerThird') setLt(step.spec);
@@ -797,6 +813,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       covering.current = true;
       try {
         graphicOff();
+        // A take made by the producer replaces the results a projection was going to leave on air.
+        afterGraphics.current = null;
         pending.run();
       } finally { covering.current = false; }
     });
@@ -805,6 +823,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     const landing = afterGraphics.current;
     if (!landing || queue.length || presented || pendingTake.current || stage.isBusy()) return;
     afterGraphics.current = null;
+    if (landing.source === 'projection') setSource('manual');
     take(landing.shot, landing.how, landing.page);
   });
   const goAuto = (how: TransitionKind, page?: BoardPage) => {

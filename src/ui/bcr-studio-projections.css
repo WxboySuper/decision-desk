@@ -119,7 +119,7 @@
 .bcr-frame .state-call-intro {
   background: var(--sc-broadcast-field);
   background-size: var(--sc-broadcast-field-size);
-  color: var(--sc-text);
+  color: var(--sc-text) !important;
 }
 .bcr-frame .state-call-intro::before { background: var(--state-call-party); }
 .bcr-frame .state-call-intro::after { background: var(--sc-cyan); }
@@ -129,9 +129,7 @@
 .bcr-frame .state-call-intro-title > p { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); font-weight: 600; }
 .bcr-frame .state-call-intro-network { color: var(--sc-text); font-family: var(--sc-font-mono); }
 .bcr-frame .state-call-intro-network > span { color: var(--sc-text-secondary); border-left-color: var(--sc-line-strong); }
-.bcr-frame .state-call-stripes i { background: color-mix(in srgb, var(--state-call-party) 78%, var(--sc-canvas)); }
-.bcr-frame .state-call-stripes i:nth-child(2) { background: var(--sc-cyan); }
-.bcr-frame .state-call-stripes i:nth-child(3) { background: var(--sc-violet); }
+.bcr-frame .state-call-stripes { display: none; }
 .bcr-frame .state-call-check {
   background: linear-gradient(135deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 74%, var(--sc-canvas)));
   color: var(--sc-ink-on-gold);

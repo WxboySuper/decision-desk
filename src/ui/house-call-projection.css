@@ -46,7 +46,7 @@
 .house-call-camera[data-house-camera="zoom"] {
   transform-box: view-box;
   transform-origin: 0 0;
-  animation: house-call-zoom .65s 1s cubic-bezier(.22,.61,.36,1) both;
+  animation: house-call-zoom var(--beat-zoom-duration,.65s) var(--beat-zoom,1s) cubic-bezier(.22,.61,.36,1) both;
 }
 .house-call-camera path {
   fill: #b6c6d3;
@@ -57,10 +57,10 @@
   vector-effect: non-scaling-stroke;
 }
 .house-call-camera .house-call-neighbor {
-  animation: house-call-dim .4s 1.2s both;
+  animation: house-call-dim 1ms var(--beat-slam,1.97s) both;
 }
 .house-call-camera .house-call-seat {
-  animation: house-call-fill .4s 1.2s both;
+  animation: house-call-fill 1ms var(--beat-slam,1.97s) both;
 }
 .house-call-intro .state-call-stripes {
   z-index: 2;
@@ -110,3 +110,7 @@
   from { fill: #b6c6d3; }
   to { fill: var(--state-call-party); stroke: #fff; stroke-width: 3; }
 }
+
+/* Facts arrive on their beats: vote share, then margin. */
+.house-call-stats > div:nth-child(1) { animation: projection-hard-in 1ms var(--beat-fact-1,2.83s) both; }
+.house-call-stats > div:nth-child(2) { animation: projection-hard-in 1ms var(--beat-fact-2,3.27s) both; }
