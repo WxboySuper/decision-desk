@@ -1,0 +1,35 @@
+tests/animation-takeover.test.ts
+  s_b0c176bb2ca45c::t_7e24e3019e7548 9,12-13
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_a883b8fd3b826f 12-14
+src/ui/CycleDesk.tsx
+  s_55a6ce4d6e8c2d::t_ef4e95668cadd1 16,78-80
+src/ui/ObserverShell.tsx
+  s_55a6ce4d6e8c2d::t_3f251595bfae73 1,38-51,80
+src/ui/observer.css
+  s_55a6ce4d6e8c2d::t_268ea925347044 141-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "06bfeb3fbb892417d31f6fd0410ebbda55f5474b",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_b0c176bb2ca45c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a3f4-bd69-7321-88b7-646875eefd24",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
