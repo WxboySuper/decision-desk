@@ -141,3 +141,6 @@
 /* Viewer: every animation covers the whole screen. Header, lower third, ticker and rundown return when it ends. */
 .observer-app:not(.bcr-frame) :is(.call-graphic.is-embedded,.observer-leadin,.observer-batch,.observer-closing,.primary-night-open-layer,.ec-card){position:fixed;inset:0;z-index:10000}
 .observer-app:not(.bcr-frame) .observer-wipe{position:fixed;z-index:10001}
+
+/* The header menus show their whole choice instead of cutting it off. */
+.observer-app .desk-speed:is([aria-label="Balance graphic"],[aria-label="How minor calls air"]){max-width:230px;min-width:0}

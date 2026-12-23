@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Calls take the whole screen',
+    items: [
+      'Race calls and other on-air animations now fill the screen, and the race no longer flashes up before its call.',
+    ],
+  },
+  {
     title: 'A new save manager',
     items: [
       'See what is in every save, search and sort them, duplicate, undo a delete, and export or import several at once.',
