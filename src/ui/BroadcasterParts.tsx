@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, typ
 import type { Game } from '../sim/engine';
 import { AccessibleDialog } from './AccessibleDialog';
 import { railNameSize } from './broadcast-rail';
+import { FRAME_H, FRAME_W, fitFrame } from './fit-frame';
 import { crawlItems } from './observer-ticker';
 import { raceTag } from './observer-rundown-slides';
 import { Ctx, type View } from './store';
@@ -9,24 +10,24 @@ import type { BroadcastRecap, Shot, TransitionKind } from './broadcaster-types';
 
 /** Building blocks shared by the three control-room layouts. */
 
-export const FRAME_W = 1600;
-export const FRAME_H = 900;
+export { FRAME_W, FRAME_H };
 
 /** Scales a fixed 1600×900 broadcast frame to fit its box, so every monitor shows exactly what a viewer would. */
-export function Fit({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Fit({ children, className = '', fill = false }: { children: ReactNode; className?: string; fill?: boolean }) {
   const outer = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0);
+  const [box, setBox] = useState([0, 0]);
   useEffect(() => {
     const el = outer.current;
     if (!el) return;
-    const measure = () => setScale(Math.min(el.clientWidth / FRAME_W, el.clientHeight / FRAME_H));
+    const measure = () => setBox([el.clientWidth, el.clientHeight]);
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  const { scale, width, height } = fitFrame(box[0]!, box[1]!, fill);
   return <div className={'bcr-fit ' + className} ref={outer}>
-    <div className="bcr-fit-inner" style={{ width: FRAME_W, height: FRAME_H, transform: `translate(-50%, -50%) scale(${scale})` }}>{children}</div>
+    <div className="bcr-fit-inner" style={{ width, height, transform: `translate(-50%, -50%) scale(${scale})` }}>{children}</div>
   </div>;
 }
 

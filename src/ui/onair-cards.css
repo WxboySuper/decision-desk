@@ -128,7 +128,7 @@
 #root .bcr-frame .ec-copy { font-size: 1.75cqw; }
 
 /* ── Races-called batch card ───────────────────────────────────────────────────────────── */
-#root .bcr-frame .observer-batch { background: color-mix(in srgb, var(--sc-canvas) 72%, transparent); }
+#root .bcr-frame .observer-batch { background: var(--sc-canvas); }
 #root .bcr-frame .observer-batch-card {
   width: min(88%, 78rem);
   min-height: 58%;

@@ -210,7 +210,7 @@
 .bcr-frame .observer-leadin.is-correction .observer-leadin-band { border-left-color: var(--sc-gold); }
 
 /* ── Batch and closing cards ──────────────────────────────────────────────────────────────────────────────── */
-.bcr-frame .observer-batch { background: color-mix(in srgb, var(--sc-canvas) 82%, transparent); backdrop-filter: blur(6px); }
+.bcr-frame .observer-batch { background: var(--sc-canvas); }
 .bcr-frame .observer-batch-card {
   background: linear-gradient(160deg, var(--sc-surface-raised), var(--sc-surface) 72%, var(--sc-canvas));
   color: var(--sc-text);

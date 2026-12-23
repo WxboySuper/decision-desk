@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useId, type ReactNode } from 'react';
+import { loadDistricts } from './HouseDistrictMap';
 import { Game, SLOW_SPEEDS, SPEEDS, speedValue } from '../sim/engine';
 import { generateScenario } from '../sim/generate';
 import { randomSeedString } from '../sim/rng';
@@ -220,6 +221,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   /** Room controls (crew, invites, your job) shown in the header. */
   roomBar?: ReactNode;
 }) {
+  useEffect(() => { void loadDistricts().catch(() => {}); }, []);
   const init = initialState;
   /** A primary season (the first stage of a full cycle) instead of a general election night. */
   const primarySeason = useMemo(() => game.contests.some(c => c.primary), [game]);

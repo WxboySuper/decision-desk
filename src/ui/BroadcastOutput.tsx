@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Scenario } from '../sim/types';
 import { Fit } from './BroadcasterParts';
 import { ProgramPicture } from './broadcaster-program';
+import { loadDistricts } from './HouseDistrictMap';
 import {
   BROADCAST_OUTPUT_CHANNEL,
   animationElapsedMs,
@@ -58,7 +59,7 @@ export function BroadcastOutputView({ frame, scenario }: { frame: BroadcastOutpu
   }, [stagePhase, stageKind, stageStartedAt]);
   if (!frame || !scenario || !picture) return <div ref={root} className="bcr-app bcr-output is-standby" data-output-window="standby" aria-hidden="true" />;
   return <div ref={root} className="bcr-app bcr-output" data-output-window="picture">
-    <Fit className="bcr-output-fit">
+    <Fit className="bcr-output-fit" fill={!!frame.presented && frame.presented.kind !== 'alert'}>
       <ProgramPicture
         game={picture.game}
         air={picture.air}
@@ -94,6 +95,8 @@ export function BroadcastOutput() {
   useEffect(() => {
     document.documentElement.classList.add('dd-output-window');
     document.title = 'Decision Desk - Broadcast Output';
+    // Fetch the House geography before the first race is shown.
+    void loadDistricts().catch(() => { /* the map retries when it mounts */ });
     return () => document.documentElement.classList.remove('dd-output-window');
   }, []);
 

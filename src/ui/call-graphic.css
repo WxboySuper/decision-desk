@@ -14,3 +14,14 @@
 
 /* Keep the shared result board intact after the animation, including on phones. */
 .call-graphic .bc-map-results .mr-map-tools,.call-graphic .bc-map-results .mapreset,.call-graphic .bc-map-results .mapzoom{display:none!important}
+
+/* The broadcast picture owns the full output area at every aspect ratio. */
+.call-graphic-screen .bc-stage.bc-clean{width:100%;height:100%;max-height:none;aspect-ratio:auto}
+.call-graphic-screen{overflow:hidden;align-items:stretch}
+@media(max-width:700px){.call-graphic-screen .bc-stage.bc-clean:not(.bc-map-results){grid-template-columns:100%;grid-template-rows:11% 68% 21%}}
+
+/* The animation art fills the screen too, so 16:10 laptops get no bands. */
+#root .call-graphic .state-call-art,.call-graphic .state-call-art,#root .call-graphic .pres-projection-art{width:100%;height:100%;aspect-ratio:auto}
+
+/* The collapsed accent slivers show as a grey tab in the top corner of the viewer. */
+#root .observer-app:not(.bcr-frame) .state-call-intro::before,#root .observer-app:not(.bcr-frame) .state-call-intro::after{display:none}
