@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
-- The Windows desktop app can sign in with your GitHub or Google account and sync saves and portraits. Sign-in happens in your own browser, then returns to the app. (#PR)
+- The Windows desktop app can sign in with your GitHub or Google account and sync saves and portraits. Sign-in happens in your own browser, then returns to the app. (#105)
 - Random races in the control room's auto feed take filters on each item: offices, close races (within 2, 5 or 10 points) and a minimum vote in (5, 10, 25 or 50 percent). When nothing matches, the pick widens and the producer sees a note. (#89)
 
 ### Fixed
