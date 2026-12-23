@@ -166,3 +166,26 @@
 #root .bcr-frame .state-call-intro::before, #root .bcr-frame .state-call-intro::after { left: 0; right: 0; width: auto; height: 2.3%; bottom: auto; }
 #root .bcr-frame .state-call-intro::before { top: 0; background: var(--state-call-party); }
 #root .bcr-frame .state-call-intro::after { top: auto; bottom: 0; background: var(--sc-cyan); }
+
+/* The watch-only screen: everything fits the window, scaled from a 1440x900 design. */
+#root .studio-app.observer-app:not(.bcr-frame) { min-height: 0; }
+#root .observer-app > .observer-bar .desk-timeline { min-width: 0; flex-wrap: wrap; }
+#root .observer-app > .observer-bar .controls { flex-wrap: wrap; min-width: 0; }
+#root .studio-app.observer-app:not(.bcr-frame) > :is(.observer-main:not(:has(.observer-explore-body)), .observer-rundown, .observer-ticker) { zoom: min(1, tan(atan2(100vw, 1440px)), tan(atan2(100vh, 900px))); }
+#root .studio-app.observer-app:not(.bcr-frame) > :is(.observer-rundown, .observer-ticker) { flex-shrink: 0; }
+#root .observer-main > .observer-explore-body { align-self: stretch; }
+#root .studio-app.observer-app:not(.bcr-frame) .observer-main > .bc-stage.bc-map-results.mr-race { grid-template-rows: max(17%, 7cqw) minmax(0, 1fr) var(--mr-footer-height); }
+#root .observer-app .obr-clock { white-space: nowrap; font-size: .9rem; }
+#root .observer-app .obr-clock em { font-size: 1.5rem; }
+body:has(.studio-app.observer-app) .du-root { top: 6px; bottom: auto; flex-direction: column-reverse; }
+@media (max-height: 600px) {
+  #root .observer-app > .observer-bar { min-height: 0; padding: 4px 8px; gap: 6px; }
+  #root .observer-app > .observer-bar > .brand { display: none; }
+  #root .observer-app > .observer-bar .desk-timeline { gap: 6px; flex-basis: 100%; }
+  #root .observer-app > .observer-bar .clock { min-width: 0; padding-right: 6px; }
+  #root .observer-app > .observer-bar .clock b { font-size: 18px; }
+  #root .observer-app > .observer-bar .controls { flex: 1 1 0; gap: 4px; }
+  #root .observer-app > .observer-bar .controls :is(.btn, select, .observer-mode button) { min-height: 0; padding: 4px 6px; font-size: 11px; }
+  #root .studio-app.observer-app:not(.bcr-frame) > :is(.observer-main:not(:has(.observer-explore-body)), .observer-rundown, .observer-ticker) { zoom: min(tan(atan2(100vw, 1440px)), tan(atan2(100vh, 960px))); }
+  body:has(.studio-app.observer-app) .du-root { top: 36px; }
+}

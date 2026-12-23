@@ -18,6 +18,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
     title: 'Broadcast desk',
     items: [
+      'Watching a broadcast works in small windows, and Explore shows its map again.',
       'On-air graphics now fit small windows: names, figures and maps are no longer cut off.',
       'On-air race, As we stand, hourly and poll-closing graphics have bigger text, fill the picture and share one clean look.',
       'The on-air lower third and ticker read from across a room: bigger figures, solid party blocks with white numbers, and the same space on screen.',
