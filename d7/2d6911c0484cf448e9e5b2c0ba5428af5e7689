@@ -1,0 +1,36 @@
+src/ui/BroadcasterParts.tsx
+  s_36876157443c87::t_1f01e30d2a2c83 45-46
+  s_36876157443c87::t_055a414340dac7 72
+src/ui/ObserverPrimaryRundown.tsx
+  s_36876157443c87::t_092661067cadf0 21,23
+  s_36876157443c87::t_9b7d3aca64716b 14
+src/ui/BroadcastRail.tsx
+  s_36876157443c87::t_5a6632f005eadc 75-77
+  s_36876157443c87::t_c597b705b0280a 1-74,78-90,92-217,219-227
+  s_36876157443c87::t_6994c3c80079ca 91
+  s_36876157443c87::t_c7ce458aa6e662 218
+tests/broadcast-rail-ui.test.tsx
+  s_36876157443c87::t_5b0d23aaed12c7 1-76
+tests/suites.json
+  s_36876157443c87::t_a25cfbd0874ed0 156-157
+src/ui/BroadcasterDesk.tsx
+  s_36876157443c87::t_dd49bbcb363342 57,71-72,1723
+src/ui/broadcaster-program.tsx
+  s_36876157443c87::t_8780392e7cc04f 26-27,116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d72d6911c0484cf448e9e5b2c0ba5428af5e7689",
+  "prompts": {},
+  "sessions": {
+    "s_36876157443c87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12e935e8-e37e-48dc-bad9-4b0d57ed8d14",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
