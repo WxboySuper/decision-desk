@@ -12,9 +12,12 @@ import { houseCountyCoverage, loadHouseCountyPieces, type HouseCountyPiece, type
 export interface HouseDistrict { id: string; number: number; d: string; bbox: Bounds; anchor: [number, number] }
 interface DistrictGeometry { congress: number; sourceYear: number; states: Record<string, HouseDistrict[]> }
 let geometryPromise: Promise<DistrictGeometry> | undefined;
+/** Set once fetched, so a map mounted later draws in its first frame. */
+let readyGeometry: DistrictGeometry | undefined;
 export function loadDistricts() {
-  return geometryPromise ??= fetch(`${import.meta.env.BASE_URL}broadcast/house-districts-119.json`)
+  return geometryPromise ??= fetch(`${import.meta.env?.BASE_URL ?? '/'}broadcast/house-districts-119.json`)
     .then(response => { if (!response.ok) throw new Error('District map could not be loaded.'); return response.json() as Promise<DistrictGeometry>; })
+    .then(geometry => (readyGeometry = geometry))
     .catch(error => { geometryPromise = undefined; throw error; });
 }
 function color(game: Game, contest: Contest | undefined) {
@@ -59,7 +62,7 @@ export function HouseDistrictMap({ game, state, stateName, races, selectedDistri
   zoomSelected?: boolean;
 }) {
   const version = useGameVersion(game);
-  const [districts, setDistricts] = useState<HouseDistrict[] | null>(null);
+  const [districts, setDistricts] = useState<HouseDistrict[] | null>(() => readyGeometry ? readyGeometry.states[state] ?? [] : null);
   const [regionGeometry, setRegionGeometry] = useState<CountyGeometry | null>(null);
   const [error, setError] = useState('');
   const [zoomDistrictId, setZoomDistrictId] = useState<string | null>(null);
@@ -85,8 +88,8 @@ export function HouseDistrictMap({ game, state, stateName, races, selectedDistri
   }, [regional, regionGeometry]);
   useEffect(() => {
     let active = true;
-    loadedState.current = null;
-    setDistricts(null); setError(''); setFocus(null); setZoomDistrictId(null);
+    loadedState.current = readyGeometry ? state : null;
+    setDistricts(readyGeometry ? readyGeometry.states[state] ?? [] : null); setError(''); setFocus(null); setZoomDistrictId(null);
     // Preserve a request already accepted for this state through StrictMode's
     // repeated setup; a genuine state change discards the previous request.
     setPendingZoom(current => current?.state === state ? current : null);

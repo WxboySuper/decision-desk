@@ -41,7 +41,7 @@
 .observer-chyron-banner.tone-first b{background:#efdf17;color:#454432}.observer-chyron-banner.tone-rival b{background:#5a6472}.observer-chyron-banner.tone-close b{background:#efdf17;color:#454432}
 @keyframes observer-chyron-in{from{transform:translateX(-1.5rem);opacity:0}}
 
-.observer-batch{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:#000b}
+.observer-batch{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:#070d16}
 .observer-batch-card{width:min(40rem,calc(100% - 2rem));max-height:80vh;overflow:auto;background:linear-gradient(#fff,#ececec);color:#151515;border-top:.6rem solid var(--station);padding:1.2rem 1.4rem;font-family:var(--obs-font);text-transform:uppercase}
 .observer-batch-card small{letter-spacing:.14em;opacity:.7;font-family:Arial,sans-serif}.observer-batch-card h2{margin:.2rem 0 .6rem;font-weight:400;font-size:2rem}
 .observer-batch-card ul{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.35rem}

@@ -14,6 +14,10 @@ for (const [w, h] of [[1280, 720], [1920, 1200], [2560, 1440], [1000, 1000]] as 
   ok(Math.abs(fit.width * fit.scale - w) < 0.01 && Math.abs(fit.height * fit.scale - h) < 0.01, `output ${w}x${h} has no margins`);
 }
 ok(fitFrame(1920, 1200).height === 900, 'the normal picture stays 16:9');
+// A see-through backdrop lets the bottom bar show through the whole animation.
+for (const [file, rule] of [['onair-cards.css', '#root .bcr-frame .observer-batch {'], ['studio-boards-base.css', '#root .observer-batch {'], ['bcr-studio-chyrons.css', '.bcr-frame .observer-batch {']]) {
+  ok(readFileSync(`src/ui/${file}`, 'utf8').includes(`${rule} background: var(--sc-canvas); }`), `${file}: the races-called card covers the picture behind it`);
+}
 console.log(`animation takeover: ${checks} checks passed`);
 // The studio chyrons style the rail with #root specificity, so the rule that hides it has to carry it too.
 ok(/^#root \.bcr-frame:has\(.*\) > :is\(\.lower-rail, \.observer-chyron\)\{display:none\}/m.test(program), 'program hides the bottom bar over the studio styles');

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { loadDistricts } from './HouseDistrictMap';
 import { Game } from '../sim/engine';
 import { Broadcast } from './Broadcast';
 import { BalanceLayoutSelect, BoardGraphic } from './BroadcastBoards';
@@ -39,6 +40,7 @@ type Mode = 'broadcast' | 'explore';
 
 /** Observer mode: follow a station's decision desk. The desk makes every call; you watch, browse and pause. */
 export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; onNew: () => void; onLoadSave?: (rec: SaveRecord) => void; party?: PartyControls }) {
+  useEffect(() => { void loadDistricts().catch(() => {}); }, []);
   useGameVersion(game);
   const station = game.scenario.observer!.station;
   const [mode, setMode] = useState<Mode>('broadcast');
