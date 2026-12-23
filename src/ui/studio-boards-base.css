@@ -522,7 +522,7 @@
 }
 #root .mr-race .mr-location { flex: 1; gap: 0.75cqw; align-items: baseline; }
 #root .mr-race .mr-location h2 { color: var(--sc-cyan-text); border: 0; padding: 0; font: 600 1.25cqw/1 var(--sc-font-ui); letter-spacing: 0.1em; }
-#root .mr-race .mr-location h1 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: var(--mr-title-size); line-height: 1; }
+#root .mr-race .mr-location h1 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: min(var(--mr-title-size), 10.5vh); line-height: 1; }
 #root .mr-race .mr-reporting { width: 12cqw; color: var(--sc-text); }
 #root .mr-race .mr-reporting b { color: var(--sc-text); font-size: 2.4cqw; }
 #root .mr-race .mr-reporting small { font-size: 1.05cqw; color: var(--sc-text-secondary); }
