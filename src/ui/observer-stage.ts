@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { DirectorItem } from './observer-director';
+import type { DirectorItem, ObserverDirectorItem } from './observer-director';
 
 /** A station-colored wipe sweeps across the stage to cover a change of picture. Times match the CSS. */
 export const WIPE_COVER_MS = 420;
@@ -11,6 +11,17 @@ export type WipePhase = 'idle' | 'cover' | 'reveal';
 
 /** Corrections and batch cards get a station alert before they air. */
 export const needsLeadIn = (item: DirectorItem): boolean => item.kind === 'retraction' || item.kind === 'batch';
+
+const racesOf = (item: ObserverDirectorItem): readonly string[] =>
+  'contestIds' in item ? item.contestIds : 'contestId' in item ? [item.contestId] : [];
+
+/** The picture under a graphic never shows the race being announced: its fade starts transparent. */
+export const raceUnderGraphic = (selected: string | null, item: ObserverDirectorItem): string | null =>
+  selected !== null && racesOf(item).includes(selected) ? null : selected;
+
+/** Once the graphic is done, and the wipe covers the stage, its race takes the picture. */
+export const raceAfterGraphic = (selected: string | null, item: ObserverDirectorItem): string | null =>
+  racesOf(item)[0] ?? selected;
 
 /** Cuts become transitions: wipe over the stage, make the change while it is fully covered, then wipe away.
  *  Only one wipe runs at a time; a request made during one is declined so the caller can try again. */

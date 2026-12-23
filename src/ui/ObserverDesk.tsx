@@ -9,7 +9,7 @@ import type { BoardKind } from './broadcast-graphics-types';
 import { CallGraphic } from './CallGraphic';
 import { ObserverClosing } from './ObserverClosing';
 import { ObserverLeadIn } from './ObserverLeadIn';
-import { needsLeadIn, useStageWipe, useWipeLeave } from './observer-stage';
+import { needsLeadIn, raceAfterGraphic, raceUnderGraphic, useStageWipe, useWipeLeave } from './observer-stage';
 import type { ObserverDirectorItem } from './observer-director';
 import { PresidentialProjection } from './PresidentialProjection';
 import { ObserverBatchCard } from './ObserverBatchCard';
@@ -72,11 +72,12 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
       const head = headRef.current;
       if (!head) return;
       setBoardOnAir(null);
+      setSelected(s => raceUnderGraphic(s, head));
       setPresented(head);
       setLeadIn(head.kind === 'event' ? false : needsLeadIn(head));
     });
   }, [director.current?.id, presented, boardOnAir, stage.phase]);
-  const leave = useWipeLeave(wipeTo, () => { setPresented(null); setLeadIn(false); director.dismiss(); });
+  const leave = useWipeLeave(wipeTo, () => { if (mode === 'broadcast' && presented) setSelected(s => raceAfterGraphic(s, presented)); setPresented(null); setLeadIn(false); director.dismiss(); });
   const reportBusy = useObserverClock(game, party, () => director.hasPending());
   useEffect(() => { reportBusy(busy); }, [busy]);
   const playing = party ? party.playing : game.playing;
@@ -138,8 +139,6 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
   }, [boardOnAir, wipeTo]);
   const current = presented;
   const currentContest = current && 'contestId' in current ? current.contestId : current?.kind === 'batch' ? current.contestIds[0] : null;
-  useEffect(() => { if (mode === 'broadcast' && currentContest) setSelected(currentContest); }, [mode, current?.id]);
-
   // Cards without their own animation to advance them get a short on-air beat.
   useEffect(() => {
     if (!current || leadIn || current.kind === 'president' || current.kind === 'closing' || current.kind === 'call') return;
