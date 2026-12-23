@@ -13,9 +13,11 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Random races in the control room's auto feed take filters on each item: offices, close races (within 2, 5 or 10 points) and a minimum vote in (5, 10, 25 or 50 percent). When nothing matches, the pick widens and the producer sees a note. (#89)
 
 ### Fixed
+- On air, the full-screen boards fit above the lower bars and the banner: no overlap, cut-off, empty band or scrolling, and the page number sits in the bottom band. The primary candidate cards keep their portraits inside the frame. (#97)
 - On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
 
 ### Changed
+- On-air boards set their figures in the heavy condensed display face instead of monospace. Coming up and just closed fill their panel. (#97)
 - The on-air lower third and ticker read from across a room: heavy condensed figures, solid party blocks with white figures, and bigger names and labels, in the same space on screen. (#96)
 - Broadcast call animations reveal on the alert beats, keep projection text readable, and leave the called race on air with its current results. The build-up shows the state's counties blank, or lights the House district while zooming to it. (#91)
 - The control room starts each polls-closing countdown by itself, and all five seconds show after the transition clears. Turn it off with "Start poll countdowns automatically". (#88)
