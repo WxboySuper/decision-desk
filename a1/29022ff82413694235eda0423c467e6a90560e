@@ -1,0 +1,19 @@
+src/ui/whats-new.ts
+  s_628e68dfc0f52d::t_3a56e77d006f1a 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a129022ff82413694235eda0423c467e6a90560e",
+  "prompts": {},
+  "sessions": {
+    "s_628e68dfc0f52d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5ef85ed2ffeoFoyg5ommZy6ma",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
