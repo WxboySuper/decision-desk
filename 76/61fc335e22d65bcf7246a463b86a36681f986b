@@ -1,0 +1,28 @@
+src/ui/LiveSidebar.tsx
+  s_f3c03bf0bb165c::t_3c06a51981e8fe 185
+tests/race-read-ui.test.tsx
+  s_f3c03bf0bb165c::t_5c75675bb26386 27
+src/ui/RaceBoard.tsx
+  s_f3c03bf0bb165c::t_04061c12e81b16 153
+src/ui/whats-new.ts
+  s_f3c03bf0bb165c::t_d9bdae428a762a 3-6
+CHANGELOG.md
+  s_f3c03bf0bb165c::t_ffeb0d646d332c 12,14
+  s_f3c03bf0bb165c::t_0b1d20b8429157 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7661fc335e22d65bcf7246a463b86a36681f986b",
+  "prompts": {},
+  "sessions": {
+    "s_f3c03bf0bb165c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a497-cc90-7612-bc9b-c0f1a5b4e0a1",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
