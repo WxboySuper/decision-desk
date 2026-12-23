@@ -1,0 +1,39 @@
+src/ui/BroadcasterParts.tsx
+  s_36876157443c87::t_8c0114141b1a10 75
+  s_36876157443c87::t_3304d372d10a79 4
+src/ui/broadcast-rail.ts
+  s_36876157443c87::t_efb1b358dbcb2f 42-57
+  s_36876157443c87::t_6ec3766dca4c34 3
+src/ui/bcr-studio-chyrons.css
+  s_36876157443c87::t_c92c5a263e98b4 94-97
+  s_36876157443c87::t_868e801013512e 65-66,72
+  s_36876157443c87::t_80f2db6788dd7f 85-86
+  s_36876157443c87::t_aa1f941644237b 38-41
+  s_36876157443c87::t_024eb55780de23 157
+src/ui/BroadcastRail.tsx
+  s_36876157443c87::t_7344c9881f1870 6,10-11
+  s_36876157443c87::t_c419d9b64cb502 173
+  s_36876157443c87::t_89e63cc85adcfc 188
+  s_36876157443c87::t_7779bf00b09b7d 128-139
+  s_36876157443c87::t_5bc93f3707086b 152
+  s_36876157443c87::t_86f0ea7daf189a 196-201
+  s_36876157443c87::t_fee6e5d2ad1213 123
+  s_36876157443c87::t_6aec3a67f00412 207,210
+  s_36876157443c87::t_421b2f4ede8df5 147-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "333ce7e830a9c7b98c8153e497a2f410aeb521f4",
+  "prompts": {},
+  "sessions": {
+    "s_36876157443c87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12e935e8-e37e-48dc-bad9-4b0d57ed8d14",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}

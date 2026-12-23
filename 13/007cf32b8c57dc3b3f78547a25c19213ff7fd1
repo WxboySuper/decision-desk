@@ -1,0 +1,31 @@
+tests/broadcast-lower-third-style.test.ts
+  s_3de11d6077aa5a::t_8c0043cad1e91d 70-74
+tests/broadcast-rail-ui.test.tsx
+  s_d9018765f6b287::t_9c04386d5feb34 76-87
+tests/broadcast-rail.test.ts
+  s_d9018765f6b287::t_4cea0ce1358b7e 4-5,70-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "13007cf32b8c57dc3b3f78547a25c19213ff7fd1",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_d9018765f6b287": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ee68f6e-7250-4d0b-a76b-73f511621fe2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
