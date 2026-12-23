@@ -1,6 +1,6 @@
-// Lower-third style contract: the on-air bars must read at a distance. Figures use the heavy condensed display face,
-// never the monospace face. Labels, figures and the ticker set readable sizes in the program stylesheet itself, and the
-// rundown keeps a fixed height so the picture above it has a known size.
+// Broadcast rail style contract: the on-air bars must read at a distance. Figures use the heavy condensed display face,
+// never the monospace face. The main row and the ticker row set readable sizes in the program stylesheet itself, and the
+// lower area keeps a fixed height so the picture above it has a known size.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,22 +27,24 @@ let checks = 0;
 const ok = (value: unknown, message: string) => { checks++; assert.ok(value, message); };
 
 // Figures: every rule that sets them uses the display face. No rule sets the monospace face on a figure.
-for (const part of ['.obr-pct', '.obr-votes', '.obr-side b', '.obr-note b', '.obr-clock i', '.obr-clock em', '.observer-ticker-crawl']) {
+for (const part of ['.rail-figure', '.rail-poll i', '.rail-poll em', '.rail-seats', '.observer-ticker-crawl']) {
   const bodies = bodiesFor(part);
   ok(bodies.length > 0, `${part} has a rule in the program stylesheet`);
   ok(!bodies.some(body => body.includes('--sc-font-mono')), `${part} figures do not use the monospace face`);
   ok(bodies.some(body => body.includes('--sc-font-display')), `${part} figures use the heavy condensed display face`);
 }
 
-// Readable floors, in rem (16px = 1rem). The bars keep their footprint, so these are the floors of the set sizes.
+// Readable floors, in rem (16px = 1rem). The rail keeps its footprint, so these are the floors of the set sizes.
 const minimums: Record<string, number> = {
-  '.obr-tag small': 0.9,
-  '.obr-votes': 0.95,
-  '.obr-name': 1.5,
-  '.obr-pct': 2.75,
-  '.obr-clock b': 0.95,
-  '.observer-ticker-headline': 1.4,
-  '.observer-ticker-crawl': 1.05,
+  '.rail-race b': 1.2,
+  '.rail-race small': 0.9,
+  '.rail-race em': 0.85,
+  '.rail-name': 1.5,
+  '.rail-figure': 2.75,
+  '.rail-poll b': 0.9,
+  '.rail-poll em': 2,
+  '.rail-seats': 1,
+  '.observer-ticker-crawl': 1,
 };
 for (const [part, min] of Object.entries(minimums)) {
   const size = remFor(part);
@@ -50,16 +52,19 @@ for (const [part, min] of Object.entries(minimums)) {
   ok((size ?? 0) >= min, `${part} is at least ${min}rem (it is ${size}rem)`);
 }
 
-// The lower area (rundown plus ticker) keeps the footprint the full-screen boards are sized for: at most 8rem (128px).
-// A taller lower area clips the four-candidate primary board, which is not yet aware of the bars.
+// The lower area (main row plus ticker row) keeps the footprint the full-screen boards are sized for: exactly 7.9rem
+// (126px), the height the separate lower third and ticker took together. A taller lower area clips the four-candidate
+// primary board, which is not yet aware of the bars.
 const heightOf = (selector: string) => {
   const rule = rules.find(r => r.selector === selector);
   const value = rule && /height\s*:\s*([\d.]+)rem/.exec(rule.body)?.[1];
   return value === undefined ? null : Number(value);
 };
-const rundown = heightOf('#root .bcr-frame .observer-rundown');
+const lower = heightOf('#root .bcr-frame .lower-rail');
+const main = heightOf('#root .bcr-frame .rail-main');
 const ticker = heightOf('#root .bcr-frame .observer-ticker');
-ok(rundown !== null && ticker !== null, 'the rundown and the ticker set fixed heights');
-ok((rundown ?? 0) + (ticker ?? 0) <= 8, `the lower area stays within 8rem (it is ${(rundown ?? 0) + (ticker ?? 0)}rem)`);
+ok(main !== null && ticker !== null, 'the main row and the ticker row set fixed heights');
+ok(lower === null, `the lower area takes its height from its rows (it sets ${lower}rem)`);
+ok((main ?? 0) + (ticker ?? 0) <= 7.9, `the two rows fit in the lower area (${main}rem + ${ticker}rem)`);
 
 console.log(`broadcast lower third style: ${checks} checks passed`);
