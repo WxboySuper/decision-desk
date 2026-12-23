@@ -1,7 +1,8 @@
 // Broadcast rail rules, checked without rendering: which candidates a race block shows, the shares its vote meter
 // draws, the two-sided chamber meter, and the roll that moves a figure to its new value.
 import assert from 'node:assert/strict';
-import { balanceShares, railCandidates, raceMeter, rollValue } from '../src/ui/broadcast-rail';
+import { balanceShares, railCandidates, raceMeter, railFitRem, railNameSize, rollValue } from '../src/ui/broadcast-rail';
+import { displayNameEm } from '../src/ui/name-fit';
 import type { Contest } from '../src/sim/types';
 
 let checks = 0;
@@ -65,5 +66,14 @@ near(rollValue(10, 50, 1), 50, 'a roll lands on the new value');
 near(rollValue(10, 50, 3), 50, 'progress past the end holds the new value');
 ok(rollValue(0, 100, 0.5) > 50 && rollValue(0, 100, 0.5) < 100, 'a roll is partway at the midpoint');
 ok(rollValue(0, 100, 0.25) < rollValue(0, 100, 0.5), 'a roll moves forward as time passes');
+
+// Nothing is cut off with an ellipsis: a title, a name or a box line shrinks to fit its slot, so the longest state name
+// and a long surname show whole.
+const LONGEST = "DISTRICT OF COLUMBIA";
+const fitted = railFitRem(LONGEST, 1.45, 13.6);
+ok(displayNameEm(LONGEST) * fitted <= 13.6 + 1e-9, "the longest state name fits its race block on one line");
+ok(fitted <= 1.45 && fitted >= 1.2, "a state name that fits keeps a readable size (it is " + fitted + "rem)");
+ok(railFitRem("NEW HAMPSHIRE", 1.8, 13.6) <= 1.8, "a closing-box state name is capped at its maximum size");
+ok(railNameSize("OKONKWO-ABIOLA", 2.1, 11.3).startsWith("min(2.1rem, calc((100cqw - 11.3rem) * 0.94 / "), "a surname sizes against its own segment width");
 
 console.log(`broadcast rail: ${checks} checks passed`);

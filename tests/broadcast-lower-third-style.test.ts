@@ -67,4 +67,9 @@ ok(main !== null && ticker !== null, 'the main row and the ticker row set fixed 
 ok(lower === null, `the lower area takes its height from its rows (it sets ${lower}rem)`);
 ok((main ?? 0) + (ticker ?? 0) <= 7.9, `the two rows fit in the lower area (${main}rem + ${ticker}rem)`);
 
+
+// Nothing is cut off with an ellipsis: the rail sets its text to fit, never to truncate.
+const truncating = rules.filter(r => /text-overflow\s*:\s*ellipsis/.test(r.body) && (r.selector.includes("rail-") || r.selector.includes("observer-ticker-headline")));
+ok(truncating.length === 0, "no rail or headline rule truncates with an ellipsis (" + truncating.map(r => r.selector).join(", ") + ")");
+
 console.log(`broadcast lower third style: ${checks} checks passed`);

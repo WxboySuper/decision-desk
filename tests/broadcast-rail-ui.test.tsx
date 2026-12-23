@@ -73,4 +73,16 @@ const primary = renderToStaticMarkup(<BroadcastRail {...base({ game: primaryGame
 ok(primary.includes('class="rail-race"'), 'a primary shows its race or delegate block in the main row');
 ok(primary.includes('aria-label="Lower third"'), 'the primary rail renders the main row');
 
+
+// Nothing is cut off: the longest state name shows whole in the race block, the office and the count sit on their own
+// line below it, a surname and the closing-box state carry a fitted size, and the closing box stacks its state name.
+const placeOf = (c: { kind: string; label: string; stateName: string }) => (c.kind === "HOU" || c.kind === "PRES_CD" ? c.label : c.stateName);
+const longest = game.contests.reduce((a, c) => (placeOf(c).length > placeOf(a).length ? c : a));
+const longRace = render({ lt: { kind: "race", contestId: longest.id } as LowerThird, shot: { kind: "race", contestId: longest.id } });
+const title = /class="rail-race"><b[^>]*>([^<]*)<\/b>/.exec(longRace)?.[1];
+ok(title === placeOf(longest).toUpperCase(), "the longest place name shows whole in the race block (got " + title + ")");
+ok(/<small[^>]*>(PRESIDENT|SENATE|HOUSE|GOVERNOR)[^<]*% IN<\/small>/.test(three), "the office and the count sit on the line below the place");
+ok(/class="rail-name" style="font-size:min\(/.test(three), "a candidate surname is sized to fit its segment");
+ok(/<i style="font-size:min\(/.test(three), "the closing box state name is sized to fit its box");
+
 console.log(`broadcast rail UI: ${checks} checks passed`);
