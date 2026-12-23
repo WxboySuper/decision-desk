@@ -54,7 +54,7 @@ import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './d
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
 import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, officeOf, RANDOM_OFFICES, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, randomRaceOptionsOf, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
 import { RandomRaceFilters } from './broadcaster-random-filters';
-import { Fit, Popover, RecapDialog, ShotContext, Ticker, TRANSITIONS, TransitionOverlays, TransitionedPicture, TransitionSelect, useStageTransition, useUltrawide, type Line, REVEAL_MS } from './BroadcasterParts';
+import { Fit, Popover, RecapDialog, ShotContext, TRANSITIONS, TransitionOverlays, TransitionedPicture, TransitionSelect, useStageTransition, useUltrawide, type Line, REVEAL_MS } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
 import type { AirMethod, AutoFeedItem, AutoFeedSource, AutoFeedState, FeedItem, FeedState, HoldRules, Shot, ShotLogEntry, TransitionKind } from './broadcaster-types';
 import { projectionLandingShot, readyPreviousShot } from './projection-beats';
@@ -68,7 +68,8 @@ import { BalanceLayoutSelect } from './BroadcastBoards';
 import { formatCombo, loadKeymap, saveKeymap, type ShortcutAction } from './broadcaster-keys';
 import { BroadcasterOverlayPreview } from './BroadcasterOverlayPreview';
 import { BroadcasterFinale } from './BroadcasterFinale';
-import { LowerThirdView, OnAirGraphicView, ProgramPicture, ShotPicture, type AirGraphic, type LowerThird } from './broadcaster-program';
+import { OnAirGraphicView, ProgramPicture, ShotPicture, type AirGraphic, type LowerThird } from './broadcaster-program';
+import { BroadcastRail } from './BroadcastRail';
 import { BROADCAST_OUTPUT_CHANNEL, buildBroadcastOutputFrame, decodeOutputMessage, encodeOutputMessage } from './broadcaster-output';
 import { hasTauriShell, openBroadcastOutput } from './desktop';
 import { nightOverState, shouldOpenRecap } from './broadcaster-finale';
@@ -1631,7 +1632,6 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   useShortcuts(keyboardPanel || recapOpen ? { escape: shortcuts.escape } : shortcuts, { keymap, enabled: keyboardPanel !== 'settings' });
 
   const primaryParties = game.scenario.cycleSeason?.parties ?? [];
-  const previewLower = <LowerThirdView which={cue.lowerThird ?? frozen?.lt ?? lt} shot={previewShot} picture={previewGame} still={!mirror} primarySeason={primarySeason} />;
   const previewBanners = cue.banner ? [bannerFor('preview-cue', cue.banner.tag, cue.banner.text, cue.banner.tone)] : frozen?.banners ?? banners;
   const previewLines = cue.crawl?.map((text, i) => ({ id: `preview-crawl:${i}`, text })) ?? frozen?.crawlLines ?? crawlLines;
   const previewCrawlAuto = cue.crawl === null && (frozen?.crawlAuto ?? crawlAuto);
@@ -1720,8 +1720,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
             {kind === 'preview' && <>
               {(!mirror || !presented) && <ObserverChyron banners={previewBanners} stillAt={cue.banner ? 0 : frozen?.at} />}
               <Fragment key={frozen ? `frozen:${previewGame.version}` : 'mirror'}>
-                {previewLower}
-                <Ticker game={previewGame} station={station.name} headline={frozen ? frozen.headline : headlineOnAir} auto={previewCrawlAuto} lines={previewLines} still={!mirror} />
+                <BroadcastRail game={previewGame} lt={cue.lowerThird ?? frozen?.lt ?? lt} shot={previewShot} primarySeason={primarySeason} station={station.name} headline={frozen ? frozen.headline : headlineOnAir} crawlAuto={previewCrawlAuto} crawlLines={previewLines} still={!mirror} />
               </Fragment>
             </>}
           </div>

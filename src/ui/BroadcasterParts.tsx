@@ -42,7 +42,8 @@ export function ShotContext({ game, shot, onSelect, children }: { game: Game; sh
 export type Line = { id: string; text: string };
 
 /** The ticker, drawn as the observer draws it, with a crawl the producer can write. */
-export function Ticker({ game, station, headline, auto, lines, still = false }: { game: Game; station: string; headline: Line | null; auto: boolean; lines: Line[]; still?: boolean }) {
+/** The on-air ticker. `pinned` is an optional fixed element beside the crawl (the broadcast rail's balance meter). */
+export function Ticker({ game, station, headline, auto, lines, still = false, pinned = null }: { game: Game; station: string; headline: Line | null; auto: boolean; lines: Line[]; still?: boolean; pinned?: ReactNode }) {
   const [autoLines, setAutoLines] = useState<string[]>(() => crawlItems(game, station).map(i => i.text));
   useEffect(() => {
     if (!auto || still) return;
@@ -68,6 +69,7 @@ export function Ticker({ game, station, headline, auto, lines, still = false }: 
   }, [text]);
   return <footer className="observer-ticker" aria-label="Ticker">
     <div className="observer-ticker-tag"><b>{station}</b><small>DECISION DESK</small></div>
+    {pinned}
     <div className="observer-ticker-body">
       {headline && <div className="observer-ticker-headline" key={headline.id}>{headline.text}</div>}
       {text && <div ref={crawlBody} className="observer-ticker-crawl" aria-hidden="true"><div className={`observer-ticker-track${loop ? '' : ' is-static'}`} style={{ animationDuration: `${seconds}s` }}><span ref={crawlSpan}>{text}</span>{loop && <span>{text}</span>}</div></div>}
