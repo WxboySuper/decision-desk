@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_bc154692a248d6 23
+src/ui/GovernorGraphic.tsx
+  s_55a6ce4d6e8c2d::t_3ca5e22b0448fb 27
+src/ui/onair-primary.css
+  s_55a6ce4d6e8c2d::t_0224ecf945cea1 165-172
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_56a63697811f3f 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ce7cd3c0e809e4f383910681549e983e527b41a1",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
