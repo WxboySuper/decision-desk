@@ -1,0 +1,28 @@
+tests/onair-race-style.test.ts
+  s_6cac0a3d9b9717::t_166ef2d5e4fb3a 1-31
+src/ui/broadcaster-finale.css
+  s_6cac0a3d9b9717::t_8e9692e4b22a5c 29-59
+tests/suites.json
+  s_6cac0a3d9b9717::t_07b6b9ddce55f9 161
+src/main.tsx
+  s_6cac0a3d9b9717::t_0db4bcce0bfe81 45
+src/ui/onair-race.css
+  s_6cac0a3d9b9717::t_83b0c58d2c85f2 1-11,22-43
+  s_6cac0a3d9b9717::t_7a2ea549e6a392 12-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de128bfee735593eb81274723c775d3959c9e415",
+  "prompts": {},
+  "sessions": {
+    "s_6cac0a3d9b9717": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "881bf62a-6a5f-456c-8654-bc39065bc2ee",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
