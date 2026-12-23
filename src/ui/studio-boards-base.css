@@ -790,6 +790,8 @@
   color: var(--sc-gold-text);
   font: 700 1.25cqw/1.15 var(--sc-font-ui);
   letter-spacing: 0.06em;
+  white-space: nowrap;
+  max-width: none;
 }
 #root .bb-panel {
   background: var(--sb-panel);
@@ -1092,35 +1094,38 @@
 
 
 /* ── Race cards: state roundup, closest races, watchlist ────────────────────────────────────────────────────── */
-#root .bb-race-list { grid-auto-rows: auto; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: calc(.9 * var(--graphic-unit)); }
+#root .bb-race-list { grid-auto-rows: auto; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: calc(.7 * var(--graphic-unit)); min-height: 0; }
 #root .bb-race-row {
   grid-template-columns: minmax(0, 1fr) auto auto auto;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: calc(.35 * var(--graphic-unit)) calc(.9 * var(--graphic-unit));
-  padding: calc(.8 * var(--graphic-unit)) calc(1.2 * var(--graphic-unit));
+  gap: calc(.3 * var(--graphic-unit)) calc(.9 * var(--graphic-unit));
+  padding: calc(.45 * var(--graphic-unit)) calc(1.2 * var(--graphic-unit));
+  min-height: 0;
   border: 1px solid var(--sc-line);
   border-radius: 8px;
 }
-#root .bb-race-title { grid-area: 1 / 1; font: 700 calc(2.5 * var(--graphic-unit))/1.05 var(--sc-font-display); }
+#root .bb-race-title { grid-area: 1 / 1; font: 700 calc(2.3 * var(--graphic-unit))/1.05 var(--sc-font-display); }
 #root .bb-race-meta { grid-area: 1 / 2; }
-#root .bb-counted { grid-area: 1 / 3; display: flex; gap: calc(.9 * var(--graphic-unit)); align-items: baseline; font-size: calc(1.45 * var(--graphic-unit)); }
-#root .bb-race-row > .bb-status { grid-area: 1 / 4; display: block; font-size: calc(1.4 * var(--graphic-unit)); line-height: 1.5; padding-inline: calc(.8 * var(--graphic-unit)); white-space: nowrap; }
+#root .bb-counted { grid-area: 1 / 3; display: flex; gap: calc(.9 * var(--graphic-unit)); align-items: baseline; font-size: calc(1.35 * var(--graphic-unit)); }
+#root .bb-race-row > .bb-status { grid-area: 1 / 4; display: block; font-size: calc(1.3 * var(--graphic-unit)); line-height: 1.35; padding-inline: calc(.8 * var(--graphic-unit)); white-space: nowrap; }
 #root .bb-candidates,
 #root .bb-race-row > .bb-runner-placeholder { grid-area: 2 / 1 / 3 / -1; align-self: stretch; }
 #root .bb-candidates { grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
-#root .bb-race-row .bb-candidate { grid-template-columns: minmax(0, 1fr) auto; align-content: center; }
-#root .bb-race-row .bb-candidate > b { font: 600 calc(2.3 * var(--graphic-unit))/1.05 var(--sc-font-display); letter-spacing: .01em; }
-#root .bb-race-row .bb-candidate > span { font: 700 calc(2.7 * var(--graphic-unit))/1 var(--sc-font-display); }
-#root .bb-race-row .bb-candidate .bb-meter { height: calc(.5 * var(--graphic-unit)); margin-top: calc(.3 * var(--graphic-unit)); }
+/* One line per candidate: name, bar, share. A bar can never run into the next name. */
+#root .bb-race-row .bb-candidate { grid-template-columns: minmax(0, 46%) minmax(0, 1fr) calc(6.6 * var(--graphic-unit)); align-content: center; column-gap: calc(1 * var(--graphic-unit)); }
+#root .bb-race-row .bb-candidate > b { grid-area: 1 / 1; font: 600 calc(2.1 * var(--graphic-unit))/1.05 var(--sc-font-display); letter-spacing: .01em; }
+#root .bb-race-row .bb-candidate > span { grid-area: 1 / 3; text-align: right; font: 700 calc(2.3 * var(--graphic-unit))/1 var(--sc-font-display); }
+#root .bb-race-row .bb-candidate .bb-meter { grid-area: 1 / 2; align-self: center; height: calc(.7 * var(--graphic-unit)); margin-top: 0; }
 /* The title runs the full width of the card on its own line, so a long race name wraps on whole words. The flagged-by
    tags, figures and status sit on the second line, and the candidates take the rest of the card. A desk mark stacks
    under the title and wraps inside it. */
 #root .bb-race-row { grid-template-rows: auto auto minmax(0, 1fr); }
 #root .bb-race-row .bb-race-title { grid-area: 1 / 1 / 2 / -1; min-width: 0; }
-#root .bb-race-title:has(.bb-watch-tag) { grid-template-columns: minmax(0, 1fr); row-gap: calc(.3 * var(--graphic-unit)); }
-#root .bb-race-title > b { white-space: normal; overflow-wrap: break-word; }
-#root .bb-race-title .bb-watch-tag { white-space: normal; max-width: 100%; justify-self: start; }
-#root .bb-race-row > .bb-race-meta { grid-area: 2 / 1; }
+#root .bb-race-title:has(.bb-watch-tag) { display: flex; align-items: center; column-gap: calc(.8 * var(--graphic-unit)); }
+#root .bb-race-title > b { flex: 0 1 auto; min-width: 0; white-space: normal; overflow-wrap: break-word; }
+/* A desk mark takes only the room the title leaves on its line, so it can never push the card taller. */
+#root .bb-race-title .bb-watch-tag { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-color: transparent; }
+#root .bb-race-row > .bb-race-meta { grid-area: 2 / 1; min-width: 0; }
 #root .bb-race-row > .bb-counted { grid-area: 2 / 3; }
 #root .bb-race-row > .bb-status { grid-area: 2 / 4; }
 #root .bb-race-row > .bb-candidates,

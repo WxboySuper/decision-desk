@@ -1,5 +1,5 @@
 // Race card fit contract (#97 review). A race title always shows whole: a desk mark or watch tag never takes its
-// width. The tag stacks under the title in its own line, and the title wraps instead of being squeezed to nothing.
+// width. The mark takes only leftover room on the title line, and the title wraps instead of being squeezed to nothing.
 // Read from the Studio Command board stylesheet.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -14,12 +14,13 @@ const bodiesFor = (selector: string) => rules.filter(r => r.selector.includes(se
 let checks = 0;
 const ok = (value: unknown, message: string) => { checks++; assert.ok(value, message); };
 
-// The title cell stacks its tag under the title: a single column, not the title-and-tag pair the broadcast sheet uses.
+// The desk mark sits after the title and only takes leftover room (flex basis 0), so it cannot squeeze the title.
 const titleWithTag = bodiesFor('.bb-race-title:has(.bb-watch-tag)');
-ok(/grid-template-columns\s*:\s*minmax\(0,\s*1fr\)\s*;/.test(titleWithTag) && !/auto/.test(titleWithTag.match(/grid-template-columns\s*:[^;]*/)?.[0] ?? ''), 'a race title with a desk mark or tag stacks in one column, not beside the tag');
+ok(/display\s*:\s*flex/.test(titleWithTag), 'a race title with a desk mark lays out on one line');
+ok(/flex\s*:\s*1 1 0\s*;/.test(bodiesFor('#root .bb-race-title .bb-watch-tag')), 'the desk mark only takes the room the title leaves');
 
 // The title wraps rather than being cut off: no nowrap or ellipsis on the title itself.
-const titleBody = bodiesFor('#root .bb-race-title');
+const titleBody = rules.filter(r => /\.bb-race-title( > b)?$/.test(r.selector)).map(r => r.body).join(';');
 ok(!/white-space\s*:\s*nowrap/.test(titleBody) && !/text-overflow\s*:\s*ellipsis/.test(titleBody), 'race titles wrap instead of truncating');
 
 // The title cell can shrink in the row grid (min-width 0), so a long tag cannot push it to nothing.
