@@ -1,0 +1,82 @@
+src/ui/HouseSeatsMap.tsx
+  s_8f27c26e6edba7::t_20ce0710b9ee9e 1,7,29-30,43,49-52,55-57,62-63,72-73,75-76
+src/ui/Broadcast.tsx
+  s_8f27c26e6edba7::t_2df9f56930deb4 12,69-70,92,102-103
+  s_8f27c26e6edba7::t_8c7b7044a02689 81-82
+src/ui/BroadcasterPrep.tsx
+  s_8f27c26e6edba7::t_cef30139699bbf 81
+src/ui/broadcaster-types.ts
+  s_8f27c26e6edba7::t_53efc46f3f4aca 48-49
+tests/broadcaster-cue.test.ts
+  s_8f27c26e6edba7::t_f7961ac3db74c8 56,104
+tests/house-call-results.test.tsx
+  s_8f27c26e6edba7::t_9e5035fbb72fc2 43
+  s_8f27c26e6edba7::t_e449d6fc784823 46
+tests/map-results-layout.test.tsx
+  s_8f27c26e6edba7::t_ba4189883de0c4 48-51,53-54
+  s_8f27c26e6edba7::t_188e5031030ffb 52
+  s_8f27c26e6edba7::t_2562d019f84877 125-131
+CHANGELOG.md
+  s_8f27c26e6edba7::t_a196baada58187 13
+src/ui/ChamberGraphic.tsx
+  s_8f27c26e6edba7::t_76a326debe989f 68
+  s_8f27c26e6edba7::t_a9d7b4f139d560 98
+src/ui/LiveSidebar.tsx
+  s_8f27c26e6edba7::t_e977c452b24e2f 174
+src/ui/PrimaryBroadcast.tsx
+  s_8f27c26e6edba7::t_20a3a24cc647fa 8,92
+src/ui/house-graphic.css
+  s_8f27c26e6edba7::t_5189eafe4f3277 2-3
+  s_8f27c26e6edba7::t_57f2a982dcf2fc 1
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_8f27c26e6edba7::t_e5fbdccce93d46 102,143,146
+  s_8f27c26e6edba7::t_3a9cb368dd91e4 124
+  s_8f27c26e6edba7::t_4f00e698a9bae9 208-210
+src/ui/CallGraphic.tsx
+  s_8f27c26e6edba7::t_cf65db876b5e3a 151
+src/ui/whats-new.ts
+  s_8f27c26e6edba7::t_443ede8b017a9c 4-6
+  s_8f27c26e6edba7::t_557dbde2b640d3 3
+src/ui/HouseDistrictMap.tsx
+  s_8f27c26e6edba7::t_dd89572cfb5d37 333
+  s_8f27c26e6edba7::t_8ee88753654ed9 197,246-247,299,320
+  s_8f27c26e6edba7::t_b9f2f46b3a9d40 54,63-64
+src/ui/HouseGraphic.tsx
+  s_8f27c26e6edba7::t_91f4a6ce007250 2-7,9-11,15-16,19-20,22,24-29,33-36,38-54,57-61,63-66,69-72
+  s_8f27c26e6edba7::t_82c79b0c75c310 12-14,31-32
+  s_8f27c26e6edba7::t_18d69bdaba76c7 62,67
+  s_8f27c26e6edba7::t_954cb8f9c2a60a 8,21,68
+  s_8f27c26e6edba7::t_c3e9e2a2cf3125 56
+  s_8f27c26e6edba7::t_008caffbc27b99 1,30,37
+  s_8f27c26e6edba7::t_804d49c9314f22 17-18,23
+  s_8f27c26e6edba7::t_41c024205e4018 55
+src/ui/BroadcasterDesk.tsx
+  s_8f27c26e6edba7::t_1ef7fa3341765e 79,1924
+  s_8f27c26e6edba7::t_37849ec66b9962 1380
+src/ui/HousePanel.tsx
+  s_8f27c26e6edba7::t_b6cba65cdf52c8 2,4,6
+src/main.tsx
+  s_8f27c26e6edba7::t_8b29438b5dcb46 16
+tests/original-boards-fixes.test.tsx
+  s_8f27c26e6edba7::t_c95a4f8d8bb7bf 9,99
+src/ui/house-county-results.css
+  s_8f27c26e6edba7::t_24b10596f1baec 69-70
+src/ui/broadcaster-program.tsx
+  s_8f27c26e6edba7::t_99b59b7baa9cdf 13,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0be1115a2d4401b265130caf356129b0e4feb537",
+  "prompts": {},
+  "sessions": {
+    "s_8f27c26e6edba7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a4a1-40ac-7d11-ae4a-5f8bc99cdbfa",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
