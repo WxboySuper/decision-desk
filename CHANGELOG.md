@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Changed
+- House race lists now identify the lead figure as the margin. (#NNN)
+
 ### Fixed
 - In the viewer, animations and transitions fill the broadcast picture only; the app header and controls stay visible (#108)
 

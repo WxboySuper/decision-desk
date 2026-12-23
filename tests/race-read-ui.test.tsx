@@ -24,6 +24,7 @@ const plain = render(<LiveSidebar game={game} side="right" />);
 const withReads = render(<LiveSidebar game={game} side="right" reads />);
 
 ok(!plain.includes('race-read-chip'), 'the list without reads shows no read chips');
+ok(withReads.includes('aria-label="Margin '), 'the sidebar labels the lead figure as margin');
 ok(!optionValues(plain).includes('changes') && !sortValues(plain).includes('gap'), 'the list without reads keeps its filters and sorts');
 ok(optionValues(withReads).includes('changes'), 'the reads list offers the lead change, flip, upset or near call filter');
 ok(sortValues(withReads).includes('gap'), 'the reads list offers the biggest gap sort');

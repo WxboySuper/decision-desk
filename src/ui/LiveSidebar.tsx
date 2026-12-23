@@ -182,7 +182,7 @@ export function LiveSidebar({ game, side, onSide, marks, markReason, deskWatch, 
                 </span>}
                 <span className="live-row-line">
                   {li >= 0
-                    ? <span style={{ color: partyColor(c.cands[li].party) }}>{c.cands[li].last} ({c.cands[li].party}) {fmtPct(leadMargin(c))}</span>
+                    ? <span style={{ color: partyColor(c.cands[li].party) }}>{c.cands[li].last} ({c.cands[li].party}) <span aria-label={`Margin ${fmtPct(leadMargin(c))}`} title="Margin">{fmtPct(leadMargin(c))}</span></span>
                     : <span className="muted">{closed ? 'awaiting votes' : 'polls open'}</span>}
                   <span className="live-row-model">{showModel && c.model && c.total > 0 ? pLabel(c.model.p) : ''}</span>
                 </span>

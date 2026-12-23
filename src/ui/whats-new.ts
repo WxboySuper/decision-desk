@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'House margins',
+    items: ['House race lists now label the lead figure as the margin.'],
+  },
+  {
     title: 'Maps first',
     items: [
       'Senate and House graphics now open on the map. The other views are still one click away.',
