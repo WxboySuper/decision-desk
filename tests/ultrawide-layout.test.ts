@@ -1,13 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const raceCss = readFileSync('src/ui/map-results.css', 'utf8');
-const raceRule = raceCss.match(/\.mr-race \.mr-candidates\s*\{([^}]*)\}/)?.[1] ?? '';
-assert.doesNotMatch(raceRule, /overflow\s*:\s*auto\b/, 'race results must not introduce a scrollbar');
-assert.match(raceRule, /overflow\s*:\s*(?:visible|hidden)\b/, 'race results keep both rows in the visible broadcast area');
-const candidateRule = raceCss.match(/\.mr-race \.mr-candidate,\.mr-race \.mr-has-others \.mr-candidate:first-child,\.mr-race \.mr-has-others \.mr-candidate:nth-child\(2\)\s*\{([^}]*)\}/)?.[1] ?? '';
-assert.match(candidateRule, /flex:\s*1 1 0/, 'race cards share the scoreboard height');
-assert.match(candidateRule, /min-height:\s*0/, 'race cards can shrink to fit ultrawide height');
+const raceCss = readFileSync('src/ui/studio-boards-base.css', 'utf8');
+assert.match(raceCss, /\.mr-candidates:not\(\.mr-has-others\) \.mr-candidate\s*\{\s*flex:\s*1 1 0;\s*min-height:\s*0;/, 'two race cards share the scoreboard height');
+assert.match(raceCss, /\.mr-race \.mr-candidates\s*\{[^}]*overflow:\s*auto/, 'longer fields can still be scrolled');
+assert.match(raceCss, /min-height:\s*7\.6cqw/, 'longer fields keep readable rows');
 
 const governorCss = readFileSync('src/ui/governor.css', 'utf8');
 assert.match(governorCss, /\.governor-heading h2\{[^}]*font:[^;]*min\(/, 'governor title size is capped to the graphic height on ultrawide frames');
