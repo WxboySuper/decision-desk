@@ -577,6 +577,8 @@
   color: var(--sc-text);
   overflow: hidden;
 }
+/* Two candidates share the scoreboard height; longer fields keep their row size and scroll. */
+#root .mr-race .mr-candidates:not(.mr-has-others) .mr-candidate { flex: 1 1 0; min-height: 0; }
 #root .mr-race .mr-candidate.mr-winner { outline: 2px solid var(--sc-gold); outline-offset: -2px; }
 #root .mr-race .mr-portrait { grid-column: 1; grid-row: 1 / 3; position: relative; inset: auto; width: auto; background: color-mix(in srgb, var(--mr-party) 26%, var(--sc-surface)) !important; }
 #root .mr-race .mr-portrait .bc-portrait { width: 100%; height: 100%; background: transparent; }

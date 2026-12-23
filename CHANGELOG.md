@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- Race results and the Governors at this hour graphic now fit ultrawide broadcast frames without clipping. (#114)
 - The House and state heading stays inside its band on ultrawide race calls. (#113)
 - Race call projections reveal the results at 7.4 seconds and end at 12 seconds, giving the call more time on screen. (#113)
 - In the viewer, animations and transitions fill the broadcast picture only; the app header and controls stay visible (#108)
