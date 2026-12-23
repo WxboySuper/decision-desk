@@ -13,6 +13,7 @@ import './ui/contingent.css';
 import './ui/tutorial.css';
 import './ui/broadcast.css';
 import './ui/chamber.css';
+import './ui/house-graphic.css';
 import './ui/presidential-totals.css';
 import './ui/call-graphic.css';
 import './ui/state-call-projection.css';

@@ -45,6 +45,8 @@ export type ShotLogEntry = { t: number; shot: Shot };
 export type Shot =
   | { kind: 'chamber'; view: 'president' | 'senate' | 'governors' | 'house' }
   | { kind: 'race'; contestId: string }
+  /** Shared state-by-state House map and paged district list. */
+  | { kind: 'house-state'; state: string }
   /** A full-frame information board (see broadcast-graphics-types.ts). `state` for the state roundup. */
   | { kind: 'board'; board: BoardKind; state?: string; closeT?: number; office?: Chamber }
   /** Primary season: the delegate count (both parties, or one). */

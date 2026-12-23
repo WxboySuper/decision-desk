@@ -40,10 +40,10 @@ while (game.t < race.closeT + 30) game.endTurn();
 ok(game.call(race.id, race.winner).ok, 'House call is accepted by the actual game');
 const noop = () => {};
 const markup = renderToStaticMarkup(<Ctx.Provider value={{ game, mp: null, selected: race.id, select: noop, view: 'broadcast', setView: noop, openReport: noop, openSaves: noop }}><CallGraphic game={game} contestId={race.id} onContinue={noop}/></Ctx.Provider>);
-ok(markup.includes('bc-map-results') && markup.includes('house-district-map'), 'the called House result mounts the district map');
+ok(markup.includes('house-graphic') && markup.includes('house-district-map'), 'the called House result mounts the shared district view');
 ok(markup.includes('Loading Kentucky districts'), 'the map opens directly to the called state');
 ok(!markup.includes('housegrid'), 'the default House result does not substitute the national tile grid');
-ok(markup.includes('aria-label="House results display"'), 'call footer exposes the saved map/tile choice');
+ok(!markup.includes('aria-label="House results display"') && !markup.includes('house-call-view'), 'the House call artwork has no duplicate display switch');
 ok(markup.includes('state-call-animation-layer') && markup.includes('data-house-call-art'), 'the accepted House call starts with its projection animation');
 ok(markup.includes('Replay animation'), 'House calls can replay the projection');
 

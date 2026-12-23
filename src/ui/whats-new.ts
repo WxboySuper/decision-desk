@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'House results',
+    items: ['The House desk and broadcast now share national, state and district views. Open a state for its paged district list, then a district for county results.'],
+  },
+  {
     title: 'House margins',
     items: ['House race lists now label the lead figure as the margin.'],
   },

@@ -10,6 +10,7 @@ import type { ChyronBanner } from './ObserverChyron';
 import type { Line, TransitionPhase } from './BroadcasterParts';
 import type { PrimaryParty } from './primary-party';
 import { Broadcast } from './Broadcast';
+import { HouseGraphic } from './HouseGraphic';
 import { BoardGraphic } from './BroadcastBoards';
 import { CallGraphic } from './CallGraphic';
 import { PrimaryBroadcast } from './PrimaryBroadcast';
@@ -40,6 +41,7 @@ export function ShotPicture({ board, picture, page, shot, primarySeason, station
 }): ReactNode {
   // The program always carries the lower scroll bar (the ticker), so boards drop their station footer here.
   if (board) return <BoardGraphic board={board} station={station} year={year} page={page} bars />;
+  if (shot?.kind === 'house-state') return <HouseGraphic game={picture} clean initialView="state" initialState={shot.state}/>;
   if (!primarySeason) return <Broadcast game={picture} clean />;
   const contest = shot?.kind === 'race' ? picture.byId.get(shot.contestId) : undefined;
   // The delegate count airs as a fitted board on the same frame as every other board; race shots keep their own graphic.

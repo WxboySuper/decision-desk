@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Changed
+- The House desk, broadcast and producer graphics share national, paged state and county views. (#110)
 - House race lists now identify the lead figure as the margin. (#NNN)
 
 ### Fixed
