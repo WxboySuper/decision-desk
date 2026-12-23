@@ -1,0 +1,19 @@
+tests/broadcast-lower-third-style.test.ts
+  s_2868695fbfebd1::t_f37ff0193bee27 37,39-45,53-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac6db3b44812bb56a6d79391cd774cd9a9118256",
+  "prompts": {},
+  "sessions": {
+    "s_2868695fbfebd1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f4e8f98-7a8f-4a1b-8cde-a6273a1ca214",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
