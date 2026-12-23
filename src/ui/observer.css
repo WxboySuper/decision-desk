@@ -16,6 +16,21 @@
 .observer-tabs button{background:transparent;color:inherit;border:0;border-bottom:2px solid transparent;padding:.3rem .8rem;cursor:pointer;font:inherit}
 .observer-tabs button.on{border-color:var(--station)}
 .observer-races{padding:0 .9rem 1rem;overflow:auto}
+.observer-explore-body{gap:.65rem;padding:0 .8rem .7rem;background:var(--sc-broadcast-field);background-size:var(--sc-broadcast-field-size)}
+.observer-tabs{padding:.55rem .7rem 0;border-bottom:1px solid var(--sc-line)}
+.observer-tabs button{padding:.65rem 1rem;color:var(--sc-text-secondary);font-family:var(--sc-font-mono);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.observer-tabs button.on{color:var(--sc-cyan-text);border-bottom:3px solid var(--station)}
+.explore-live,.explore-race-workspace{min-width:0;min-height:0;flex:1;overflow:hidden;border:1px solid var(--sc-line);border-radius:var(--sc-radius-card);background:var(--sc-surface);box-shadow:0 12px 30px #0002}
+.explore-live>header,.explore-race-workspace>header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1rem;background:var(--sc-surface-raised);border-bottom:1px solid var(--sc-line)}
+.explore-live>header small,.explore-race-workspace>header small{color:var(--sc-cyan-text);font:700 .68rem var(--sc-font-mono);letter-spacing:.14em}
+.explore-live>header h2,.explore-race-workspace>header h2{margin:.15rem 0 0;color:var(--sc-text);font:700 1.35rem var(--sc-font-display);text-transform:uppercase}
+.explore-live>header>span,.explore-count span{color:var(--sc-text-secondary);font:600 .72rem var(--sc-font-mono);text-transform:uppercase;letter-spacing:.08em}
+.explore-live>.live-split{height:calc(100% - 4.2rem);padding:.8rem;gap:.8rem}
+.explore-race-workspace{overflow:auto;padding:0}
+.explore-race-workspace>header p{margin:.25rem 0 0;color:var(--sc-text-secondary)}
+.explore-count{display:flex;align-items:baseline;gap:.55rem;padding:.6rem .8rem;border-left:3px solid var(--station);background:var(--sc-surface)}
+.explore-count b{font:700 1.7rem var(--sc-font-display);color:var(--sc-text)}
+.explore-race-workspace>.board{padding:1rem}
 .observer-detail{position:absolute;right:0;top:0;bottom:0;width:min(28rem,100%);overflow:auto;background:var(--panel,#fff);color:var(--fg,#171b20);border-left:3px solid var(--station);padding:.6rem;z-index:5}
 .observer-finale{position:fixed;left:50%;bottom:4rem;transform:translateX(-50%);display:flex;gap:1rem;align-items:center;background:#000d;color:#fff;border-left:6px solid var(--station);padding:.7rem 1.1rem;border-radius:6px;z-index:20}
 

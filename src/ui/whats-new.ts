@@ -13,6 +13,10 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     ],
   },
   {
+    title: 'A sharper viewer',
+    items: ['The viewer shares the producer broadcast picture, and Explore now gives the live board and race list a dedicated workspace.'],
+  },
+  {
     title: 'Calls fill the broadcast picture',
     items: [
       'Race calls and other on-air animations now fill the broadcast picture while the app controls stay visible, and the race no longer flashes up before its call.',
