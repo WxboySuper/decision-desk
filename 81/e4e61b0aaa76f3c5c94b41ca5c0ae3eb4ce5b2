@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_36876157443c87::t_e593e6305aa579 16
+src/ui/studio-boards-base.css
+  s_36876157443c87::t_769c8db44bb9a3 793-794,1097,1101-1103,1107,1109-1110,1114-1118,1124-1128
+tests/broadcast-race-card-fit-style.test.ts
+  s_36876157443c87::t_e7c73110868ba5 2,17,19-20,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "81e4e61b0aaa76f3c5c94b41ca5c0ae3eb4ce5b2",
+  "prompts": {},
+  "sessions": {
+    "s_36876157443c87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12e935e8-e37e-48dc-bad9-4b0d57ed8d14",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
