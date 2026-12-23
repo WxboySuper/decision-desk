@@ -1,0 +1,19 @@
+src/ui/onair-cards.css
+  s_096e2eef0817f3::t_3c2db66935670c 223-231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf1635ef22fca138059aba88be93a441e7c05e17",
+  "prompts": {},
+  "sessions": {
+    "s_096e2eef0817f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ebbbd43-8286-4b7e-8d7c-6dc9c7c1e8e4",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
