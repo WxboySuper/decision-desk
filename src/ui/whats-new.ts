@@ -19,6 +19,8 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     title: 'Broadcast desk',
     items: [
       'The on-air lower third and ticker read from across a room: bigger figures, solid party blocks with white numbers, and the same space on screen.',
+      'The on-air maps, projections, corrections and primary graphics have the same clean new look, with bigger figures and nothing cut off.',
+      'On-air event cards, races-called cards and poll closings read from across a room, and a stack of banners no longer covers the board beneath it.',
       'The decision desk always has races to watch on your broadcast.',
       'Each race in the control room\'s race list shows its margin, how it compares with expectations, its counting pace and any lead change.',
       'The broadcaster control room stops at each primary poll closing for its countdown, like a general election.',

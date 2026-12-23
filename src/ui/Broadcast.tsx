@@ -73,15 +73,15 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
   const presidentialSwitcher = <nav className="chamber-view-switch" aria-label="President display"><button type="button" aria-pressed={presidentialView === 'map'} onClick={() => setPresidentialView('map')}>Map</button><button type="button" aria-pressed={presidentialView === 'totals'} onClick={() => setPresidentialView('totals')}>Totals</button></nav>;
   if (!contest && kind === 'PRES' && presidentialView === 'totals') return <section className={`bc-stage bc-stage-chamber ${clean ? 'bc-clean' : ''} ${className}`} aria-label="Live presidential totals broadcast">
     <header className="bc-header"><div className="bc-mark">{year.slice(0, 2)}<span>{year.slice(2)}</span></div><i/><h1>PRESIDENT</h1><span className="bc-kicker">ROAD TO 270</span></header>
-    <div className="bc-chamber-body"><PresidentialTotals game={game} clean={clean} viewSwitch={presidentialSwitcher}/>{modeSwitcher}</div>
+    <div className="bc-chamber-body"><PresidentialTotals game={game} clean={clean} viewSwitch={clean ? null : presidentialSwitcher}/>{!clean && modeSwitcher}</div>
   </section>;
   if (!contest && kind === 'GOV') return <section className={`bc-stage bc-stage-chamber ${clean ? 'bc-clean' : ''} ${className}`} aria-label="Live governor results broadcast">
     <header className="bc-header"><div className="bc-mark">{year.slice(0, 2)}<span>{year.slice(2)}</span></div><i/><h1>GOVERNORS</h1><span className="bc-kicker">STATE BY STATE</span></header>
-    <div className="bc-chamber-body"><GovernorGraphic game={game} clean={clean}/>{modeSwitcher}</div>
+    <div className="bc-chamber-body"><GovernorGraphic game={game} clean={clean}/>{!clean && modeSwitcher}</div>
   </section>;
   if (!contest && (kind === 'SEN' || kind === 'HOU')) return <section className={`bc-stage bc-stage-chamber ${clean ? 'bc-clean' : ''} ${className}`} aria-label="Live chamber balance of power">
     <header className="bc-header"><div className="bc-mark">{year.slice(0, 2)}<span>{year.slice(2)}</span></div><i/><h1>{kind === 'SEN' ? 'SENATE' : 'HOUSE'}</h1><span className="bc-kicker">BALANCE OF POWER</span></header>
-    <div className="bc-chamber-body"><ChamberGraphic game={game} kind={kind} clean={clean}/>{modeSwitcher}</div>
+    <div className="bc-chamber-body"><ChamberGraphic game={game} kind={kind} clean={clean}/>{!clean && modeSwitcher}</div>
   </section>;
   // Live boards and post-animation results share one layout. The animation
   // itself lives in StateCallProjection and remains a separate layer.

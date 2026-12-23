@@ -1,0 +1,57 @@
+/* On-air race view (the single race board on the program picture, .bcr-stage inside .bcr-frame).
+   Loaded after the board stylesheets, and every selector here is at least as specific as the base rules it replaces,
+   so it wins for the program only. The desk and observer boards keep their own figures and controls.
+
+   Rules: figures use the heavy condensed display face (never the monospace face); labels and footers are big enough to
+   read from across a room; the candidate cards fill the panel instead of leaving an empty band under them; and no
+   desk control is visible on air. */
+
+/* Every on-air rule that reads var(--sc-font-mono) picks up the display face, so no monospace digits go to air. */
+#root .bcr-stage { --sc-font-mono: var(--sc-font-display); }
+
+/* Call and projection screens: the art is a fixed 16:9 or 1.795 frame, so at 1600 wide the sides of the screen show.
+   They take the broadcast field, not black, so the picture reads as full-bleed. */
+#root .bcr-stage .call-graphic,
+#root .bcr-stage .call-graphic-screen,
+#root .bcr-stage .presidential-projection,
+#root .bcr-stage .pres-projection-screen {
+  background: var(--sc-broadcast-field);
+  background-size: var(--sc-broadcast-field-size);
+}
+
+/* Lower band: the footer carries the reporting line and the time, so it is read at a distance, not as fine print. */
+#root .bcr-stage .bc-stage.bc-map-results { --mr-footer-height: max(34px, 2.6cqw); }
+#root .bcr-stage .bc-map-results .mr-footer { font: 600 max(16px, 1.25cqw)/1 var(--sc-font-display); letter-spacing: 0.04em; }
+
+/* Header and status: one readable line each. */
+#root .bcr-stage .bc-map-results .mr-location h2 { font: 700 1.6cqw/1 var(--sc-font-display); letter-spacing: 0.08em; }
+#root .bcr-stage .bc-map-results .mr-statewide { font: 700 1.35cqw/1 var(--sc-font-display); letter-spacing: 0.08em; }
+#root .bcr-stage .bc-map-results .mr-status { font: 700 1.6cqw/1.2 var(--sc-font-display); letter-spacing: 0.06em; }
+
+/* Candidate cards: the name, the vote count and the share are the big things. Cards share the panel's height. */
+#root .bcr-stage .bc-map-results .mr-candidates > .mr-candidate { flex: 1 1 0; min-height: 10cqw; }
+#root .bcr-stage .bc-map-results .mr-person > small { font: 700 1.45cqw/1.1 var(--sc-font-display); letter-spacing: 0.08em; }
+#root .bcr-stage .bc-map-results .mr-votes { font: 600 1.6cqw/1 var(--sc-font-display); letter-spacing: 0.02em; }
+#root .bcr-stage .bc-map-results .mr-reporting small { font-size: 1.35cqw; }
+
+/* No desk control on air: map tools, zoom, mode switch, and the call graphic's buttons are the desk's, not the picture's. */
+#root .bcr-stage .mr-map-tools,
+#root .bcr-stage .bc-mode-switcher,
+#root .bcr-stage .mapzoom,
+#root .bcr-stage .mapreset,
+#root .bcr-stage .call-graphic-controls,
+#root .bcr-stage button { display: none !important; }
+
+/* Full bleed: the program picture is wider than 16:9 once the lower bars are on, so the call and projection art
+   take the whole picture instead of sitting between two empty side bands. */
+#root .bcr-stage .call-graphic-screen .bc-stage.bc-clean { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; }
+#root .bcr-stage .pres-projection-screen .pres-projection-art { width: 100%; height: 100%; aspect-ratio: auto; }
+
+/* Shares and electoral votes: solid party blocks with white numbers, as on the boards. */
+#root .bcr-stage .bc-map-results .mr-candidate .mr-numbers b { display: inline-block; min-width: 3.1em; padding: 0.12em 0.2em; text-align: center; background: var(--mr-party); color: #fff; font-size: 3.6cqw !important; }
+#root .bcr-stage .bc-map-results .mr-candidate .mr-numbers b small { color: #fff; }
+#root .bcr-stage .bc-map-results.mr-race .mr-candidates > .mr-candidate { max-height: 15cqw; }
+#root .bcr-stage .bc-map-results.mr-race .mr-person > strong { font-size: calc(var(--mr-name-size) * 1.2); }
+/* Road to 270: the panel is narrow, so the block is compact and the candidate name keeps its room. */
+#root .bcr-stage .bc-map-results.mr-national .mr-candidate .mr-numbers b { min-width: 1.6em; padding: 0.08em 0.1em; font-size: 2.8cqw !important; }
+#root .bcr-stage .bc-map-results.mr-national .mr-person > strong { font-size: min(var(--mr-name-size), 2cqw); }
