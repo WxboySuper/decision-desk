@@ -69,10 +69,11 @@ export function ObserverShell({
   const setSpeed = (idx: number) => (party ? party.setSpeed(idx) : game.setSpeed(idx));
   const fullscreen = async () => { try { await appRef.current?.requestFullscreen(); } catch { /* the layout works without it */ } };
   const style = { '--station': station.color, '--station-accent': station.accent ?? station.color } as CSSProperties;
+  const producerChrome = className?.split(' ').includes('observer-explore');
 
   return (
-    <div className={'app studio-app observer-app' + (className ? ' ' + className : '')} ref={appRef} style={style}>
-      <header className="top desk-top observer-bar">
+    <div className={'app studio-app observer-app' + (producerChrome ? ' bcr-app' : '') + (className ? ' ' + className : '')} ref={appRef} style={style}>
+      <header className={'top desk-top observer-bar' + (producerChrome ? ' bcr-bar' : '')}>
         <div className="brand" aria-label={`${station.name}, election ${game.scenario.env.year}`}>
           <span className="observer-bug-mark" aria-hidden="true" />
           <div><b>{station.name}</b><small>{brandSubtitle}</small></div>

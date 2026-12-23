@@ -202,19 +202,25 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
         <select aria-label="How minor calls air" className="desk-speed" value={callMode} onChange={e => setCallMode(e.target.value as CallMode)}><option value="each">Every call on air</option><option value="batch">Batch minor calls</option></select>
       </>}
       headerActions={<button type="button" className="btn ghost" onClick={() => setSaves(true)}>Save</button>}
-      stageAfterWipe={exploring && selected ? <aside className="observer-detail" aria-label="Race detail"><button type="button" className="btn ghost" onClick={() => setSelected(null)} aria-label="Close race detail">×</button><RaceDetail game={game} id={selected} /></aside> : null}
+      stageAfterWipe={exploring && selected ? <aside className="observer-detail studio-analysis" aria-label="Race detail"><header className="studio-analysis-head"><div><small>RACE ANALYSIS</small><h2>{game.contests.find(c => c.id === selected)?.title ?? 'Selected race'}</h2></div><button type="button" className="btn ghost" onClick={() => setSelected(null)} aria-label="Close race detail">Close</button></header><RaceDetail game={game} id={selected} /></aside> : null}
       rundown={<ObserverRundown game={game} featured={selected} />}
       finale={finished && !busy ? <div className="observer-finale" role="status"><b>{station.name} · count complete</b><button type="button" className="btn primary" onClick={onNew}>Watch another night</button></div> : null}
       dialogs={saves ? <SavesDialog game={game} onClose={() => setSaves(false)} onLoad={rec => { setSaves(false); onLoadSave?.(rec); }} /> : null}
     >
       {exploring ? <div className="observer-explore-body">
-        <nav className="observer-tabs" aria-label="Explore">
-          <button type="button" className={exploreTab === 'board' ? 'on' : ''} onClick={() => setExploreTab('board')}>Live board</button>
-          <button type="button" className={exploreTab === 'races' ? 'on' : ''} onClick={() => setExploreTab('races')}>All races</button>
+        <header className="desk-workspace-heading">
+          <div><small>VIEWER WORKSPACE · ELECTION {game.scenario.env.year}</small><h1>Explore</h1><p>Follow the live broadcast or inspect any race on the board.</p></div>
+          <div className="desk-onboard"><small>RACES IN THIS NIGHT</small><b>{game.contests.length} contests</b></div>
+        </header>
+        <nav className="desk-secondary" aria-label="Explore">
+          <button type="button" className={'tab' + (exploreTab === 'board' ? ' on' : '')} aria-pressed={exploreTab === 'board'} onClick={() => setExploreTab('board')}>Live board</button>
+          <button type="button" className={'tab' + (exploreTab === 'races' ? ' on' : '')} aria-pressed={exploreTab === 'races'} onClick={() => setExploreTab('races')}>All races</button>
         </nav>
-        {exploreTab === 'board'
-          ? <div className="live-split side-right"><div className="live-stage"><Broadcast game={game} /></div><LiveSidebar game={game} side="right" onSide={() => {}} /></div>
-          : <div className="observer-races"><RaceBoard game={game} /></div>}
+        <div className="desk-workspace" style={{ flexDirection: 'column', flex: 1, minHeight: 0 }}>
+          {exploreTab === 'board'
+            ? <section className="view" aria-label="Live election board" style={{ display: 'flex', flex: 1, minHeight: 0, padding: 0 }}><div className="live-split side-right"><div className="live-stage"><Broadcast game={game} /></div><LiveSidebar game={game} side="right" onSide={() => {}} /></div></section>
+            : <section className="view observer-races" aria-label="All races" style={{ flex: 1, minHeight: 0 }}><RaceBoard game={game} /></section>}
+        </div>
       </div> : <Broadcast game={game} clean />}
       {boardOnAir && !exploring && <div className="observer-board-live" style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
         <BoardGraphic board={boardData(boardOnAir.kind, game, game)} station={station} year={game.scenario.env.year} />
