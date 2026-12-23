@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { BlankCountyMap } from '../src/ui/StateCallProjection';
 import { callGraphicTiming } from '../src/ui/call-graphic-timing';
 import { emptyCue } from '../src/ui/broadcaster-cue';
 import { PROJECTION_BEATS, projectionLandingShot, readyPreviousShot } from '../src/ui/projection-beats';
@@ -29,5 +32,13 @@ ok(cue.shot?.kind === 'chamber', 'an empty Up next takes the picture the project
 const readied = { ...emptyCue(), shot: { kind: 'chamber' as const, view: 'senate' as const } };
 const kept = readyPreviousShot(readied, { kind: 'chamber', view: 'president' }).shot;
 ok(kept?.kind === 'chamber' && kept.view === 'senate', 'a readied Up next item is kept, not replaced');
+
+// The build-up shows every county of the state, blank: no party colour before the reveal.
+const shape = (id: string) => ({ id, name: id, d: `M0,0L1,1Z`, bbox: [0, 0, 10, 10] as [number, number, number, number] });
+const intro = renderToStaticMarkup(createElement(BlankCountyMap, {
+  geometry: { states: { OH: shape('39') }, counties: { OH: [shape('39001'), shape('39003'), shape('39005')] } }, state: 'OH',
+}));
+ok((intro.match(/<path/g) ?? []).length === 3, 'one blank shape per county');
+ok(!/fill=|style=/.test(intro), 'no county carries its own colour');
 
 console.log(`projection beats: ${checks} checks passed`);

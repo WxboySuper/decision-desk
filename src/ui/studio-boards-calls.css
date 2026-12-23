@@ -185,6 +185,10 @@
 #root .state-call-intro::after { right: 0; background: #34465a; }
 #root .state-call-intro-map { position: absolute; right: 5%; top: 12%; width: 40%; height: 74%; opacity: 0.16; display: grid; place-items: center; }
 #root .state-call-intro-map svg { width: 100%; height: 100%; fill: #34465a; stroke: #5d7187; stroke-width: 1px; filter: none; }
+/* Blank counties beside the title, neutral until the reveal. */
+#root .state-call-intro-map.has-counties { left: auto; right: 4%; width: 48%; opacity: 1; }
+#root .state-call-intro-map svg.state-call-intro-counties { fill: #34465a; stroke: #a9bdd3; }
+#root .state-call-intro-counties path { vector-effect: non-scaling-stroke; }
 #root .state-call-intro-title { position: absolute; left: 7%; top: 26%; text-align: left; animation: state-call-fade .25s .5s both; }
 #root .state-call-intro-title > span { display: block; color: var(--sc-cyan-text); font: 600 1.45cqw/1 var(--sc-font-mono); letter-spacing: 0.12em; margin-bottom: 0.8cqw; }
 #root .state-call-intro-title > strong { display: block; color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: calc(var(--state-call-title-size) * 1.25); line-height: 1; white-space: nowrap; }
@@ -231,8 +235,9 @@
 #root .house-call-intro-map > svg { display: block; width: 100%; height: 100%; min-height: 0; }
 #root .house-call-camera[data-house-camera="zoom"] { transform-box: view-box; transform-origin: 0 0; animation: house-call-zoom var(--beat-zoom-duration,.65s) var(--beat-zoom,1s) cubic-bezier(.22,.61,.36,1) both; }
 #root .house-call-camera path { fill: #34465a; fill-rule: evenodd; stroke: #5d7187; stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-#root .house-call-camera .house-call-neighbor { animation: house-call-dim 1ms var(--beat-slam,1.97s) both; }
-#root .house-call-camera .house-call-seat { animation: house-call-fill 1ms var(--beat-slam,1.97s) both; }
+#root .house-call-camera .house-call-neighbor { animation: house-call-dim 0.3s var(--beat-zoom,1s) both; }
+/* The seat is lit while the camera moves to it, in neutral gold: the party colour waits for the reveal. */
+#root .house-call-camera .house-call-seat { fill: var(--sc-gold); stroke: var(--sc-text); stroke-width: 3; animation: none; }
 @keyframes house-call-fill { from { fill: #34465a; } to { fill: var(--state-call-party); stroke: var(--sc-text); stroke-width: 3; } }
 #root .house-call-seat-result { margin-left: auto; padding: 0.12cqw 0.5cqw; background: var(--sc-surface-raised); color: var(--sc-cyan-text); border: 1px solid var(--sc-line-strong); border-radius: 6px; font-family: var(--sc-font-mono); font-weight: 600; font-size: 1.15cqw; letter-spacing: 0.06em; }
 #root .house-call-stats {

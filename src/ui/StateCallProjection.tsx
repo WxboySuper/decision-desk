@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import type { Candidate, Contest } from '../sim/types';
 import { Portrait } from './Broadcast';
 import { preloadGeo } from './GeoMap';
-import { loadCountyGeometry } from './mapGeometry';
+import { loadCountyGeometry, type CountyGeometry } from './mapGeometry';
 import { primaryProjectionFacts } from './primary-projection';
 import { fitNameCqw } from './name-fit';
 import { PresidentialStateResults } from './PresidentialStateResults';
@@ -39,6 +39,17 @@ function StateSilhouette({ shape, state }: { shape: StateShape | null; state: st
   return <svg viewBox={`${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`} aria-hidden="true"><path d={shape.d}/></svg>;
 }
 
+/** The build-up's map: the state's counties, all blank, so nothing shows a party before the reveal. */
+export function BlankCountyMap({ geometry, state }: { geometry: CountyGeometry; state: string }) {
+  const shape = geometry.states[state];
+  if (!shape) return null;
+  const [x0, y0, x1, y1] = shape.bbox;
+  const pad = Math.max(x1 - x0, y1 - y0) * .035;
+  return <svg className="state-call-intro-counties" viewBox={`${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`} aria-hidden="true">
+    {(geometry.counties[state] ?? []).map(county => <path key={county.id} d={county.d}/>)}
+  </svg>;
+}
+
 /** The stage is fixed throughout: only decorative wipes, opacity, and the check stroke animate. */
 export function StateCallProjection({ contest, candidate, candidates = contest.cands, candidateIndex, results, network, year, onReady, artRef }: {
   contest: Contest; candidate: Candidate; network: string; year: number; onReady: () => void;
@@ -48,6 +59,7 @@ export function StateCallProjection({ contest, candidate, candidates = contest.c
 }) {
   const [ready, setReady] = useState(false);
   const [shape, setShape] = useState<StateShape | null>(null);
+  const [counties, setCounties] = useState<CountyGeometry | null>(null);
   const readyCallback = useRef(onReady);
   readyCallback.current = onReady;
   const presidential = contest.kind === 'PRES' || contest.kind === 'PRES_CD';
@@ -73,7 +85,7 @@ export function StateCallProjection({ contest, candidate, candidates = contest.c
     Promise.allSettled([
       preloadStateCallArtwork(), ...portraits,
       preloadGeo().then(geo => { if (!cancelled) setShape(geo.states[contest.state] ?? null); }),
-      contest.kind !== 'HOU' ? loadCountyGeometry() : Promise.resolve(),
+      contest.kind !== 'HOU' ? loadCountyGeometry().then(geometry => { if (!cancelled) setCounties(geometry); }) : Promise.resolve(),
     ]).then(() => {
       if (cancelled) return;
       frame = requestAnimationFrame(() => {
@@ -99,7 +111,9 @@ export function StateCallProjection({ contest, candidate, candidates = contest.c
       <footer className="state-call-footer"><span><b>{candidate.party}</b>{PARTIES[candidate.party]}</span><div><strong>{network}</strong><span>PROJECTION</span></div></footer>
     </div>}
     <div className="state-call-intro" aria-hidden="true">
-      <div className="state-call-intro-map"><StateSilhouette shape={shape} state={contest.state}/></div>
+      <div className={counties && contest.kind !== 'HOU' && counties.states[contest.state] ? 'state-call-intro-map has-counties' : 'state-call-intro-map'}>{counties && contest.kind !== 'HOU' && counties.states[contest.state]
+        ? <BlankCountyMap geometry={counties} state={contest.state}/>
+        : <StateSilhouette shape={shape} state={contest.state}/>}</div>
       <div className="state-call-intro-title"><span>{office}{district ? ` · ${contest.label}` : ''}</span><strong>{contest.stateName}</strong><p>{primary?.downBallot ? `${primary.party} NOMINATION` : primary ? `${primary.totalDelegates} DELEGATES AT STAKE` : presidential ? `${contest.ev} ELECTORAL ${contest.ev === 1 ? 'VOTE' : 'VOTES'}` : contest.kind === 'GOV' ? 'GOVERNOR PROJECTION' : 'BALANCE OF POWER'}</p></div>
       <div className="state-call-intro-network">{network}<span>PROJECTION</span></div>
       <div className="state-call-stripes"><i/><i/><i/></div>
