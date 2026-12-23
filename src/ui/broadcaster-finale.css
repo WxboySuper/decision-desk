@@ -26,3 +26,34 @@
 .bcr-night-banner>span{color:#2d3744;font:600 14px/1.3 Arial,sans-serif}
 .bcr-night-banner .btn:not(.primary){background:#eef2f7;color:#171b20;border:1px solid #9aa6b2}
 .bcr-night-banner .btn.primary{background:#c8102e;color:#ffffff;border:1px solid #c8102e}
+
+/* On air (.bcr-frame): the finale fills the 1600x900 frame. Every figure and label uses the heavy condensed display face
+   (never monospace), the headline name is the one big thing, and the copy and score fill the height instead of floating
+   in the middle. Labels and the footer are readable from across a room. */
+.bcr-frame .bcr-night-finale { --sc-font-mono: var(--sc-font-display); padding: 40px 64px 28px; font-family: var(--sc-font-display); }
+.bcr-frame .bcr-night-finale .bcr-night-head { font: 700 26px/1.2 var(--sc-font-display); letter-spacing: 0.12em; }
+.bcr-frame .bcr-night-finale .bcr-night-brand { font: 700 34px/1 var(--sc-font-display); letter-spacing: 0.04em; }
+.bcr-frame .bcr-night-finale .bcr-night-body { align-items: stretch; gap: 56px; }
+.bcr-frame .bcr-night-finale .bcr-night-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.bcr-frame .bcr-night-finale .bcr-night-copy > small { font: 700 26px/1 var(--sc-font-display); letter-spacing: 0.1em; padding: 10px 18px; }
+.bcr-frame .bcr-night-finale .bcr-night-copy h1 { margin: 24px 0 14px; font: 700 136px/0.9 var(--sc-font-display); letter-spacing: 0.005em; }
+.bcr-frame .bcr-night-finale .bcr-night-copy p { max-width: 980px; font: 500 32px/1.3 var(--sc-font-ui); }
+.bcr-frame .bcr-night-finale .bcr-night-score { gap: 20px; margin-top: 40px; }
+.bcr-frame .bcr-night-finale .bcr-night-win,
+.bcr-frame .bcr-night-finale .bcr-night-run { flex: 1 1 0; min-width: 260px; padding: 18px 24px 16px; }
+.bcr-frame .bcr-night-finale .bcr-night-win span,
+.bcr-frame .bcr-night-finale .bcr-night-run span { font: 700 26px/1.1 var(--sc-font-display); letter-spacing: 0.04em; }
+.bcr-frame .bcr-night-finale .bcr-night-win b,
+.bcr-frame .bcr-night-finale .bcr-night-run b { font: 700 128px/0.95 var(--sc-font-display); letter-spacing: 0; }
+.bcr-frame .bcr-night-finale .bcr-night-win small,
+.bcr-frame .bcr-night-finale .bcr-night-run small { font: 700 20px/1.2 var(--sc-font-display); letter-spacing: 0.08em; }
+.bcr-frame .bcr-night-finale .bcr-night-need { justify-content: center; padding: 18px 24px; }
+.bcr-frame .bcr-night-finale .bcr-night-need b { font: 700 104px/1 var(--sc-font-display); }
+.bcr-frame .bcr-night-finale .bcr-night-need span { font: 700 22px/1.2 var(--sc-font-display); letter-spacing: 0.12em; }
+.bcr-frame .bcr-night-finale .bcr-night-portrait { align-self: stretch; }
+.bcr-frame .bcr-night-finale .bcr-night-portrait .bc-portrait { height: 100%; min-height: 0; }
+.bcr-frame .bcr-night-finale .bcr-night-portrait .bc-initials { font: 700 64px/1 var(--sc-font-display); }
+.bcr-frame .bcr-night-finale .bcr-night-foot { gap: 26px; padding-top: 18px; font: 700 28px/1.2 var(--sc-font-display); }
+.bcr-frame .bcr-night-finale .bcr-night-foot b { font: 700 28px/1.2 var(--sc-font-display); }
+.bcr-frame .bcr-night-finale .bcr-night-foot i { width: 16px; height: 16px; }
+.bcr-frame .bcr-night-finale .bcr-night-called { padding: 10px 18px; font: 700 28px/1.2 var(--sc-font-display); letter-spacing: 0.06em; }
