@@ -1,6 +1,5 @@
 {
-  "test": [
-    "tsx tests/observer-call-picture-hold.test.ts",
+  "test": [`n    "tsx tests/ultrawide-layout.test.ts",`n    "tsx tests/observer-call-picture-hold.test.ts",
     "tsx tests/animation-takeover.test.ts",
     "tsx tests/house-map-ready.test.tsx",
     "tsx tests/observer-rundown.test.ts",
