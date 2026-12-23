@@ -115,7 +115,7 @@ ok(publicCall.includes('Another Desk projects'), 'public call artwork retains th
 
 for (const view of ['senate', 'house'] as const) {
   const chamber = board(null, {}, view);
-  ok(chamber.includes('chamber-arch') && !chamber.includes('bc-map-results'), `${view}: default semicircle alternate keeps its existing layout`);
+  ok(chamber.includes('chamber-map-surface') && !chamber.includes('chamber-arch') && !chamber.includes('bc-map-results'), `${view}: the chamber board opens on the map`);
   ok(chamber.includes('chamber-totals'), `${view}: existing chamber totals remain present`);
 }
 const totals = render(<PresidentialTotals game={game}/>);

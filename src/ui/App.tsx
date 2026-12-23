@@ -9,7 +9,7 @@ import { LiveSidebar, readSidebarSide, saveSidebarSide, type SidebarSide } from 
 import type { SetupOptions } from '../sim/types';
 import { MapPanel } from './MapPanel';
 import { activeCall } from './common';
-import { HouseGrid } from './HouseGrid';
+import { HousePanel } from './HousePanel';
 import { Overview } from './Overview';
 import { RaceBoard } from './RaceBoard';
 import { RaceDetail } from './RaceDetail';
@@ -264,7 +264,7 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
               {view === 'president' && <MapPanel game={game} kind="PRES" />}
               {view === 'senate' && <MapPanel game={game} kind="SEN" />}
               {view === 'governors' && <MapPanel game={game} kind="GOV" />}
-              {view === 'house' && <HouseGrid game={game} />}
+              {view === 'house' && <HousePanel game={game} />}
               {view === 'board' && <RaceBoard game={game} />}
               {view === 'scoreboard' && <Scoreboard game={game} />}
             </div>

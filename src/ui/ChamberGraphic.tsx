@@ -62,11 +62,15 @@ function seatDetail(game: Game, seat: Seat): string {
   return `${seat.label} · ${fmtVotes(contest.total)} votes · ${fmtPct(contest.pctIn, 0)} counted`;
 }
 
+/** Map is the default; a player's own switch lasts until the app is closed. */
+export const sessionDisplay: Partial<Record<'SEN' | 'HOU', 'chamber' | 'map'>> = {};
+
 export function ChamberGraphic({ game, kind, clean = false }: { game: Game; kind: 'SEN' | 'HOU'; clean?: boolean }) {
   const version = useGameVersion(game);
   const parent = useUi();
   const { select } = parent;
-  const [display, setDisplay] = useState<'chamber' | 'map'>('chamber');
+  const [display, setDisplayState] = useState<'chamber' | 'map'>(() => sessionDisplay[kind] ?? 'map');
+  const setDisplay = (next: 'chamber' | 'map') => { sessionDisplay[kind] = next; setDisplayState(next); };
   const [mapSelected, setMapSelected] = useState<string | null>(null);
   const mapCtx = useMemo(() => ({ ...parent, selected: mapSelected, select: setMapSelected }), [parent, mapSelected]);
   const [hovered, setHovered] = useState<Seat | null>(null);
@@ -109,6 +113,6 @@ export function ChamberGraphic({ game, kind, clean = false }: { game: Game; kind
         <text x="640" y="532" className="chamber-total-label" textAnchor="middle">{total} TOTAL SEATS</text>
       </g>
     </svg></div>}
-    <footer className="chamber-footer"><div className="chamber-legend"><span><i className="chamber-key-dem"/>Democratic</span><span><i className="chamber-key-rep"/>Republican</span><span><i className="chamber-key-unknown"/>Undecided</span>{independents > 0 && <span><i className="chamber-key-independent"/>{independents} independent{independents !== 1 ? 's' : ''}{kind === 'SEN' ? ' included by caucus' : ''}</span>}</div><p className="chamber-detail" aria-live="polite">{total !== expectedTotal ? `This older scenario contains ${total} seats; all races are shown. ` : ''}{display === 'map' ? kind === 'SEN' ? 'Map shows this year’s races. Double-click a state for counties; choose Review race to make your call.' : 'Double-click a state to explore its districts, then select a district to review its race. Tied delegations appear purple.' : hovered ? seatDetail(game, hovered) : kind === 'SEN' ? `${held} seats not up for election included. At 50–50, the ${vp === 'D' ? 'Democratic' : 'Republican'} vice president breaks the tie.` : clean ? 'Each block is one House district.' : 'Each block is one House district. Select a seat to inspect its race.'}</p></footer>
+    <footer className="chamber-footer"><div className="chamber-legend"><span><i className="chamber-key-dem"/>Democratic</span><span><i className="chamber-key-rep"/>Republican</span><span><i className="chamber-key-unknown"/>Undecided</span>{independents > 0 && <span><i className="chamber-key-independent"/>{independents} independent{independents !== 1 ? 's' : ''}{kind === 'SEN' ? ' included by caucus' : ''}</span>}</div><p className="chamber-detail" aria-live="polite">{total !== expectedTotal ? `This older scenario contains ${total} seats; all races are shown. ` : ''}{display === 'map' ? clean ? kind === 'SEN' ? 'Map shows this year’s races.' : 'Tied delegations appear purple.' : kind === 'SEN' ? 'Map shows this year’s races. Double-click a state for counties; choose Review race to make your call.' : 'Double-click a state to explore its districts, then select a district to review its race. Tied delegations appear purple.' : hovered ? seatDetail(game, hovered) : kind === 'SEN' ? `${held} seats not up for election included. At 50–50, the ${vp === 'D' ? 'Democratic' : 'Republican'} vice president breaks the tie.` : clean ? 'Each block is one House district.' : 'Each block is one House district. Select a seat to inspect its race.'}</p></footer>
   </section>;
 }

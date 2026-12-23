@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Maps first',
+    items: [
+      'Senate and House graphics now open on the map. The other views are still one click away.',
+    ],
+  },
+  {
     title: 'Calls fill the broadcast picture',
     items: [
       'Race calls and other on-air animations now fill the broadcast picture while the app controls stay visible, and the race no longer flashes up before its call.',
