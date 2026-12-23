@@ -1,0 +1,49 @@
+CHANGELOG.md
+  s_87429489ed0674::t_5e467dcd385bac 12-14
+src/main.tsx
+  s_8f27c26e6edba7::t_62c97e1df3a877 56
+src/ui/BroadcasterShortcuts.tsx
+  s_87429489ed0674::t_920d5b42cbd0e3 11-12
+src/ui/ObserverPrimaryDesk.tsx
+  s_87429489ed0674::t_58237825967071 206
+src/ui/ObserverShell.tsx
+  s_87429489ed0674::t_54b43bea16ecfb 11,14-15,56,130
+src/ui/PrimaryDesk.tsx
+  s_87429489ed0674::t_cb7ebf3ced62c5 10,160
+src/ui/ShortcutHelp.tsx
+  s_87429489ed0674::t_d85a99e6efb2e4 1-34
+src/ui/TopBar.tsx
+  s_87429489ed0674::t_0589e74474304a 7,66
+src/ui/bcr-shortcuts.css
+  s_87429489ed0674::t_820f20324c1c74 6-12
+src/ui/whats-new.ts
+  s_87429489ed0674::t_dbff5587fcad04 3-8
+tests/keyboard-shortcuts-discoverability.test.tsx
+  s_87429489ed0674::t_138f8e5839ec6c 5,7-12,15-16
+tests/suites.json
+  s_87429489ed0674::t_32738bd413287c 2-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "40cc080fa96d9d3789465dfe37c43ed235be8ea8",
+  "prompts": {},
+  "sessions": {
+    "s_87429489ed0674": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a497-bfeb-77c2-b3d8-717ef2f3db7b",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_8f27c26e6edba7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a4a1-40ac-7d11-ae4a-5f8bc99cdbfa",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
