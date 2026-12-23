@@ -35,8 +35,8 @@ near(twoWay.reduce((sum, p) => sum + p.share, 0), 1, 'the meter shares add to on
 
 const threeWay = raceMeter(race([40, 35, 25], 0.8), [0, 1, 2]);
 near(threeWay.reduce((sum, p) => sum + p.share, 0), 1, 'a three-way meter adds to one');
-near(threeWay[2]!.share, 0, 'when every candidate is shown there is no other share');
-near(threeWay[3]!.share, 0.2, 'a race 80% in leaves 20% uncounted');
+near(threeWay[3]!.share, 0, 'when every candidate is shown there is no other share');
+near(threeWay[4]!.share, 0.2, 'a race 80% in leaves 20% uncounted');
 
 const noVotes = raceMeter(race([0, 0], 0), [0, 1]);
 eq(noVotes, [{ key: 'uncounted', share: 1 }], 'a race with no votes is all uncounted');
