@@ -1,0 +1,20 @@
+tests/broadcast-rail.test.ts
+  s_36876157443c87::t_9e6e7249c3a000 45-46
+  s_36876157443c87::t_56011228b68ad0 1-44,47-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "13fbb15924ad51888dad3e78b0663e10f15ca275",
+  "prompts": {},
+  "sessions": {
+    "s_36876157443c87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12e935e8-e37e-48dc-bad9-4b0d57ed8d14",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
