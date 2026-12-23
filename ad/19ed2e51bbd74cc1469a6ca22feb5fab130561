@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_3de11d6077aa5a::t_9115243393b68e 13
+src/ui/StateCallProjection.tsx
+  s_3de11d6077aa5a::t_645f623836a92c 5,42-52,62,88,114-116
+src/ui/studio-boards-calls.css
+  s_3de11d6077aa5a::t_40a8dfaf6745b1 188-191,238-240
+tests/projection-beats.test.ts
+  s_3de11d6077aa5a::t_5acb935baa0d0d 1-3,36-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad19ed2e51bbd74cc1469a6ca22feb5fab130561",
+  "prompts": {},
+  "sessions": {
+    "s_3de11d6077aa5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ad0dc1d-6f37-432f-9a3f-a932e72b03a9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
