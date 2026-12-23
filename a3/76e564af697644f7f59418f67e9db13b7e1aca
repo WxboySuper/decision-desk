@@ -1,0 +1,22 @@
+tests/ultrawide-layout.test.ts
+  s_0e49f86b1d066b::t_62908d6721dfa6 18
+  s_0e49f86b1d066b::t_ba3c981041baee 14-15,17
+  s_0e49f86b1d066b::t_4281ecc00e0026 4-5
+  s_0e49f86b1d066b::t_6a4c1e1282402c 8-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a376e564af697644f7f59418f67e9db13b7e1aca",
+  "prompts": {},
+  "sessions": {
+    "s_0e49f86b1d066b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a4b0-b45e-7d91-a75f-0b2ad8085946",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
