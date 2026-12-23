@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_f4f62684bd66af::t_9515268a4850b1 16-17
+src/ui/BroadcastBoards.tsx
+  s_f4f62684bd66af::t_12b28c0acf0065 208,232,244,258
+src/ui/whats-new.ts
+  s_f4f62684bd66af::t_b70d3570a57840 21
+src/main.tsx
+  s_f4f62684bd66af::t_bbc6b0b02f229d 47-48
+src/ui/onair-polish.css
+  s_f4f62684bd66af::t_7464d8b85f8d6c 1-147
+tests/onair-css-order.test.ts
+  s_f4f62684bd66af::t_7dd88a54d3f967 1-13
+tests/onair-polish.test.tsx
+  s_f4f62684bd66af::t_2405b88d5ac4f8 1-25
+tests/suites.json
+  s_f4f62684bd66af::t_9b308276f478c8 168-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a603f6ff192910289969152e8d0e82efa4e2a16",
+  "prompts": {},
+  "sessions": {
+    "s_f4f62684bd66af": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dbceb448-672d-44e0-be75-0cac6a210f2e",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
