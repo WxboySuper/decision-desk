@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_f4f62684bd66af::t_26595ba7f020b3 16
+src/ui/whats-new.ts
+  s_f4f62684bd66af::t_b564310a396aae 21
+src/ui/onair-polish.css
+  s_f4f62684bd66af::t_f64d8069cc6569 148-168
+tests/onair-rail-scale.test.ts
+  s_f4f62684bd66af::t_0f214d1e32e70b 1-14
+tests/suites.json
+  s_f4f62684bd66af::t_994825ca87fe7d 170-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "43f0c886e15324742fe6867a840e72c8fe1301b6",
+  "prompts": {},
+  "sessions": {
+    "s_f4f62684bd66af": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dbceb448-672d-44e0-be75-0cac6a210f2e",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
