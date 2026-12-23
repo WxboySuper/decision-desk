@@ -16,7 +16,7 @@ export function ObserverBatchCard({ game, contestIds, station, onDone, embedded 
       <small>{station} · PROJECTIONS</small>
       <h2>{rows.length} races called</h2>
       <ul>{rows.map(row => <li key={row.id}><span className={`observer-batch-party party-${row.party}`}>{row.party}</span><b>{row.winner}</b><span>{row.title}</span></li>)}</ul>
-      {onDone && <button type="button" className="btn primary" onClick={onDone} autoFocus>Continue →</button>}
+      {isModal && onDone && <button type="button" className="btn primary" onClick={onDone} autoFocus>Continue →</button>}
     </div>
   </AccessibleDialog>;
 }

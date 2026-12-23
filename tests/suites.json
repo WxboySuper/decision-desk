@@ -161,7 +161,8 @@
     "tsx tests/broadcast-still-counting-empty.test.tsx",
     "tsx tests/house-map-cities.test.ts",
     "tsx tests/house-county-fills.test.ts",
-    "tsx tests/broadcast-on-air-map-tools.test.ts"
+    "tsx tests/broadcast-on-air-map-tools.test.ts",
+    "tsx tests/onair-cards.test.tsx"
   ],
   "engine": [
     "tsx tests/generator-v4.test.ts",
