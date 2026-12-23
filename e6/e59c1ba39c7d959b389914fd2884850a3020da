@@ -1,0 +1,31 @@
+src/ui/BroadcasterShortcuts.tsx
+  s_57d9b8265fc342::t_d6066d1f2cd9ad 11,17
+  s_57d9b8265fc342::t_adde1f42c4fc60 12-16
+src/ui/TopBar.tsx
+  s_57d9b8265fc342::t_1dfce5994d2dbf 7,66
+src/ui/PrimaryDesk.tsx
+  s_57d9b8265fc342::t_715d17c7ecce92 10
+tests/keyboard-shortcuts-discoverability.test.tsx
+  s_57d9b8265fc342::t_b13954e35da006 1-16
+CHANGELOG.md
+  s_57d9b8265fc342::t_02d47e3cf4d4d7 351
+tests/suites.json
+  s_57d9b8265fc342::t_02d47e3cf4d4d7 176-222
+  s_57d9b8265fc342::t_c95156d13a2bb0 2-175,223
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e6e59c1ba39c7d959b389914fd2884850a3020da",
+  "prompts": {},
+  "sessions": {
+    "s_57d9b8265fc342": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a4a1-f0a6-7a53-8cff-4c3c44f88fa9",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
