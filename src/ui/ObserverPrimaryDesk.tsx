@@ -203,6 +203,7 @@ export function ObserverPrimaryDesk({ game, onNew, onSeasonDone, cycleLabel, roo
 
   return <Ctx.Provider value={ctx}><PrimaryPartyContext.Provider value={activeParty}>
     <ObserverShell
+      quickSave={false}
       game={game}
       onNew={onNew}
       party={room}

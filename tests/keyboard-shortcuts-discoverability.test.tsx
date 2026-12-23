@@ -2,15 +2,15 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ShortcutCheatSheet } from '../src/ui/BroadcasterShortcuts';
+import { modeShortcuts } from '../src/ui/ShortcutHelp';
 
-const html = renderToStaticMarkup(createElement(ShortcutCheatSheet, {
-  open: true,
-  onClose: () => {},
-  keymap: { playPause: 'Space' } as never,
-  groups: [{ title: 'Playback', rows: [{ label: 'Play or pause', key: 'Space' }, { label: 'Playback speed', key: '1–9' }] }],
-}));
+const keys = (mode: Parameters<typeof modeShortcuts>[0], room = false) => modeShortcuts(mode, room)[0].rows.map(row => row.key);
+assert.deepEqual(keys('live'), ['Space', '→', '1–9', 'N', 'Ctrl/⌘ + S', 'Esc', '?']);
+assert.deepEqual(keys('turn', true), ['Space / Enter', 'Esc', '?']);
+assert.deepEqual(keys('viewer'), ['Space', '1–9', 'Ctrl/⌘ + S', 'Esc', '?']);
+assert.deepEqual(keys('primary'), ['Ctrl/⌘ + S', 'Esc', '?']);
+const html = renderToStaticMarkup(createElement(ShortcutCheatSheet, { open: true, onClose: () => {}, rows: modeShortcuts('viewer') }));
 assert.match(html, /Keyboard shortcuts/);
-assert.match(html, /Play or pause/);
 assert.match(html, /Playback speed/);
-assert.match(html, /<kbd[^>]*>Space<\/kbd>/);
-assert.doesNotMatch(html, /TAKE everything/);
+assert.doesNotMatch(html, /Next returns/);
+console.log('keyboard shortcuts: ok');

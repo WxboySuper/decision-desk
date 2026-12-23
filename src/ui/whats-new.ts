@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Find your keyboard shortcuts',
+    items: [
+      'Press ? or choose Keyboard shortcuts in the header to see the keys for the screen you are on.',
+    ],
+  },
+  {
     title: 'Maps first',
     items: [
       'Senate and House graphics now open on the map. The other views are still one click away.',

@@ -4,7 +4,7 @@ import { clockParts, SPEED_LABELS } from './format';
 import { useUi } from './store';
 import { ThemeToggle } from './ThemeToggle';
 import { AccountChip } from './AccountChip';
-import { ModeShortcutHelp } from './BroadcasterShortcuts';
+import { modeShortcuts, ShortcutHelp } from './ShortcutHelp';
 
 export function TopBar({ game, onNew, hidden = false, onTutorial }: { game: Game; onNew: () => void; hidden?: boolean; onTutorial?: () => void }) {
   const { openReport, openSaves, setView, mp } = useUi();
@@ -63,7 +63,7 @@ export function TopBar({ game, onNew, hidden = false, onTutorial }: { game: Game
     </div>
     <div className="desk-utilities">
       <ThemeToggle />
-      <ModeShortcutHelp rows={game.scenario.playMode === 'turn' ? [{title:'Turn play',rows:[{label:'End turn / lock calls',key:'Space or Enter'},{label:'Quick save',key:'Ctrl / Cmd + S'}]}] : [{title:'Live play',rows:[{label:'Play or pause',key:'Space'},{label:'Next returns',key:'→'},{label:'Playback speed',key:'1–9'},{label:'Next poll closing',key:'N'},{label:'Quick save',key:'Ctrl / Cmd + S'}]}]} />
+      <ShortcutHelp rows={modeShortcuts(game.scenario.playMode === 'turn' ? 'turn' : 'live', !!mp)} />
       {!mp && <AccountChip onOpenSaves={openSaves} />}
       <button className="scorebox" onClick={() => setView('scoreboard')} title="Your calls and score"><b>{Math.round(s.points)}</b><small>POINTS</small></button>
       <div className="menuwrap"><button className="btn" aria-expanded={menu === 'game'} onClick={() => setMenu(menu === 'game' ? null : 'game')}>Game ▾</button>{menu === 'game' && <div className="menu desk-popover desk-game-menu">
