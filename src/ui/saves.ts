@@ -188,18 +188,10 @@ export async function renameSave(id: string, name: string): Promise<void> {
   db.close();
 }
 
-export function downloadSave(rec: SaveRecord) {
-  const blob = new Blob([JSON.stringify({ app: 'decision-desk', version: 1, ...rec })], { type: 'application/json' });
+export function downloadFile(name: string, text: string) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `decision-desk-${rec.seed}-${rec.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.json`;
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-}
-
-export async function readSaveFile(file: File): Promise<SaveRecord> {
-  const j = JSON.parse(await file.text());
-  if (j?.app !== 'decision-desk' || !j.snapshot || !j.setup) throw new Error('That file is not a Decision Desk save.');
-  const { app: _a, version: _v, ...rec } = j;
-  return { ...(rec as SaveRecord), id: `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, auto: false };
 }
