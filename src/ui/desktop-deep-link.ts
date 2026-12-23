@@ -57,6 +57,8 @@ export function installDesktopDeepLinks(
   navigate: Navigate = defaultNavigate,
 ): () => void {
   if (!hasTauriShell(scope)) return () => {};
+  // Only the main window takes links; the output window must not swallow a sign-in.
+  if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('output') === '1') return () => {};
   const api = (scope as DeepLinkScope).__TAURI__!;
   let disposed = false;
   let unlisten: (() => void) | undefined;
