@@ -1,0 +1,57 @@
+src/ui/BroadcasterDesk.tsx
+  s_ed5871e3e5092e::t_1968b6e50cb4cc 2,224
+src/ui/ObserverDesk.tsx
+  s_ed5871e3e5092e::t_1fbf6d46dd2f4a 2,43
+tests/animation-takeover.test.ts
+  s_b0c176bb2ca45c::t_e5e43a5e2a22d2 17-20
+tests/suites.json
+  s_ed5871e3e5092e::t_fb687e8e05f05c 5
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_dce9b8ef739a05 19
+src/ui/BroadcastOutput.tsx
+  s_55a6ce4d6e8c2d::t_708ab7b1670538 5,98-99
+src/ui/HouseDistrictMap.tsx
+  s_55a6ce4d6e8c2d::t_091a40b5025fc5 15-16,18,20,65,91-92
+src/ui/bcr-studio-chyrons.css
+  s_55a6ce4d6e8c2d::t_2af44a5af0a7a1 213
+src/ui/observer.css
+  s_55a6ce4d6e8c2d::t_686500b3c07b52 44
+src/ui/onair-cards.css
+  s_55a6ce4d6e8c2d::t_b326ff8c16b8f8 131
+src/ui/studio-boards-base.css
+  s_55a6ce4d6e8c2d::t_045dcea9c6cf01 1065
+tests/house-map-ready.test.tsx
+  s_55a6ce4d6e8c2d::t_755e44480d8433 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "81ac0b11b3ec89c0d2206e28cda42d4feec10b50",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_b0c176bb2ca45c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a3f4-bd69-7321-88b7-646875eefd24",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_ed5871e3e5092e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a3f0-d5d2-7600-a89a-738d8ee932c1",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
