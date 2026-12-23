@@ -2,116 +2,204 @@
    Scoped to .bcr-frame (broadcaster output/monitor) so observer and playing desk keep their own look. */
 
 /* ── Lower third / rundown ────────────────────────────────────────────────────────────────────────────────── */
-.bcr-frame .observer-rundown {
+/* Read at a distance on air. Rules sit under #root because the shared rules in studio-boards-base.css use #root too and
+   would win on specificity; the observer and playing desks keep their own look and are not changed.
+   The lower area keeps its old footprint (rundown plus ticker, about 126px) so the full-screen boards above it still fit. */
+#root .bcr-frame .observer-rundown {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  height: 4.6rem;
   background: linear-gradient(100deg, var(--sc-surface-raised), var(--sc-surface) 58%, var(--sc-canvas));
-  border-top: 2px solid var(--sc-cyan);
-  color: var(--sc-text);
-  font-family: var(--sc-font-ui);
-  box-shadow: 0 -10px 26px color-mix(in srgb, var(--sc-canvas) 55%, transparent);
-}
-.bcr-frame .obr-slide { animation: none; }
-.bcr-frame .obr-tag {
-  background: var(--sc-surface);
-  border-right: 1px solid var(--sc-line-strong);
-  color: var(--sc-text);
-}
-.bcr-frame .obr-tag b { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.025em; }
-.bcr-frame .obr-tag small { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); letter-spacing: 0.1em; }
-.bcr-frame .obr-tag em {
-  background: var(--sc-gold);
-  color: var(--sc-ink-on-gold);
-  border-radius: 4px;
-  font-family: var(--sc-font-ui);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.08rem 0.4rem;
-}
-.bcr-frame .obr-cand {
-  color: var(--sc-ink-on-blue);
-  border-right: 1px solid color-mix(in srgb, var(--sc-canvas) 28%, transparent);
-}
-.bcr-frame .obr-cand[data-party=D] {
-  background: linear-gradient(110deg, var(--sc-blue), color-mix(in srgb, var(--sc-blue) 64%, var(--sc-canvas))) !important;
-  color: var(--sc-ink-on-blue);
-}
-.bcr-frame .obr-cand[data-party=R] {
-  background: linear-gradient(110deg, var(--sc-red), color-mix(in srgb, var(--sc-red) 64%, var(--sc-canvas))) !important;
-  color: var(--sc-ink-on-red);
-}
-.bcr-frame .obr-cand[data-party=I] { background: var(--sc-gold) !important; color: var(--sc-ink-on-gold); }
-.bcr-frame .obr-cand[data-party=L] { background: var(--sc-violet) !important; color: var(--sc-ink-on-violet); }
-.bcr-frame .obr-cand[data-party=G] { background: var(--sc-good) !important; color: var(--sc-canvas); }
-.bcr-frame .obr-cand[data-party=O] { background: var(--sc-line-strong) !important; color: var(--sc-text); }
-.bcr-frame .obr-initials {
-  background: color-mix(in srgb, var(--sc-canvas) 34%, transparent);
-  color: inherit;
-  font-family: var(--sc-font-mono);
-  font-weight: 600;
-}
-.bcr-frame .obr-name { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.02em; }
-.bcr-frame .obr-pct { font-family: var(--sc-font-mono); font-weight: 600; letter-spacing: -0.03em; }
-.bcr-frame .obr-votes { font-family: var(--sc-font-mono); opacity: 0.94; color: inherit; }
-.bcr-frame .obr-cand.obr-won { box-shadow: inset 0 0 0 0.18rem var(--sc-gold); }
-.bcr-frame .obr-side { color: var(--sc-ink-on-blue); }
-.bcr-frame .obr-d { background: linear-gradient(110deg, var(--sc-blue), color-mix(in srgb, var(--sc-blue) 64%, var(--sc-canvas))); color: var(--sc-ink-on-blue); }
-.bcr-frame .obr-r { background: linear-gradient(110deg, var(--sc-red), color-mix(in srgb, var(--sc-red) 64%, var(--sc-canvas))); color: var(--sc-ink-on-red); }
-.bcr-frame .obr-side b { font-family: var(--sc-font-mono); font-weight: 700; }
-.bcr-frame .obr-side i {
-  background: color-mix(in srgb, var(--sc-canvas) 22%, transparent);
-  color: inherit;
-  border-radius: 7px;
-  font-family: var(--sc-font-mono);
-  font-style: normal;
-  font-weight: 600;
-}
-.bcr-frame .obr-note { background: var(--sc-surface); color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; }
-.bcr-frame .obr-note small { color: var(--sc-text-secondary); font-family: var(--sc-font-ui); }
-.bcr-frame .obr-clock {
-  background: linear-gradient(115deg, var(--sc-gold), color-mix(in srgb, var(--sc-gold) 76%, var(--sc-canvas)));
-  color: var(--sc-ink-on-gold);
-  border-left: 1px solid color-mix(in srgb, var(--sc-gold) 68%, var(--sc-canvas));
-}
-.bcr-frame .obr-clock b { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.03em; }
-.bcr-frame .obr-clock i,
-.bcr-frame .obr-clock em { font-family: var(--sc-font-mono); font-weight: 600; }
-.bcr-frame .obr-clock em { border-left-color: color-mix(in srgb, var(--sc-ink-on-gold) 40%, transparent); }
-/* Lower-bar labels keep a gap from the text after them. */
-.bcr-frame .observer-rundown .obr-tag b { margin-right: 0.6em; }
-.bcr-frame .observer-rundown .obr-cand > span:not(.obr-pct) { margin-right: 0.6em; }
-/* Long state names (NEW HAMPSHIRE, NORTH CAROLINA) stay whole on one line: the box is sized for them, never cut with an ellipsis. */
-.bcr-frame .obr-clock { min-width: 0; overflow: hidden; }
-.bcr-frame .obr-clock b { white-space: nowrap; }
-.bcr-frame .obr-clock span { min-width: 0; gap: 0.5em; }
-.bcr-frame .obr-clock i { min-width: 0; white-space: nowrap; }
-.bcr-frame .obr-clock em { flex-shrink: 0; white-space: nowrap; }
-
-/* ── Ticker ───────────────────────────────────────────────────────────────────────────────────────────────── */
-.bcr-frame .observer-ticker {
-  background: linear-gradient(90deg, var(--sc-surface-raised), var(--sc-surface));
-  border-top: 2px solid var(--sc-red);
-  color: var(--sc-text);
-  box-shadow: 0 -8px 20px color-mix(in srgb, var(--sc-canvas) 50%, transparent);
-  font-family: var(--sc-font-ui);
-}
-.bcr-frame .observer-ticker-tag {
-  background: linear-gradient(160deg, var(--station), color-mix(in srgb, var(--station-accent, var(--station)) 76%, var(--sc-canvas)));
-  color: var(--station-ink, var(--sc-text));
-  border-right: 1px solid color-mix(in srgb, var(--sc-canvas) 35%, transparent);
-  padding-inline: 1rem;
-}
-.bcr-frame .observer-ticker-tag b { font-family: var(--sc-font-display); font-weight: 700; letter-spacing: 0.025em; }
-.bcr-frame .observer-ticker-tag small { font-family: var(--sc-font-mono); color: inherit; letter-spacing: 0.12em; }
-.bcr-frame .observer-ticker-body { padding: 0.25rem 0.9rem; }
-.bcr-frame .observer-ticker-headline {
+  border-top: 3px solid var(--sc-cyan);
   color: var(--sc-text);
   font-family: var(--sc-font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.02em;
   text-transform: uppercase;
+  overflow: hidden;
+  box-shadow: 0 -10px 26px color-mix(in srgb, var(--sc-canvas) 55%, transparent);
 }
-.bcr-frame .observer-ticker-crawl { color: var(--sc-cyan-text); font-family: var(--sc-font-mono); font-size: 0.88rem; letter-spacing: 0.01em; }
-@media (prefers-reduced-motion: reduce) { .bcr-frame .observer-ticker-track { animation: none; } }
+#root .bcr-frame .obr-slide { flex: 1 1 auto; min-width: 0; display: flex; align-items: stretch; animation: none; }
+
+/* The race or chamber label: office and place on top, the count and the desk's status below. */
+#root .bcr-frame .obr-tag {
+  flex: 0 0 19rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.25rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--sc-surface);
+  border-right: 3px solid var(--sc-line-strong);
+  color: var(--sc-text);
+}
+#root .bcr-frame .obr-tag b { grid-column: 1 / -1; font: 700 1.45rem/1 var(--sc-font-display); letter-spacing: 0.01em; color: var(--sc-text); white-space: nowrap; }
+#root .bcr-frame .obr-tag small { font: 700 0.95rem/1 var(--sc-font-display); letter-spacing: 0.06em; color: var(--sc-cyan-text); white-space: nowrap; }
+#root .bcr-frame .obr-tag em {
+  justify-self: end;
+  padding: 0.15rem 0.45rem 0.1rem;
+  border-radius: 4px;
+  background: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+  font: 700 0.9rem/1 var(--sc-font-display);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Candidate blocks: a solid party colour, shaded so white figures hold up on the lighter palette colours. */
+#root .bcr-frame .obr-body { flex: 1 1 auto; min-width: 0; display: flex; }
+#root .bcr-frame .obr-race .obr-cand {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.7rem;
+  padding: 0 0.9rem 0 0.7rem;
+  color: var(--sc-text);
+  border-right: 3px solid var(--sc-canvas);
+}
+#root .bcr-frame .obr-cand { background-image: linear-gradient(color-mix(in srgb, var(--sc-canvas) 26%, transparent), color-mix(in srgb, var(--sc-canvas) 26%, transparent)) !important; }
+#root .bcr-frame .obr-cand.obr-won { box-shadow: inset 0 0 0 0.2rem var(--sc-gold); }
+#root .bcr-frame .obr-initials {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sc-canvas) 30%, transparent);
+  color: var(--sc-text);
+  font: 700 1.2rem/1 var(--sc-font-display);
+}
+#root .bcr-frame .obr-name {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 1.6rem/1.12 var(--sc-font-display);
+  letter-spacing: 0.02em;
+  color: var(--sc-text);
+}
+#root .bcr-frame .obr-votes {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  white-space: nowrap;
+  font: 700 1rem/1 var(--sc-font-display);
+  letter-spacing: 0.03em;
+  color: var(--sc-text);
+  opacity: 0.92;
+}
+#root .bcr-frame .obr-pct {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  text-align: right;
+  font: 700 3rem/0.85 var(--sc-font-display);
+  letter-spacing: -0.01em;
+  color: var(--sc-text);
+}
+
+/* The chamber balance: solid party blocks with the seat count large, then the uncalled count in the middle. */
+#root .bcr-frame .obr-balance { align-items: stretch; }
+#root .bcr-frame .obr-side { flex: 0 0 28%; display: flex; align-items: center; gap: 0.7rem; padding: 0 1rem; color: var(--sc-text); }
+#root .bcr-frame .obr-side b { font: 700 3.6rem/0.85 var(--sc-font-display); color: var(--sc-text); }
+#root .bcr-frame .obr-side i {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--sc-text) 20%, transparent);
+  color: var(--sc-text);
+  font: 700 1.6rem/1 var(--sc-font-display);
+  font-style: normal;
+}
+#root .bcr-frame .obr-d { background: var(--sc-blue); justify-content: flex-end; }
+#root .bcr-frame .obr-r { background: var(--sc-red); justify-content: flex-start; }
+#root .bcr-frame .obr-note {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font: 700 1rem/1 var(--sc-font-display);
+  letter-spacing: 0.03em;
+}
+#root .bcr-frame .obr-note b { font: 700 2.4rem/0.9 var(--sc-font-display); color: var(--sc-text); }
+#root .bcr-frame .obr-note small { font: 700 0.95rem/1 var(--sc-font-display); letter-spacing: 0.04em; color: var(--sc-cyan-text); }
+
+/* The yellow box: the next poll closing and its countdown, or call progress once every poll has closed. */
+#root .bcr-frame .obr-clock {
+  flex: 0 0 19rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.4rem 0.6rem;
+  background: var(--sc-gold);
+  color: var(--sc-ink-on-gold);
+  border-left: 3px solid color-mix(in srgb, var(--sc-gold) 68%, var(--sc-canvas));
+  text-align: center;
+}
+#root .bcr-frame .obr-clock b { font: 700 1rem/1 var(--sc-font-display); letter-spacing: 0.05em; white-space: nowrap; }
+#root .bcr-frame .obr-clock span { display: flex; align-items: baseline; justify-content: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
+/* Long state names (NEW HAMPSHIRE, NORTH CAROLINA) stay whole on one line: the box is sized for them, never cut. */
+#root .bcr-frame .obr-clock i { font: 700 1.45rem/1 var(--sc-font-display); font-style: normal; white-space: nowrap; min-width: 0; }
+#root .bcr-frame .obr-clock em { font: 700 2.1rem/0.95 var(--sc-font-display); font-style: normal; white-space: nowrap; flex-shrink: 0; }
+
+/* ── Ticker ───────────────────────────────────────────────────────────────────────────────────────────────── */
+#root .bcr-frame .observer-ticker {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  height: 3.3rem;
+  background: linear-gradient(90deg, var(--sc-surface-raised), var(--sc-surface));
+  border-top: 3px solid var(--sc-red);
+  color: var(--sc-text);
+  box-shadow: 0 -8px 20px color-mix(in srgb, var(--sc-canvas) 50%, transparent);
+  font-family: var(--sc-font-display);
+  text-transform: uppercase;
+  overflow: hidden;
+}
+#root .bcr-frame .observer-ticker-tag {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  min-width: 13.5rem;
+  padding: 0.15rem 0.9rem;
+  background: linear-gradient(160deg, var(--station), color-mix(in srgb, var(--station-accent, var(--station)) 76%, var(--sc-canvas)));
+  color: var(--station-ink, var(--sc-text));
+  border-right: 3px solid color-mix(in srgb, var(--sc-canvas) 35%, transparent);
+}
+#root .bcr-frame .observer-ticker-tag b { font: 700 1.5rem/1 var(--sc-font-display); letter-spacing: 0.03em; color: inherit; }
+#root .bcr-frame .observer-ticker-tag small { font: 700 0.85rem/1 var(--sc-font-display); letter-spacing: 0.14em; color: inherit; }
+#root .bcr-frame .observer-ticker-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.05rem; padding: 0.12rem 0.9rem; }
+#root .bcr-frame .observer-ticker-headline {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 1.45rem/1.15 var(--sc-font-display);
+  letter-spacing: 0.02em;
+  color: var(--sc-text);
+}
+#root .bcr-frame .observer-ticker-crawl { overflow: hidden; white-space: nowrap; font: 700 1.1rem/1.1 var(--sc-font-display); letter-spacing: 0.02em; color: var(--sc-cyan-text); }
+@media (prefers-reduced-motion: reduce) { #root .bcr-frame .observer-ticker-track { animation: none; } }
 
 /* ── On-air banners ───────────────────────────────────────────────────────────────────────────────────────── */
 .bcr-frame .bcr-stage > .observer-chyron { top: auto; height: auto; bottom: 1.2rem; align-content: end; z-index: 9; }
