@@ -1,0 +1,19 @@
+tests/broadcast-boards.test.tsx
+  s_d9018765f6b287::t_c9182c49ee2f40 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "28f6128983ac454bb97fb560ee2163578f388567",
+  "prompts": {},
+  "sessions": {
+    "s_d9018765f6b287": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ee68f6e-7250-4d0b-a76b-73f511621fe2",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
