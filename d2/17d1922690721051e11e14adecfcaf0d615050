@@ -1,0 +1,23 @@
+src/ui/SavesDialog.tsx
+  s_55a6ce4d6e8c2d::t_2bc502539e90f5 65-66,108-116,123,127,136,143
+src/ui/save-library.ts
+  s_55a6ce4d6e8c2d::t_cbfd5d20d9c010 53,55
+tests/save-library.test.ts
+  s_55a6ce4d6e8c2d::t_274d89c31f4f43 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d217d1922690721051e11e14adecfcaf0d615050",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
