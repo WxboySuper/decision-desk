@@ -18,6 +18,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
     title: 'Broadcast desk',
     items: [
+      'On-air race, As we stand, hourly and poll-closing graphics have bigger text, fill the picture and share one clean look.',
       'The on-air lower third and ticker read from across a room: bigger figures, solid party blocks with white numbers, and the same space on screen.',
       'The on-air maps, projections, corrections and primary graphics have the same clean new look, with bigger figures and nothing cut off.',
       'On-air event cards, races-called cards and poll closings read from across a room, and a stack of banners no longer covers the board beneath it.',

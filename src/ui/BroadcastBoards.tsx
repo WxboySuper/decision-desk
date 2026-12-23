@@ -205,7 +205,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       return <DelegateCountBody data={board.data} />;
     case 'pickups': {
       const chambers = (['SEN', 'HOU', 'GOV'] as const).filter(chamber => !board.office || chamber === board.office);
-      return <main className={`bb-content bb-pickups${chambers.length ? ' bb-with-net' : ''}`}>{chambers.length > 0 && <div className="bb-net-grid">{chambers.map(chamber => {
+      return <main className={`bb-content bb-pickups${chambers.length ? ' bb-with-net' : ''}${board.data.rows.length ? '' : ' bb-pickups-quiet'}`}>{chambers.length > 0 && <div className="bb-net-grid">{chambers.map(chamber => {
         const dNet = board.data.net[chamber]?.D ?? 0;
         const rNet = board.data.net[chamber]?.R ?? 0;
         return <Panel key={chamber} className="bb-net"><h2>{chamberName[chamber]}</h2><div><b style={partyStyle('D')}>D <strong>{dNet > 0 ? '+' : ''}{dNet}</strong></b><b style={partyStyle('R')}>R <strong>{rNet > 0 ? '+' : ''}{rNet}</strong></b></div><span>NET CHANGE</span></Panel>;
@@ -229,7 +229,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       return <main className="bb-content bb-coming">
         <Panel className="bb-next-close"><span>NEXT POLLS CLOSE</span><b>{time(board.data.closeT, year)}</b></Panel>
         <div className="bb-at-stake">{[['ELECTORAL VOTES', board.data.totalEv], ['SENATE SEATS', board.data.senateSeats], ['GOVERNOR RACES', board.data.governorRaces], ['HOUSE SEATS', board.data.houseSeats]].map(([label, value]) => <Panel key={label}><b>{value}</b><span>{label}</span></Panel>)}</div>
-        <Panel className="bb-closing-states"><h2>STATES CLOSING</h2>{board.data.states.length ? <div className="bb-closing-list bb-list">{rowsOnPage(board.data.states, page).map(state => {
+        <Panel className="bb-closing-states"><h2>STATES CLOSING</h2>{board.data.states.length ? <div className="bb-closing-list bb-list" data-count={rowsOnPage(board.data.states, page).length}>{rowsOnPage(board.data.states, page).map(state => {
           const offices = [...new Set(state.races.map(race => kindLabel(race.kind)))].join(' · ');
           return <article key={state.state}><strong title={state.stateName}>{state.stateName}</strong>{state.ev > 0 && <b>{state.ev} EV</b>}<small title={offices}>{offices}</small></article>;
         })}</div> : <div className="bb-empty">NO STATES IN THE NEXT CLOSING GROUP</div>}</Panel>
@@ -241,7 +241,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
         <Panel className="bb-next-close"><span>POLLS CLOSED AT</span><b>{time(data.closeT, year)}</b></Panel>
         <div className="bb-at-stake">{[['ELECTORAL VOTES', data.totalEv], ['SENATE SEATS', data.senateSeats], ['GOVERNOR RACES', data.governorRaces], ['PROJECTED AT CLOSE', data.projectedAtClose]].map(([label, value]) =>
           <Panel key={label}><b>{value}</b><span>{label}</span></Panel>)}</div>
-        <Panel className="bb-closing-states"><h2>STATES CLOSED</h2><div className="bb-closing-list bb-just-closed bb-list">
+        <Panel className="bb-closing-states"><h2>STATES CLOSED</h2><div className="bb-closing-list bb-just-closed bb-list" data-count={rowsOnPage(data.states, page).length}>
           {rowsOnPage(data.states, page).map(state => <article key={state.state}>
             <strong title={state.stateName}>{state.stateName}</strong>{state.ev > 0 && <b>{state.ev} EV</b>}
             <div className="bb-closing-races">
@@ -255,7 +255,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
     case 'topOfHour': {
       const data = board.data;
       const calls = rowsOnPage(hourRows(data), page);
-      return <main className="bb-content bb-hour">
+      return <main className={`bb-content bb-hour${calls.length ? '' : ' bb-hour-quiet'}`}>
         <Panel className="bb-hour-calls"><h2>CALLS AND PICKUPS</h2>{calls.length ? <div className="bb-hour-call-list bb-list">{calls.map(call => <article key={call.contestId}>
           <div className="bb-hour-parties">
             {call.from && <><b className="bb-party-chip" data-party={call.from} style={partyStyle(call.from)}>{call.from}</b><b className="bb-arrow">→</b></>}

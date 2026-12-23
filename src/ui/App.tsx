@@ -63,7 +63,6 @@ import './bcr-prep-view.css';
 import './bcr-poll-closings-panel.css';
 import './broadcaster-finale.css';
 import './broadcast-output.css';
-import './onair-cards.css';
 
 const soloPreview = import.meta.env.VITE_SOLO_PREVIEW === 'true';
 // Set only by an in-app update: the activity to reopen on this launch. Taken once, so a reload does not repeat it.
