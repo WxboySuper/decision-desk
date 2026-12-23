@@ -222,7 +222,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
           <h2 title={row.title}>{row.title}</h2><b>{pct(row.pctIn)} IN</b>
           <span className="bb-counting-leader" title={row.leader.name}>{row.marginPct === 0 ? 'TIED' : `${row.leader.name} LEADS · ${marginText(row.marginPct)}`}</span>
           <small>{largeVotes(row.remainingVotes)} VOTES REMAINING</small>
-        </Panel>)}</div> : <div className="bb-empty">NOTHING LEFT THAT COULD CHANGE THE PICTURE</div>}
+        </Panel>)}</div> : <div className="bb-empty">{board.data.nationalPctIn > 0 ? 'NOTHING LEFT THAT COULD CHANGE THE PICTURE' : 'NO VOTES COUNTED YET'}</div>}
       </main>;
     case 'comingUp':
       if (!board.data) return <main className="bb-content bb-closed"><b>ALL POLLS HAVE CLOSED</b></main>;
