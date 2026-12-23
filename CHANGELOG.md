@@ -32,6 +32,7 @@ On air, race cards on Races to watch, Closest races and State roundup no longer 
 - On air, a stack of two or three banners no longer covers the last rows of the board beneath it: the board's bottom band grows only while the stack is up, so nothing overlaps and no extra band waits when no banner is showing. Event cards, the races-called card and the poll-closing graphic read from across a room, with solid party blocks, heavy condensed figures and no desk controls. (#95)
 
 ### Changed
+- Senate and House graphics open on the map; your own switch lasts until the app is closed. (#109)
 - On air, the rest of the broadcast graphics use the new clean look: the President, Senate, House and Governor maps, race and projection cards, corrections, the closing card, primary race, projection, retraction and delegate graphics, and the night opener. Figures are bigger, parties are solid blocks, and nothing overlaps or is cut off. (#100)
 - On air, the lower third and ticker are one slim rail at today's height: a race block with every candidate of a three-way race, a thin vote meter, the poll-closing box, and a balance meter pinned on the ticker row. Figures roll to new results and meters slide. (#98)
 - On-air boards set their figures in the heavy condensed display face instead of monospace. Coming up and just closed fill their panel. (#97)

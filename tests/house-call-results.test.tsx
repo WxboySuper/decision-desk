@@ -21,7 +21,7 @@ Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
 ok(getHouseResultsView() === 'map', 'House results default to the geographic map');
 setHouseResultsView('tiles');
 ok(getHouseResultsView() === 'tiles', 'an explicit tile preference is retained');
-ok(values.get('decision-desk:house-results-view') === 'tiles', 'preference is saved across reloads');
+ok(values.get('decision-desk:house-results-view') === 'tiles', 'the switch is shared with other open windows');
 setHouseResultsView('map');
 ok(getHouseResultsView() === 'map', 'players can restore the map preference');
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
