@@ -5,6 +5,7 @@ import { PRIMARY_COLORS } from '../sim/primary-colors';
 import { Portrait } from './Broadcast';
 import { GeoMap } from './GeoMap';
 import { HouseDistrictMap } from './HouseDistrictMap';
+import { HouseGraphic } from './HouseGraphic';
 import type { MapZoomRequest } from './live-zoom';
 import { useUi } from './store';
 import { currentPrimaryNight, primaryNights, type PrimaryNight } from './primary-schedule';
@@ -27,14 +28,6 @@ type MapKind = 'PRES' | 'SEN' | 'GOV';
 export const raceOffice = (contest: Contest) => contest.kind === 'SEN' ? 'SENATE' : contest.kind === 'GOV' ? 'GOVERNOR' : contest.kind === 'HOU' ? 'HOUSE' : 'PRESIDENT';
 const raceKicker = (contest?: Contest) => !contest || contest.kind === 'PRES' || contest.kind === 'PRES_CD' ? (contest?.primary?.cycle?.format === 'caucus' ? 'PRESIDENTIAL CAUCUS' : 'PRESIDENTIAL PRIMARY') : `${raceOffice(contest)} PRIMARY`;
 const mapKind = (contest?: Contest): MapKind => contest?.kind === 'SEN' || contest?.kind === 'GOV' ? contest.kind : 'PRES';
-
-/** House primaries are one district: its reporting units and how much of each has counted. */
-function DistrictResults({ contest }: { contest: Contest }) {
-  return <div className="primary-district-card" aria-label={`${contest.label} reporting`}>
-    <b>{contest.label}</b><small>{contest.stateName}</small>
-    <ul>{contest.units.slice(0, 8).map((unit, index) => { const pct = Math.min(1, unit.repT.flat().reduce((a, b) => a + b, 0) / Math.max(1, unit.expected)); return <li key={index}><span>{unit.name}</span><i style={{ width: `${Math.round(pct * 100)}%` }}/><em>{Math.round(pct * 100)}%</em></li>; })}</ul>
-  </div>;
-}
 
 export function primaryRule(contest: Contest) {
   const rule = contest.primary!;
@@ -96,7 +89,7 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
         portrait: <Portrait key={cands[index].name} candidate={cands[index]} editable={false}/>,
         called: projection.index === index, hold: true, lastWon: false,
       }))}
-      map={contest.kind === 'HOU' ? <DistrictResults contest={contest}/> : <GeoMap game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls reportedOnly isolatedState initialZoomState={contest.state}/>}
+      map={contest.kind === 'HOU' ? <HouseGraphic game={game} clean initialView="district" initialState={contest.state} initialDistrictId={contest.id}/> : <GeoMap game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls reportedOnly isolatedState initialZoomState={contest.state}/>}
       modes={null} onNational={() => {}}/>;
   }
   return <section className={`bc-stage primary-broadcast${onAir ? ' bc-clean' : ''}`} aria-label="Primary election broadcast">

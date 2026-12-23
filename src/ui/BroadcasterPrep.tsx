@@ -78,6 +78,7 @@ export function BroadcasterPrep(props: {
     if (shot.kind === 'race') return raceLabel(shot.contestId);
     if (shot.kind === 'chamber') return CHAMBERS.find(c => c.view === shot.view)?.label ?? shot.view;
     if (shot.kind === 'primary') return delegateCountLabel(shot.party);
+    if (shot.kind === 'house-state') return `${props.game.contests.find(contest => contest.kind === 'HOU' && contest.state === shot.state)?.stateName ?? shot.state} House districts`;
     return BOARD_LABEL[shot.board] + (shot.state ? ` · ${shot.state}` : '');
   };
   const addPin = (entry: ShelfEntry, label = shelfLabel(entry, shotLabel)) => props.onShelf(addShelfItem(props.shelf, { label, entry }));

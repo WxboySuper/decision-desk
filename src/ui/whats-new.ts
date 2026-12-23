@@ -13,6 +13,14 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     ],
   },
   {
+    title: 'House results',
+    items: ['The House desk and broadcast now share national, state and district views. Open a state for its paged district list, then a district for county results.'],
+  },
+  {
+    title: 'House margins',
+    items: ['House race lists now label the lead figure as the margin.'],
+  },
+  {
     title: 'Maps first',
     items: [
       'Senate and House graphics now open on the map. The other views are still one click away.',

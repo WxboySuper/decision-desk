@@ -102,6 +102,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
   const roundUpName = (code?: string) => states.find(([id]) => id === code)?.[1] ?? code;
   const searchText = ({ entry, label }: Graphic) => {
     if (entry.kind === 'shot' && entry.shot.kind === 'race') return `${label} ${raceName(entry.shot.contestId)} ${entry.shot.contestId}`;
+    if (entry.kind === 'shot' && entry.shot.kind === 'house-state') return `${label} ${roundUpName(entry.shot.state) ?? entry.shot.state}`;
     if (entry.kind === 'shot' && entry.shot.kind === 'board') return `${label} ${boardLabel(entry.shot.board, entry.shot.office)} ${roundUpName(entry.shot.state) ?? ''}`;
     if (entry.kind === 'banner') return `${label} ${entry.spec.tag} ${entry.spec.text}`;
     if (entry.kind === 'lowerThird' && entry.spec.kind === 'race') return `${label} ${raceName(entry.spec.contestId)}`;
@@ -124,7 +125,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
       : entry.kind === 'lowerThird' && props.cued?.lowerThird && sameEntry(entry, { kind: 'lowerThird', spec: props.cued.lowerThird }));
     const onProgram = cueMode && entry.kind === 'shot' && props.program && sameEntry(entry, { kind: 'shot', shot: props.program });
     const detail = entry.kind === 'slot' ? 'Smart slot' : entry.kind === 'banner' ? entry.spec.text
-      : entry.kind === 'shot' && entry.shot.kind === 'board' && entry.shot.state ? roundUpName(entry.shot.state) : category(entry);
+      : entry.kind === 'shot' && (entry.shot.kind === 'board' || entry.shot.kind === 'house-state') && entry.shot.state ? roundUpName(entry.shot.state) : category(entry);
     return <div className="bsb-item" key={key}>
       <button type="button" className={`bsb-tile${cued ? ' is-cued' : ''}${onProgram ? ' is-program' : ''}`}
         aria-pressed={cueMode ? !!cued : undefined} title={`${cueMode ? 'Ready' : 'Add'} ${label}`}
@@ -143,8 +144,10 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
     ...(game.scenario.cycleSeason?.parties ?? []).map(party => ({ kind: 'primary', view: 'delegates', party }) as const),
   ] : [];
   const delegateGraphics: Graphic[] = delegateShots.map(shot => shotGraphic(delegateCountLabel(shot.kind === 'primary' ? shot.party : undefined), shot));
+  const houseStateGraphic = selectedState ? shotGraphic(`${roundUpName(selectedState)} House districts`, { kind: 'house-state', state: selectedState }) : null;
   const fullScreen = [
     ...(isPrimary ? delegateGraphics : chambers.map(({ view, label }) => shotGraphic(label, { kind: 'chamber', view }) as Graphic)),
+    ...(game.scenario.modes.hou && houseStateGraphic ? [houseStateGraphic] : []),
     ...BOARDS.filter(board => boardOffered(board, game)).map(board => {
       const office = boardOffices[board] || undefined;
       return shotGraphic(boardLabel(board, office), {
@@ -215,6 +218,9 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
           {autoSource && autoItem(autoSource)}
           {fullScreen.map(item => {
             const shot = item.entry.kind === 'shot' ? item.entry.shot : null;
+            if (shot?.kind === 'house-state') return tile(item, 'house-state', <select aria-label="House state graphic" value={shot.state} onChange={event => setSelectedState(event.target.value)}>
+              {states.filter(([code]) => game.contests.some(contest => contest.kind === 'HOU' && contest.state === code)).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+            </select>);
             if (shot?.kind !== 'board') return tile(item);
             const { board } = shot;
             const picker = board === 'stateRoundup'

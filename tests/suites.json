@@ -1,6 +1,7 @@
 {
   "test": [
     "tsx tests/ultrawide-layout.test.ts",
+    "tsx tests/house-graphic-views.test.tsx",
     "tsx tests/observer-call-picture-hold.test.ts",
     "tsx tests/animation-takeover.test.ts",
     "tsx tests/house-map-ready.test.tsx",

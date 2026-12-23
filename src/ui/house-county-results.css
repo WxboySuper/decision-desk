@@ -66,6 +66,8 @@
 .house-district-map .house-county-view.house-county-clean{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
 .house-county-clean .house-county-map{grid-row:1;grid-column:1}
 .house-county-clean .house-county-source{grid-row:2}
+.house-district-map .house-county-view.house-county-clean.house-county-with-panel{grid-template-columns:minmax(0,1fr) clamp(180px,32%,320px);grid-template-rows:minmax(0,1fr) auto}
+.house-county-with-panel .house-county-panel{grid-column:2;grid-row:1}
 .house-county-clean g[role=button]{pointer-events:none}
 @container (max-width:460px){.house-district-zoom-tools>span{display:none}.house-county-toolbar strong span{display:none}.house-county-view .house-county-toolbar{gap:5px;padding:4px}.house-county-toolbar>button{font-size:10px;padding:6px}.house-county-panel .house-county-summary{padding:7px}.house-county-view .house-county-source>span{display:none}}
 

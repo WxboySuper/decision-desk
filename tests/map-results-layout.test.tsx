@@ -45,6 +45,13 @@ for (const kind of ['PRES', 'SEN', 'HOU', 'GOV'] as const) {
   const race = game.contests.find(contest => contest.kind === kind)!;
   returns(race);
   const selected = board(race.id);
+  if (kind === 'HOU') {
+    ok(selected.includes('house-graphic') && selected.includes('house-district-view'), 'HOU: selected race uses the shared district view');
+    ok(selected.includes('Analyze &amp; call') && !selected.includes('mr-scoreboard'), 'HOU: the shared district view keeps race desk analysis without a duplicate candidate card');
+    const projection = board(race.id, { clean: true, projection: true });
+    ok(projection.includes('house-district-view') && !projection.includes('Analyze &amp; call'), 'HOU: projection landing uses the shared district view without desk controls');
+    continue;
+  }
   ok(selected.includes('bc-map-results'), `${kind}: selected race uses the regular map layout`);
   const cards = candidateCards(selected);
   ok(cards.length === race.cands.length, `${kind}: selected scoreboard retains every candidate’s results`);
@@ -115,8 +122,13 @@ ok(publicCall.includes('Another Desk projects'), 'public call artwork retains th
 
 for (const view of ['senate', 'house'] as const) {
   const chamber = board(null, {}, view);
-  ok(chamber.includes('chamber-map-surface') && !chamber.includes('chamber-arch') && !chamber.includes('bc-map-results'), `${view}: the chamber board opens on the map`);
-  ok(chamber.includes('chamber-totals'), `${view}: existing chamber totals remain present`);
+  if (view === 'house') {
+    ok(chamber.includes('house-graphic') && chamber.includes('aria-pressed="true">Map'), 'house: the shared House graphic opens on Map');
+    ok(chamber.includes('Semicircle') && chamber.includes('Tiles'), 'house: national House graphic offers semicircle and tiles views');
+  } else {
+    ok(chamber.includes('chamber-map-surface') && !chamber.includes('chamber-arch') && !chamber.includes('bc-map-results'), `${view}: the chamber board opens on the map`);
+    ok(chamber.includes('chamber-totals'), `${view}: existing chamber totals remain present`);
+  }
 }
 const totals = render(<PresidentialTotals game={game}/>);
 ok(totals.includes('pres-totals-scoreboard') && totals.includes('ROAD TO 270'), 'presidential totals alternate retains its dedicated scoreboard');

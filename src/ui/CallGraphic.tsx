@@ -5,7 +5,6 @@ import { Ctx, useUi } from './store';
 import { CallPresentationQueue, presidentialNominee } from './presidential-projection';
 import { StateCallProjection } from './StateCallProjection';
 import { HouseCallProjection } from './HouseCallProjection';
-import { setHouseResultsView, useHouseResultsView } from './house-results-view';
 import { callGraphicTiming, isPresidentialStateProjection } from './call-graphic-timing';
 import { projectionBeatStyle } from './projection-beats';
 import { captureStateCallResults, type StateCallResults } from './state-call-results';
@@ -61,7 +60,6 @@ export function CallGraphic(props: CallGraphicProps) {
 }
 function CallGraphicDialog({ game, contestId, results, remaining = 1, nextPresidential = false, finishOnClose = false, onContinue, displayCall, autoAdvance = false, continueLabel, embedded = false }: CallGraphicProps) {
   const parent = useUi();
-  const houseResultsView = useHouseResultsView();
   const ctx = useMemo(() => ({ ...parent, selected: contestId, view: 'broadcast' as const, select: () => {}, setView: () => {} }), [parent, contestId]);
   const button = useRef<HTMLButtonElement>(null);
   const replayButton = useRef<HTMLButtonElement>(null);
@@ -150,6 +148,6 @@ function CallGraphicDialog({ game, contestId, results, remaining = 1, nextPresid
         {contest.kind === 'HOU' ? <HouseCallProjection {...projectionProps}/> : <StateCallProjection {...projectionProps} candidates={candidates} artRef={art}/>}
       </div>}
     </div>
-    <footer className="call-graphic-controls state-call-controls"><div><b>{correction ? 'CALL CORRECTION' : displayCall ? `${network} · PROJECTION` : '✓ CALL RECORDED'}</b><span>{contest.title} · {candidate.name}</span></div><div className="state-call-actions">{contest.kind === 'HOU' && <nav className="house-call-view" aria-label="House results display"><button className="btn" type="button" aria-pressed={houseResultsView === 'map'} onClick={() => setHouseResultsView('map')}>Map</button><button className="btn" type="button" aria-pressed={houseResultsView === 'tiles'} onClick={() => setHouseResultsView('tiles')}>Tiles</button></nav>}{animated && presidentialState && <button className="btn" disabled={!ready || landed} onClick={() => setLanded(true)}>Show results</button>}{animated && <button className="btn" ref={replayButton} disabled={!ready} onClick={replayAnimation}>Replay animation</button>}<button className="btn primary" ref={button} onClick={onContinue}>{continueLabel ?? (nextPresidential ? 'Presidential projection →' : remaining > 1 ? `Next projection (${remaining - 1}) →` : lastCall && finishOnClose ? 'See final results →' : 'Return to game →')}</button></div></footer>
+    <footer className="call-graphic-controls state-call-controls"><div><b>{correction ? 'CALL CORRECTION' : displayCall ? `${network} · PROJECTION` : '✓ CALL RECORDED'}</b><span>{contest.title} · {candidate.name}</span></div><div className="state-call-actions">{animated && presidentialState && <button className="btn" disabled={!ready || landed} onClick={() => setLanded(true)}>Show results</button>}{animated && <button className="btn" ref={replayButton} disabled={!ready} onClick={replayAnimation}>Replay animation</button>}<button className="btn primary" ref={button} onClick={onContinue}>{continueLabel ?? (nextPresidential ? 'Presidential projection →' : remaining > 1 ? `Next projection (${remaining - 1}) →` : lastCall && finishOnClose ? 'See final results →' : 'Return to game →')}</button></div></footer>
   </div>;
 }

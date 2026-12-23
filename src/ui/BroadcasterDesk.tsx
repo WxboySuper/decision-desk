@@ -76,7 +76,7 @@ import { hasTauriShell, openBroadcastOutput } from './desktop';
 import { nightOverState, shouldOpenRecap } from './broadcaster-finale';
 import { airsItself, opToSteps, QUIET_AFTER_MS, ROLE_VIEWS, takeToOp, type DeskLink } from './broadcaster-link';
 import { MapPanel } from './MapPanel';
-import { HouseSeatsMap } from './HouseSeatsMap';
+import { HouseGraphic } from './HouseGraphic';
 import { BroadcastDeskCall } from './BroadcastDeskCall';
 import type { BroadcastAcceptedOp, BroadcastProgramOp, PitchSource } from '../shared/broadcast';
 
@@ -1377,6 +1377,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (!shot) return '';
     if (shot.kind === 'primary') return `Delegate count${shot.party ? ` · ${shot.party === 'D' ? 'Democratic' : 'Republican'}` : ''}`;
     if (shot.kind === 'chamber') return CHAMBER_LABEL[shot.view];
+    if (shot.kind === 'house-state') return `${game.contests.find(contest => contest.kind === 'HOU' && contest.state === shot.state)?.stateName ?? shot.state} House districts`;
     if (shot.kind === 'board') return boardLabel(shot.board, shot.office) + (shot.state ? ` · ${shot.state}` : '');
     const c = game.byId.get(shot.contestId);
     return c ? broadcasterRaceTag(c) : 'Race';
@@ -1922,7 +1923,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
             {chambers.map(kind => <button key={kind} type="button" className={kind === deskChamber ? 'on' : ''} aria-pressed={kind === deskChamber} onClick={() => setDeskChamber(kind)}>{LABEL_OF[kind]}</button>)}
           </nav>
           <ShotContext game={game} shot={deskPick ? { kind: 'race', contestId: deskPick } : null} onSelect={setDeskPick}>
-            {deskChamber === 'HOU' ? <HouseSeatsMap game={game} /> : <MapPanel key={deskChamber} game={game} kind={deskChamber} />}
+            {deskChamber === 'HOU' ? <HouseGraphic game={game} /> : <MapPanel key={deskChamber} game={game} kind={deskChamber} />}
           </ShotContext>
         </section>}
         {role === 'desk' && <section className="bcr-area bcr-rail" aria-label="Races">

@@ -53,7 +53,7 @@ ok(replacedCalls.overlays[0]?.label === 'BATCH · TWO CALLS' && replacedCalls.se
 const distinctOverlay = apply(replacedCalls, { kind: 'overlay', overlay: correction, label: 'CORRECTION' });
 ok(distinctOverlay.overlays.map(item => item.id).join(',') === 'cue-1,cue-2' && distinctOverlay.seq === 3, 'new overlays append and advance seq');
 
-const labels = cueLabels(cue, item => item.kind === 'race' ? item.contestId : item.kind === 'chamber' ? item.view : item.kind === 'primary' ? delegateCountLabel(item.party) : item.board);
+const labels = cueLabels(cue, item => item.kind === 'race' ? item.contestId : item.kind === 'chamber' ? item.view : item.kind === 'primary' ? delegateCountLabel(item.party) : item.kind === 'house-state' ? `${item.state} House districts` : item.board);
 ok(labels.map(item => item.label).join('|') === 'SHOT · GA-SEN|LOWER THIRD · SENATE BALANCE|BANNER · BREAKING NEWS|CRAWL · 4 LINES|PROJECTION · GA-SEN', 'cue labels follow slots and overlay order with readable text');
 ok(labels[4]?.key === 'cue-1', 'overlay label keys are overlay ids');
 
@@ -101,7 +101,7 @@ let primaryCue = apply(empty, { kind: 'shot', shot: { kind: 'primary', view: 'de
 primaryCue = apply(primaryCue, nightCue('2028-02-03', 'night:2028-02-03'));
 primaryCue = apply(primaryCue, nominationCue('D', 1, 'nominee:D'));
 primaryCue = apply(primaryCue, { kind: 'overlay', overlay: { kind: 'night', date: '2028-02-10' }, label: 'Night card · 2028-02-10' });
-const primaryLabels = cueLabels(primaryCue, item => item.kind === 'primary' ? delegateCountLabel(item.party) : item.kind === 'race' ? item.contestId : item.kind === 'chamber' ? item.view : item.board);
+const primaryLabels = cueLabels(primaryCue, item => item.kind === 'primary' ? delegateCountLabel(item.party) : item.kind === 'race' ? item.contestId : item.kind === 'chamber' ? item.view : item.kind === 'house-state' ? `${item.state} House districts` : item.board);
 ok(primaryLabels[0]?.label === 'SHOT · Delegate count · Democratic', 'cue labels read the delegate shot through the label callback');
 ok(primaryLabels.map(item => item.label).includes('Night card · 2028-02-03') && primaryLabels.map(item => item.label).includes('Nomination · Democratic'), 'cue labels carry night and nomination overlay labels');
 const primaryTake = planTake(primaryCue, 'all');
