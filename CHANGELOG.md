@@ -348,3 +348,4 @@ On air, race cards on Races to watch, Closest races and State roundup no longer 
 - Solo nights now generate as version 4 (versions 1–3 are unchanged and byte-identical; multiplayer and primaries stay on version 3). Saves from version 4 nights load.
 
 
+- The playing desk now has a Keyboard shortcuts entry and a ? key for its live and turn controls. (#110)

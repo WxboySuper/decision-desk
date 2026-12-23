@@ -7,6 +7,7 @@ import { PrimaryPartyContext, inParty, partyLabel, partyOf, type PrimaryParty } 
 import { Ctx, useGameLoop, useGameVersion, type MpCtx, type UiCtx } from './store';
 import { PrimaryBroadcast, PrimaryDelegates, primaryClock, primaryColor, primaryDate, primaryRule } from './PrimaryBroadcast';
 import { ThemeToggle } from './ThemeToggle';
+import { ModeShortcutHelp } from './BroadcasterShortcuts';
 import { TurnStatusBar } from './mp/TurnStatus';
 import type { SharedTurnReport } from './mp/shared-report';
 import { SavesDialog } from './SavesDialog';
