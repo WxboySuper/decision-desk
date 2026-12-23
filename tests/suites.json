@@ -129,6 +129,7 @@
     "tsx tests/broadcast-stand-layout.test.tsx",
     "tsx tests/broadcast-race-picture.test.tsx",
     "tsx tests/broadcast-on-air-controls.test.tsx",
+    "tsx tests/chamber-on-air.test.tsx",
     "tsx tests/primary-night-current.test.ts",
     "tsx tests/broadcast-delegate-count.test.tsx",
     "tsx tests/broadcaster-keys.test.tsx",
