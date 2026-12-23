@@ -1,0 +1,21 @@
+tests/broadcast-board-fit-style.test.ts
+  s_d9018765f6b287::t_ddde2af9638b89 1-27
+tests/suites.json
+  s_d9018765f6b287::t_4eee52f83c229d 156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1522e0ec93cfdf096fc948ac113ffd6efe9509e9",
+  "prompts": {},
+  "sessions": {
+    "s_d9018765f6b287": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ee68f6e-7250-4d0b-a76b-73f511621fe2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
