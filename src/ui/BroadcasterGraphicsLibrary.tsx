@@ -29,7 +29,8 @@ type LibraryProps = {
 } & (
   | { mode: 'cue'; onCue: (action: CueAction) => void; program?: Shot; cued?: { shot: Shot | null; lowerThird: LowerThirdSpec | null }; heldCloseT: number | null; cuedCloseTs?: number[];
       initialFilter?: Filter; crawl?: ReactNode; onReadyBanner?: (spec: BannerSpec) => void;
-      autoSource?: { available: boolean; ready: boolean; onAir: boolean; onReady: () => void };
+      /** With `onEdit` the auto feed sits above every filter (the Graphics view); without it, among the full screens. */
+      autoSource?: { available: boolean; ready: boolean; onAir: boolean; onReady: () => void; onEdit?: () => void };
     }
   | { mode: 'autofeed'; onAddToFeed: (source: AutoFeedSource) => void }
 );
@@ -151,7 +152,13 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
     }),
     ...(!cueMode ? SLOTS.map(slot => ({ label: slotLabel(slot), entry: { kind: 'slot', slot } }) satisfies Graphic) : []),
   ].filter(available);
-  const autoSource = props.mode === 'cue' && props.autoSource && matches('Auto feed') ? props.autoSource : null;
+  const auto = props.mode === 'cue' ? props.autoSource : undefined;
+  const autoBar = auto?.onEdit ? auto : null;
+  const autoSource = auto && !autoBar && matches('Auto feed') ? auto : null;
+  const autoTile = (source: NonNullable<typeof auto>) => <button type="button" className={`bsb-tile${source.ready ? ' is-cued' : ''}${source.onAir ? ' is-program' : ''}`}
+    aria-pressed={source.ready} disabled={!source.available} onClick={source.onReady}>
+    <span>Auto feed</span>{!source.available && <small>Loop is empty</small>}
+  </button>;
   const lowerThirds: Graphic[] = [];
   if (cueMode && show('Lower thirds')) {
     lowerThirds.push(lowerGraphic('Auto loop', { kind: 'auto' }), lowerGraphic('Off', { kind: 'off' }));
@@ -187,6 +194,10 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
           }}>{label}</button>)}
       </div>
     </header>
+    {autoBar && <div className="bsb-auto">
+      {autoTile(autoBar)}
+      <button type="button" className="btn" onClick={autoBar.onEdit}>Edit loop</button>
+    </div>}
     <div ref={results} className="bsb-content">
       {show('★ Pinned') && (pinned.length > 0 || filter === '★ Pinned') && <section className="bsb-section">
         {pinned.length ? <div className="bsb-grid">{pinned.map(item => tile(item, item.id))}</div>
@@ -194,12 +205,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
       </section>}
       {show('Full screen') && (fullScreen.length > 0 || filter === 'Full screen') && <section className="bsb-section">
         {fullScreen.length || autoSource ? <div className="bsb-grid">
-          {autoSource && <div className="bsb-item">
-            <button type="button" className={`bsb-tile${autoSource.ready ? ' is-cued' : ''}${autoSource.onAir ? ' is-program' : ''}`}
-              aria-pressed={autoSource.ready} disabled={!autoSource.available} onClick={autoSource.onReady}>
-              <span>Auto feed</span>{!autoSource.available && <small>Loop is empty</small>}
-            </button>
-          </div>}
+          {autoSource && <div className="bsb-item">{autoTile(autoSource)}</div>}
           {fullScreen.map(item => {
             const shot = item.entry.kind === 'shot' ? item.entry.shot : null;
             if (shot?.kind !== 'board') return tile(item);
