@@ -13,6 +13,7 @@ import { ObserverCredits } from './ObserverCredits';
 import { adoptCycle, makeRecord, putSave, type SaveRecord } from './saves';
 import { SavesDialog } from './SavesDialog';
 import type { MpCtx } from './store';
+import { useOutputTop } from './ObserverShell';
 
 type Props = {
   cycle: CycleGame;
@@ -74,7 +75,9 @@ export function ObserverCycleFrame({ cycle, label, onNew, children, className = 
   const station = cycle.primary.scenario.observer?.station;
   const name = station?.name ?? 'BROADCAST';
   const style = { '--station': station?.color ?? '#1e63d6', '--station-accent': station?.accent ?? station?.color ?? '#1e63d6' } as React.CSSProperties;
-  return <div className={`app studio-app observer-app cycle-stage${className ? ` ${className}` : ''}`} style={style}>
+  const appRef = useRef<HTMLDivElement>(null);
+  useOutputTop(appRef);
+  return <div ref={appRef} className={`app studio-app observer-app cycle-stage${className ? ` ${className}` : ''}`} style={style}>
     <header className="top desk-top observer-bar">
       <div className="brand" aria-label={`${name}, election ${cycle.season.env.year}`}><span className="observer-bug-mark" aria-hidden="true"/><div><b>{name}</b><small>ELECTION {cycle.season.env.year} · {label} · DECISION DESK</small></div></div>
       <div className="desk-timeline"><div className="controls observer-controls"><ObserverCredits/><ThemeToggle/><button type="button" className="btn ghost" onClick={() => { if (confirm('Leave this broadcast?')) onNew(); }}>Leave</button></div></div>
