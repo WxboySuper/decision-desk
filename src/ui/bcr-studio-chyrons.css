@@ -96,7 +96,7 @@
    and the track behind them is what is still uncounted. */
 #root .bcr-frame .rail-vote { position: absolute; left: 0; right: 0; bottom: 0; height: 0.4rem; display: flex; background: color-mix(in srgb, var(--sc-line-strong) 70%, transparent); }
 #root .bcr-frame .rail-vote i { display: block; flex: none; height: 100%; transition: width 650ms ease-out; }
-#root .bcr-frame .rail-vote-other { background: #64748b; }
+#root .bcr-frame .rail-vote-other { background: var(--sc-text-muted); }
 
 /* ── Ticker row ───────────────────────────────────────────────────────────────────────────────────────────────── */
 #root .bcr-frame .observer-ticker {
