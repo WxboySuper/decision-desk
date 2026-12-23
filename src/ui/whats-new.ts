@@ -13,6 +13,12 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     ],
   },
   {
+    title: 'Auto feed from Graphics',
+    items: [
+      'The Graphics view can now ready the auto feed and open its loop.',
+    ],
+  },
+  {
     title: 'A new save manager',
     items: [
       'See what is in every save, search and sort them, duplicate, undo a delete, and export or import several at once.',

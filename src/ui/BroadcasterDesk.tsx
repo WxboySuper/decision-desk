@@ -1781,11 +1781,12 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     <BroadcasterGraphicsLibrary key={initialFilter} {...library} mode="cue" initialFilter={initialFilter} onCue={putCue}
       cued={cue} program={program} heldCloseT={heldCloseT} cuedCloseTs={cuedCloseTs} crawl={view === 'graphics' ? crawl : undefined}
       onReadyBanner={spec => { producerBanner.current = JSON.stringify(spec); putCue({ kind: 'banner', spec }); }}
-      autoSource={view === 'director' ? {
+      autoSource={view === 'director' || view === 'graphics' ? {
         available: autoFeed.items.length > 0,
         ready: autoReady,
         onAir: source === 'auto',
         onReady: readyAuto,
+        onEdit: view === 'graphics' && allowedViews.includes('autofeed') ? () => setView('autofeed') : undefined,
       } : undefined} />
   </div>;
 
