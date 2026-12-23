@@ -41,7 +41,7 @@ function CandidateLine({ candidate, contest, label }: { candidate?: Candidate; c
   if (!candidate) return <div className="ec-candidate ec-candidate-empty"><b>{label ?? 'RESULTS'}</b><span>Awaiting returns</span></div>;
   return <div className="ec-candidate" style={{ '--ec-party': partyColor(candidate.party) } as CSSProperties} data-party={candidate.party}>
     <div className="ec-portrait"><Portrait candidate={candidate} editable={false}/></div>
-    <div className="ec-candidate-copy"><small>{label ?? fullParty(candidate.party)}</small><b title={candidate.name}>{candidate.name}</b><span>{label ? `${fullParty(candidate.party)} · ` : ''}{percent(contest, candidate)}</span></div>
+    <div className="ec-candidate-copy"><small>{label ?? fullParty(candidate.party)}</small><b title={candidate.name}>{candidate.name}</b><span>{label && <em>{fullParty(candidate.party)}</em>}<b className="ec-pct">{percent(contest, candidate)}</b></span></div>
   </div>;
 }
 

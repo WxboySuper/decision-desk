@@ -17,6 +17,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - On air, the full-screen boards fit above the lower bars and the banner: no overlap, cut-off, empty band or scrolling, and the page number sits in the bottom band. The primary candidate cards keep their portraits inside the frame. (#97)
 - On air, race cards on Races to watch, Closest races and State roundup keep every race title whole, with desk marks on their own line. Still counting says no votes are counted yet before the first count. (#97)
 - On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
+- On air, a stack of two or three banners no longer covers the last rows of the board beneath it: the board's bottom band grows only while the stack is up, so nothing overlaps and no extra band waits when no banner is showing. Event cards, the races-called card and the poll-closing graphic read from across a room, with solid party blocks, heavy condensed figures and no desk controls. (#95)
 
 ### Changed
 - On air, the lower third and ticker are one slim rail at today's height: a race block with every candidate of a three-way race, a thin vote meter, the poll-closing box, and a balance meter pinned on the ticker row. Figures roll to new results and meters slide. (#98)
