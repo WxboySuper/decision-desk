@@ -1,0 +1,36 @@
+tests/chamber-on-air.test.tsx
+  s_ce68f3b2cd1bb0::t_02b2498482d131 1-37
+src/ui/ChamberGraphic.tsx
+  s_ce68f3b2cd1bb0::t_2dbb40428a3ca1 88-89
+  s_ce68f3b2cd1bb0::t_0755c95af5062e 92
+  s_ce68f3b2cd1bb0::t_0efefc45484bc4 99
+  s_ce68f3b2cd1bb0::t_23d9beee50c9f3 112
+src/ui/bcr-studio-maps.css
+  s_ce68f3b2cd1bb0::t_207bc287d92206 273
+  s_ce68f3b2cd1bb0::t_4ff3d9db156f21 991
+  s_ce68f3b2cd1bb0::t_a1a98b8a9f1957 967-990,992-997
+src/ui/GovernorGraphic.tsx
+  s_ce68f3b2cd1bb0::t_593ec0c7964806 25
+tests/suites.json
+  s_ce68f3b2cd1bb0::t_32de51e0fd38fd 132
+src/ui/Broadcast.tsx
+  s_ce68f3b2cd1bb0::t_99d2e406ba64df 84
+  s_ce68f3b2cd1bb0::t_8cd071077ffdcf 80
+  s_ce68f3b2cd1bb0::t_68d1a0f124c7d3 76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "864556d252bdc62de8459d84533ceb1e04453149",
+  "prompts": {},
+  "sessions": {
+    "s_ce68f3b2cd1bb0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2696fea-27f6-4aa2-90b8-e3f886fc6f31",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
