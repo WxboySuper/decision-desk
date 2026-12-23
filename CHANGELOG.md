@@ -13,6 +13,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Random races in the control room's auto feed take filters on each item: offices, close races (within 2, 5 or 10 points) and a minimum vote in (5, 10, 25 or 50 percent). When nothing matches, the pick widens and the producer sees a note. (#89)
 
 ### Fixed
+- On air, race cards on Races to watch, Closest races and State roundup no longer draw a candidate's vote bar through the next name: each candidate has one line with name, bar and share. Very long names end in an ellipsis, a desk mark sits beside the race title, and the board's header tag stays on one line. (#99)
 - On air, the full-screen boards fit above the lower bars and the banner: no overlap, cut-off, empty band or scrolling, and the page number sits in the bottom band. The primary candidate cards keep their portraits inside the frame. (#97)
 - On air, race cards on Races to watch, Closest races and State roundup keep every race title whole, with desk marks on their own line. Still counting says no votes are counted yet before the first count. (#97)
 - On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
