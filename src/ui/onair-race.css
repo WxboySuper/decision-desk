@@ -41,3 +41,17 @@
 #root .bcr-stage .mapreset,
 #root .bcr-stage .call-graphic-controls,
 #root .bcr-stage button { display: none !important; }
+
+/* Full bleed: the program picture is wider than 16:9 once the lower bars are on, so the call and projection art
+   take the whole picture instead of sitting between two empty side bands. */
+#root .bcr-stage .call-graphic-screen .bc-stage.bc-clean { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; }
+#root .bcr-stage .pres-projection-screen .pres-projection-art { width: 100%; height: 100%; aspect-ratio: auto; }
+
+/* Shares and electoral votes: solid party blocks with white numbers, as on the boards. */
+#root .bcr-stage .bc-map-results .mr-candidate .mr-numbers b { display: inline-block; min-width: 3.1em; padding: 0.12em 0.2em; text-align: center; background: var(--mr-party); color: #fff; font-size: 3.6cqw !important; }
+#root .bcr-stage .bc-map-results .mr-candidate .mr-numbers b small { color: #fff; }
+#root .bcr-stage .bc-map-results.mr-race .mr-candidates > .mr-candidate { max-height: 15cqw; }
+#root .bcr-stage .bc-map-results.mr-race .mr-person > strong { font-size: calc(var(--mr-name-size) * 1.2); }
+/* Road to 270: the panel is narrow, so the block is compact and the candidate name keeps its room. */
+#root .bcr-stage .bc-map-results.mr-national .mr-candidate .mr-numbers b { min-width: 1.6em; padding: 0.08em 0.1em; font-size: 2.8cqw !important; }
+#root .bcr-stage .bc-map-results.mr-national .mr-person > strong { font-size: min(var(--mr-name-size), 2cqw); }
