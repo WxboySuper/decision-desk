@@ -1,0 +1,57 @@
+CHANGELOG.md
+  s_f4f62684bd66af::t_e20fe87bc68dba 13
+desktop/README.md
+  s_f4f62684bd66af::t_8238f3fcdd240b 44-45
+desktop/src-tauri/Cargo.lock
+  s_f4f62684bd66af::t_160d6e7bfc4b9a 678,1715-1733,2349-2359,3575-3596
+desktop/src-tauri/Cargo.toml
+  s_f4f62684bd66af::t_cf9026849db6a2 18
+desktop/src-tauri/src/lib.rs
+  s_f4f62684bd66af::t_14a841efb8a076 122-138,189,229-242
+docs/accounts.md
+  s_f4f62684bd66af::t_a68e155ca6006c 52-64
+public/privacy/index.html
+  s_f4f62684bd66af::t_0e31587c74440f 15,35,43
+src/shared/desktop-cors.ts
+  s_f4f62684bd66af::t_68f758a7704e6a 10,20-21
+src/ui/AccountChip.tsx
+  s_f4f62684bd66af::t_3125a26bbd6fd6 2-3,43-44
+src/ui/SavesDialog.tsx
+  s_f4f62684bd66af::t_42ca2b548f7de4 5-6,179-180
+src/ui/cloud.ts
+  s_f4f62684bd66af::t_ba029713cfe5a8 3-4,12-22,71-72,80
+src/ui/desktop-deep-link.ts
+  s_f4f62684bd66af::t_7f9645076fb287 3-4,40-44
+src/ui/whats-new.ts
+  s_f4f62684bd66af::t_301b660deebbf5 3-8
+src/worker/auth.ts
+  s_f4f62684bd66af::t_8c776af1b13a8e 1-2,25-27,29,38,40-65,84,94,101-106,111-113,119,128,140
+src/worker/index.ts
+  s_f4f62684bd66af::t_53e13720a881a6 157-175,180-183,185
+tests/accounts.test.mjs
+  s_f4f62684bd66af::t_2443f174e6b7e7 14,127-160
+src/ui/SignInButtons.tsx
+  s_f4f62684bd66af::t_727a6383584019 1-36
+src/ui/desktop-auth.ts
+  s_f4f62684bd66af::t_0f3edd8c6b509a 1-61
+tests/desktop-auth.test.ts
+  s_f4f62684bd66af::t_fc3b845b2e8072 1-42
+tests/suites.json
+  s_f4f62684bd66af::t_15448077b105b0 138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2371848edc02d4bf4c7a7e98e0ce6e69754a9eb1",
+  "prompts": {},
+  "sessions": {
+    "s_f4f62684bd66af": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dbceb448-672d-44e0-be75-0cac6a210f2e",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
