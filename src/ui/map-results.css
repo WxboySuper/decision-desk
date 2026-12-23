@@ -6,7 +6,7 @@
 .bc-map-results .mr-year img{width:4.8cqw;height:4.8cqw}
 .bc-map-results .mr-location{display:flex;align-items:baseline;gap:.9cqw;min-width:0;text-transform:uppercase;white-space:nowrap}
 .bc-map-results .mr-location h2{font:400 3.4cqw/1 ElectionReference,'Arial Narrow',sans-serif;color:#252b39}
-.bc-map-results .mr-location h1{font:400 var(--mr-title-size,4.5cqw)/1 ElectionReference,'Arial Narrow',sans-serif;color:#202634}
+.bc-map-results .mr-location h1{font:400 ElectionReference,'Arial Narrow',sans-serif;font-size:min(var(--mr-title-size,4.5cqw),5.2cqw);line-height:1;color:#202634}
 .bc-map-results .mr-kicker{margin-left:auto;color:#747983;font-size:1.65cqw;white-space:nowrap}
 .bc-map-results .mr-scoreboard{grid-column:1;grid-row:2;min-height:0;min-width:0;display:flex;flex-direction:column;background:#e4e4e5;overflow:hidden;border-right:.18cqw solid #ddd}
 .bc-map-results .mr-race-heading{display:flex;align-items:center;justify-content:space-between;gap:1cqw;min-height:5.6cqw;flex-shrink:0;padding:.8cqw 1.15cqw;background:linear-gradient(#fbfbfc,#e6e7eb)}
@@ -108,7 +108,7 @@
 .mr-race .mr-header-check{display:grid;place-items:center;background:#ffdc00;width:8.5cqw;height:6.5cqw;flex-shrink:0;color:#060606;font:bold 7cqw/.85 Arial,sans-serif}
 .mr-race .mr-location{flex:1;gap:.9cqw}
 .mr-race .mr-location h2{font:400 5cqw/.95 ElectionReference,'Arial Narrow',sans-serif;color:#fff;border-top:.3cqw solid #fff;border-bottom:.3cqw solid #fff;padding:.2cqw 0}
-.mr-race .mr-location h1{color:#fff;font-size:var(--mr-title-size);line-height:1}
+.mr-race .mr-location h1{color:#fff;font-size:min(var(--mr-title-size),5.2cqw);line-height:1}
 .mr-race .mr-district{font:400 3.5cqw/1 ElectionReference,'Arial Narrow',sans-serif;color:#fff;align-self:flex-end;padding-bottom:.4cqw}
 .mr-race .mr-reporting{color:white;width:9cqw;flex-shrink:0}
 .mr-race .mr-reporting b{font-size:3.2cqw}

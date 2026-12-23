@@ -9,6 +9,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
     title: 'Calls fill the broadcast picture',
     items: [
+      'House and state headings stay inside their band on ultrawide screens.',
       'Race call projections take longer, with results arriving at 7.4 seconds and the call ending at 12 seconds.',
       'Race calls and other on-air animations now fill the broadcast picture while the app controls stay visible, and the race no longer flashes up before its call.',
     ],
