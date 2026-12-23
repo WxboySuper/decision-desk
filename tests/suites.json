@@ -153,6 +153,8 @@
     "tsx tests/district-partition.test.ts",
     "tsx tests/broadcast-program-chyron.test.tsx",
     "tsx tests/broadcast-lower-third-style.test.ts",
+    "tsx tests/broadcast-rail.test.ts",
+    "tsx tests/broadcast-rail-ui.test.tsx",
     "tsx tests/broadcast-board-fit-style.test.ts",
     "tsx tests/broadcast-race-card-fit-style.test.ts",
     "tsx tests/broadcast-race-card-lines.test.ts",

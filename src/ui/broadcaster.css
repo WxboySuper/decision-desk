@@ -54,7 +54,7 @@ html:not([data-theme=dark]) .bcr-app .bcr-frame .primary-workspace{color:#17232e
 .bcr-frame{display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;background:#080c13}
 .bcr-frame>.observer-main{flex:1;min-height:0}
 /* Keep the full crawl and lower third outside the stage's graphics area. */
-.bcr-frame>.observer-rundown,.bcr-frame>.observer-ticker{flex:none}
+.bcr-frame>.lower-rail{flex:none}
 
 .bcr-monitor{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bcr-panel);border:2px solid #3a465c;border-radius:4px;overflow:auto}
 .bcr-monitor.is-preview{border-color:var(--bcr-green)}
@@ -261,7 +261,7 @@ html:not([data-theme=dark]) .bcr-app .bcr-frame .primary-workspace{color:#17232e
 /* Every animation takes over the whole output: while a projection, 270, alert card, batch card, poll-closing
    graphic or event card is up, the lower
    third, ticker and banners step aside and the stage fills the full frame (program and Up next alike). */
-.bcr-frame:has(.call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card) > :is(.observer-rundown, .observer-ticker, .observer-chyron){display:none}
+.bcr-frame:has(.call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card) > :is(.lower-rail, .observer-chyron){display:none}
 .bcr-frame:has(.call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card) > .observer-main{flex:1 1 auto}
 
 /* Resume prompt shown before a saved night starts. */
@@ -316,7 +316,6 @@ html:not([data-theme=dark]) .bcr-app .bcr-frame .primary-workspace{color:#17232e
 .bcr-anchor-now{font-weight:700;font-size:1.1rem}
 .bcr-anchor-script{margin-top:6px!important;padding:10px 12px;background:#0f141d;border-left:3px solid var(--station);font-size:1.25rem;line-height:1.35}
 .bcr-anchor-balance{display:grid;gap:6px}
-.bcr-anchor-balance .observer-rundown{position:static;inset:auto;transform:none;width:auto}
 
 /* The human decision desk's call card. */
 .bcr-screen.is-desk .bcr-rail{display:flex;flex-direction:column;gap:10px;min-height:0}

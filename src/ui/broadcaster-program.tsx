@@ -16,26 +16,22 @@ import { PrimaryBroadcast } from './PrimaryBroadcast';
 import { delegateCountData } from './broadcast-graphics';
 import { PrimaryNominationProjection, PrimaryRetractionGraphic, PrimaryStateProjection } from './PrimaryProjection';
 import { PrimaryNightOpen } from './PrimaryNightOpen';
-import { PrimaryRundown } from './ObserverPrimaryRundown';
 import { PrimaryPartyContext } from './primary-party';
 import { ObserverBatchCard } from './ObserverBatchCard';
 import { ObserverClosing } from './ObserverClosing';
 import { ObserverLeadIn } from './ObserverLeadIn';
 import { ObserverChyron } from './ObserverChyron';
-import { Balance, ObserverRundown, Race } from './ObserverRundown';
 import { PresidentialProjection } from './PresidentialProjection';
 import { EventCard } from './EventCards';
-import { Ticker, ShotContext, TransitionOverlays, REVEAL_MS } from './BroadcasterParts';
+import { ShotContext, TransitionOverlays, REVEAL_MS } from './BroadcasterParts';
+import { BroadcastRail } from './BroadcastRail';
 import { BroadcasterFinale } from './BroadcasterFinale';
-import { nextClosing } from './observer-rundown-slides';
 import { readableInk } from './station-color';
 
 export type LowerThird = { kind: 'auto' } | { kind: 'off' } | { kind: 'balance'; chamber: 'PRES' | 'SEN' | 'HOU' | 'GOV' } | { kind: 'race'; contestId: string };
 export type AlertItem = Extract<FeedItem, { kind: 'rival' | 'tooClose' }>;
 export type AirGraphic = DirectorItem | { id: string; kind: 'night'; date: string } | { id: string; kind: 'nomination'; party: 'D' | 'R'; index: number } | { id: string; kind: 'event'; event: NightEvent } | { id: string; kind: 'alert'; item: AlertItem } | { id: string; kind: 'closingCue'; closeT: number; states: PollClosing[]; mode: 'preview' | 'replay' };
 export type ProgramStage = { phase: TransitionPhase; kind: TransitionKind };
-
-const LABEL_OF: Record<'PRES' | 'SEN' | 'HOU' | 'GOV', string> = { PRES: 'PRESIDENT', SEN: 'SENATE', HOU: 'HOUSE', GOV: 'GOVERNORS' };
 
 /** One broadcast picture inside the fixed 1600x900 frame: the on-air map/map board and everything layered on it. */
 export function ShotPicture({ board, picture, page, shot, primarySeason, station, year, primaryParties }: {
@@ -55,20 +51,6 @@ export function ShotPicture({ board, picture, page, shot, primarySeason, station
   return <PrimaryPartyContext.Provider value={party}>
     <PrimaryBroadcast game={picture} contest={contest} stateZoom={contest.state} onAir />
   </PrimaryPartyContext.Provider>;
-}
-
-export function LowerThirdView({ which, shot, picture, still, primarySeason }: {
-  which: LowerThird; shot: Shot; picture: Game; still: boolean; primarySeason: boolean;
-}): ReactNode {
-  if (which.kind === 'off') return null;
-  if (primarySeason) return <PrimaryRundown game={picture} featured={shot.kind === 'race' ? shot.contestId : undefined} />;
-  if (which.kind === 'auto') return <ObserverRundown game={picture} featured={shot.kind === 'race' ? shot.contestId : undefined} still={still} />;
-  const contest = which.kind === 'race' ? picture.byId.get(which.contestId) : undefined;
-  const closing = nextClosing(picture);
-  return <section className="observer-rundown" aria-label="Lower third"><div className="obr-slide" key={which.kind === 'race' ? which.contestId : which.chamber}>
-    {which.kind === 'balance' && <Balance game={picture} chamber={which.chamber} label={`${LABEL_OF[which.chamber]} AT THIS HOUR`} />}
-    {contest && <Race game={picture} contest={contest} winner={picture.calls.has(contest.id)} />}
-  </div><div className="obr-clock">{closing ? <><b>POLL CLOSINGS</b><span><i>{closing.label}</i><em>{closing.mmss}</em></span></> : <><b>RACES CALLED</b><span><i>{picture.calls.size}</i><em>OF {picture.contests.length}</em></span></>}</div></section>;
 }
 
 /** A graphic playing over the picture. `duplicate` previews the host's picture with no live callbacks. */
@@ -131,8 +113,7 @@ export function ProgramPicture({ game, air, station, year, primarySeason, primar
         {!presented && <ObserverChyron banners={banners} />}
         <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
       </main>
-      <LowerThirdView which={lt} shot={program} picture={air} still={false} primarySeason={primarySeason} />
-      <Ticker game={air} station={station.name} headline={headline} auto={crawlAuto} lines={crawlLines} />
+      <BroadcastRail game={air} lt={lt} shot={program} primarySeason={primarySeason} station={station.name} headline={headline} crawlAuto={crawlAuto} crawlLines={crawlLines} />
     </div>
   </ShotContext>;
 }
