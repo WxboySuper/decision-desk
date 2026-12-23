@@ -1,0 +1,21 @@
+src/ui/ObserverDesk.tsx
+  s_a5846dfd4803bb::t_adff8993aaabda 205,211-217,219-223
+src/ui/ObserverShell.tsx
+  s_a5846dfd4803bb::t_adff8993aaabda 72,75-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aef1d9c0e6a9e37175afa028cd88acec3d3d63d8",
+  "prompts": {},
+  "sessions": {
+    "s_a5846dfd4803bb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a424-69eb-7e13-bef4-6e9c76f835b0",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
