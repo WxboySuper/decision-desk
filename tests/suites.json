@@ -167,7 +167,8 @@
     "tsx tests/onair-cards.test.tsx",
     "tsx tests/onair-primary-style.test.ts",
     "tsx tests/onair-css-order.test.ts",
-    "tsx tests/onair-polish.test.tsx"
+    "tsx tests/onair-polish.test.tsx",
+    "tsx tests/onair-rail-scale.test.ts"
   ],
   "engine": [
     "tsx tests/generator-v4.test.ts",
