@@ -1,0 +1,23 @@
+src/ui/PrimaryBroadcast.tsx
+  s_d9018765f6b287::t_4555f8c61edbd5 111-114
+src/ui/studio-boards-base.css
+  s_d9018765f6b287::t_0c43d64c716e90 888-902
+src/ui/studio-boards-primary.css
+  s_d9018765f6b287::t_bea21c35394a6b 60-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a88ad9b85fd61fca68687e925b85bee3aeba278f",
+  "prompts": {},
+  "sessions": {
+    "s_d9018765f6b287": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ee68f6e-7250-4d0b-a76b-73f511621fe2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
