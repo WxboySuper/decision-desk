@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- Race call projections reveal the results at 7.4 seconds and end at 12 seconds, giving the call more time on screen. (#NNN)
 - In the viewer, animations and transitions fill the broadcast picture only; the app header and controls stay visible (#108)
 
 ### Added
