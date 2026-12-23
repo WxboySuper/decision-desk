@@ -14,6 +14,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Fixed
 - On air, the full-screen boards fit above the lower bars and the banner: no overlap, cut-off, empty band or scrolling, and the page number sits in the bottom band. The primary candidate cards keep their portraits inside the frame. (#97)
+- On air, race cards on Races to watch, Closest races and State roundup keep every race title whole, with desk marks on their own line. Still counting says no votes are counted yet before the first count. (#97)
 - On air, the banner sits above the lower bars, inside the picture, instead of drawing over the rundown and ticker. (#90)
 
 ### Changed
