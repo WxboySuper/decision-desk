@@ -138,6 +138,7 @@
     "tsx tests/desktop-auth.test.ts",
     "tsx tests/desktop-updater.test.ts",
     "tsx tests/resume-after-update.test.ts",
+    "tsx tests/save-library.test.ts",
     "tsx tests/broadcast-saves.test.ts",
     "tsx tests/desktop-invites.test.tsx",
     "tsx tests/desktop-fullscreen.test.ts",
