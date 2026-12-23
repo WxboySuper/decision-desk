@@ -1,0 +1,40 @@
+CHANGELOG.md
+  h_47d0a2826d5f8b 12-17
+src/main.tsx
+  h_47d0a2826d5f8b 56
+src/ui/BroadcasterShortcuts.tsx
+  h_47d0a2826d5f8b 11-12
+src/ui/ObserverDesk.tsx
+  h_47d0a2826d5f8b 5-6,179-182,222-224
+src/ui/ObserverPrimaryDesk.tsx
+  h_47d0a2826d5f8b 206
+src/ui/ObserverShell.tsx
+  h_47d0a2826d5f8b 11,14-15,56,130
+src/ui/PrimaryDesk.tsx
+  h_47d0a2826d5f8b 10,160
+src/ui/ShortcutHelp.tsx
+  h_47d0a2826d5f8b 1-34
+src/ui/TopBar.tsx
+  h_47d0a2826d5f8b 7,66
+src/ui/bcr-shortcuts.css
+  h_47d0a2826d5f8b 6-12
+src/ui/observer.css
+  h_47d0a2826d5f8b 19-33,162-175
+src/ui/whats-new.ts
+  h_47d0a2826d5f8b 9-14,21-24
+tests/keyboard-shortcuts-discoverability.test.tsx
+  h_47d0a2826d5f8b 1-16
+tests/suites.json
+  h_47d0a2826d5f8b 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a543b36ad652da9d7d609946c68e161df4b66c26",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
