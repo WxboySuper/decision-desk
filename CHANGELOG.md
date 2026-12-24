@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- Long county names in the House county table no longer break in the middle of a word (#120)
 - In rival networks games the turn strip text and player names are readable in the light theme, and the Game menu no longer falls off the right edge of a narrower window (#119)
 - On very wide screens, primary projections with four or more candidates no longer cut off the last cards, the county table on a primary district board is readable, and call headings no longer touch the top edge (#119)
 - On very wide screens, race call headings are no longer cut off and the House county table is readable; county names show again in the House table in the Output window (#118)
