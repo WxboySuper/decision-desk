@@ -5,6 +5,7 @@ import { generateScenario } from '../sim/generate';
 import { LAB_BUILD, SOLO_GENERATION_VERSION } from './lab';
 import { buildInfo } from './build-info';
 import { maybePushAutosave, refreshMe } from './cloud';
+import { useReviewKey } from './ShortcutHelp';
 import { LiveSidebar, readSidebarSide, saveSidebarSide, type SidebarSide } from './LiveSidebar';
 import type { SetupOptions } from '../sim/types';
 import { MapPanel } from './MapPanel';
@@ -120,6 +121,15 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
 
   const openReport = useCallback(() => { setAnalysisOpen(false); setReport(true); }, []);
   const openSaves = useCallback(() => { if (!mp) { setAnalysisOpen(false); setSaves(true); } }, [mp]);
+  const reviewOpen = analysisOpen && drawer === 'race';
+  const toggleReview = useCallback(() => {
+    if (reviewOpen) { setAnalysisOpen(false); return; }
+    // With nothing picked, open the open race the desk model is surest about.
+    const next = analysisRace ?? game.contests.filter(c => c.total > 0 && !activeCall(game, c)).sort((a, b) => (b.model?.p ?? 0) - (a.model?.p ?? 0))[0]?.id ?? null;
+    if (selected) setInspectedRace(null); else setInspectedRace(next);
+    setDrawer('race'); setAnalysisOpen(true);
+  }, [reviewOpen, analysisRace, selected, game]);
+  useReviewKey(reviewOpen, toggleReview, !projection.current && !pendingAnnouncements && !clean && !report && !saves && !showTurnReport);
   const ctx = useMemo(() => ({ game, selected, select, inspectRace, view, setView, openReport, openSaves, openHelp, mp, onCall: projection.present }), [game, selected, select, inspectRace, view, openReport, openSaves, mp, projection.present]);
   useEffect(() => {
     if ((projection.current || pendingAnnouncements) && inspectedRace) setAnalysisOpen(false);

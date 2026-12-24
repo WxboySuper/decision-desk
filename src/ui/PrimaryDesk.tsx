@@ -7,7 +7,7 @@ import { PrimaryPartyContext, inParty, partyLabel, partyOf, type PrimaryParty } 
 import { Ctx, useGameLoop, useGameVersion, type MpCtx, type UiCtx } from './store';
 import { PrimaryBroadcast, PrimaryDelegates, primaryClock, primaryColor, primaryDate, primaryRule } from './PrimaryBroadcast';
 import { ThemeToggle } from './ThemeToggle';
-import { modeShortcuts, ShortcutHelp } from './ShortcutHelp';
+import { modeShortcuts, ShortcutHelp, useReviewKey } from './ShortcutHelp';
 import { TurnStatusBar } from './mp/TurnStatus';
 import type { SharedTurnReport } from './mp/shared-report';
 import { SavesDialog } from './SavesDialog';
@@ -113,6 +113,8 @@ export function PrimaryDesk({ game, onNew, mp = null, onLoadSave, cycle, onSeaso
   }, [watching, projection, nomination, airing, game, version]);
   const paused = help || analysis || !!projection || nomination !== null || !!mp?.sharedReport || !!mp?.sharedReportPending;
   useEffect(() => { if (!mp && (help || analysis)) game.setPlaying(false); }, [game, mp, help, analysis]);
+  const toggleReview = useCallback(() => setAnalysis(value => !value), []);
+  useReviewKey(analysis, toggleReview, !!contest && !projection && nomination === null && !saves && !help);
   const finished = game.isFinished();
   const wasFinished = useRef(finished);
   useEffect(() => { if (finished && !wasFinished.current) setView('delegates'); wasFinished.current = finished; }, [finished]);
