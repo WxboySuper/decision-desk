@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Race review on a key',
+    items: [
+      'Press V to open and close the race review panel.',
+    ],
+  },
+  {
     title: 'Readable rival desks',
     items: [
       'The turn strip in rival networks games is readable again, and the Game menu stays on screen.',

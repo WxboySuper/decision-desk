@@ -29,6 +29,7 @@ import { Ctx, useGameVersion, type View } from './store';
 import { useObserverClock, type PartyControls } from './observer-party';
 import { mostRecentClosing } from './broadcast-graphics';
 import { emptyObserverBoardRotation, pickObserverBoard, rotationViews, useObserverDirector, type CallMode } from './observer-director';
+import { useReviewKey } from './ShortcutHelp';
 import { makeRecord, putSave, type SaveRecord } from './saves';
 
 const BEAT_MS = 9_000;
@@ -184,6 +185,12 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
   const clock = clockParts(game.t, game.scenario.env.year);
   const finished = game.isFinished();
   const exploring = mode === 'explore';
+  const toggleReview = () => {
+    if (exploring && selected) { setSelected(null); return; }
+    const next = selected ?? [...game.contests].filter(c => c.total > 0).sort((a, b) => b.total - a.total)[0]?.id ?? game.contests[0]?.id ?? null;
+    setMode('explore'); setView('broadcast'); setSelected(next);
+  };
+  useReviewKey(false, toggleReview, !saves);
   // The director keeps control of shot timing. The producer's renderer paints each selected shot.
   const chamber = view === 'senate' || view === 'house' || view === 'governors' ? view : 'president';
   const viewerShot: Shot = selected ? { kind: 'race', contestId: selected } : { kind: 'chamber', view: chamber };
