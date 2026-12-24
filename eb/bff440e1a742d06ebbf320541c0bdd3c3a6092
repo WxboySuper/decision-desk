@@ -1,0 +1,37 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_9981c9579d21e3 12-16
+src/ui/DesktopUpdates.tsx
+  s_55a6ce4d6e8c2d::t_04e538b61154bd 230
+src/ui/ObserverDesk.tsx
+  s_55a6ce4d6e8c2d::t_9a2f4cbc61d22a 74,83-91
+src/ui/ObserverPrimaryDesk.tsx
+  s_55a6ce4d6e8c2d::t_90296ecdef1fb8 237,239
+src/ui/PrimaryProjection.tsx
+  s_55a6ce4d6e8c2d::t_61310b74da0a1a 15,33,37,52,72,79,94,135,139,161-166,168
+src/ui/desktop-updates.css
+  s_55a6ce4d6e8c2d::t_89a95f5d03a33f 126-129
+src/ui/house-call-projection.css
+  s_55a6ce4d6e8c2d::t_9d52258e27bec7 117-118
+src/ui/observer.css
+  s_55a6ce4d6e8c2d::t_e7afcfd93e7365 176-181
+src/ui/sc-dialogs.css
+  s_55a6ce4d6e8c2d::t_2445b06256f6da 616-620
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_bb68436abc56de 3-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ebbff440e1a742d06ebbf320541c0bdd3c3a6092",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
