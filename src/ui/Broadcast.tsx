@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usePortraitSource } from './portrait-store';
 import type { Game } from '../sim/engine';
 import type { Candidate, Contest } from '../sim/types';
@@ -9,15 +9,13 @@ import { presidentialNominee } from './presidential-projection';
 export type BroadcastCall = { candidateIndex: number; network: string; artworkNetwork?: string; incorrect?: boolean };
 import { clockParts, kindLabel, priorWinnerParty, ranked } from './format';
 import { GeoMap } from './GeoMap';
-import { HouseGrid } from './HouseGrid';
-import { HouseDistrictMap } from './HouseDistrictMap';
-import { setHouseResultsView, useHouseResultsView } from './house-results-view';
+import { HouseGraphic } from './HouseGraphic';
 import { ChamberGraphic } from './ChamberGraphic';
 import { PresidentialTotals } from './PresidentialTotals';
 import { GovernorGraphic } from './GovernorGraphic';
 import { gameRaceDeskStatus } from './election-bulletins';
 import { useGameVersion, useUi } from './store';
-import { requestHouseDistrictZoom, useMapZoomRequest } from './live-zoom';
+import { useBoardKindRequest, ZOOM_REQUEST_MAX_AGE_MS, requestHouseDistrictZoom, useMapZoomRequest } from './live-zoom';
 import { MapResults } from './MapResults';
 import { LazyBoundary, LazyPortraitEditor } from './lazy-screens';
 
@@ -46,7 +44,11 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
   const [nationalLabels, setNationalLabels] = useState(false);
   const [nationalCallsOnly, setNationalCallsOnly] = useState(!game.scenario.observer);
   const [nationalDetail, setNationalDetail] = useState<'states' | 'counties'>('states');
-  const houseResultsView = useHouseResultsView();
+  const boardKindRequest = useBoardKindRequest();
+  useEffect(() => {
+    if (!boardKindRequest || Date.now() - boardKindRequest.at > ZOOM_REQUEST_MAX_AGE_MS) return;
+    setKindOverride(boardKindRequest.kind); select(null);
+  }, [boardKindRequest]); // eslint-disable-line react-hooks/exhaustive-deps
   const selectedContest = selected ? game.byId.get(selected) : undefined;
   const kind: 'PRES' | 'SEN' | 'HOU' | 'GOV' = selectedContest ? selectedContest.kind === 'PRES_CD' ? 'PRES' : selectedContest.kind : kindOverride ?? (view === 'senate' ? 'SEN' : view === 'house' ? 'HOU' : view === 'governors' ? 'GOV' : game.scenario.modes.pres ? 'PRES' : game.scenario.modes.sen ? 'SEN' : game.scenario.modes.hou ? 'HOU' : 'GOV');
   const contest: Contest | undefined = selectedContest;
@@ -69,6 +71,8 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
   const band = contest ? call ? call.verdict === 'miscall' ? 'CALL CORRECTION' : projection ? 'PROJECTED WINNER' : 'PROJECTION' : statusLabel : 'ELECTION NIGHT';
   const caption = contest ? call?.verdict === 'miscall' ? `Correction: ${contest.cands[contest.winner].name} wins in ${contest.stateName}. ${network}’s earlier call for ${calledWinner!.last} was incorrect.` : calledWinner ? `${network} projects ${calledWinner.name} in ${contest.stateName}.` : leader ? `${leader.name} leads in the ${kindLabel(contest.kind).toLowerCase()} race in ${contest.stateName}.` : `Awaiting returns in the ${kindLabel(contest.kind).toLowerCase()} race in ${contest.stateName}.` : `${tally.needed} ${kind === 'PRES' ? 'electoral votes' : 'seats'} needed for ${kind === 'PRES' ? 'the presidency' : 'a majority'}. Projections from your decision desk.`;
 
+  if (kind === 'HOU') return <HouseGraphic game={game} clean={clean} initialView={contest ? 'district' : 'national'} initialState={contest?.state} initialDistrictId={contest?.id}/>;
+
   const modeSwitcher = <nav className="bc-mode-switcher" aria-label="Broadcast election type">{([['PRES', 'President', game.scenario.modes.pres], ['SEN', 'Senate', game.scenario.modes.sen], ['HOU', 'House', game.scenario.modes.hou], ['GOV', 'Governors', game.scenario.modes.gov]] as const).filter(([, , enabled]) => enabled).map(([mode, label]) => <button key={mode} type="button" aria-pressed={kind === mode} onClick={() => { setKindOverride(mode); select(null); }}>{label}</button>)}</nav>;
   const presidentialSwitcher = <nav className="chamber-view-switch" aria-label="President display"><button type="button" aria-pressed={presidentialView === 'map'} onClick={() => setPresidentialView('map')}>Map</button><button type="button" aria-pressed={presidentialView === 'totals'} onClick={() => setPresidentialView('totals')}>Totals</button></nav>;
   if (!contest && kind === 'PRES' && presidentialView === 'totals') return <section className={`bc-stage bc-stage-chamber ${clean ? 'bc-clean' : ''} ${className}`} aria-label="Live presidential totals broadcast">
@@ -79,8 +83,8 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
     <header className="bc-header"><div className="bc-mark">{year.slice(0, 2)}<span>{year.slice(2)}</span></div><i/><h1>GOVERNORS</h1><span className="bc-kicker">STATE BY STATE</span></header>
     <div className="bc-chamber-body"><GovernorGraphic game={game} clean={clean}/>{!clean && modeSwitcher}</div>
   </section>;
-  if (!contest && (kind === 'SEN' || kind === 'HOU')) return <section className={`bc-stage bc-stage-chamber ${clean ? 'bc-clean' : ''} ${className}`} aria-label="Live chamber balance of power">
-    <header className="bc-header"><div className="bc-mark">{year.slice(0, 2)}<span>{year.slice(2)}</span></div><i/><h1>{kind === 'SEN' ? 'SENATE' : 'HOUSE'}</h1><span className="bc-kicker">BALANCE OF POWER</span></header>
+  if (!contest && kind === 'SEN') return <section className={`bc-stage bc-stage-chamber ${clean ? 'bc-clean' : ''} ${className}`} aria-label="Live chamber balance of power">
+    <header className="bc-header"><div className="bc-mark">{year.slice(0, 2)}<span>{year.slice(2)}</span></div><i/><h1>SENATE</h1><span className="bc-kicker">BALANCE OF POWER</span></header>
     <div className="bc-chamber-body"><ChamberGraphic game={game} kind={kind} clean={clean}/>{!clean && modeSwitcher}</div>
   </section>;
   // Live boards and post-animation results share one layout. The animation
@@ -88,10 +92,9 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
   const landing = projection || !!displayCall;
   const liveOrder = contest ? call ? [call.cand, ...ranked(contest).filter(i => i !== call.cand)] : ranked(contest) : order;
   const liveCandidates = contest ? liveOrder.map(i => presidentialNominee(game, contest, contest.cands[i])) : candidates;
-  const houseSwitcher = <nav className="chamber-view-switch" aria-label="House results display"><button type="button" aria-pressed={houseResultsView === 'map'} onClick={() => setHouseResultsView('map')}>Map</button><button type="button" aria-pressed={houseResultsView === 'tiles'} onClick={() => setHouseResultsView('tiles')}>Tiles</button></nav>;
   const labelSwitcher = <button type="button" aria-pressed={nationalLabels} onClick={() => setNationalLabels(v => !v)}>Labels</button>;
   const nationalSwitcher = <><nav className="chamber-view-switch" aria-label="National map detail"><button type="button" aria-pressed={nationalDetail === 'states'} onClick={() => setNationalDetail('states')}>States</button><button type="button" aria-pressed={nationalDetail === 'counties'} onClick={() => setNationalDetail('counties')}>Counties</button>{nationalDetail === 'states' && <button type="button" aria-pressed={nationalCallsOnly} onClick={() => setNationalCallsOnly(v => !v)}>{nationalCallsOnly ? 'Calls' : 'Live leads'}</button>}{labelSwitcher}</nav>{presidentialSwitcher}</>;
-  return <MapResults contest={contest} kind={kind} year={year} time={time.time} clean={clean} className={className} detailView={kind === 'HOU' ? houseResultsView : 'map'} showFooter={landing}
+  return <MapResults contest={contest} kind={kind} year={year} time={time.time} clean={clean} className={className} showFooter={landing}
     counted={counted} total={contest?.total ?? total} band={band ?? 'ELECTION NIGHT'} caption={caption} needed={tally.needed} otherTally={tally.called[2]} onNational={() => select(null)}
     candidates={liveCandidates.map((candidate, row) => {
       const index = liveOrder[row];
@@ -101,6 +104,6 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
         called: !!call && call.cand === index && call.verdict !== 'miscall', hold: candidate.party === incumbentParty,
         lastWon: !!contest && candidate.party === priorWinnerParty(contest) };
     })}
-    map={kind === 'HOU' && contest ? houseResultsView === 'tiles' ? <HouseGrid game={game} redesigned clean={clean} onZoomDistrict={race => { select(race.id); setHouseResultsView('map'); requestHouseDistrictZoom(race.state, race.id); }}/> : <HouseDistrictMap game={game} state={contest.state} stateName={contest.stateName} races={contests.filter(race => race.state === contest.state)} selectedDistrictId={contest.id} onSelect={select} onBack={() => select(null)} externalZoom={landing ? null : zoomRequest} zoomSelected={!!game.scenario.observer} clean={clean}/> : <GeoMap game={game} kind={kind as 'PRES' | 'SEN' | 'GOV'} layer="results" broadcast fillContainer hideControls={clean} reportedOnly={!!displayCall} initialZoomState={contest?.state} isolatedState={!!contest} externalZoom={landing ? null : zoomRequest} nationalArtwork={!contest} showLabels={nationalLabels} callsOnly={!contest && nationalCallsOnly} nationalDetail={nationalDetail}/>}
-    modes={clean ? null : modeSwitcher} displaySwitch={kind === 'HOU' ? houseSwitcher : !contest && kind === 'PRES' ? nationalSwitcher : labelSwitcher}/>;
+    map={<GeoMap game={game} kind={kind as 'PRES' | 'SEN' | 'GOV'} layer="results" broadcast fillContainer hideControls={clean} reportedOnly={!!displayCall} initialZoomState={contest?.state} isolatedState={!!contest} externalZoom={landing ? null : zoomRequest} nationalArtwork={!contest} showLabels={nationalLabels} callsOnly={!contest && nationalCallsOnly} nationalDetail={nationalDetail}/>}
+    modes={clean ? null : modeSwitcher} displaySwitch={!contest && kind === 'PRES' ? nationalSwitcher : labelSwitcher}/>;
 }

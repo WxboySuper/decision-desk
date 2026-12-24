@@ -65,7 +65,7 @@ function seatDetail(game: Game, seat: Seat): string {
 /** Map is the default; a player's own switch lasts until the app is closed. */
 export const sessionDisplay: Partial<Record<'SEN' | 'HOU', 'chamber' | 'map'>> = {};
 
-export function ChamberGraphic({ game, kind, clean = false }: { game: Game; kind: 'SEN' | 'HOU'; clean?: boolean }) {
+export function ChamberGraphic({ game, kind, clean = false, onOpenState }: { game: Game; kind: 'SEN' | 'HOU'; clean?: boolean; onOpenState?: (state: string) => void }) {
   const version = useGameVersion(game);
   const parent = useUi();
   const { select } = parent;
@@ -95,7 +95,7 @@ export function ChamberGraphic({ game, kind, clean = false }: { game: Game; kind
   return <section className={`chamber-graphic ${clean ? 'chamber-clean' : ''}`} aria-label={`${kind === 'SEN' ? 'Senate' : 'House'} balance of power`}>
     <header className="chamber-title"><h2>{kind === 'SEN' ? 'SENATE' : 'HOUSE'} AT THIS HOUR</h2>{!clean && <nav className="chamber-view-switch" aria-label={`${kind === 'SEN' ? 'Senate' : 'House'} display`}><button type="button" aria-pressed={display === 'chamber'} onClick={() => setDisplay('chamber')}>Semicircle</button><button type="button" aria-pressed={display === 'map'} onClick={() => setDisplay('map')}>Map</button></nav>}<div><b>{unknown}</b><span>SEATS<br/>UNDECIDED</span></div></header>
     <div className="chamber-totals"><div className="chamber-party chamber-dem"><b>{tally.called[0]}</b><span>DEM<span className="chamber-caucus">{kind === 'SEN' ? 'CAUCUS' : 'SEATS'}</span></span></div><div className="chamber-party chamber-other"><b>{tally.called[2]}</b><span>OTHER<span className="chamber-caucus">SEATS</span></span></div><div className="chamber-party chamber-rep"><b>{tally.called[1]}</b><span>REP<span className="chamber-caucus">{kind === 'SEN' ? 'CAUCUS' : 'SEATS'}</span></span></div></div>
-    {display === 'map' ? <div className="chamber-map-surface">{kind === 'SEN' ? <Ctx.Provider value={mapCtx}><GeoMap game={game} kind="SEN" layer="results" broadcast fillContainer hideControls={clean}/>{!clean && mapSelected && game.byId.get(mapSelected)?.kind === 'SEN' && <button type="button" className="chamber-map-inspect" onClick={() => select(mapSelected)}>Review {game.byId.get(mapSelected)!.stateName} race →</button>}</Ctx.Provider> : <HouseSeatsMap game={game} clean={clean}/>}</div> : <div className="chamber-arch"><svg viewBox="0 100 1280 465" preserveAspectRatio="xMidYMid meet" role="group" aria-label={`${total} seats: ${tally.called[0]} Democratic, ${tally.called[1]} Republican, ${tally.called[2]} other, ${unknown} undecided`}>
+    {display === 'map' ? <div className="chamber-map-surface">{kind === 'SEN' ? <Ctx.Provider value={mapCtx}><GeoMap game={game} kind="SEN" layer="results" broadcast fillContainer hideControls={clean}/>{!clean && mapSelected && game.byId.get(mapSelected)?.kind === 'SEN' && <button type="button" className="chamber-map-inspect" onClick={() => select(mapSelected)}>Review {game.byId.get(mapSelected)!.stateName} race →</button>}</Ctx.Provider> : <HouseSeatsMap game={game} clean={clean} onOpenState={onOpenState}/>}</div> : <div className="chamber-arch"><svg viewBox="0 100 1280 465" preserveAspectRatio="xMidYMid meet" role="group" aria-label={`${total} seats: ${tally.called[0]} Democratic, ${tally.called[1]} Republican, ${tally.called[2]} other, ${unknown} undecided`}>
       {seats.map((seat, index) => {
         const point = points[index];
         const rotate = (point.angle * 180 / Math.PI - 90) * -.27;

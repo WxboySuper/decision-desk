@@ -203,6 +203,7 @@ export function ObserverPrimaryDesk({ game, onNew, onSeasonDone, cycleLabel, roo
 
   return <Ctx.Provider value={ctx}><PrimaryPartyContext.Provider value={activeParty}>
     <ObserverShell
+      quickSave={false}
       game={game}
       onNew={onNew}
       party={room}
@@ -233,9 +234,9 @@ export function ObserverPrimaryDesk({ game, onNew, onSeasonDone, cycleLabel, roo
         : mode === 'delegates'
         ? <div className="observer-explore-body"><div className="observer-races primary-workspace">{(parties.length ? parties : [undefined]).map(party => <PrimaryDelegates key={party ?? 'all'} game={game} party={party}/>)}</div></div>
         : <PrimaryBroadcast game={game} contest={contest} stateZoom={contest?.state ?? onlyState}/>}
-      {call && <PrimaryStateProjection key={call.id} game={game} call={{ id: call.contestId, index: call.cand, network: station.name }} auto next={leave}/>}
+      {call && <PrimaryStateProjection key={call.id} game={game} call={{ id: call.contestId, index: call.cand, network: station.name }} auto embedded next={leave}/>}
       {presented?.kind === 'night' && <PrimaryNightOpen key={presented.id} game={game} date={presented.date} onClose={leave}/>}
-      {presented?.kind === 'nomination' && <PrimaryNominationProjection key={presented.id} game={game} index={presented.index} party={presented.party} onClose={leave}/>}
+      {presented?.kind === 'nomination' && <PrimaryNominationProjection key={presented.id} game={game} index={presented.index} party={presented.party} embedded onClose={leave}/>}
     </ObserverShell>
   </PrimaryPartyContext.Provider></Ctx.Provider>;
 }

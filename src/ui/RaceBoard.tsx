@@ -150,7 +150,7 @@ export function RaceBoard({ game, fullFilters, marks, markReason, labels, persis
                       <span className="muted">{closed ? 'awaiting votes' : `closes ${fmtCloseHour(c.closeT)}`}</span>
                     )}
                   </td>
-                  <td className="r">{c.total > 0 ? fmtPct(leadMargin(c)) : '—'}</td>
+                  <td className="r" aria-label={`Margin ${c.total > 0 ? fmtPct(leadMargin(c)) : 'unavailable'}`} title="Margin">{c.total > 0 ? fmtPct(leadMargin(c)) : '—'}</td>
                   <td>
                     <PctBar pct={c.pctIn} /> <small>{c.total > 0 ? fmtPct(c.pctIn, 0) : ''}</small>
                   </td>

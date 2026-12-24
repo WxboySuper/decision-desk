@@ -7,8 +7,7 @@ import { activeCall, IconButton, pLabel, PctBar, rivalCalledCount } from './comm
 import { fmtCloseHour, fmtPct, kindLabel, leaderIdx, leadMargin, partyColor } from './format';
 import { gameRaceDeskStatus } from './election-bulletins';
 import { useGameVersion, useUi } from './store';
-import { requestHouseDistrictZoom, requestMapZoom } from './live-zoom';
-import { setHouseResultsView } from './house-results-view';
+import { requestBoardKind, requestHouseDistrictZoom, requestMapZoom } from './live-zoom';
 import { hasNewVotes, isUnread, markSeen, useReadTurns } from './race-seen';
 import { MARKS, useRaceNotes, type MarkKind } from './race-notes';
 import { RaceStatusAction, RaceStatusBadge, type RaceStatusFor } from './RaceListStatus';
@@ -144,7 +143,7 @@ export function LiveSidebar({ game, side, onSide, marks, markReason, deskWatch, 
       </header>
       <div className="live-sidebar-filters">
         <div className="live-sidebar-chips">
-          {kinds.map(k => <button key={k} type="button" className={'chip' + (kind === k ? ' on' : '')} onClick={() => { setKind(k); setLimit(STEP); }}>{k === 'ALL' ? 'All' : kindLabel(k)}</button>)}
+          {kinds.map(k => <button key={k} type="button" className={'chip' + (kind === k ? ' on' : '')} onClick={() => { setKind(k); setLimit(STEP); if (onSide && k !== 'ALL') requestBoardKind(k); }}>{k === 'ALL' ? 'All' : kindLabel(k)}</button>)}
         </div>
         <div className="live-sidebar-selects">
           <select aria-label="Race status" value={status} onChange={e => { setStatus(e.target.value as Status); setLimit(STEP); }}>
@@ -172,7 +171,7 @@ export function LiveSidebar({ game, side, onSide, marks, markReason, deskWatch, 
           const readsShown = !!read && !call && !(supplied && (supplied.key === 'called' || supplied.key === 'deskCalled'));
           return (
             <li key={c.id} className={'live-row' + (selected === c.id ? ' sel' : '')}>
-              <button type="button" className="live-row-main" onClick={() => { select(c.id); if (c.kind !== 'HOU') requestMapZoom(c.state); }} onDoubleClick={() => { if (c.kind === 'HOU') { setHouseResultsView('map'); select(c.id); requestHouseDistrictZoom(c.state, c.id); } else inspectRace?.(c.id); }} onKeyDown={event => { if (c.kind === 'HOU' && event.key === 'Enter' && event.altKey) { event.preventDefault(); setHouseResultsView('map'); select(c.id); requestHouseDistrictZoom(c.state, c.id); } }} title={c.kind === 'HOU' ? 'Double-click or Alt+Enter to see counties within this district' : undefined} aria-current={selected === c.id ? 'true' : undefined}>
+              <button type="button" className="live-row-main" onClick={() => { select(c.id); if (c.kind !== 'HOU') requestMapZoom(c.state); }} onDoubleClick={() => { if (c.kind === 'HOU') { select(c.id); requestHouseDistrictZoom(c.state, c.id); } else inspectRace?.(c.id); }} onKeyDown={event => { if (c.kind === 'HOU' && event.key === 'Enter' && event.altKey) { event.preventDefault(); select(c.id); requestHouseDistrictZoom(c.state, c.id); } }} title={c.kind === 'HOU' ? 'Double-click or Alt+Enter to see counties within this district' : undefined} aria-current={selected === c.id ? 'true' : undefined}>
                 <span className="live-row-title">{c.title}{c.primary ? (c.primary.downBallot ? null : <small> {c.primary.delegates} del.</small>) : c.kind === 'PRES' || c.kind === 'PRES_CD' ? <small> {c.ev} EV</small> : null}</span>
                 {!call && hasNewVotes(game, c) && <span className={'live-new ' + (isUnread(game, c, readTurns) ? 'unread' : 'read')} title="This race got votes this turn">New Votes</span>}
                 {!readsShown && Object.keys(rowMarks[c.id] ?? {}).length > 0 && <span className="live-row-marks">{MARKS.filter(mark => rowMarks[c.id]?.[mark.kind] !== undefined).map(mark => <i key={mark.kind} className={`mark-dot ${mark.kind}`} title={markReason?.(c.id, mark.kind) ?? mark.label}>{mark.label}</i>)}</span>}
@@ -182,7 +181,7 @@ export function LiveSidebar({ game, side, onSide, marks, markReason, deskWatch, 
                 </span>}
                 <span className="live-row-line">
                   {li >= 0
-                    ? <span style={{ color: partyColor(c.cands[li].party) }}>{c.cands[li].last} ({c.cands[li].party}) {fmtPct(leadMargin(c))}</span>
+                    ? <span style={{ color: partyColor(c.cands[li].party) }}>{c.cands[li].last} ({c.cands[li].party}) <span aria-label={`Margin ${fmtPct(leadMargin(c))}`} title="Margin">{fmtPct(leadMargin(c))}</span></span>
                     : <span className="muted">{closed ? 'awaiting votes' : 'polls open'}</span>}
                   <span className="live-row-model">{showModel && c.model && c.total > 0 ? pLabel(c.model.p) : ''}</span>
                 </span>

@@ -1,15 +1,53 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'A tidier watch-only desk',
+    items: [
+      'Browsing Explore is no longer interrupted by race calls, and primary winner screens keep the header in view.',
+    ],
+  },
+  {
+    title: 'Explore follows the race list',
+    items: [
+      'Picking an office in the race list now switches the board beside it, and cards no longer show 0.0% before any votes are in.',
+    ],
+  },
+  {
+    title: 'Find your keyboard shortcuts',
+    items: [
+      'Press ? or choose Keyboard shortcuts in the header to see the keys for the screen you are on.',
+    ],
+  },
+  {
+    title: 'House results',
+    items: ['The House desk and broadcast now share national, state and district views. Open a state for its paged district list, then a district for county results.'],
+  },
+  {
+    title: 'House margins',
+    items: ['House race lists now label the lead figure as the margin.'],
+  },
+  {
     title: 'Maps first',
     items: [
       'Senate and House graphics now open on the map. The other views are still one click away.',
     ],
   },
   {
+    title: 'A sharper viewer',
+    items: ['The viewer shares the producer broadcast picture, and Explore now gives the live board and race list a dedicated workspace.'],
+  },
+  {
     title: 'Calls fill the broadcast picture',
     items: [
+      'House and state headings stay inside their band on ultrawide screens.',
+      'Race call projections take longer, with results arriving at 7.4 seconds and the call ending at 12 seconds.',
       'Race calls and other on-air animations now fill the broadcast picture while the app controls stay visible, and the race no longer flashes up before its call.',
+    ],
+  },
+  {
+    title: 'Auto feed from Graphics',
+    items: [
+      'The Graphics view can now ready the auto feed and open its loop.',
     ],
   },
   {

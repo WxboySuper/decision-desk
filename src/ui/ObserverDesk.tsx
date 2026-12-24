@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadDistricts } from './HouseDistrictMap';
 import { Game } from '../sim/engine';
 import { Broadcast } from './Broadcast';
+import { ShotPicture } from './broadcaster-program';
+import type { Shot } from './broadcaster-types';
 import { BalanceLayoutSelect, BoardGraphic } from './BroadcastBoards';
 import { BOARD_PAGE_MS, boardPageCount } from './broadcast-board-pages';
 import { EventCard } from './EventCards';
@@ -69,7 +71,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
   const headRef = useRef<ObserverDirectorItem | null>(null);
   headRef.current = director.current;
   useEffect(() => {
-    if (presented || !director.current) return;
+    if (mode === 'explore' || presented || !director.current) return;
     wipeTo(() => {
       const head = headRef.current;
       if (!head) return;
@@ -78,7 +80,15 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
       setPresented(head);
       setLeadIn(head.kind === 'event' ? false : needsLeadIn(head));
     });
-  }, [director.current?.id, presented, boardOnAir, stage.phase]);
+  }, [director.current?.id, presented, boardOnAir, stage.phase, mode]);
+
+  // Explore is for browsing: calls go to the lower banner and never take over the page.
+  useEffect(() => {
+    if (mode !== 'explore' || !director.current) return;
+    setPresented(null);
+    setLeadIn(false);
+    director.dismiss();
+  }, [mode, director.current?.id]);
   const leave = useWipeLeave(wipeTo, () => { if (mode === 'broadcast' && presented) setSelected(s => raceAfterGraphic(s, presented)); setPresented(null); setLeadIn(false); director.dismiss(); });
   const reportBusy = useObserverClock(game, party, () => director.hasPending());
   useEffect(() => { reportBusy(busy); }, [busy]);
@@ -174,6 +184,10 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
   const clock = clockParts(game.t, game.scenario.env.year);
   const finished = game.isFinished();
   const exploring = mode === 'explore';
+  // The director keeps control of shot timing. The producer's renderer paints each selected shot.
+  const chamber = view === 'senate' || view === 'house' || view === 'governors' ? view : 'president';
+  const viewerShot: Shot = selected ? { kind: 'race', contestId: selected } : { kind: 'chamber', view: chamber };
+  const viewerPicture = <ShotPicture board={null} picture={game} shot={viewerShot} primarySeason={false} station={station} year={game.scenario.env.year} primaryParties={[]} />;
 
   return <Ctx.Provider value={ctx}>
     <ObserverShell
@@ -213,9 +227,9 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
           <button type="button" className={exploreTab === 'races' ? 'on' : ''} onClick={() => setExploreTab('races')}>All races</button>
         </nav>
         {exploreTab === 'board'
-          ? <div className="live-split side-right"><div className="live-stage"><Broadcast game={game} /></div><LiveSidebar game={game} side="right" onSide={() => {}} /></div>
-          : <div className="observer-races"><RaceBoard game={game} /></div>}
-      </div> : <Broadcast game={game} clean />}
+          ? <section className="explore-live"><header><div><small>LIVE PICTURE</small><h2>{station.name} · {game.scenario.env.year}</h2></div><span>{selected ? 'Race spotlight' : 'Following the count'}</span></header><div className="live-split side-right"><div className="live-stage">{viewerPicture}</div><LiveSidebar game={game} side="right" onSide={() => {}} /></div></section>
+          : <section className="observer-races explore-race-workspace"><header><div><small>DECISION DESK / EXPLORE</small><h2>Race explorer</h2><p>Search the count, compare results, and open a race for its map.</p></div><div className="explore-count"><b>{game.contests.length}</b><span>races in this election</span></div></header><RaceBoard game={game} /></section>}
+      </div> : viewerPicture}
       {boardOnAir && !exploring && <div className="observer-board-live" style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
         <BoardGraphic board={boardData(boardOnAir.kind, game, game)} station={station} year={game.scenario.env.year} />
       </div>}

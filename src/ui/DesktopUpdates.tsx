@@ -227,7 +227,7 @@ export function DesktopUpdates() {
       )}
       <button
         type="button"
-        className="btn du-toggle"
+        className={'btn du-toggle' + (status.kind === 'available' && dismissed !== status.version ? ' du-has-update' : '')}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >

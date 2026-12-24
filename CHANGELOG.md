@@ -10,7 +10,26 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- In Explore on the viewer, race calls no longer open over the page; they stay in the lower banner (#117)
+- Primary projections in the viewer stay under the app header and need no button presses (#117)
+- The Explore race panel now matches the dark board, the desktop update button no longer covers the game unless an update is ready, race names in the turn recap are readable, and the House winner card no longer shows an empty box before its numbers (#117)
+
+### Changed
+- The viewer uses the producer's broadcast picture and a redesigned Explore workspace for live boards and races. (#116)
+
+- The House desk, broadcast and producer graphics share national, paged state and county views. (#115)
+- House race lists now identify the lead figure as the margin. (#115)
+
+### Added
+- A Keyboard shortcuts button, and the ? key, in the playing desk, watch-only screen and primaries, listing that screen's keys (#112)
+
+### Fixed
+- Race results and the Governors at this hour graphic now fit ultrawide broadcast frames without clipping. (#114)
+- The House and state heading stays inside its band on ultrawide race calls. (#113)
+- Race call projections reveal the results at 7.4 seconds and end at 12 seconds, giving the call more time on screen. (#113)
 - In the viewer, animations and transitions fill the broadcast picture only; the app header and controls stay visible (#108)
+- In Explore, picking an office in the race list switches the board beside it to the same office (#111)
+- Event cards no longer show "0.0%" for a candidate before any votes are in (#111)
 
 ### Added
 - A save manager: each save shows its kind, races, settings, score and dates, with search, sort and kind filters, duplicate, delete with undo, and export or import of several saves at once. When signed in, saves are marked as on this device, in your account or both, and differing copies are flagged. (#106)
@@ -22,6 +41,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The races-called card covers the whole picture, and a House district map is ready as soon as its race is on air instead of showing "Loading districts" (#107)
 - The viewer header menus show their whole choice instead of cutting it off (#107)
 - A race call now starts straight on the call animation; the picture behind it no longer shows through first (#107)
+- The auto feed can be pinned like any other graphic; A still puts it on air (#110)
+- The control room's Graphics view now has an Auto feed button, with Edit loop beside it, and narrow windows no longer cut off the Auto feed tab. (#110)
 - Watch-only screen: the name bar, ticker and toolbar now fit small windows, Explore shows its map again, and the desktop updates button no longer covers the ticker. (#104)
 - In a small window the on-air picture now scales instead of breaking: the lower bar keeps names and figures, and the night-over, races-called, delegate and correction screens stay readable. Also fixed: a covered percentage on crowded primary projections, a clipped party label on pickup cards, a cut-off district map in House primaries and a stray grey block at the start of projections. (#103)
 - - On air, the race view, As we stand, Just closed, Coming up, Pickups, The last hour, Road to 270 and the poll countdown and closing graphics use the picture better: bigger text and cards, no shortened state names, one shared navy look, and no black side bars on poll closings. (#102)

@@ -29,7 +29,8 @@ type LibraryProps = {
 } & (
   | { mode: 'cue'; onCue: (action: CueAction) => void; program?: Shot; cued?: { shot: Shot | null; lowerThird: LowerThirdSpec | null }; heldCloseT: number | null; cuedCloseTs?: number[];
       initialFilter?: Filter; crawl?: ReactNode; onReadyBanner?: (spec: BannerSpec) => void;
-      autoSource?: { available: boolean; ready: boolean; onAir: boolean; onReady: () => void };
+      /** With `onEdit` the auto feed sits above every filter (the Graphics view); without it, among the full screens. */
+      autoSource?: { available: boolean; ready: boolean; onAir: boolean; onReady: () => void; onEdit?: () => void };
     }
   | { mode: 'autofeed'; onAddToFeed: (source: AutoFeedSource) => void }
 );
@@ -56,17 +57,19 @@ const lowerGraphic = (label: string, spec: LowerThirdSpec): Graphic => ({ label,
 function category(entry: ShelfEntry) {
   switch (entry.kind) {
     case 'shot': return entry.shot.kind === 'race' ? 'Races' : 'Full screen';
-    case 'slot': return 'Full screen';
+    case 'slot': case 'autofeed': return 'Full screen';
     case 'lowerThird': return 'Lower thirds';
     case 'banner': return 'Banners';
     case 'pollClosing': return 'Poll closings';
   }
 }
 
-export function activateGraphic(props: Pick<Extract<LibraryProps, { mode: 'cue' }>, 'mode' | 'onCue' | 'game' | 'heldCloseT'>
+export function activateGraphic(props: (Pick<Extract<LibraryProps, { mode: 'cue' }>, 'mode' | 'onCue' | 'game' | 'heldCloseT'> & { onReadyAuto?: () => void })
   | Pick<Extract<LibraryProps, { mode: 'autofeed' }>, 'mode' | 'onAddToFeed'>, entry: ShelfEntry): void {
   if (props.mode === 'autofeed') {
     if (entry.kind === 'shot' || entry.kind === 'slot') props.onAddToFeed(entry);
+  } else if (entry.kind === 'autofeed') {
+    props.onReadyAuto?.();
   } else if (entry.kind === 'pollClosing') {
     props.onCue(pollClosingCue(entry.closeT, props.game.t, props.heldCloseT));
   } else if (entry.kind !== 'slot' && (entry.kind !== 'shot' || airableShot(entry.shot, props.game) !== null)) {
@@ -99,6 +102,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
   const roundUpName = (code?: string) => states.find(([id]) => id === code)?.[1] ?? code;
   const searchText = ({ entry, label }: Graphic) => {
     if (entry.kind === 'shot' && entry.shot.kind === 'race') return `${label} ${raceName(entry.shot.contestId)} ${entry.shot.contestId}`;
+    if (entry.kind === 'shot' && entry.shot.kind === 'house-state') return `${label} ${roundUpName(entry.shot.state) ?? entry.shot.state}`;
     if (entry.kind === 'shot' && entry.shot.kind === 'board') return `${label} ${boardLabel(entry.shot.board, entry.shot.office)} ${roundUpName(entry.shot.state) ?? ''}`;
     if (entry.kind === 'banner') return `${label} ${entry.spec.tag} ${entry.spec.text}`;
     if (entry.kind === 'lowerThird' && entry.spec.kind === 'race') return `${label} ${raceName(entry.spec.contestId)}`;
@@ -114,13 +118,14 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
   };
   const tile = (item: Graphic, key = item.label, picker?: ReactNode) => {
     const { entry, label } = item;
+    if (entry.kind === 'autofeed') return props.mode === 'cue' && props.autoSource ? autoItem(props.autoSource, key) : null;
     const closingAction = props.mode === 'cue' && entry.kind === 'pollClosing'
       ? pollClosingReadyLabel(pollClosingCue(entry.closeT, game.t, props.heldCloseT).overlay.mode) : null;
     const cued = cueMode && (entry.kind === 'shot' ? props.cued?.shot && sameEntry(entry, { kind: 'shot', shot: props.cued.shot })
       : entry.kind === 'lowerThird' && props.cued?.lowerThird && sameEntry(entry, { kind: 'lowerThird', spec: props.cued.lowerThird }));
     const onProgram = cueMode && entry.kind === 'shot' && props.program && sameEntry(entry, { kind: 'shot', shot: props.program });
     const detail = entry.kind === 'slot' ? 'Smart slot' : entry.kind === 'banner' ? entry.spec.text
-      : entry.kind === 'shot' && entry.shot.kind === 'board' && entry.shot.state ? roundUpName(entry.shot.state) : category(entry);
+      : entry.kind === 'shot' && (entry.shot.kind === 'board' || entry.shot.kind === 'house-state') && entry.shot.state ? roundUpName(entry.shot.state) : category(entry);
     return <div className="bsb-item" key={key}>
       <button type="button" className={`bsb-tile${cued ? ' is-cued' : ''}${onProgram ? ' is-program' : ''}`}
         aria-pressed={cueMode ? !!cued : undefined} title={`${cueMode ? 'Ready' : 'Add'} ${label}`}
@@ -139,8 +144,10 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
     ...(game.scenario.cycleSeason?.parties ?? []).map(party => ({ kind: 'primary', view: 'delegates', party }) as const),
   ] : [];
   const delegateGraphics: Graphic[] = delegateShots.map(shot => shotGraphic(delegateCountLabel(shot.kind === 'primary' ? shot.party : undefined), shot));
+  const houseStateGraphic = selectedState ? shotGraphic(`${roundUpName(selectedState)} House districts`, { kind: 'house-state', state: selectedState }) : null;
   const fullScreen = [
     ...(isPrimary ? delegateGraphics : chambers.map(({ view, label }) => shotGraphic(label, { kind: 'chamber', view }) as Graphic)),
+    ...(game.scenario.modes.hou && houseStateGraphic ? [houseStateGraphic] : []),
     ...BOARDS.filter(board => boardOffered(board, game)).map(board => {
       const office = boardOffices[board] || undefined;
       return shotGraphic(boardLabel(board, office), {
@@ -151,7 +158,17 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
     }),
     ...(!cueMode ? SLOTS.map(slot => ({ label: slotLabel(slot), entry: { kind: 'slot', slot } }) satisfies Graphic) : []),
   ].filter(available);
-  const autoSource = props.mode === 'cue' && props.autoSource && matches('Auto feed') ? props.autoSource : null;
+  const auto = props.mode === 'cue' ? props.autoSource : undefined;
+  const autoBar = auto?.onEdit ? auto : null;
+  const autoSource = auto && !autoBar && matches('Auto feed') ? auto : null;
+  const autoTile = (source: NonNullable<typeof auto>) => <button type="button" className={`bsb-tile${source.ready ? ' is-cued' : ''}${source.onAir ? ' is-program' : ''}`}
+    aria-pressed={source.ready} disabled={!source.available} onClick={source.onReady}>
+    <span>Auto feed</span>{!source.available && <small>Loop is empty</small>}
+  </button>;
+  const autoItem = (source: NonNullable<typeof auto>, key?: string) => <div className="bsb-item" key={key}>
+    {autoTile(source)}
+    {pinButton({ label: 'Auto feed', entry: { kind: 'autofeed' } })}
+  </div>;
   const lowerThirds: Graphic[] = [];
   if (cueMode && show('Lower thirds')) {
     lowerThirds.push(lowerGraphic('Auto loop', { kind: 'auto' }), lowerGraphic('Off', { kind: 'off' }));
@@ -187,6 +204,10 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
           }}>{label}</button>)}
       </div>
     </header>
+    {autoBar && <div className="bsb-auto">
+      {autoItem(autoBar)}
+      <button type="button" className="btn" onClick={autoBar.onEdit}>Edit loop</button>
+    </div>}
     <div ref={results} className="bsb-content">
       {show('★ Pinned') && (pinned.length > 0 || filter === '★ Pinned') && <section className="bsb-section">
         {pinned.length ? <div className="bsb-grid">{pinned.map(item => tile(item, item.id))}</div>
@@ -194,14 +215,12 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
       </section>}
       {show('Full screen') && (fullScreen.length > 0 || filter === 'Full screen') && <section className="bsb-section">
         {fullScreen.length || autoSource ? <div className="bsb-grid">
-          {autoSource && <div className="bsb-item">
-            <button type="button" className={`bsb-tile${autoSource.ready ? ' is-cued' : ''}${autoSource.onAir ? ' is-program' : ''}`}
-              aria-pressed={autoSource.ready} disabled={!autoSource.available} onClick={autoSource.onReady}>
-              <span>Auto feed</span>{!autoSource.available && <small>Loop is empty</small>}
-            </button>
-          </div>}
+          {autoSource && autoItem(autoSource)}
           {fullScreen.map(item => {
             const shot = item.entry.kind === 'shot' ? item.entry.shot : null;
+            if (shot?.kind === 'house-state') return tile(item, 'house-state', <select aria-label="House state graphic" value={shot.state} onChange={event => setSelectedState(event.target.value)}>
+              {states.filter(([code]) => game.contests.some(contest => contest.kind === 'HOU' && contest.state === code)).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+            </select>);
             if (shot?.kind !== 'board') return tile(item);
             const { board } = shot;
             const picker = board === 'stateRoundup'

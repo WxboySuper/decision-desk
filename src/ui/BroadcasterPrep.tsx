@@ -78,6 +78,7 @@ export function BroadcasterPrep(props: {
     if (shot.kind === 'race') return raceLabel(shot.contestId);
     if (shot.kind === 'chamber') return CHAMBERS.find(c => c.view === shot.view)?.label ?? shot.view;
     if (shot.kind === 'primary') return delegateCountLabel(shot.party);
+    if (shot.kind === 'house-state') return `${props.game.contests.find(contest => contest.kind === 'HOU' && contest.state === shot.state)?.stateName ?? shot.state} House districts`;
     return BOARD_LABEL[shot.board] + (shot.state ? ` · ${shot.state}` : '');
   };
   const addPin = (entry: ShelfEntry, label = shelfLabel(entry, shotLabel)) => props.onShelf(addShelfItem(props.shelf, { label, entry }));
@@ -95,7 +96,7 @@ export function BroadcasterPrep(props: {
     ...shots.map(shot => ({ kind: 'shot', shot }) as const),
     ...primaryPartyShots.map(shot => ({ kind: 'shot', shot }) as const),
     ...chambers.map(c => ({ kind: 'lowerThird', spec: { kind: 'balance', chamber: c.chamber } }) as const),
-    { kind: 'lowerThird', spec: { kind: 'auto' } },
+    { kind: 'lowerThird', spec: { kind: 'auto' } }, { kind: 'autofeed' },
   ];
   const feedChoices: AutoFeedSource[] = [
     ...watched.map(c => ({ kind: 'shot', shot: { kind: 'race', contestId: c.id } }) as const),

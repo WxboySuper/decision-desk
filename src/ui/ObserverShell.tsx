@@ -8,8 +8,11 @@ import type { PartyControls } from './observer-party';
 import type { WipePhase } from './observer-stage';
 import { ObserverTicker } from './ObserverTicker';
 import { ThemeToggle } from './ThemeToggle';
+import { modeShortcuts, ShortcutHelp } from './ShortcutHelp';
 
 export interface ObserverShellProps {
+  /** False where Ctrl/Cmd+S is not handled. */
+  quickSave?: boolean;
   game: Game;
   onNew: () => void;
   party?: PartyControls;
@@ -50,7 +53,7 @@ export function useOutputTop(app: RefObject<HTMLDivElement | null>) {
 }
 
 /** Shared broadcast chrome for general and primary observer desks: station theme, header bar, stage wipe, chyron, and ticker. */
-export function ObserverShell({
+export function ObserverShell({ quickSave = true,
   game,
   onNew,
   party,
@@ -124,6 +127,7 @@ export function ObserverShell({
             {headerActions}
             <button type="button" className="btn ghost" onClick={fullscreen} aria-label="Full screen">⛶</button>
             <button type="button" className="btn ghost" onClick={() => { if (confirm('Leave this broadcast?')) onNew(); }}>Leave</button>
+            <ShortcutHelp rows={modeShortcuts('viewer', !quickSave)} />
             <ObserverCredits />
             <ThemeToggle />
           </div>

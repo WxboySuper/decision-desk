@@ -522,7 +522,7 @@
 }
 #root .mr-race .mr-location { flex: 1; gap: 0.75cqw; align-items: baseline; }
 #root .mr-race .mr-location h2 { color: var(--sc-cyan-text); border: 0; padding: 0; font: 600 1.25cqw/1 var(--sc-font-ui); letter-spacing: 0.1em; }
-#root .mr-race .mr-location h1 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: var(--mr-title-size); line-height: 1; }
+#root .mr-race .mr-location h1 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: min(var(--mr-title-size), 10.5vh); line-height: 1; }
 #root .mr-race .mr-reporting { width: 12cqw; color: var(--sc-text); }
 #root .mr-race .mr-reporting b { color: var(--sc-text); font-size: 2.4cqw; }
 #root .mr-race .mr-reporting small { font-size: 1.05cqw; color: var(--sc-text-secondary); }
@@ -577,6 +577,8 @@
   color: var(--sc-text);
   overflow: hidden;
 }
+/* Two candidates share the scoreboard height; longer fields keep their row size and scroll. */
+#root .mr-race .mr-candidates:not(.mr-has-others) .mr-candidate { flex: 1 1 0; min-height: 0; }
 #root .mr-race .mr-candidate.mr-winner { outline: 2px solid var(--sc-gold); outline-offset: -2px; }
 #root .mr-race .mr-portrait { grid-column: 1; grid-row: 1 / 3; position: relative; inset: auto; width: auto; background: color-mix(in srgb, var(--mr-party) 26%, var(--sc-surface)) !important; }
 #root .mr-race .mr-portrait .bc-portrait { width: 100%; height: 100%; background: transparent; }

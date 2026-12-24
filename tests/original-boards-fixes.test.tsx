@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
 import { Broadcast } from '../src/ui/Broadcast';
+import { HouseGraphic } from '../src/ui/HouseGraphic';
 import { PresidentialProjection } from '../src/ui/PresidentialProjection';
 import { preloadGeo } from '../src/ui/GeoMap';
 import { Ctx, type View } from '../src/ui/store';
@@ -95,7 +96,7 @@ function polygonsOverlap(a: [number, number][], b: [number, number][]) {
 }
 for (const [kind, view, width, height] of [['senate', 'senate', 29, 21], ['house', 'house', 13, 10]] as const) {
   sessionDisplay[view === 'senate' ? 'SEN' : 'HOU'] = 'chamber';
-  const markup = board(null, { clean: true }, view);
+  const markup = view === 'house' ? render(<HouseGraphic game={game} clean initialNationalStyle="semicircle"/>) : board(null, { clean: true }, view);
   const plate = /class="chamber-center-plate"[^>]*>[\s\S]*?<rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.-]+)" height="([\d.-]+)"/.exec(markup);
   ok(plate, `${kind}: chamber center plate renders`);
   const px = Number(plate[1]), py = Number(plate[2]), pw = Number(plate[3]), ph = Number(plate[4]);

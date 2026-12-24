@@ -45,6 +45,8 @@ export type ShotLogEntry = { t: number; shot: Shot };
 export type Shot =
   | { kind: 'chamber'; view: 'president' | 'senate' | 'governors' | 'house' }
   | { kind: 'race'; contestId: string }
+  /** Shared state-by-state House map and paged district list. */
+  | { kind: 'house-state'; state: string }
   /** A full-frame information board (see broadcast-graphics-types.ts). `state` for the state roundup. */
   | { kind: 'board'; board: BoardKind; state?: string; closeT?: number; office?: Chamber }
   /** Primary season: the delegate count (both parties, or one). */
@@ -134,5 +136,6 @@ export type TakeStep =
 /** Pinned graphics are stored per election, including Auto feed's smart slots. */
 export type ShelfEntry = Extract<CueAction, { kind: 'shot' | 'lowerThird' | 'banner' }>
   | { kind: 'pollClosing'; closeT: number }
-  | { kind: 'slot'; slot: FeedSlot };
+  | { kind: 'slot'; slot: FeedSlot }
+  | { kind: 'autofeed' };
 export type ShelfItem = { id: string; label: string; entry: ShelfEntry };

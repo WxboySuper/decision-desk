@@ -613,3 +613,8 @@
   flex: 1 1 200px; min-width: 0; background: var(--sc-canvas); border: 1px solid var(--sc-cyan);
   border-radius: var(--sc-radius-control); color: var(--sc-text); font: 14px var(--sc-font-ui); padding: 8px 12px;
 }
+
+/* Race names in the recap table are buttons; without a colour they stay dark on the dark panel. */
+:root[data-theme] body .modal .trdrops .race-title-button {
+  color: var(--sc-text);
+}

@@ -76,7 +76,7 @@ import { hasTauriShell, openBroadcastOutput } from './desktop';
 import { nightOverState, shouldOpenRecap } from './broadcaster-finale';
 import { airsItself, opToSteps, QUIET_AFTER_MS, ROLE_VIEWS, takeToOp, type DeskLink } from './broadcaster-link';
 import { MapPanel } from './MapPanel';
-import { HouseSeatsMap } from './HouseSeatsMap';
+import { HouseGraphic } from './HouseGraphic';
 import { BroadcastDeskCall } from './BroadcastDeskCall';
 import type { BroadcastAcceptedOp, BroadcastProgramOp, PitchSource } from '../shared/broadcast';
 
@@ -1377,6 +1377,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (!shot) return '';
     if (shot.kind === 'primary') return `Delegate count${shot.party ? ` · ${shot.party === 'D' ? 'Democratic' : 'Republican'}` : ''}`;
     if (shot.kind === 'chamber') return CHAMBER_LABEL[shot.view];
+    if (shot.kind === 'house-state') return `${game.contests.find(contest => contest.kind === 'HOU' && contest.state === shot.state)?.stateName ?? shot.state} House districts`;
     if (shot.kind === 'board') return boardLabel(shot.board, shot.office) + (shot.state ? ` · ${shot.state}` : '');
     const c = game.byId.get(shot.contestId);
     return c ? broadcasterRaceTag(c) : 'Race';
@@ -1533,6 +1534,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (entry.kind === 'shot') return !autoReady && !!cue.shot && sameEntry(entry, { kind: 'shot', shot: cue.shot });
     if (entry.kind === 'lowerThird') return !!cue.lowerThird && sameEntry(entry, { kind: 'lowerThird', spec: cue.lowerThird });
     if (entry.kind === 'banner') return !!cue.banner && sameEntry(entry, { kind: 'banner', spec: cue.banner });
+    if (entry.kind === 'autofeed') return autoReady;
     return entry.kind === 'pollClosing' && cuedCloseTs.includes(entry.closeT);
   };
   const unread = visibleNotifications.filter(item => !item.read).length;
@@ -1553,7 +1555,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   }, [unread]);
 
   const inboxButton = useRef<HTMLButtonElement>(null);
-  const readyPin = (item: ShelfItem) => activateGraphic({ mode: 'cue', onCue: putCue, game, heldCloseT }, item.entry);
+  const readyPin = (item: ShelfItem) => activateGraphic({ mode: 'cue', onCue: putCue, game, heldCloseT, onReadyAuto: () => { if (autoFeed.items.length) readyAuto(); } }, item.entry);
   /** Hold, resume, skip to the next graphic or take graphics off. In a room every browser does it together. */
   const applyOverlayAction = (action: 'hold' | 'resume' | 'next' | 'off') => {
     if (action === 'hold') setOverlayHeld(true);
@@ -1781,11 +1783,12 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     <BroadcasterGraphicsLibrary key={initialFilter} {...library} mode="cue" initialFilter={initialFilter} onCue={putCue}
       cued={cue} program={program} heldCloseT={heldCloseT} cuedCloseTs={cuedCloseTs} crawl={view === 'graphics' ? crawl : undefined}
       onReadyBanner={spec => { producerBanner.current = JSON.stringify(spec); putCue({ kind: 'banner', spec }); }}
-      autoSource={view === 'director' ? {
+      autoSource={view === 'director' || view === 'graphics' ? {
         available: autoFeed.items.length > 0,
         ready: autoReady,
         onAir: source === 'auto',
         onReady: readyAuto,
+        onEdit: view === 'graphics' && allowedViews.includes('autofeed') ? () => setView('autofeed') : undefined,
       } : undefined} />
   </div>;
 
@@ -1920,7 +1923,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
             {chambers.map(kind => <button key={kind} type="button" className={kind === deskChamber ? 'on' : ''} aria-pressed={kind === deskChamber} onClick={() => setDeskChamber(kind)}>{LABEL_OF[kind]}</button>)}
           </nav>
           <ShotContext game={game} shot={deskPick ? { kind: 'race', contestId: deskPick } : null} onSelect={setDeskPick}>
-            {deskChamber === 'HOU' ? <HouseSeatsMap game={game} /> : <MapPanel key={deskChamber} game={game} kind={deskChamber} />}
+            {deskChamber === 'HOU' ? <HouseGraphic game={game} /> : <MapPanel key={deskChamber} game={game} kind={deskChamber} />}
           </ShotContext>
         </section>}
         {role === 'desk' && <section className="bcr-area bcr-rail" aria-label="Races">

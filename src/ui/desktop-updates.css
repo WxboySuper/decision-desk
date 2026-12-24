@@ -123,3 +123,7 @@
 .du-banner b {
   color: var(--accent);
 }
+/* In a game the floating button would sit on call buttons and race lists. It comes back when there is an update. */
+body:has(.desk-top) .du-toggle:not(.du-has-update):not([aria-expanded='true']) {
+  display: none;
+}

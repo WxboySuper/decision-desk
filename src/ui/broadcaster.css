@@ -257,6 +257,8 @@ html:not([data-theme=dark]) .bcr-app .bcr-frame .primary-workspace{color:#17232e
 .bcr-ready .is-previewed { outline:1px solid var(--station); }
 .bcr-ready span > button[aria-pressed] { color:inherit; padding:0 .25em; }
 .bcr-pins .bks-badge,.bcr-views .bks-badge { margin-left:.3rem; }
+/* Narrow windows: the view tabs wrap, so the last one (Auto feed) is never cut off. */
+@media(max-width:700px){.bcr-app .bcr-bar .bcr-views{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%;border-radius:18px}}
 
 /* Every animation takes over the whole output: while a projection, 270, alert card, batch card, poll-closing
    graphic or event card is up, the lower

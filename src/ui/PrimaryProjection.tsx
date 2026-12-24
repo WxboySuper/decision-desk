@@ -12,7 +12,7 @@ import { fitNameCqw } from './name-fit';
 import { contestParty, partyLabel } from './primary-party';
 
 type PrimaryCall = { id: string; index: number; network: string };
-type StateProps = { game: Game; call: PrimaryCall; next: () => void; auto?: boolean };
+type StateProps = { game: Game; call: PrimaryCall; next: () => void; auto?: boolean; embedded?: boolean };
 
 /** Primary call correction, using the primary state result art and explicit correction copy. */
 export function PrimaryRetractionGraphic({ game, call, next }: StateProps) {
@@ -30,10 +30,11 @@ export function PrimaryRetractionGraphic({ game, call, next }: StateProps) {
   </div>;
 }
 
-function useProjectionDialog(close: () => void) {
+function useProjectionDialog(close: () => void, embedded = false) {
   const dialog = useRef<HTMLDivElement>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    if (embedded) return; // the watch-only desk keeps its header and controls usable
     const previous = document.activeElement as HTMLElement | null;
     const siblings = Array.from(dialog.current?.parentElement?.children ?? []).filter(el => el !== dialog.current) as HTMLElement[];
     const inert = siblings.map(el => el.inert);
@@ -48,6 +49,7 @@ function useProjectionDialog(close: () => void) {
     };
   }, []);
   useEffect(() => {
+    if (embedded) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); close(); }
       if (event.key !== 'Tab') return;
@@ -67,14 +69,14 @@ function useProjectionDialog(close: () => void) {
 export function PrimaryStateProjection(props: StateProps) {
   return <PrimaryStateProjectionDialog key={`${props.call.id}:${props.call.index}:${props.call.network}`} {...props}/>;
 }
-function PrimaryStateProjectionDialog({ game, call, next, auto = false }: StateProps) {
+function PrimaryStateProjectionDialog({ game, call, next, auto = false, embedded = false }: StateProps) {
   const parent = useUi();
   const contest = game.byId.get(call.id)!;
   const candidate = contest.cands[call.index];
   const side = contestParty(contest) ?? (candidate.party === 'D' || candidate.party === 'R' ? candidate.party : undefined);
   const sideWord = partyLabel(side);
   const ctx = useMemo(() => ({ ...parent, selected: call.id, select: () => {}, setView: () => {} }), [parent, call.id]);
-  const { dialog, continueButton } = useProjectionDialog(next);
+  const { dialog, continueButton } = useProjectionDialog(next, embedded);
   const titleId = useId();
   const art = useRef<HTMLElement>(null);
   const reel = useRef<HTMLDivElement>(null);
@@ -89,7 +91,7 @@ function PrimaryStateProjectionDialog({ game, call, next, auto = false }: StateP
     return () => { window.clearTimeout(timer); if (advance !== undefined) window.clearTimeout(advance); };
   }, [ready, replay, next, auto]);
   const replayAnimation = () => { if (ready) { replayProjection(reel.current); setLanded(false); setReplay(value => value + 1); } };
-  return <div className="call-graphic state-call-dialog primary-state-projection" ref={dialog} role="dialog" aria-modal="true" aria-labelledby={titleId}>
+  return <div className={`call-graphic state-call-dialog primary-state-projection${embedded ? ' is-embedded' : ''}`} ref={dialog} role="dialog" aria-modal={!embedded} aria-labelledby={titleId}>
     <h2 className="call-graphic-sr" id={titleId}>{call.network} projects {candidate.name} to win the {contest.stateName} {sideWord ? `${sideWord} ` : ''}primary</h2>
     <div className="call-graphic-screen">
       <div className="primary-state-results" aria-hidden={!landed} inert={!landed}><Ctx.Provider value={ctx}><PrimaryBroadcast game={game} contest={contest} projection={{ index: call.index, network: call.network }} zoom/></Ctx.Provider></div>
@@ -130,11 +132,11 @@ export function PrimaryNominationArt({ candidate, allocated, needed, network, re
   </section>;
 }
 
-export function PrimaryNominationProjection({ game, index, onClose, party }: { game: Game; index: number; onClose: () => void; party?: 'D' | 'R' }) {
+export function PrimaryNominationProjection({ game, index, onClose, party, embedded = false }: { game: Game; index: number; onClose: () => void; party?: 'D' | 'R'; embedded?: boolean }) {
   const totals = primaryStandingsCached(game, party);
   const row = totals.rows.find(candidate => candidate.index === index);
   const qualified = !!row && row.allocated >= totals.needed;
-  const { dialog, continueButton } = useProjectionDialog(onClose);
+  const { dialog, continueButton } = useProjectionDialog(onClose, embedded);
   const titleId = useId();
   const art = useRef<HTMLElement>(null);
   const reel = useRef<HTMLDivElement>(null);
@@ -156,8 +158,14 @@ export function PrimaryNominationProjection({ game, index, onClose, party }: { g
     const timer = window.setTimeout(() => setLanded(true), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PRIMARY_NOMINATION_RESULTS_MS);
     return () => window.clearTimeout(timer);
   }, [ready, qualified, replay]);
+  // Nobody presses Continue on the watch-only desk: hold the delegate board, then move on.
+  useEffect(() => {
+    if (!embedded || !landed) return;
+    const timer = window.setTimeout(onClose, PRIMARY_STATE_ADVANCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [embedded, landed, onClose]);
   const replayAnimation = () => { if (ready) { replayProjection(reel.current); setLanded(false); setReplay(value => value + 1); } };
-  return <div className="call-graphic presidential-projection primary-nomination-projection" ref={dialog} role="dialog" aria-modal="true" aria-labelledby={titleId}>
+  return <div className={`call-graphic presidential-projection primary-nomination-projection${embedded ? ' is-embedded' : ''}`} ref={dialog} role="dialog" aria-modal={!embedded} aria-labelledby={titleId}>
     <h2 className="call-graphic-sr" id={titleId}>{qualified ? `${row!.candidate.name} clinches the nomination` : 'Delegate standings'}</h2>
     <div className="call-graphic-screen primary-nomination-screen">
       <div className="primary-delegate-projection-results primary-workspace" aria-hidden={!landed} inert={!landed}><PrimaryDelegates game={game} party={party}/></div>

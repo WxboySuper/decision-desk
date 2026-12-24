@@ -51,7 +51,7 @@ function delegationColors(game: Game): Map<string, string> {
   }));
 }
 
-export function HouseDistrictMap({ game, state, stateName, races, selectedDistrictId, onSelect, onBack, regional = false, clean = false, externalZoom, zoomSelected = false }: {
+export function HouseDistrictMap({ game, state, stateName, races, selectedDistrictId, onSelect, onBack, regional = false, clean = false, externalZoom, zoomSelected = false, showCountyPanel = false }: {
   game: Game; state: string; stateName: string; races: Contest[]; selectedDistrictId: string | null; onSelect: (id: string) => void; onBack: () => void;
   /** Regular results board: surrounding geography and city-first labeling. */
   regional?: boolean;
@@ -60,6 +60,8 @@ export function HouseDistrictMap({ game, state, stateName, races, selectedDistri
   externalZoom?: MapZoomRequest | null;
   /** Always open the selected race's district (observer): follows the selection instead of a one-shot request. */
   zoomSelected?: boolean;
+  /** Keep the county returns panel in the shared House graphic on clean broadcast frames. */
+  showCountyPanel?: boolean;
 }) {
   const version = useGameVersion(game);
   const [districts, setDistricts] = useState<HouseDistrict[] | null>(() => readyGeometry ? readyGeometry.states[state] ?? [] : null);
@@ -192,7 +194,7 @@ export function HouseDistrictMap({ game, state, stateName, races, selectedDistri
     { x: vb[0], y: vb[1] + vb[3] - px * 16, width: vb[2], height: px * 16 },
   ]), [cityPoints, cityFontPixels, displayedLabels, px, vb[0], vb[1], vb[2], vb[3]]);
   return <div className={`house-district-map${regional ? ' house-district-map-regional' : ''}${zoomDistrict && zoomRace ? ' house-district-map-zoomed' : ''}${clean ? ' house-district-map-clean' : ''}`} ref={wrap} tabIndex={-1} style={{ outline: 'none', ...(regional ? { background: '#263e5c' } : {}) }} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); if (zoomDistrictId) setZoomDistrictId(null); else onBack(); } }}>
-    {zoomDistrict && zoomRace ? <DistrictCountyDetail district={zoomDistrict} race={zoomRace} stateName={stateName} clean={clean} version={version} legacyGeography={(game.scenario.houseGeographyVersion ?? 1) < 2} onBack={() => setZoomDistrictId(null)}/> : <>
+    {zoomDistrict && zoomRace ? <DistrictCountyDetail district={zoomDistrict} race={zoomRace} stateName={stateName} clean={clean} showPanel={showCountyPanel} version={version} legacyGeography={(game.scenario.houseGeographyVersion ?? 1) < 2} onBack={() => setZoomDistrictId(null)}/> : <>
     {!clean && districts && <div className="house-district-zoom-tools"><button type="button" disabled={!selectedRace || !districts.some(district => district.id === selectedRace.label)} onClick={() => { const district = districts.find(district => district.id === selectedRace?.label); if (district) zoomToDistrict(district); }}>Zoom selected district →</button><span>Double-click a district for counties</span></div>}
     {!districts ? <p className="house-district-status" role="status">{error || `Loading ${stateName} districts…`}</p> : <svg viewBox={vb.join(' ')} preserveAspectRatio="xMidYMid meet" role="group" aria-label={`${stateName} congressional districts. Select a district for its returns. Double-click, or press Enter or Space, to zoom into its counties. Escape returns to the United States.`}>
       <title>{stateName} · 119th Congress district boundaries · simulated results</title>
@@ -241,8 +243,8 @@ function countyDescription(race: Contest, county: HouseCountyResult): string {
 const NO_COUNTY_PIECES: HouseCountyPiece[] = [];
 type CountySort = 'name' | 'votes' | 'closest' | 'pct';
 
-function DistrictCountyDetail({ district, race, stateName, clean, version, legacyGeography, onBack }: {
-  district: HouseDistrict; race: Contest; stateName: string; clean: boolean; version: number; legacyGeography: boolean; onBack: () => void;
+function DistrictCountyDetail({ district, race, stateName, clean, showPanel, version, legacyGeography, onBack }: {
+  district: HouseDistrict; race: Contest; stateName: string; clean: boolean; showPanel: boolean; version: number; legacyGeography: boolean; onBack: () => void;
 }) {
   const rawId = useId().replace(/:/g, '');
   const clipId = `house-county-clip-${rawId}`;
@@ -294,7 +296,7 @@ function DistrictCountyDetail({ district, race, stateName, clean, version, legac
   const keyCounty = (event: KeyboardEvent<SVGGElement>, fips: string) => {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); chooseCounty(fips); }
   };
-  return <section className={`house-county-view${clean ? ' house-county-clean' : ''}`} data-house-zoomed-district={district.id} aria-label={`${district.id} county returns`}>
+  return <section className={`house-county-view${clean ? ' house-county-clean' : ''}${clean && showPanel ? ' house-county-with-panel' : ''}`} data-house-zoomed-district={district.id} aria-label={`${district.id} county returns`}>
     {!clean && <header className="house-county-toolbar"><button ref={backButton} type="button" onClick={onBack}>← {stateName} districts</button><strong>{district.id} <span>COUNTIES</span></strong></header>}
     <div className="house-county-map" ref={viewport}>
       <svg viewBox={vb.join(' ')} preserveAspectRatio="xMidYMid meet" role="group" aria-label={`${district.id}: county portions inside the district. Select a county for reported returns. Escape returns to ${stateName} districts.`}>
@@ -315,7 +317,7 @@ function DistrictCountyDetail({ district, race, stateName, clean, version, legac
       </svg>
       {!loaded && <p className="house-county-loading" role="status">{countyError || 'Loading county boundaries…'}{countyError && !clean && <button type="button" onClick={() => setCountyRetry(n => n + 1)}>Try again</button>}</p>}
     </div>
-    {!clean && <aside className="house-county-panel" aria-label="County returns in this district">
+    {(!clean || showPanel) && <aside className="house-county-panel" aria-label="County returns in this district">
       <div className="house-county-summary" id={summaryId} data-house-county-summary={activeCounty?.fips}>
         {activeCounty ? <><header><span>{activeCounty.available && activeCounty.total === 0 ? 'AWAITING RETURNS' : 'REPORTED RETURNS'}</span><h4>{activeCounty.name}{activeCounty.partial && <small>District portion</small>}</h4></header>
           {activeCounty.available ? <>
@@ -328,7 +330,7 @@ function DistrictCountyDetail({ district, race, stateName, clean, version, legac
           </> : <p className="house-county-no-data">{legacyUnmapped ? 'This older scenario uses reporting areas that cannot be placed on the county map. Their votes remain in the district totals and Other reporting areas below. New games include county returns.' : 'This county has no matching reporting area in this scenario. District totals remain on the results board.'}</p>}
         </> : <p className="house-county-no-data">{loaded ? 'No county boundaries are available for this district.' : 'County returns will appear when the boundaries load.'}</p>}
       </div>
-      <div className="house-county-table-wrap"><label className="house-county-sort"><span>Sort counties</span><select value={sort} onChange={event => setSort(event.target.value as CountySort)}><option value="name">Name</option><option value="votes">Votes</option><option value="closest">Closest</option><option value="pct">% in</option></select></label><table className="house-county-table"><caption>COUNTIES IN {district.id}</caption><thead><tr><th scope="col" aria-sort={sort === 'name' ? 'ascending' : undefined}>County</th><th scope="col" aria-sort={sort === 'votes' ? 'descending' : undefined}>Votes</th><th scope="col" aria-sort={sort === 'pct' ? 'descending' : undefined}>In</th></tr></thead><tbody>{sortedCounties.map(county => <tr key={county.fips} className={county.fips === activeCounty?.fips ? 'is-active' : undefined} onMouseEnter={() => setHoveredFips(county.fips)} onMouseLeave={() => setHoveredFips(null)}><th scope="row"><button type="button" onClick={() => chooseCounty(county.fips)} onFocus={() => chooseCounty(county.fips)} aria-pressed={county.fips === activeCounty?.fips} aria-controls={summaryId}><i style={{ background: countyFill(race, county) }}/>{county.label}</button></th><td>{county.total == null ? '—' : fmtVotes(county.total)}</td><td>{county.pctIn == null ? '—' : fmtPct(county.pctIn, 0)}</td></tr>)}</tbody></table>
+      <div className="house-county-table-wrap">{!clean && <label className="house-county-sort"><span>Sort counties</span><select value={sort} onChange={event => setSort(event.target.value as CountySort)}><option value="name">Name</option><option value="votes">Votes</option><option value="closest">Closest</option><option value="pct">% in</option></select></label>}<table className="house-county-table"><caption>COUNTIES IN {district.id}</caption><thead><tr><th scope="col" aria-sort={sort === 'name' ? 'ascending' : undefined}>County</th><th scope="col" aria-sort={sort === 'votes' ? 'descending' : undefined}>Votes</th><th scope="col" aria-sort={sort === 'pct' ? 'descending' : undefined}>In</th></tr></thead><tbody>{sortedCounties.map(county => <tr key={county.fips} className={county.fips === activeCounty?.fips ? 'is-active' : undefined} onMouseEnter={() => setHoveredFips(county.fips)} onMouseLeave={() => setHoveredFips(null)}><th scope="row"><button type="button" tabIndex={clean ? -1 : 0} onClick={() => { if (!clean) chooseCounty(county.fips); }} onFocus={() => { if (!clean) chooseCounty(county.fips); }} aria-pressed={county.fips === activeCounty?.fips} aria-controls={summaryId}><i style={{ background: countyFill(race, county) }}/>{county.label}</button></th><td>{county.total == null ? '—' : fmtVotes(county.total)}</td><td>{county.pctIn == null ? '—' : fmtPct(county.pctIn, 0)}</td></tr>)}</tbody></table>
         {loaded && coverage.unmatchedUnits.length > 0 && <section className="house-county-unmapped" aria-label="Other reporting areas"><h5>OTHER REPORTING AREAS</h5><p>These reporting areas cannot be placed on this county map. Their votes remain in the district totals.</p><table><caption>{fmtVotes(coverage.unmatchedTotal)} votes reported</caption><tbody>{coverage.unmatchedUnits.map(unit => <tr key={unit.index}><th scope="row">{unit.name}</th><td>{fmtVotes(unit.total)}</td></tr>)}</tbody></table></section>}
       </div>
     </aside>}
