@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_a2fad7937c0cd0 13
+src/ui/call-graphic.css
+  s_55a6ce4d6e8c2d::t_e9875047e62045 28-40
+src/ui/house-county-results.css
+  s_55a6ce4d6e8c2d::t_2d959606e6d023 56-57
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_7e5a7b3a9a0c36 3-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "904f3cd6d5c4e373aeadce83b754ca9a8bd1454a",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
