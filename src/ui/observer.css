@@ -173,3 +173,9 @@
 #root .explore-race-workspace .tbl tbody tr:is(:hover,.sel) td{background:var(--sc-surface-raised)}
 #root .explore-race-workspace .tbl :is(.race-title-button,.race-desk-status,small){color:var(--sc-text)}
 #root .explore-race-workspace{color-scheme:dark}
+/* The Explore race panel stays dark with the rest of Explore. */
+#root .observer-app .observer-detail{--panel:var(--sc-surface,#0f172a);--panel2:var(--sc-surface-raised);--fg:var(--sc-text);--muted:var(--sc-text-secondary);--line:var(--sc-line);--line2:var(--sc-line-strong);background:var(--panel);color:var(--fg);color-scheme:dark}
+#root .observer-app .observer-detail :is(.detail,.race-section,.units,.tablewrap,.tbl,.tbl thead,.tbl tr,.tbl th,.tbl td){background:transparent;color:var(--fg);border-color:var(--line)}
+#root .observer-app .observer-detail :is(.stats,.stats div,.callbox,.model,.chart,.exit,.btn,.star){background:var(--panel2);color:var(--fg);border-color:var(--line)}
+#root .observer-app .observer-detail :is(.stats small,.stats b,.cand .cvotes,.mrow span,.muted,h5){color:var(--muted)}
+#root .observer-app .observer-detail :is(.stats b){color:var(--fg)}

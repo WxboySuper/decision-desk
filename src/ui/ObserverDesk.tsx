@@ -71,7 +71,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
   const headRef = useRef<ObserverDirectorItem | null>(null);
   headRef.current = director.current;
   useEffect(() => {
-    if (presented || !director.current) return;
+    if (mode === 'explore' || presented || !director.current) return;
     wipeTo(() => {
       const head = headRef.current;
       if (!head) return;
@@ -80,7 +80,15 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
       setPresented(head);
       setLeadIn(head.kind === 'event' ? false : needsLeadIn(head));
     });
-  }, [director.current?.id, presented, boardOnAir, stage.phase]);
+  }, [director.current?.id, presented, boardOnAir, stage.phase, mode]);
+
+  // Explore is for browsing: calls go to the lower banner and never take over the page.
+  useEffect(() => {
+    if (mode !== 'explore' || !director.current) return;
+    setPresented(null);
+    setLeadIn(false);
+    director.dismiss();
+  }, [mode, director.current?.id]);
   const leave = useWipeLeave(wipeTo, () => { if (mode === 'broadcast' && presented) setSelected(s => raceAfterGraphic(s, presented)); setPresented(null); setLeadIn(false); director.dismiss(); });
   const reportBusy = useObserverClock(game, party, () => director.hasPending());
   useEffect(() => { reportBusy(busy); }, [busy]);

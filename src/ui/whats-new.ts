@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'A tidier watch-only desk',
+    items: [
+      'Browsing Explore is no longer interrupted by race calls, and primary winner screens keep the header in view.',
+    ],
+  },
+  {
     title: 'Explore follows the race list',
     items: [
       'Picking an office in the race list now switches the board beside it, and cards no longer show 0.0% before any votes are in.',

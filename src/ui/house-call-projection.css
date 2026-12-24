@@ -114,3 +114,5 @@
 /* Facts arrive on their beats: vote share, then margin. */
 .house-call-stats > div:nth-child(1) { animation: projection-hard-in 1ms var(--beat-fact-1,2.83s) both; }
 .house-call-stats > div:nth-child(2) { animation: projection-hard-in 1ms var(--beat-fact-2,3.27s) both; }
+/* The stats panel arrives with its first fact, so no empty box sits under the winner. */
+.house-call-stats { animation: projection-hard-in 1ms var(--beat-fact-1,2.83s) both; }
