@@ -66,6 +66,7 @@
 .live-row .star.on { color: #f1d552; }
 .live-empty { padding: 14px 12px; }
 .live-more { margin: 8px 12px; }
+#root button.live-more { background: transparent; color: inherit; border: 1px solid currentColor; }
 @media (max-width: 1000px) { .live-sidebar { flex-basis: 280px; width: 280px; } }
 
 /* Lab prototype: race marks and timestamped notes. */
