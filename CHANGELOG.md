@@ -13,6 +13,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Press V to open and close the race review panel on the election desk, in turn-based play, in primaries and in the viewer; it is listed under Keyboard shortcuts (#121)
 
 ### Fixed
+- The House county table no longer cuts off the "In" column beside long county names such as Northumberland (#122)
 - Long county names in the House county table no longer break in the middle of a word (#120)
 - In rival networks games the turn strip text and player names are readable in the light theme, and the Game menu no longer falls off the right edge of a narrower window (#119)
 - On very wide screens, primary projections with four or more candidates no longer cut off the last cards, the county table on a primary district board is readable, and call headings no longer touch the top edge (#119)

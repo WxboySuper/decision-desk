@@ -45,14 +45,15 @@
 .house-county-sort select:focus-visible{outline:2px solid #efdf17;outline-offset:1px}
 .house-county-table{width:100%;border-collapse:collapse;font:400 10px/1.25 Arial,sans-serif;color:#edf4fa}
 .house-county-table caption{padding:9px 8px 5px;text-align:left;font-size:9px;letter-spacing:.06em;font-weight:700;color:#c4d9eb}
-.house-county-table thead th{padding:5px 7px;color:#adbed0;font-size:9px;text-align:right;font-weight:400;border-bottom:1px solid #49647e}
+.house-county-table thead th{padding:5px 2px;color:#adbed0;font-size:9px;text-align:right;font-weight:400;border-bottom:1px solid #49647e}
 .house-county-table thead th:first-child{text-align:left}
 .house-county-table tbody th{font-weight:400;text-align:left}
-.house-county-table tbody td{padding:5px 7px 5px 0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.house-county-table tbody td{padding:5px 3px 5px 0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.house-county-table tbody td:last-child{padding-right:1px}
 .house-county-table tbody tr{border-bottom:1px solid #314d67}
 .house-county-table tbody tr.is-active{background:#2e4d68}
 .house-county-table tbody tr.is-active button{color:#ffed25}
-.house-county-table th>button{width:100%;display:flex;align-items:center;gap:5px;text-align:left;padding:6px 3px;background:transparent;border:0;font-size:10px;font-weight:400;line-height:1.3;color:inherit;overflow-wrap:break-word}
+.house-county-table th>button{width:100%;display:flex;align-items:center;gap:2px;text-align:left;padding:6px 0 6px 2px;letter-spacing:-.02em;background:transparent;border:0;font-size:10px;font-weight:400;line-height:1.3;color:inherit;overflow-wrap:break-word}
 /* The output window hides every button, but here the button holds the county name. */
 #root .bcr-stage .house-county-table th>button{display:flex!important;pointer-events:none}
 .house-county-table button>i{flex:0 0 7px;width:7px;height:7px;border:1px solid #edf4fa}
