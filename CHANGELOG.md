@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- On very wide screens, race call headings are no longer cut off and the House county table is readable; county names show again in the House table in the Output window (#118)
 - In Explore on the viewer, race calls no longer open over the page; they stay in the lower banner (#117)
 - Primary projections in the viewer stay under the app header and need no button presses (#117)
 - The Explore race panel now matches the dark board, the desktop update button no longer covers the game unless an update is ready, race names in the turn recap are readable, and the House winner card no longer shows an empty box before its numbers (#117)

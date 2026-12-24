@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Sharper calls on wide screens',
+    items: [
+      'Race call headings and House county results now fit very wide screens, and county names show in the Output window.',
+    ],
+  },
+  {
     title: 'A tidier watch-only desk',
     items: [
       'Browsing Explore is no longer interrupted by race calls, and primary winner screens keep the header in view.',
