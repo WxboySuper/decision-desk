@@ -29,7 +29,7 @@
 /* Very wide frames: the art sizes its type from the width, so scale headings and totals from the height instead of clipping them. */
 @container (min-aspect-ratio:2/1){
   #root .call-graphic .state-call-heading>div:first-child>span{font-size:min(2cqw,3.4cqh)}
-  #root .call-graphic .state-call-heading h3{font-size:min(var(--state-call-title-size),15cqh)}
+  #root .call-graphic .state-call-heading h3{font-size:min(var(--state-call-title-size),13cqh)}
   #root .call-graphic .state-call-award strong{font-size:min(9cqw,12cqh)}
   #root .call-graphic .state-call-award strong.state-call-seat{font-size:min(5.8cqw,9cqh)}
   #root .call-graphic .state-call-map{width:min(11.5cqw,17cqh);height:min(10cqw,15cqh)}
@@ -37,4 +37,8 @@
 /* The House county board uses fixed text sizes, too small to read on a very wide broadcast picture. */
 @container (min-width:2200px){
   .call-graphic-screen .house-county-panel,.call-graphic-screen .house-district-view>header{zoom:1.6}
+}
+/* A primary's district board gets only the map half, so its county text is enlarged from the screen's width. */
+@media (min-width:2200px){
+  #root .call-graphic-screen .primary-map-results .house-county-panel,#root .call-graphic-screen .primary-map-results .house-district-view>header{zoom:1.6}
 }

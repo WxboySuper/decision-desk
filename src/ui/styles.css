@@ -394,7 +394,7 @@ button.alert:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 .trdrops h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
 
 /* ---------- multiplayer turn status strip ---------- */
-.turnstatus { padding: 8px 14px 9px; border-bottom: 1px solid var(--line); background: #0f1626; }
+.turnstatus { --panel2: #1b2230; --line: #263041; --line2: #3a465c; --fg: #e8edf5; --muted: #a1adbf; --muted2: #8997aa; --good: #34d399; --bad: #f87171; --accent: #facc15; padding: 8px 14px 9px; border-bottom: 1px solid var(--line); background: #0f1626; color: var(--fg); color-scheme: dark; }
 .turnstatus .tsrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .tsturn { color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
 .tschips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }

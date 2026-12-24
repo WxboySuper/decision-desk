@@ -10,6 +10,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- In rival networks games the turn strip text and player names are readable in the light theme, and the Game menu no longer falls off the right edge of a narrower window (#119)
+- On very wide screens, primary projections with four or more candidates no longer cut off the last cards, the county table on a primary district board is readable, and call headings no longer touch the top edge (#119)
 - On very wide screens, race call headings are no longer cut off and the House county table is readable; county names show again in the House table in the Output window (#118)
 - The primary night opening card no longer cuts off a state's races or hides its date behind Close, and the Explore race list's Show more button is readable (#118)
 - In Explore on the viewer, race calls no longer open over the page; they stay in the lower banner (#117)

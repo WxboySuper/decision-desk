@@ -1,6 +1,13 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Readable rival desks',
+    items: [
+      'The turn strip in rival networks games is readable again, and the Game menu stays on screen.',
+      'Crowded primary calls fit very wide screens.',
+    ],
+  },
+  {
     title: 'Sharper calls on wide screens',
     items: [
       'Race call headings and House county results now fit very wide screens, and county names show in the Output window.',
