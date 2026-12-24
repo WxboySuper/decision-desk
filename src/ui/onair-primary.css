@@ -24,8 +24,8 @@
 
 /* ── Projections on the picture (state call, retraction): the candidate cards share the panel height ───────────── */
 /* Five classes deep, so these beat onair-race.css's 10cqw minimum and 15cqw cap on the race card. */
-#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates { min-height: 0; }
-#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates > .mr-candidate { flex: 1 1 0; min-height: 0; max-height: none; }
+#root :is(.bcr-stage, .call-graphic-screen) .bc-map-results.primary-map-results .mr-candidates { min-height: 0; }
+#root :is(.bcr-stage, .call-graphic-screen) .bc-map-results.primary-map-results .mr-candidates > .mr-candidate { flex: 1 1 0; min-height: 0; max-height: none; }
 
 /* Projections take the whole picture and no desk control shows on them. */
 #root .bcr-stage :is(.primary-state-projection, .primary-nomination-projection, .primary-retraction) {
@@ -144,9 +144,9 @@
 #root .bcr-stage .primary-delegate-board .primary-delegate-cards article p > * { display: block; }
 
 /* A crowded field on a projection or retraction: each card carries the surname and share only, so nothing is cut. */
-#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) :is(.mr-first-name, .mr-votes, .mr-badges, .mr-difference) { display: none; }
-#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) .mr-person > strong { line-height: 1; white-space: nowrap; font-size: min(var(--mr-name-size), 2.2cqw); }
-#root .bcr-stage .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) .mr-numbers b { font-size: 2.2cqw !important; padding-block: 0.04em; }
+#root :is(.bcr-stage, .call-graphic-screen) .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) :is(.mr-first-name, .mr-votes, .mr-badges, .mr-difference) { display: none; }
+#root :is(.bcr-stage, .call-graphic-screen) .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) .mr-person > strong { line-height: 1; white-space: nowrap; font-size: min(var(--mr-name-size), 2.2cqw); }
+#root :is(.bcr-stage, .call-graphic-screen) .bc-map-results.primary-map-results .mr-candidates:has(> article:nth-child(4)) .mr-numbers b { font-size: 2.2cqw !important; padding-block: 0.04em; }
 #root .bcr-stage .primary-delegate-board .primary-delegate-cards article > * { grid-area: auto; grid-row: 1; min-width: 0; }
 #root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-person { grid-column: 1; }
 #root .bcr-stage .primary-delegate-board .primary-delegate-cards article > .primary-delegate-number { grid-column: 2; }
