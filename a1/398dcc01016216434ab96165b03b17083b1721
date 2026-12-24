@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_774dfa2cf0641f 13-14
+src/ui/call-graphic.css
+  s_55a6ce4d6e8c2d::t_353ca27ece5f68 32,41-44
+src/ui/onair-primary.css
+  s_55a6ce4d6e8c2d::t_627624760fc8d5 27-28,147-149
+src/ui/studio.css
+  s_55a6ce4d6e8c2d::t_168934e0a1f985 14-17
+src/ui/styles.css
+  s_55a6ce4d6e8c2d::t_c0df03d73401a1 397
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_f8f0fe0b7d828b 3-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1398dcc01016216434ab96165b03b17083b1721",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
