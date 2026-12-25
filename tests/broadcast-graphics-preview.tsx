@@ -8,7 +8,7 @@ import { EventCard } from '../src/ui/EventCards';
 import { Balance } from '../src/ui/ObserverRundown';
 import { Ticker } from '../src/ui/BroadcasterParts';
 import { nextClosing } from '../src/ui/observer-rundown-slides';
-import { boardData } from '../src/ui/broadcast-graphics';
+import { boardData, boardOffered } from '../src/ui/broadcast-graphics';
 import { BOARD_LABEL, type BoardKind, type NightEvent } from '../src/ui/broadcast-graphics-types';
 import '../src/ui/styles.css';
 import '../src/ui/desk-theme.css';
@@ -52,7 +52,7 @@ game.calls.delete(house.id);
 house.cands[dem(house)].name = 'Alexandria Santiago-Montgomery de la Cruz';
 
 const year = game.scenario.env.year;
-const boardKinds = Object.keys(BOARD_LABEL) as BoardKind[];
+const boardKinds = (Object.keys(BOARD_LABEL) as BoardKind[]).filter(kind => boardOffered(kind, game));
 const watched = [house.id, senate.id, presidential.id, ...game.contests.filter(c => c.kind === 'SEN').slice(3, 8).map(c => c.id)];
 const events: Omit<NightEvent, 'id' | 't'>[] = [
   { kind: 'flip', contestId: senate.id, headline: 'REPUBLICAN PICKUP', detail: "Republicans take Georgia's Senate seat from the Democrats.", party: 'R', fromParty: 'D' },
@@ -109,7 +109,7 @@ function Preview() {
     <header><h1>Election-night graphics preview</h1><label>App theme <select value={theme} onChange={e => setTheme(e.target.value)}><option value="dark">Dark</option><option value="light">Light</option></select></label></header>
     {[...boardKinds.map(kind => ({ kind, empty: false })), ...(['asWeStand', 'pickups', 'watchlist', 'stateRoundup'] as const).map(kind => ({ kind, empty: true }))].map(({ kind, empty }) => {
       const source = empty ? opening : game;
-      const board = boardData(kind, source, source, { contestId: source.contests.find(c => c.state === 'CA')?.id, state: 'CA', watchlist: empty ? [] : watched });
+      const board = boardData(kind, source, source, { contestId: source.contests.find(c => c.state === 'CA' && c.kind === 'PRES')?.id, state: 'CA', watchlist: empty ? [] : watched });
       return <Pair key={`${kind}:${empty}`} name={`${BOARD_LABEL[kind]}${empty ? ' before the first call' : ''}`}>
         <BoardGraphic board={board} station={station} year={year} />
       </Pair>;

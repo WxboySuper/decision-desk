@@ -473,7 +473,7 @@ export function countyVote(c?: Contest) {
     const margin = Math.max(-1, Math.min(1, (unit.prior[d] ?? 0) - (unit.prior[r] ?? 0) + tilt));
     rows.push({ name: unit.name, reported: unit.total, remaining: Math.round(estimate.remaining), mix, margin });
   }
-  return { title: title(c), rows: rows.sort((a, b) => b.remaining - a.remaining).slice(0, 10) };
+  return { title: title(c).replace(/\s*\u2014\s*/g, ' '), rows: rows.sort((a, b) => b.remaining - a.remaining).slice(0, 10) };
 }
 
 export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { contestId?: string; watchlist?: string[]; deskWatch?: string[]; deskMarks?: DeskMarks; state?: string; fromT?: number; closeT?: number; office?: Chamber; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {

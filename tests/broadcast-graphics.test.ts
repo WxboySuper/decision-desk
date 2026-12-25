@@ -26,6 +26,28 @@ const discovered = new Map<NightEventKind, number>();
     game.contests.find(c => c.kind === 'PRES' && c.ev > 1)!,
     game.contests.find(c => c.kind === 'PRES_CD')!,
   ];
+  const race = onAir.game.contests.find(c => c.units.length > 12 && c.kind === 'PRES')!;
+  const read = () => boardData('countyVote', game, onAir.game, { contestId: race.id });
+  const before = read();
+  if (before.kind !== 'countyVote') throw new Error('Wrong board');
+  ok(before.data.rows.length === 10 && before.data.rows.every((row, i, rows) =>
+    !i || row.remaining <= rows[i - 1].remaining), 'Ten largest estimates first');
+  const unit = race.units[0];
+  const saved = { ...unit };
+  unit.batches = unit.batches.map(batch => ({ ...batch, votes: [999999, 0] }));
+  ok(JSON.stringify(read()) === JSON.stringify(before), 'Future results cannot change the board');
+  unit.expected = 10000000;
+  unit.expShare = [.5, .3, .2];
+  unit.total = 5000000;
+  unit.repT = [[5000000], [0], [0]];
+  const updated = read();
+  const top = updated.kind === 'countyVote' && updated.data.rows[0];
+  ok(top && top.reported === 5000000 && top.remaining === 5000000 &&
+    top.mix.join() === '0,0.6,0.4', 'Reported early votes leave Election Day and late votes');
+  unit.done = unit.batches.length;
+  const finished = read();
+  ok(finished.kind === 'countyVote' && finished.data.rows[0].remaining < 5000000, 'Finished county leaves the table');
+  Object.assign(unit, saved);
   const opened = asWeStand(onAir.game);
   const senate = opened.chambers.find(c => c.chamber === 'SEN')!;
   ok(opened.callsAired === 0 && senate.d + senate.r > 0, 'Senate holdovers appear before the first aired call');
