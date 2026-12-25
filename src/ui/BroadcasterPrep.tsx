@@ -90,7 +90,7 @@ export function BroadcasterPrep(props: {
   const roundup = state || undefined;
   const shots = [
     ...chambers.map(c => ({ kind: 'chamber', view: c.view }) as const),
-    ...BOARD_KINDS.filter(board => boardOffered(board, props.game)).map(board => ({ kind: 'board', board, ...(board === 'stateRoundup' && roundup ? { state: roundup } : {}) }) as const),
+    ...BOARD_KINDS.filter(board => board !== 'countyVote' && boardOffered(board, props.game)).map(board => ({ kind: 'board', board, ...(board === 'stateRoundup' && roundup ? { state: roundup } : {}) }) as const),
   ];
   const pins: ShelfEntry[] = [
     ...shots.map(shot => ({ kind: 'shot', shot }) as const),

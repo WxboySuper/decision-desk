@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Votes left by county',
+    items: ['In Graphics, pick a race to see which counties have the most votes left and how those votes may split.'],
+  },
+  {
     title: 'Polls at a glance',
     items: ['Race details summarize the public poll leader, margin, count and newest poll, with a dot plot showing poll margins and sampling ranges.'],
   },

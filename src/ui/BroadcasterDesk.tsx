@@ -403,7 +403,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (aired?.kind !== 'board') return null;
     return boardData(aired.board, picture, picture, {
       watchlist: [...picture.starred], deskWatch: snapshot?.deskWatch ?? deskWatch, deskMarks: snapshot?.deskMarks ?? deskMarks,
-      state: aired.state, closeT: aired.closeT, office: aired.office, airedTimes: snapshot?.airedTimes ?? airedTimes,
+      contestId: aired.contestId, state: aired.state, closeT: aired.closeT, office: aired.office, airedTimes: snapshot?.airedTimes ?? airedTimes,
     });
   };
   const programBoard = dataForShot(program);

@@ -70,7 +70,7 @@ export type EventTracker = {
 
 // ── Boards ────────────────────────────────────────────────────────────────────────────────────────────────────
 
-export type BoardKind = 'asWeStand' | 'primaryNight' | 'delegateCount' | 'pickups' | 'closest' | 'stillCounting' | 'comingUp' | 'justClosed' | 'topOfHour' | 'watchlist' | 'stateRoundup';
+export type BoardKind = 'asWeStand' | 'primaryNight' | 'delegateCount' | 'pickups' | 'closest' | 'stillCounting' | 'comingUp' | 'justClosed' | 'topOfHour' | 'watchlist' | 'stateRoundup' | 'countyVote';
 
 export const BOARD_OFFICE_LABEL: Record<Chamber, string> = {
   PRES: 'President', SEN: 'Senate', GOV: 'Governor', HOU: 'House',
@@ -147,11 +147,12 @@ export type BoardData =
   | { kind: 'justClosed'; data: JustClosedData }
   | { kind: 'topOfHour'; data: TopOfHourData }
   | { kind: 'watchlist'; data: WatchlistData; office?: Chamber }
+  | { kind: 'countyVote'; data: { title: string; rows: { name: string; reported: number; remaining: number; mix: number[]; margin: number }[] } }
   | { kind: 'stateRoundup'; data: StateRoundupData };
 
 export const BOARD_LABEL: Record<BoardKind, string> = {
   asWeStand: 'As we stand', primaryNight: 'Primary night', delegateCount: 'Delegate count', pickups: 'Pickups', closest: 'Closest races', stillCounting: 'Still counting', comingUp: 'Coming up', topOfHour: 'Top of the hour',
-  justClosed: 'Just closed', watchlist: 'Races to watch', stateRoundup: 'State roundup',
+  justClosed: 'Just closed', watchlist: 'Races to watch', stateRoundup: 'State roundup', countyVote: 'Votes left by county',
 };
 
 export function boardLabel(kind: BoardKind, office?: Chamber): string {

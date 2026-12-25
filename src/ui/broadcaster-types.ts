@@ -48,7 +48,7 @@ export type Shot =
   /** Shared state-by-state House map and paged district list. */
   | { kind: 'house-state'; state: string }
   /** A full-frame information board (see broadcast-graphics-types.ts). `state` for the state roundup. */
-  | { kind: 'board'; board: BoardKind; state?: string; closeT?: number; office?: Chamber }
+  | { kind: 'board'; board: BoardKind; contestId?: string; state?: string; closeT?: number; office?: Chamber }
   /** Primary season: the delegate count (both parties, or one). */
   | { kind: 'primary'; view: 'delegates'; party?: 'D' | 'R' };
 

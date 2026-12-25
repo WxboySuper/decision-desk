@@ -267,6 +267,19 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
         <Panel className="bb-hour-next"><span>NEXT CLOSING</span><b>{data.next ? time(data.next.closeT, year) : 'ALL POLLS CLOSED'}</b></Panel>
       </main>;
     }
+    case 'countyVote':
+      return <main className="bb-content"><Panel className="bb-counties">
+        {!board.data.rows.length ? <div className="bb-empty">No votes estimated left</div> :
+          <table><thead><tr><th>County</th><th>Reported</th><th>Est. left</th>
+            <th>Early</th><th>Election Day</th><th>Late</th><th>Expected margin</th></tr></thead>
+            <tbody>{board.data.rows.map((row, index) => <tr key={index}>
+              <th scope="row">{row.name}</th><td>{row.reported.toLocaleString('en-US')}</td>
+              <td><strong>{row.remaining.toLocaleString('en-US')}</strong></td>
+              {row.mix.map((share, i) => <td key={i}>{Math.round(share * 100)}%</td>)}
+              <td>{Math.abs(row.margin) < .0005 ? 'Even' : (row.margin > 0 ? 'D' : 'R') + ' +' + (100 * Math.abs(row.margin)).toFixed(1)}</td>
+            </tr>)}</tbody>
+          </table>}
+      </Panel></main>;
     case 'stateRoundup':
       return <main className="bb-content bb-roundup"><Panel className="bb-state-total"><span title={board.data.stateName}>{board.data.stateName || 'STATE RESULTS'}</span><b>{pct(board.data.pctIn)}</b><small>VOTE COUNTED</small><Bar value={board.data.pctIn} label={`${board.data.stateName} vote counted`} /></Panel><RaceTable rows={racesOnPage(board.data.rows, page).map(row => ({ ...row, title: row.title.replace(`${board.data.stateName} — `, '') }))} empty="NO RACES REPORTED FOR THIS STATE" /></main>;
   }
@@ -290,6 +303,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'justClosed': kicker = board.data ? `${time(board.data.closeT, year)} ET` : ''; break;
     case 'comingUp': kicker = 'POLL CLOSINGS'; break;
     case 'topOfHour': kicker = `${time(board.data.fromT, year)} TO ${time(board.data.toT, year)}`; break;
+    case 'countyVote': kicker = board.data.title + ' | Mix and margin of votes left'; break;
     case 'stateRoundup': kicker = ''; break;
   }
   const office = 'office' in board ? board.office : undefined;
