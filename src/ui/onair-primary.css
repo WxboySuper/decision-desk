@@ -164,7 +164,6 @@
 #root .bcr-stage .primary-delegate-board .primary-delegate-cards article p strong { font: 700 1.4cqw/1.2 var(--sc-font-display); }
 
 /* Race view: no empty band under the board (room is kept only while a banner is up), and shares are party blocks. */
-#root .bcr-stage:not(:has(> .observer-chyron .observer-chyron-banner)) .primary-broadcast.bc-stage.bc-clean { padding-bottom: 0; }
 #root .bcr-stage .primary-broadcast .primary-bc-candidate .primary-bc-value > b { display: inline-block; min-width: 3em; padding: 0.06em 0.15em; text-align: center; background: var(--contender); color: #fff; }
 
 /* A retracted projection carries no winner marks: the banner above says the call is withdrawn. */
