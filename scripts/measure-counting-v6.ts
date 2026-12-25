@@ -37,16 +37,48 @@ export function measure(generationVersion: 5 | 6) {
   return samples;
 }
 
-export function measurementTable() {
-  const before = measure(5), after = measure(6);
-  const rows: string[] = ['| State | v5/v6 time-to-50 CV (30 nights) | v5/v6 first counties (30 nights) | v5/v6 early-tilt range | v5 distinct stories (2/5/10) | v6 distinct stories (2/5/10) |', '|---|---:|---:|---:|---:|---:|'];
+export function rollingMetrics(items: Metrics[], size: 2 | 5 | 10) {
+  return items.slice(size - 1).map((_, start) => {
+    const run = items.slice(start, start + size);
+    const times = run.map(item => item.t50);
+    const tilts = run.map(item => item.earlyTilt);
+    return {
+      cv: sd(times) / avg(times),
+      firstCounties: new Set(run.map(item => item.firstCounty)).size,
+      tiltRange: Math.max(...tilts) - Math.min(...tilts),
+      stories: new Set(times.map(time => Math.round(time / 30))).size,
+    };
+  });
+}
+
+function range(values: number[], digits = 0) {
+  return [Math.min(...values), Math.max(...values)].map(value => value.toFixed(digits)).join(' to ');
+}
+
+export function measurementTable(before = measure(5), after = measure(6)) {
+  const rows = [
+    'Ranges cover all consecutive runs in 30 fixed nights. Stories group times to 50% by the nearest half hour.',
+    '',
+    '| State | Version | Nights | Time to 50% CV | Distinct first counties | Early tilt spread (pp) | Stories | Runs with CV >= 0.35 | Five-night runs with >= 3 stories |',
+    '|---|---|---:|---:|---:|---:|---:|---:|---:|',
+  ];
   for (const state of OPENING_STATES) {
-    const a = before[state], b = after[state];
-    const cv = (items: Metrics[]) => (sd(items.map(item => item.t50)) / avg(items.map(item => item.t50))).toFixed(2);
-    const order = (items: Metrics[]) => new Set(items.map(item => item.firstCounty)).size;
-    const tiltRange = (items: Metrics[]) => Math.max(...items.map(item => item.earlyTilt)) - Math.min(...items.map(item => item.earlyTilt));
-    const stories = (items: Metrics[]) => [2, 5, 10].map(size => new Set(items.slice(0, size).map(item => Math.round(item.t50 / 30))).size).join(' / ');
-    rows.push(`| ${state} | ${cv(a)} / ${cv(b)} | ${order(a)} / ${order(b)} | ${tiltRange(a).toFixed(1)} / ${tiltRange(b).toFixed(1)} pp | ${stories(a)} | ${stories(b)} |`);
+    for (const size of [2, 5, 10] as const) {
+      for (const [version, sample] of [['v5', before], ['v6', after]] as const) {
+        const runs = rollingMetrics(sample[state], size);
+        const passes = (count: number) => count + '/' + runs.length;
+        const cells = [
+          state, version, size,
+          range(runs.map(run => run.cv), 2),
+          range(runs.map(run => run.firstCounties)),
+          range(runs.map(run => run.tiltRange), 1),
+          range(runs.map(run => run.stories)),
+          passes(runs.filter(run => run.cv >= .35).length),
+          size === 5 ? passes(runs.filter(run => run.stories >= 3).length) : 'n/a',
+        ];
+        rows.push('| ' + cells.join(' | ') + ' |');
+      }
+    }
   }
   return rows.join('\n');
 }
