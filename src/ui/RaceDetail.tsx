@@ -264,16 +264,16 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
 
       <div className="stats race-summary">
         <div>
-          <small>Vote counted</small>
+          <small className="stat-label" tabIndex={0} title="Share of expected votes reported so far. This appears after polls close.">Vote counted</small>
           <b>{closed ? fmtPct(c.pctIn, 0) : '—'}</b>
           <PctBar pct={c.pctIn} />
         </div>
         <div>
-          <small>Votes reported</small>
+          <small className="stat-label" tabIndex={0} title="Total votes counted so far across this race's reporting areas.">Votes reported</small>
           <b>{fmtCompact(c.total)}</b>
         </div>
         <div>
-          <small>Lead</small>
+          <small className="stat-label" tabIndex={0} title="Current vote margin between the leader and the runner-up. It is not a projection.">Lead</small>
           <b>{c.total > 0 && li >= 0 ? leadMargin(c) === 0 ? 'Tied' : `${c.cands[li].last} +${(leadMargin(c) * 100).toFixed(1)}` : '—'}</b>
         </div>
       </div>
