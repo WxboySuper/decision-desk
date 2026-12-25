@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to Decision Desk Simulator. Newest first. Every pull request that changes behavior, the
 simulation, the UI or the build adds an entry under **Unreleased** (see `AGENTS.md`). Entries say what a player or
@@ -13,6 +13,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Observer broadcasts use a shuffled music playlist and recorded race, majority and poll closing cues, with credits in the app and audio documentation (#124)
 
 ### Changed
+- The viewer's top bar, menus, race panels, audio credits and primary calendar now use the same dark control-room look as the producer, in both light and dark mode (#126)
 - Race call graphics fade in over a longer sequence and fill the output picture before settling on results (#124)
 
 ### Added
@@ -30,7 +31,6 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The Explore race panel now matches the dark board, the desktop update button no longer covers the game unless an update is ready, race names in the turn recap are readable, and the House winner card no longer shows an empty box before its numbers (#117)
 
 ### Changed
-- The viewer's top bar, menus, race panels, audio credits and primary calendar now use the same dark control-room look as the producer, in both light and dark mode (#126)
 - The viewer uses the producer's broadcast picture and a redesigned Explore workspace for live boards and races. (#116)
 
 - The House desk, broadcast and producer graphics share national, paged state and county views. (#115)
@@ -84,7 +84,7 @@ On air, race cards on Races to watch, Closest races and State roundup no longer 
 - Broadcast projections play a new breaking-news sound: a two-second alert that builds into the hit, then fades out on a pulse. (#81)
 
 ### Fixed
-- On air, the map frame drops its â† National results, map or tiles, and President / Senate / House controls. (#85)
+- On air, the map frame drops its ← National results, map or tiles, and President / Senate / House controls. (#85)
 - On a House district map, city names appear only inside the district shown, so Louisville and Lexington no longer float outside a district. (#85)
 - On air, not-yet-reporting counties on the House county map use the same dark fill as the statewide map. (#85)
 - Candidate names on a state projection's results card are no longer cut off by the vote count. (#80)
@@ -111,12 +111,12 @@ On air, race cards on Races to watch, Closest races and State roundup no longer 
 ### Added
 - The broadcaster control room's race lists and prep list show up to three plain facts per race in place of the generic tags: margin (Close, Competitive, Running away), how the counted areas compare with their pre-night expectation ("D running ahead of expected by 4 pts" or "On expected"), counting pace against the night's typical pace (fast, slow or stalled), a lead change in the last 30 minutes, a flip from the previous holder, an upset against a Safe or Likely rating, and call confidence. Hover a chip for its reason. (#83)
 - The control room's race list filters to races whose lead changed, flipped, upset or near a call, and sorts by the biggest gap from expectation. Waiting labels (Election Day, more counties, a large batch) show only when the missing vote holds up a close race or a near call. (#83)
-- Primary season broadcasts air a Primary night board in place of As we stand: each partyâ€™s delegates against the number to win, and tonightâ€™s states (called, leading, still to close). (#63)
+- Primary season broadcasts air a Primary night board in place of As we stand: each party’s delegates against the number to win, and tonight’s states (called, leading, still to close). (#63)
 
 ### Fixed
 - Presidential primaries say "presidential" in race lists, lower thirds and graphics, like "Iowa Democratic presidential primary", so they are no longer mistaken for down-ballot races. (#74)
 - Leaving a control room or a produced cycle keeps its night in Saves instead of deleting it. A broadcast that fails to resume is kept, not deleted. (#66)
-- An update no longer fails with "Couldnâ€™t reopen your control room after the update" for a control room that never went on air, and a stale control-room record no longer blocks an update. (#66, #60)
+- An update no longer fails with "Couldn’t reopen your control room after the update" for a control room that never went on air, and a stale control-room record no longer blocks an update. (#66, #60)
 - In a primary season the broadcast decision desk labels primary races and lists them on its watchlist, pre-night summary and starred-race board. (#70)
 - Local music: files you pick or drop are added to the playlist again. (#68)
 - An in-app update now saves a broadcast that has not gone on air yet, including its auto feed and other prep, and reopens it. (#71)
@@ -211,14 +211,14 @@ On air, race cards on Races to watch, Closest races and State roundup no longer 
 - Producers can run a full election cycle: the control room runs the primaries (desk calls, night-open cards, delegate counts, nomination graphics) and election night with the nominees, and the conventions play as your station's own broadcast. Primaries and election night save as you go and offer to resume. (#126, #127)
 - **With friends** is its own tab on the start screen: run a broadcast as a crew, watch a station together, or play as rival networks, and join by pasting a room code or invite link. (#125)
 - Crew jobs in a broadcast room: only the director puts shots and full-screen graphics (calls, boards, closings, event cards) on program. Graphics runs the lower third and crawl live, and the producer runs banners and headlines live. Both pitch everything else to the director, who readies a pitch into Up next with one click. The producer gets the race list and the story feed, and the anchor gets a race list with a race card. (#121)
-- Broadcast with a crew: **Run with a crewâ€¦** in the control room menu starts a shared broadcast with crew and viewer invite links. The director runs the show; Graphics, Producer, Anchor and Decision desk each get their own screen; viewers watch the program full-window. Everyone sees the same night on the same clock, and late joiners catch up without replaying old animations. (#120)
+- Broadcast with a crew: **Run with a crew…** in the control room menu starts a shared broadcast with crew and viewer invite links. The director runs the show; Graphics, Producer, Anchor and Decision desk each get their own screen; viewers watch the program full-window. Everyone sees the same night on the same clock, and late joiners catch up without replaying old animations. (#120)
 - A crew member can be the decision desk: pick "A crew member makes the calls" before going on air. Their projections, too-close calls and retractions go to Graphics, and nothing airs until Graphics takes it. (#120)
 - Broadcaster mode saves your night as you go; after a refresh (or a new build) it offers to resume where you left off, paused. (#118)
 - House race calls get their own projection animation: the state's districts, a zoom into the called seat, then the winner card (with PICKUP when the seat changes party). (#116)
-- The control room shows the desk's status on every race (awaiting votes, too early, leaning, almost ready, close, desk called Â· not aired, called), so nothing is unlabelled. (#116)
+- The control room shows the desk's status on every race (awaiting votes, too early, leaning, almost ready, close, desk called · not aired, called), so nothing is unlabelled. (#116)
 - Added broadcaster room support for scoped crew and viewer invites, job handoffs, and a backup director. (#119)
 - List boards show ten entries per page and turn every eight seconds. Producers can step or hold pages and filter Races to watch, Closest races and Pickups by office. (#116)
-- Broadcast â†’ Producer on the start screen opens the broadcaster control room for an election night with your seed, races, station and desk choices. (#114)
+- Broadcast → Producer on the start screen opens the broadcaster control room for an election night with your seed, races, station and desk choices. (#114)
 - The desk starts the night with a Races to watch list and updates it as votes come in. Hide desk picks from Prep or the race list. (#114)
 - The Just closed board shows which states closed, the races at stake, and the desk's on-air projections. The observer shows it after each poll closing. (#114)
 - Control the broadcaster desk with rebindable shortcuts. Press ? for the key list. (#114)
@@ -256,44 +256,44 @@ On air, race cards on Races to watch, Closest races and State roundup no longer 
 - Watching the primaries, the board and lower third never sit on an empty delegate count: before the polls close they show tonight's races with their fields and closing times, and the delegate line leaves the ticker until delegates are allocated. Each primary night opens 5 minutes before its first polls close, with a new "Tonight" card listing every state voting, by party, with its races, delegates at stake and poll-closing times. (#113)
 - Primary broadcasts put the results first: while any state is counting, the observer cycles through races (uncalled first, then called races still counting) and the rundown shows race results; the delegate board and delegate slides wait until the count is in. The board's caption leads with who is ahead and by how much, then the delegates at stake. (#111)
 - The primaries now use election night's race list: every presidential, Senate, governor and House primary sits beside the board with the same All/President/Senate/Governor/House chips, status filters and search, in the desk. The calendar shows one card per state again. (#107)
-- Senate and governor primaries are named like election night's races ("Alaska â€” Senate Democratic Primary", not "AK â€” â€¦"). (#107)
-- The observer broadcast's music is now recorded: Kevin MacLeod's â€œNews Themeâ€ while the night is young and â€œDangerousâ€ once most races are called, crossfading between them, with orchestral cues (trumpets, horns, strings, flute, tuba, timpani, snare, cymbal) for calls, 270 projections, retractions and the polls-closing countdown. Credits are in the app (â“˜), the README and `public/audio`. (#101)
+- Senate and governor primaries are named like election night's races ("Alaska — Senate Democratic Primary", not "AK — …"). (#107)
+- The observer broadcast's music is now recorded: Kevin MacLeod's “News Theme” while the night is young and “Dangerous” once most races are called, crossfading between them, with orchestral cues (trumpets, horns, strings, flute, tuba, timpani, snare, cymbal) for calls, 270 projections, retractions and the polls-closing countdown. Credits are in the app (ⓘ), the README and `public/audio`. (#101)
 - Observer broadcasts use transitions instead of hard cuts: a station-colored wipe covers every change of picture (spotlight cuts, chamber changes, graphics coming on and off air), and every projection gets a short alert card naming the race before its graphic appears, House calls included. (#101)
 
 ### Fixed
 - The crew Decision Desk gets interactive election maps, the Anchor gets a larger program monitor and election explorer, and Producer opens with the banner composer. Viewer mode centers and scales the broadcast to fit the window. (#122)
-- The local-music player can also be opened from the control room's menu (Sound â†’ Local musicâ€¦), for keyboards or apps that swallow Ctrl+Alt+M. (#117)
+- The local-music player can also be opened from the control room's menu (Sound → Local music…), for keyboards or apps that swallow Ctrl+Alt+M. (#117)
 - The What's happening drawer starts at the top and scrolls the notification list beneath the filters. (#114)
 - Election-night boards and event cards fill the broadcast above the lower third and crawl and stay readable in either theme. As we stand includes Senate holdovers and uses electoral-vote totals. (#114)
 - Election-night observer: a House race on air now always opens zoomed into its district's counties, instead of often staying on the statewide district map. (#112)
 - The primary board now says which race is on air, as election night does: "NH | SENATE", "SC-01 | HOUSE" or "SC | PRESIDENT", with "DEMOCRATIC SENATE PRIMARY" in the header and the race named in the lower third. (#110)
 - A zoomed primary map draws the state on its own, centred like election night's, and sits above the calendar strip instead of under it. (#110)
 - Senate, governor and House primaries now look like the presidential ones: every candidate has their own colour on the board, map, legend and rundown; House primaries show the district map; and their projection names the party's nominee ("DEMOCRATIC SENATE PRIMARY") instead of a general-election "HOLD". (#109)
-- Watching the primaries, the map opens on the state's counties (the same view as "â† Whole US") for the race on air, and stays on that night's state between races. (#109)
-- Watching the primaries: Explore is the season calendar again (#107 had swapped in the desk's race list), the map fills with the state on air instead of a wide region, and playback starts at 0.1Ã— speed. (#108)
+- Watching the primaries, the map opens on the state's counties (the same view as "← Whole US") for the race on air, and stays on that night's state between races. (#109)
+- Watching the primaries: Explore is the season calendar again (#107 had swapped in the desk's race list), the map fills with the state on air instead of a wide region, and playback starts at 0.1× speed. (#108)
 - Observer primary graphics credit the watched station, not the default network name, when a race is projected. (#106)
 - Primary broadcast candidate rows fit fields of five or six candidates without cutting off names, and the "next polls close" box shows a date instead of thousands of minutes. (#105)
 - Observer broadcasts: dark mode now matches the rest of the desk, the Explore layout no longer breaks, the ticker and banners use the broadcast graphics' look, and the broadcast shows results as they arrive (map leads and spotlighted races) instead of only the national map. (#97)
 
 ### Changed
-- Observer broadcasts play call, 270 and polls-closing animations inside the broadcast stage instead of as full-screen cutscenes, so the lower thirds stay on screen. The polls-closing countdown now starts five sim seconds before the polls close and reaches :00 as they close. The â€œrace to watchâ€ card is gone, and the lower-third rundown skips whichever race the main screen is already showing. House races on the main screen now zoom into their district. (#100)
+- Observer broadcasts play call, 270 and polls-closing animations inside the broadcast stage instead of as full-screen cutscenes, so the lower thirds stay on screen. The polls-closing countdown now starts five sim seconds before the polls close and reaches :00 as they close. The “race to watch” card is gone, and the lower-third rundown skips whichever race the main screen is already showing. House races on the main screen now zoom into their district. (#100)
 
 ### Added
 - Spectators can join election cycle rooms and follow the primaries, conventions and election night without calling races. (#37)
 - Observer broadcasts have separate switches for the music and for the sound effects (call, 270, retraction and poll-closing cues), so the music can be off while the cues stay. (#101)
-- Observer nights can run slower than 0.1Ã— with new 0.05Ã—, 0.025Ã— and Real time speeds (also available to the host of a watch party). (#101)
+- Observer nights can run slower than 0.1× with new 0.05×, 0.025× and Real time speeds (also available to the host of a watch party). (#101)
 - Full election cycle: choose it in setup (or host a cycle room) to play a seeded nomination calendar for one or both parties with primaries and caucuses, delegates (statewide and district pools, unpledged Democratic delegates, varied Republican rules), dropouts, endorsements and configurable campaign news, then the conventions with a roll call and running mates, a recap, and election night with the nominees. One seed drives the whole cycle; your calls never change a result. See docs/election-cycle.md. (#98)
-- Watch the cycle: the â€œWatch the nightâ€ option now works with the full cycle, from the first caucus to election night on one station. (#98)
+- Watch the cycle: the “Watch the night” option now works with the full cycle, from the first caucus to election night on one station. (#98)
 - Multiplayer election cycle rooms (protocol 16): the room plays the primaries together, then election night with the same networks. (#98)
-- Observer broadcasts have a lower-third graphics loop above the crawl: chamber balances â€œat this hourâ€, key races, and the latest projections on repeat while the main screen follows a story, with a yellow box counting down to the next poll closing. (#99)
+- Observer broadcasts have a lower-third graphics loop above the crawl: chamber balances “at this hour”, key races, and the latest projections on repeat while the main screen follows a story, with a yellow box counting down to the next poll closing. (#99)
 - Observer nights open before 6:00 PM and air the opening polls-closing graphic; early in the night the broadcast cuts to newly closed states. The score is now a heavier, drum-driven original arrangement with bigger call, 270, retraction and polls-closing stingers. (#97)
-- Spectators: join a player room by code with â€œWatch as spectatorâ€ to follow the night read-only. Spectators see each resolved turn's shared call report, never hidden calls, and never hold up a turn. (#95)
+- Spectators: join a player room by code with “Watch as spectator” to follow the night read-only. Spectators see each resolved turn's shared call report, never hidden calls, and never hold up a turn. (#95)
 - CI output now shows progress and uses one status format: every step of `npm run build`, `npm test`, `npm run test:engine`, `test:rejoin` and the multiplayer smoke tests gets `[12/47  26%] PASS name  1.7s` lines (RUN lines carry no counter; the percentage only counts finished steps), with the test's own output indented beneath (collapsed into a foldable group on GitHub Actions for passing files, open for failures). Add new test files to `tests/suites.json`.
 - Watch parties: host a room where everyone watches the same station's election-night broadcast in sync. The host controls pause and speed, other viewers can vote to pause or resume, and late joiners and refreshes catch up to the room's clock. (#93)
-- Observer broadcasts show on-air banners for â€œfirst to callâ€, rival projections and too-close races, plus a â€œrace to watchâ€ card when the director cuts to a close race. (#93)
+- Observer broadcasts show on-air banners for “first to call”, rival projections and too-close races, plus a “race to watch” card when the director cuts to a close race. (#93)
 - Observer broadcasts now have a lower-third ticker and key-races crawl, automatic cuts to the closest uncalled races between calls, the 270 projection graphic, an original synthesized score with a mute button, and a setting to give every call its own graphic or batch minor House calls onto one card. A dev timeline page is at `/?observer-harness=SEED`. (#91)
 - A visible "Sign in" button on the start screen and in the desk header (hidden when sign-in is unavailable), with a menu for cloud saves and sign out.
-- â€œWatch the nightâ€ on the setup screen: follow a station's decision desk as a broadcast. The desk makes every call, graphics air on their own (poll closings, projections, retractions), and you can pause, change speed, or switch to Explore to browse the map and races. Pick a station name and color, or get one from the seed. (#85)
+- “Watch the night” on the setup screen: follow a station's decision desk as a broadcast. The desk makes every call, graphics air on their own (poll closings, projections, retractions), and you can pause, change speed, or switch to Explore to browse the map and races. Pick a station name and color, or get one from the seed. (#85)
 - Sign in with Google as well as GitHub; the save dialog offers whichever providers are configured, and the sign-in status refreshes immediately after returning from the provider.
 - First launch asks players to confirm they are 13+ and agree to the Terms and Privacy Policy before the app loads; it asks again if the terms version changes.
 - Terms of Service and Privacy Policy pages at /terms and /privacy, linked from setup and the sign-in area (sources in docs/legal).
@@ -315,7 +315,7 @@ On air, race cards on Races to watch, Closest races and State roundup no longer 
 ### Sim
 - New solo and multiplayer general-election nights use generator v5: about 9% of Normal nights (4% Calm, 13% Wild, 18% Chaos) become a shake-up, roughly a third ending with no one at 270. Nights without a shake-up are identical to v4. (#89)
 - V5 adds seeded spoiler, deadlock, plurality, and minor-party majority outcomes while v1-v4 seeds retain their results. (#89)
-- V4 difficulty now changes how often races get stronger reporting and batch-tilt situations; Normal and generator versions 1â€“3 keep their existing output. (#75)
+- V4 difficulty now changes how often races get stronger reporting and batch-tilt situations; Normal and generator versions 1–3 keep their existing output. (#75)
 
 ### Fixed
 - House district county maps show reported votes for every county portion in new games; existing saves retain their original reporting areas. (#74)
@@ -354,7 +354,7 @@ On air, race cards on Races to watch, Closest races and State roundup no longer 
 ### Added
 - Setup and lobby say that seed text has no meaning, it only makes a night repeatable.
 - Seed-quality test: archetype draws match their weights and consecutive seeds are uncorrelated (no sim change).
-- Faint build number ("build N Â· sha") in the Decision Desk heading; CI owns it, `/version.json` now reports `{ id, number, sha }` (#58).
+- Faint build number ("build N · sha") in the Decision Desk heading; CI owns it, `/version.json` now reports `{ id, number, sha }` (#58).
 
 ### Fixed
 - Down-ballot incumbents now always belong to the party that won the seat last cycle; the "2024 win" and "incumbent" tags can no longer contradict each other (#60).
@@ -382,6 +382,6 @@ On air, race cards on Races to watch, Closest races and State roundup no longer 
 - Multi-day counts are shortened so long counts finish in a reasonable time.
 
 ### Sim
-- Solo nights now generate as version 4 (versions 1â€“3 are unchanged and byte-identical; multiplayer and primaries stay on version 3). Saves from version 4 nights load.
+- Solo nights now generate as version 4 (versions 1–3 are unchanged and byte-identical; multiplayer and primaries stay on version 3). Saves from version 4 nights load.
 
 
