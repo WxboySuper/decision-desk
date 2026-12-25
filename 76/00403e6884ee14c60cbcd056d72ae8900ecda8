@@ -1,0 +1,23 @@
+src/ui/RaceDetail.tsx
+  s_19b59849939fd4::t_da41350e1ddec2 267,272,276
+src/ui/desk-theme.css
+  s_19b59849939fd4::t_da41350e1ddec2 28
+tests/poll-presentation.test.tsx
+  s_19b59849939fd4::t_da41350e1ddec2 40-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7600403e6884ee14c60cbcd056d72ae8900ecda8",
+  "prompts": {},
+  "sessions": {
+    "s_19b59849939fd4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-9568-7002-9f24-803bcf106154",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
