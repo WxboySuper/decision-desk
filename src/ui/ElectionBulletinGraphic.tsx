@@ -6,6 +6,8 @@ import { PollClosingGraphic, POLLS_CLOSING_DURATION_MS } from './PollClosingGrap
 import { TooCloseGraphic, TOO_CLOSE_DURATION_MS } from './TooCloseGraphic';
 
 const chunk = <T,>(values: T[], size: number) => Array.from({ length: Math.ceil(values.length / size) }, (_, index) => values.slice(index * size, (index + 1) * size));
+import { CueMuteButton } from './CueMuteButton';
+import { playCue, stopCue } from './audio-cues';
 export type BulletinPage = { kind: 'closings'; states: PollClosing[] } | { kind: 'too-close'; race: CloseRaceSnapshot };
 
 /** Each closing time gets its own countdown, and every close race gets the full
@@ -40,6 +42,11 @@ export function ElectionBulletinGraphic({ bulletin, year, network, onContinue, a
   latestContinue.current = onContinue;
   const page = pages[pageIndex];
   const closing = page?.kind === 'closings';
+  useEffect(() => {
+    if (!closing) return;
+    playCue('polls-close');
+    return () => stopCue(1200);
+  }, [closing, pageIndex, replay]);
   const advance = () => pageIndex + 1 < pages.length ? setPageIndex(value => value + 1) : onContinue();
 
   useEffect(() => {
@@ -101,6 +108,6 @@ export function ElectionBulletinGraphic({ bulletin, year, network, onContinue, a
           : <TooCloseGraphic race={page.race} year={year} ready={ready}/>}
       </section>
     </div>
-    <footer className="election-bulletin-controls"><div><b>{closing ? 'POLLS-CLOSING REPORT' : 'TOO CLOSE TO CALL'}</b><span>{attribution} · {pageIndex + 1} / {pages.length} · {timing}</span></div><div><button type="button" className="btn" onClick={() => { setPageIndex(0); setReplay(value => value + 1); }}>Replay update</button>{pageIndex + 1 < pages.length && <button type="button" className="btn" onClick={onContinue}>Skip update</button>}<button type="button" className="btn primary" ref={nextButton} onClick={advance}>{pageIndex + 1 < pages.length ? 'Next update →' : continueLabel}</button></div></footer>
+    <footer className="election-bulletin-controls"><div><b>{closing ? 'POLLS-CLOSING REPORT' : 'TOO CLOSE TO CALL'}</b><span>{attribution} · {pageIndex + 1} / {pages.length} · {timing}</span></div><div><CueMuteButton/><button type="button" className="btn" onClick={() => { setPageIndex(0); setReplay(value => value + 1); }}>Replay update</button>{pageIndex + 1 < pages.length && <button type="button" className="btn" onClick={onContinue}>Skip update</button>}<button type="button" className="btn primary" ref={nextButton} onClick={advance}>{pageIndex + 1 < pages.length ? 'Next update →' : continueLabel}</button></div></footer>
   </div>;
 }

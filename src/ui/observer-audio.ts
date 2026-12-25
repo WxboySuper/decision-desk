@@ -1,16 +1,15 @@
 /** The sound of an observer broadcast.
  *
- *  Background music: two recorded tracks by Kevin MacLeod (incompetech.com, CC BY 4.0, see
- *  public/audio/music/CREDITS.md): "News Theme" while the night is young and "Dangerous" once most races are
- *  called, crossfading as the night fills up. Cues: orchestral stingers for calls, a 270 projection, retractions and
- *  the polls-closing countdown. The cues are original arrangements; the pitched instruments are single-note
- *  recordings of the FluidR3 GM SoundFont (CC BY 3.0, see public/audio/orchestra/CREDITS.md), and the snare, bass
- *  drum and cymbals are synthesized. If a recording cannot be loaded, a synthesized stand-in plays instead so the
- *  broadcast is never silent. */
+ *  Background music: a soft playlist of recorded tracks on random shuffle and repeat (public/audio/music, see
+ *  CREDITS.md there). Race calls, the 270 moment, majorities and poll closings play recorded openers
+ *  (audio-cues.ts). Retractions and notifications are original orchestral cues here; their pitched instruments are
+ *  single-note recordings of the FluidR3 GM SoundFont (CC BY 3.0, see public/audio/orchestra/CREDITS.md). If a
+ *  recording cannot be loaded, a synthesized stand-in plays instead. */
 
 import { PIECES, type PieceId } from './observer-pieces';
+import { stopCue } from './audio-cues';
 
-type StingerKind = 'call' | 'president' | 'retraction' | 'closing' | 'notification' | 'projection';
+type StingerKind = 'call' | 'president' | 'retraction' | 'closing' | 'notification';
 
 const LEGACY_KEY = 'decision-desk:audio:observer-muted';
 const MUSIC_KEY = 'decision-desk:audio:observer-music-muted';
@@ -21,18 +20,20 @@ const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 /** Tempo the cues are written to (a quarter note is 60 / SCORE_BPM seconds). */
 export const SCORE_BPM = 104;
 
-/** The two background tracks and when each plays. */
-const BED_TRACKS = { news: '/audio/music/news-theme.mp3', dangerous: '/audio/music/dangerous.mp3' } as const;
-type BedId = keyof typeof BED_TRACKS;
-/** The broadcast's projection cue: a finished recording that slams about two seconds in. */
-const PROJECTION_TRACK = '/audio/projection.mp3';
-const PROJECTION_LEVEL = 0.7;
-/** The tracks are mastered at different loudness. "News Theme" is the louder file, so it is turned down to sit under the
- *  early night, and "Dangerous" is lifted so the tense stretch is the loudest music of the night. */
-const BED_LEVEL: Record<BedId, number> = { news: 0.38, dangerous: 1.1 };
-/** The night turns tense once this much of the arrangement is wanted, and relaxes again below the lower mark. */
-const TENSE_ABOVE = 0.72;
-const RELAXED_BELOW = 0.62;
+/** The background playlist. */
+export const BED_TRACKS = [
+  'beyond-the-clouds', 'miami-viceroy', 'tech-live', 'food-and-drug', 'float-and-fly', 'smooth-science-groove',
+  'menu-loop', 'news-beat', 'sport-news', 'unpretentious-reveal',
+].map(name => `/audio/music/${name}.mp3`);
+/** The tracks are levelled to the same loudness; this keeps them soft under the desk. */
+const BED_LEVEL = 0.4;
+/** A shuffled round of every track; the next round never opens on the track just heard. */
+export function shuffleTracks(last: string | null, random = Math.random): string[] {
+  const order = [...BED_TRACKS];
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  if (order.length > 1 && order[0] === last) order.push(order.shift()!);
+  return order;
+}
 
 /** The recorded voices: where they live under /audio/orchestra and the MIDI range recorded for each. */
 const VOICES = {
@@ -72,8 +73,6 @@ const allSamples = (): SampleSpec[] => {
   }
   return specs;
 };
-const BED_TRACKS_COUNT = Object.keys(BED_TRACKS).length;
-const bedCache = new Map<string, Promise<AudioBuffer | null>>();
 const sampleCache = new Map<string, AudioBuffer>();
 const loadSample = async (ctx: BaseAudioContext, voice: Voice, note: number, isActive?: () => boolean): Promise<AudioBuffer | null> => {
   const url = `/audio/orchestra/${VOICES[voice].folder}/${sampleName(note)}.mp3`;
@@ -103,12 +102,10 @@ export class ObserverScore {
   private brassWave: PeriodicWave | null = null;
   private reedWave: PeriodicWave | null = null;
   private running = false;
-  private bedBuffers = new Map<BedId, AudioBuffer>();
-  private bedVoices = new Map<BedId, { source: AudioBufferSourceNode; gain: GainNode }>();
-  private bedWanted: BedId = 'news';
+  private bedVoice: { source: AudioBufferSourceNode; gain: GainNode } | null = null;
+  private bedQueue: string[] = [];
+  private bedLast: string | null = null;
   private bedLoading = false;
-  private projection: AudioBuffer | null = null;
-  private projectionVoice: AudioBufferSourceNode | null = null;
   private musicMuted: boolean;
   private sfxMuted: boolean;
   private ducks = 0;
@@ -128,7 +125,7 @@ export class ObserverScore {
   isMusicMuted = () => this.musicMuted;
   isDucked = () => this.ducks > 0;
   /** Silence only the built-in bed while a local playlist owns background music. */
-  setExternalMusic(active: boolean) { this.externalMusic = active; if (!active && this.ctx && !this.musicMuted) void this.loadBed(); this.syncBed(); this.applyGain(); }
+  setExternalMusic(active: boolean) { this.externalMusic = active; this.syncBed(); this.applyGain(); }
   /** Stingers and cues for calls, 270, retractions and poll closings. */
   isSfxMuted = () => this.sfxMuted;
   private emit() { this.listeners.forEach(fn => fn()); }
@@ -142,96 +139,61 @@ export class ObserverScore {
     this.emit();
   }
 
-  setSfxMuted(muted: boolean) {
+  /** `engine` false changes the setting without starting the music engine (the playing desk has no soundtrack). */
+  setSfxMuted(muted: boolean, engine = true) {
     this.sfxMuted = muted;
-    if (muted) this.stopProjection(); // it plays past the master gain, so muting has to stop it
+    if (muted) stopCue(); // the recordings play outside this context
     try { localStorage.setItem(SFX_KEY, String(muted)); } catch { /* the session still works */ }
     this.applyGain();
-    if (!muted) void this.start();
+    if (!muted && engine) void this.start();
     this.emit();
   }
 
-  /** 0..1: how much of the orchestra plays. The desk raises it as the night fills up with calls. */
+  /** 0..1: how much of the orchestra plays in rendered pieces. */
   setIntensity(value: number) {
     this.intensity = Math.max(0, Math.min(1, value));
-    const wanted: BedId = this.bedWanted === 'news' ? (this.intensity >= TENSE_ABOVE ? 'dangerous' : 'news') : (this.intensity < RELAXED_BELOW ? 'news' : 'dangerous');
-    if (wanted !== this.bedWanted) { this.bedWanted = wanted; this.syncBed(); }
   }
 
-  /** Fetch and decode both background tracks once. */
-  private async loadBed(): Promise<void> {
-    const ctx = this.ctx;
-    if (!ctx || this.bedLoading || this.bedBuffers.size === BED_TRACKS_COUNT) return;
-    this.bedLoading = true;
-    await Promise.all((Object.keys(BED_TRACKS) as BedId[]).map(async id => {
-      if (this.bedBuffers.has(id)) return;
-      let loading = bedCache.get(BED_TRACKS[id]);
-      if (!loading) {
-        loading = fetch(BED_TRACKS[id]).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then(bytes => ctx.decodeAudioData(bytes)).catch(() => null);
-        bedCache.set(BED_TRACKS[id], loading);
-      }
-      const buffer = await loading;
-      if (buffer) this.bedBuffers.set(id, buffer);
-    }));
-    this.bedLoading = false;
-    this.syncBed();
-  }
-
-  private async loadProjection(): Promise<void> {
-    const ctx = this.ctx;
-    if (!ctx || this.projection) return;
-    try {
-      const response = await fetch(PROJECTION_TRACK);
-      if (!response.ok) return;
-      const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
-      if (this.ctx === ctx) this.projection = buffer;
-    } catch { /* the call fanfare stands in */ }
-  }
-
-  /** The recording is already mastered, so it skips the hall and compressor. Returns false until it has loaded. */
-  private playProjection(t: number): boolean {
-    const ctx = this.ctx;
-    if (!ctx || !this.projection) return false;
-    this.stopProjection();
-    const source = ctx.createBufferSource();
-    source.buffer = this.projection;
-    const gain = ctx.createGain();
-    gain.gain.value = PROJECTION_LEVEL;
-    source.connect(gain); gain.connect(ctx.destination);
-    source.start(t);
-    this.projectionVoice = source;
-    return true;
-  }
-
-  private stopProjection() {
-    try { this.projectionVoice?.stop(); } catch { /* already stopped */ }
-    this.projectionVoice = null;
-  }
-
-  /** Make the right track play (looping) and the other fade away; silence it all while the music is off. */
+  /** Keep one playlist track on while the music is wanted. Tracks are decoded one at a time to save memory. */
   private syncBed() {
     const ctx = this.ctx;
     if (!ctx || !this.bed) return;
-    const now = ctx.currentTime;
-    for (const [id, voice] of [...this.bedVoices]) {
-      if (this.musicMuted || id !== this.bedWanted) {
-        voice.gain.gain.setTargetAtTime(0.0001, now, 0.7);
-        const { source } = voice;
-        window.setTimeout(() => { try { source.stop(); } catch { /* already stopped */ } }, 3500);
-        this.bedVoices.delete(id);
-      }
-    }
-    if (this.musicMuted || this.bedVoices.has(this.bedWanted)) return;
-    const buffer = this.bedBuffers.get(this.bedWanted);
-    if (!buffer) return;
+    if (this.musicMuted || this.externalMusic) {
+      const voice = this.bedVoice;
+      if (!voice) return;
+      this.bedVoice = null;
+      voice.source.onended = null;
+      voice.gain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.7);
+      window.setTimeout(() => { try { voice.source.stop(); } catch { /* already stopped */ } }, 3500);
+    } else if (!this.bedVoice && !this.bedLoading) void this.playNextTrack();
+  }
+
+  private async playNextTrack(failures = 0): Promise<void> {
+    const ctx = this.ctx;
+    if (!ctx || failures >= 3) return;
+    if (!this.bedQueue.length) this.bedQueue = shuffleTracks(this.bedLast);
+    const url = this.bedQueue.shift()!;
+    this.bedLoading = true;
+    let buffer: AudioBuffer | null = null;
+    try {
+      const response = await fetch(url);
+      if (response.ok) buffer = await ctx.decodeAudioData(await response.arrayBuffer());
+    } catch { /* try the next track */ }
+    if (this.ctx !== ctx) return;
+    this.bedLoading = false;
+    if (!buffer) return this.playNextTrack(failures + 1);
+    if (this.musicMuted || this.externalMusic || !this.bed) return;
     const source = ctx.createBufferSource();
-    source.buffer = buffer; source.loop = true;
+    source.buffer = buffer;
     const gain = ctx.createGain();
+    const now = ctx.currentTime;
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.setTargetAtTime(BED_LEVEL[this.bedWanted], now, 0.9);
+    gain.gain.setTargetAtTime(BED_LEVEL, now, 0.9);
     source.connect(gain); gain.connect(this.bed);
+    source.onended = () => { if (this.bedVoice?.source === source) { this.bedVoice = null; this.syncBed(); } };
     source.start(now);
-    this.bedVoices.set(this.bedWanted, { source, gain });
+    this.bedVoice = { source, gain };
+    this.bedLast = url;
   }
 
   /** Wire the signal path: everything meets at `master`, which feeds a dry path and a hall reverb. */
@@ -311,8 +273,7 @@ export class ObserverScore {
         if (!Ctor) return;
         this.build(new Ctor());
       }
-      if (!this.sfxMuted) { void this.loadSamples(LIVE_STINGER_SAMPLES); void this.loadProjection(); }
-      if (!this.musicMuted && !this.externalMusic) void this.loadBed();
+      if (!this.sfxMuted) { void this.loadSamples(LIVE_STINGER_SAMPLES); }
       const live = this.ctx as AudioContext;
       if (live.state === 'suspended') await live.resume();
       this.running = true;
@@ -322,12 +283,12 @@ export class ObserverScore {
 
   stop() {
     this.running = false;
-    for (const voice of this.bedVoices.values()) { try { voice.source.stop(); } catch { /* already stopped */ } }
-    this.bedVoices.clear(); this.bedBuffers.clear(); this.bedLoading = false;
+    stopCue();
+    if (this.bedVoice) { this.bedVoice.source.onended = null; try { this.bedVoice.source.stop(); } catch { /* already stopped */ } }
+    this.bedVoice = null; this.bedLoading = false;
     void (this.ctx as AudioContext | null)?.close?.();
     this.ctx = null; this.master = null; this.bed = null; this.noiseBuffer = null; this.brassWave = null; this.reedWave = null;
     this.samplesState = 'idle'; this.banks.clear();
-    this.projectionVoice = null; this.projection = null;
   }
 
   /** Lower the bed while a graphic is on air. Calls nest, so overlapping graphics stay ducked. */
@@ -542,7 +503,6 @@ export class ObserverScore {
   private playStinger(kind: StingerKind, t: number) {
     const out = this.master!;
     const q = 60 / SCORE_BPM; // a quarter note
-    if (kind === 'projection') { if (this.playProjection(t)) return; kind = 'call'; }
     if (kind === 'notification') {
       this.pluck(76, t, .22, .16, out);
       this.pluck(81, t + .10, .28, .14, out);
@@ -597,11 +557,7 @@ export class ObserverScore {
       const bar = (60 / PIECES[opts.piece].bpm) * 4;
       for (let i = 0; i * bar < seconds; i++) score.pieceBar(opts.piece, i, i * bar, score.bed!, score.intensity);
     }
-    if (opts.music !== false && !opts.piece) {
-      await score.loadBed();
-      score.setIntensity(score.intensity);
-      score.syncBed();
-    }
+    if (opts.music !== false && !opts.piece) await score.playNextTrack();
     for (const cue of opts.cues ?? []) score.playStinger(cue.kind, cue.at);
     return ctx.startRendering();
   }

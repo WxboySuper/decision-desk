@@ -8,9 +8,13 @@ import type { RoomOptions } from './protocol';
 
 export { primaryNightStops };
 
-/** Give the room clock primary night openings. Primary poll closes are processed by each local game. */
+/** Every closing the room clock stops at in primaries: each primary poll close, plus one per night opening
+ *  (the opening minute plus the countdown, so the clock's `closing - countdown` stop lands on the opening card).
+ *  These are the same stops the solo control room holds at. */
 export function primaryNightClosings(scenario: Scenario): number[] {
-  return primaryNightStops(scenario.contests).map(stop => stop + POLLS_COUNTDOWN_MINUTES);
+  const openings = primaryNightStops(scenario.contests).map(stop => stop + POLLS_COUNTDOWN_MINUTES);
+  const closes = scenario.contests.filter(contest => contest.primary).map(contest => contest.closeT);
+  return [...new Set([...openings, ...closes])].sort((a, b) => a - b);
 }
 
 function broadcastObserver(options: RoomOptions): SetupOptions['observer'] {

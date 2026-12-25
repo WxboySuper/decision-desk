@@ -224,6 +224,11 @@ const mapsCss = read('src/ui/bcr-studio-maps.css');
 assert.match(mapsCss, /\.bcr-frame\s+\.bc-header/, 'broadcast header banner is broadcaster-only');
 assert.doesNotMatch(read('src/ui/primary.css'), /\.bcr-app/, 'shared primary stylesheet is untouched by broadcaster scoping');
 
+// ---------- observer viewer restyle ----------
+const observerCss = read('src/ui/observer.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/#root\b/g, '');
+assert.doesNotMatch(observerCss, /#[0-9a-f]{3,8}\b/i, 'observer.css declares no raw hex colour');
+assert.match(observerCss, /:not\(\.bcr-frame\):not\(\.bcr-cycle-frame\) > \.observer-bar/, 'viewer bar chrome leaves the broadcaster frames alone');
+
 // ---------- menus, setup, lobbies, crew rooms, settings, tutorial and dialogs (#191) restyle ----------
 const menuSheets = [
   'src/ui/sc-menus-common.css',

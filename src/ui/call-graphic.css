@@ -42,3 +42,7 @@
 @media (min-width:2200px){
   #root .call-graphic-screen .primary-map-results .house-county-panel,#root .call-graphic-screen .primary-map-results .house-district-view>header{zoom:1.6}
 }
+
+/* A call inside the broadcast picture fades in over it rather than cutting. */
+#root .call-graphic.is-embedded{animation:state-call-fade .6s ease-out}
+@media (prefers-reduced-motion:reduce){#root .call-graphic.is-embedded{animation:none}}

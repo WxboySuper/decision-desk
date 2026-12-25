@@ -112,7 +112,7 @@ export class RoomClock {
       // Anchor at the wall time the boundary was actually reached, so a late alarm loses no time.
       const capMs=this.s.playing?this.s.anchorMs+Math.max(0,cap-this.s.anchorT)/speedValue(this.s.speedIdx)*1000:now;
       this.s.anchorT=cap; this.s.anchorMs=Math.min(now,capMs);
-      if(closing!==undefined && this.s.holdRules.closings) { this.s.holds.push({id:`closing:${closing}`,reason:'closing',closeT:closing}); this.s.playing=false; this.s.resumeIntent=true; if(this.s.skip)this.s.speedIdx=this.s.skip.afterSpeedIdx; this.s.skip=null; out.push({kind:'closing-hold',closeT:closing}); break; }
+      if(closing!==undefined && this.s.holdRules.closings) { if(!this.s.holds.some(h=>h.closeT===closing)) this.s.holds.push({id:`closing:${closing}`,reason:'closing',closeT:closing}); this.s.playing=false; this.s.resumeIntent=true; if(this.s.skip)this.s.speedIdx=this.s.skip.afterSpeedIdx; this.s.skip=null; out.push({kind:'closing-hold',closeT:closing}); break; }
       if(this.s.skip&&Math.abs(this.s.skip.capT!-cap)<EPS) { this.s.speedIdx=this.s.skip.afterSpeedIdx; this.s.skip=null; out.push({kind:'skip-done'}); continue; }
       break;
     }

@@ -7,6 +7,18 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     ],
   },
   {
+    title: 'A control-room look for viewers',
+    items: [
+      'Watching a station now has the same dark top bar, menus and panels as producing one.',
+    ],
+  },
+  {
+    title: 'Primary countdowns in shared rooms',
+    items: [
+      'Rooms now stop and count down at every primary poll closing, as solo nights do.',
+    ],
+  },
+  {
     title: 'Race review on a key',
     items: [
       'Press V to open and close the race review panel.',
@@ -36,6 +48,10 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     items: [
       'Picking an office in the race list now switches the board beside it, and cards no longer show 0.0% before any votes are in.',
     ],
+  },
+  {
+    title: 'Race calls and broadcast sound',
+    items: ['Race calls take longer to reveal their results, and observer broadcasts have a shuffled music playlist and new credited sound cues.'],
   },
   {
     title: 'Find your keyboard shortcuts',
