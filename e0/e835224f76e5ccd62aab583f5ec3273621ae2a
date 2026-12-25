@@ -1,0 +1,19 @@
+tests/broadcast-race-picture.test.tsx
+  s_bc662db72a3115::t_7ee46b4abc95e5 36-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0e835224f76e5ccd62aab583f5ec3273621ae2a",
+  "prompts": {},
+  "sessions": {
+    "s_bc662db72a3115": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2afa1-8231-7ff2-aad4-b124ac7176da",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
