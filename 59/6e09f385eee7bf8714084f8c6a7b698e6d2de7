@@ -1,0 +1,19 @@
+src/ui/Broadcast.tsx
+  s_8a21842b3b2347::t_c512650544ef76 93-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "596e09f385eee7bf8714084f8c6a7b698e6d2de7",
+  "prompts": {},
+  "sessions": {
+    "s_8a21842b3b2347": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-6e91-7d82-be7f-22adbde32674",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
