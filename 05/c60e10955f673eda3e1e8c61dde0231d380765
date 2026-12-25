@@ -1,0 +1,25 @@
+src/ui/Broadcast.tsx
+  s_78b16e01b0cfeb::t_a775e44aa2e510 12,112
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_78b16e01b0cfeb::t_f1d1ff7626358c 149-151,228
+src/ui/HouseDistrictMap.tsx
+  s_78b16e01b0cfeb::t_5b00b45a847508 54-58
+src/ui/PrimaryBroadcast.tsx
+  s_78b16e01b0cfeb::t_0d7d41feceac92 1,7,44,83,110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "05c60e10955f673eda3e1e8c61dde0231d380765",
+  "prompts": {},
+  "sessions": {
+    "s_78b16e01b0cfeb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-81e2-7120-8944-45e064a04787",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
