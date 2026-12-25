@@ -1,0 +1,21 @@
+tests/house-call-results.test.tsx
+  s_78b16e01b0cfeb::t_0a8955f59ee77f 43,47
+tests/map-results-layout.test.tsx
+  s_78b16e01b0cfeb::t_f1653a2507a5cf 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "71afc032830429eacac59315b0c5e0ca3a0781bd",
+  "prompts": {},
+  "sessions": {
+    "s_78b16e01b0cfeb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-81e2-7120-8944-45e064a04787",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
