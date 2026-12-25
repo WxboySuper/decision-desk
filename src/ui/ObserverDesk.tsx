@@ -32,6 +32,8 @@ import { mostRecentClosing } from './broadcast-graphics';
 import { emptyObserverBoardRotation, pickObserverBoard, rotationViews, useObserverDirector, type CallMode } from './observer-director';
 import { useReviewKey } from './ShortcutHelp';
 import { makeRecord, putSave, type SaveRecord } from './saves';
+import { ObserverOpening } from './ObserverOpening';
+import { shouldPlayObserverOpening } from './observer-opening';
 
 const BEAT_MS = 9_000;
 const FIRST_BEAT_MS = 4_000;
@@ -43,7 +45,7 @@ const RETRACTION_MS = 7_000;
 type Mode = 'broadcast' | 'explore';
 
 /** Observer mode: follow a station's decision desk. The desk makes every call; you watch, browse and pause. */
-export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; onNew: () => void; onLoadSave?: (rec: SaveRecord) => void; party?: PartyControls }) {
+export function ObserverDesk({ game, onNew, onLoadSave, party, openingToken }: { game: Game; onNew: () => void; onLoadSave?: (rec: SaveRecord) => void; party?: PartyControls; openingToken?: string | null }) {
   useEffect(() => { void loadDistricts().catch(() => {}); }, []);
   useGameVersion(game);
   const station = game.scenario.observer!.station;
@@ -53,8 +55,12 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
   const [exploreTab, setExploreTab] = useState<'board' | 'races'>('board');
   const [saves, setSaves] = useState(false);
   const [callMode, setCallModeState] = useState<CallMode>(readCallMode);
+  const openingAllowed = () => shouldPlayObserverOpening(openingToken, typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const [opening, setOpening] = useState(openingAllowed);
   const setCallMode = (m: CallMode) => { setCallModeState(m); try { localStorage.setItem(CALL_MODE_KEY, m); } catch { /* session only */ } };
   const shown = useRef(new Set<string>());
+  useEffect(() => { setOpening(openingAllowed()); }, [openingToken]);
+  const finishOpening = useCallback(() => setOpening(false), []);
 
   // The broadcast is on the air as soon as you arrive; pause whenever you like.
   useEffect(() => { if (!party && !game.isFinished()) game.setPlaying(true); }, [game, party]);
@@ -62,7 +68,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
   const bulletinHolding = useCallback(() => false, []);
   const { recent, banners, pushEvents } = useObserverFeed(game, station.name);
   const director = useObserverDirector(game, bulletinHolding, callMode, pushEvents);
-  const busy = !!director.current;
+  const busy = !!director.current || opening;
   const stage = useStageWipe();
   const { wipeTo, isBusy: wipeBusy } = stage;
   // What is actually on air. Items wait for the wipe (and an alert card) before they appear, and leave through another.
@@ -73,7 +79,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
   const headRef = useRef<ObserverDirectorItem | null>(null);
   headRef.current = director.current;
   useEffect(() => {
-    if (mode === 'explore' || presented || !director.current) return;
+    if (opening || mode === 'explore' || presented || !director.current) return;
     wipeTo(() => {
       const head = headRef.current;
       if (!head) return;
@@ -82,7 +88,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
       setPresented(head);
       setLeadIn(head.kind === 'event' ? false : needsLeadIn(head));
     });
-  }, [director.current?.id, presented, boardOnAir, stage.phase, mode]);
+  }, [director.current?.id, presented, boardOnAir, stage.phase, mode, opening]);
 
   // Explore is for browsing: calls go to the lower banner and never take over the page.
   useEffect(() => {
@@ -163,6 +169,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
   // Original score: starts on the first gesture, ducks under graphics, and punctuates calls.
   const audio = useObserverAudio({
     game,
+    openingTheme: opening,
     duckKey: director.current?.id,
     stinger: current && !leadIn ? {
       key: current.id,
@@ -247,6 +254,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
       {!leadIn && (current?.kind === 'call' || current?.kind === 'retraction') && <CallGraphic embedded game={game} contestId={current.contestId} displayCall={{ candidateIndex: current.cand, network: station.name, ...(current.kind === 'retraction' ? { incorrect: true } : {}) }} autoAdvance continueLabel="Continue →" onContinue={leave} />}
       {!leadIn && current?.kind === 'batch' && <ObserverBatchCard game={game} contestIds={current.contestIds} station={station.name} onDone={leave} />}
       {!leadIn && current?.kind === 'event' && <EventCard key={current.id} event={current.event} game={game} station={station} onDone={leave} />}
+      {opening && <ObserverOpening game={game} onDone={finishOpening} />}
     </ObserverShell>
   </Ctx.Provider>;
 }

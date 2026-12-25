@@ -11,6 +11,7 @@
     "tsx tests/observer-ui.test.tsx",
     "tsx tests/observer-slow-speed.test.ts",
     "tsx tests/observer-audio-controls.test.ts",
+    "tsx tests/observer-opening.test.ts",
     "tsx tests/feed-monitor-transition.test.tsx",
     "tsx tests/projection-name-strip.test.ts",
     "tsx tests/observer-rundown-slides.test.tsx",

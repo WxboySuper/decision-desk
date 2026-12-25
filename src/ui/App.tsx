@@ -53,6 +53,8 @@ import './primary.css';
 import './cycle.css';
 import './primary-projection.css';
 import './observer.css';
+import './observer-opening.css';
+import { observerScore } from './observer-audio';
 import './house-call-projection.css';
 import './broadcaster.css';
 import './broadcast-boards.css';
@@ -365,6 +367,7 @@ function MpRoot({ client, onLeave }: { client: MpClient; onLeave: () => void }) 
 
 function AppInner() {
   const [game, setGame] = useState<Game | null>(null);
+  const [openingToken, setOpeningToken] = useState<string | null>(null);
   const [cycle, setCycle] = useState<CycleGame | null>(null);
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -418,6 +421,7 @@ function AppInner() {
       if (rec.cycle) {
         const restored = CycleGame.restore(rec.setup, rec.snapshot as unknown as CycleSnapshot);
         setLoadOpen(false);
+        setOpeningToken(null);
         setGame(null);
         setCycle(restored);
         setGen((n) => n + 1);
@@ -426,6 +430,7 @@ function AppInner() {
       const g = Game.restore(generateScenario(rec.setup), rec.snapshot);
       setLoadOpen(false);
       setCycle(null);
+      setOpeningToken(null);
       setGame(g);
       setGen((n) => n + 1);
       return true;
@@ -521,11 +526,17 @@ function AppInner() {
     setBusy(true);
     setErr('');
     setResumeNotice('');
+    if (o.observer && !o.observer.producing && !o.primary && !o.cycle && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      observerScore.setOpeningTheme(true);
+      void observerScore.start();
+    }
     // let the "building" label paint before the CPU-heavy generation
     setTimeout(() => {
       try {
-        if (o.cycle) { setGame(null); setCycle(CycleGame.start({ ...o, houseGeographyVersion: 3 })); setBusy(false); return; }
-        setGame(new Game(generateScenario({ ...o, generationVersion: SOLO_GENERATION_VERSION, ...(!o.primary ? { houseGeographyVersion: 3 as const } : {}) })));
+        if (o.cycle) { setOpeningToken(null); setGame(null); setCycle(CycleGame.start({ ...o, houseGeographyVersion: 3 })); setBusy(false); return; }
+        const created = new Game(generateScenario({ ...o, generationVersion: SOLO_GENERATION_VERSION, ...(!o.primary ? { houseGeographyVersion: 3 as const } : {}) }));
+        setOpeningToken(created.scenario.observer ? crypto.randomUUID() : null);
+        setGame(created);
       } catch (e) {
         console.error(e);
         setErr(String((e as Error).message ?? e));
@@ -628,7 +639,7 @@ function AppInner() {
         {err && <p className="bad center">Scenario failed: {err}</p>}
       </>
     );
-  if (game.scenario.observer) return <LazyBoundary label="Loading observer desk…"><LazyObserverDesk key={game.scenario.seed + game.scenario.network + gen} game={game} onNew={() => setGame(null)} onLoadSave={openSave}/></LazyBoundary>;
+  if (game.scenario.observer) return <LazyBoundary label="Loading observer desk…"><LazyObserverDesk key={game.scenario.seed + game.scenario.network + gen} game={game} openingToken={openingToken} onNew={() => { setOpeningToken(null); setGame(null); }} onLoadSave={openSave}/></LazyBoundary>;
   if (game.scenario.primary) return <LazyBoundary label="Loading primary desk…"><LazyPrimaryDesk key={game.scenario.seed + game.scenario.network + gen} game={game} onNew={() => setGame(null)} onLoadSave={openSave}/></LazyBoundary>;
   return (
     <>

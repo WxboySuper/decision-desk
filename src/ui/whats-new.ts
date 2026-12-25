@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Election night opens at the desk',
+    items: ['A new viewer night starts with the Decision Desk theme, poll closing schedule, races to watch, balance of power and the road to 270. Skip it any time.'],
+  },
+  {
     title: 'Banners leave room',
     items: [
       'On-air banners no longer cover the figures and dates at the bottom of a board.',

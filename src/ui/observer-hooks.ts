@@ -48,13 +48,17 @@ export function useObserverAudio({
   game,
   duckKey,
   stinger,
+  openingTheme = false,
 }: {
   game: Game;
   duckKey: string | null | undefined;
   stinger: { key: string; kind?: ObserverStingerKind; cue?: CueId | null } | null;
+  openingTheme?: boolean;
 }) {
   const musicMuted = useSyncExternalStore(observerScore.subscribe, observerScore.isMusicMuted, observerScore.isMusicMuted);
   const sfxMuted = useSyncExternalStore(observerScore.subscribe, observerScore.isSfxMuted, observerScore.isSfxMuted);
+
+  useEffect(() => { observerScore.setOpeningTheme(openingTheme); }, [openingTheme]);
 
   useEffect(() => {
     const go = () => { void observerScore.start(); };
