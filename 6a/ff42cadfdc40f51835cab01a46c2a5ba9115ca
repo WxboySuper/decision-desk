@@ -1,0 +1,27 @@
+src/ui/BatchFreshness.tsx
+  s_bc662db72a3115::t_e32f7b3b54fd5a 1,3,5-24
+src/ui/HouseGraphic.tsx
+  s_bc662db72a3115::t_ae330ae067c514 1,73
+src/ui/MapResults.tsx
+  s_bc662db72a3115::t_f18be3a441543b 95
+src/ui/PrimaryBroadcast.tsx
+  s_bc662db72a3115::t_8541be7339b2b6 1,120
+src/ui/broadcast.css
+  s_bc662db72a3115::t_3fbcddb75e21d4 51-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6aff42cadfdc40f51835cab01a46c2a5ba9115ca",
+  "prompts": {},
+  "sessions": {
+    "s_bc662db72a3115": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2afa1-8231-7ff2-aad4-b124ac7176da",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
