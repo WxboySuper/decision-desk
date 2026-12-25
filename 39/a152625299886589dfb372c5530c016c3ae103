@@ -1,0 +1,51 @@
+CHANGELOG.md
+  s_12a8861fa2e09a::t_d06174669907b0 14-16
+src/ui/Broadcast.tsx
+  s_12a8861fa2e09a::t_7a27fd6b41720a 21,42,45-46
+src/ui/BroadcastBoards.tsx
+  s_12a8861fa2e09a::t_1498c2ab57417b 222-224
+src/ui/ChamberGraphic.tsx
+  s_12a8861fa2e09a::t_496392bd7eac6b 65,71-73,96
+src/ui/HouseGraphic.tsx
+  s_12a8861fa2e09a::t_a8dd91c29fba26 10,18,24-29
+src/ui/TopBar.tsx
+  s_12a8861fa2e09a::t_e3376069a6d128 1,16,52-59
+src/ui/broadcast-graphics-types.ts
+  s_12a8861fa2e09a::t_2a18e5a5243810 119
+src/ui/broadcast-graphics.ts
+  s_12a8861fa2e09a::t_60d081ae03dfd8 360-363
+src/ui/house-results-view.ts
+  s_12a8861fa2e09a::t_dfab480c4dc4a0 1,3-6
+src/ui/view-preferences.ts
+  s_12a8861fa2e09a::t_d686ccd4515b1f 1-47
+src/ui/whats-new.ts
+  s_12a8861fa2e09a::t_15da99348fefde 7-14
+tests/broadcast-boards.test.tsx
+  s_12a8861fa2e09a::t_35f949b99979cf 23,47-50,88
+tests/broadcast-graphics.test.ts
+  s_12a8861fa2e09a::t_793852f76ca18d 215-216
+tests/broadcast-primary-seats.test.ts
+  s_12a8861fa2e09a::t_ed3ac52b11c634 4,63-65
+tests/original-boards-fixes.test.tsx
+  s_12a8861fa2e09a::t_5c0fd5b1f3b4bf 1,98
+tests/suites.json
+  s_12a8861fa2e09a::t_f3d460c42c22af 46
+tests/view-preferences.test.tsx
+  s_12a8861fa2e09a::t_d96f36be328e9c 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39a152625299886589dfb372c5530c016c3ae103",
+  "prompts": {},
+  "sessions": {
+    "s_12a8861fa2e09a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f59f9d3d-07e0-4ff2-956a-4ace4d958827",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
