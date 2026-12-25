@@ -1,0 +1,54 @@
+CHANGELOG.md
+  s_306f79e68d4d21::t_07b0b72beca4e3 13
+src/ui/observer-opening.ts
+  s_306f79e68d4d21::t_b779f6c0047736 1-21,23-24,31-37,40-43
+  s_306f79e68d4d21::t_c270c021d945db 22,39
+  s_306f79e68d4d21::t_cdd3986d0bf764 25-30,38
+  s_306f79e68d4d21::t_a9fe65906b74ac 44-48
+src/ui/ObserverDesk.tsx
+  s_306f79e68d4d21::t_3c4da6ae3c131b 35,48,63,71,82,91,172,257
+  s_306f79e68d4d21::t_dbef210cb4eeee 36,58
+  s_306f79e68d4d21::t_db3d2af5f65a1d 59,62
+tests/observer-opening.test.ts
+  s_306f79e68d4d21::t_09794f6161dcb3 23
+  s_306f79e68d4d21::t_20c3224c656a1b 20
+  s_306f79e68d4d21::t_88d94a8017a95f 3-4,8-9,26-31
+  s_306f79e68d4d21::t_678939aa95b49d 22
+  s_306f79e68d4d21::t_5bef01269374a5 1-2,5-7,10-19,21,24-25,32-38,41
+  s_306f79e68d4d21::t_251da6e4a565df 39-40
+src/ui/ObserverOpening.tsx
+  s_306f79e68d4d21::t_4fdea858cf85d8 1-41
+tests/suites.json
+  s_306f79e68d4d21::t_b697778cfb09f3 14
+src/ui/whats-new.ts
+  s_306f79e68d4d21::t_303b81640a1768 3-6
+src/ui/observer-audio.ts
+  s_306f79e68d4d21::t_b51ce8b47ca7af 134-137
+  s_306f79e68d4d21::t_4a1674574bf47b 113,130-133,138
+src/ui/App.tsx
+  s_306f79e68d4d21::t_cf7565eeeff318 424,536
+  s_306f79e68d4d21::t_e6d27bf78fc594 56
+  s_306f79e68d4d21::t_c525985d90bac6 57,529-532
+  s_306f79e68d4d21::t_398453ba7e6c2c 370,433,537-539,642
+src/ui/observer-hooks.ts
+  s_306f79e68d4d21::t_9b96ffdf978965 51,56,61-62
+src/ui/observer-opening.css
+  s_306f79e68d4d21::t_7894da2252af84 1-10,13-19,21-22
+  s_306f79e68d4d21::t_df51fc021196a6 11-12,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5af0047280a6ff6dc85da76262308a7045a5d88e",
+  "prompts": {},
+  "sessions": {
+    "s_306f79e68d4d21": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2abba-1e75-7592-915b-29e4cd8af334",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
