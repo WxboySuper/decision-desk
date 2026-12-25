@@ -1,0 +1,21 @@
+src/ui/BroadcastBoards.tsx
+  s_ba07ce28b1b697::t_060cf4ef023433 222-224
+tests/broadcast-boards.test.tsx
+  s_ba07ce28b1b697::t_07649f3a999ed8 23,48,50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "95422e21aa5e3dfda78771b80e860e57fe06c3d1",
+  "prompts": {},
+  "sessions": {
+    "s_ba07ce28b1b697": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ad30-e069-75b0-8b25-812fd36beacd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
