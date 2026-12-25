@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Game } from '../sim/engine';
 import { HouseDistrictMap } from './HouseDistrictMap';
 import { HouseGrid } from './HouseGrid';
 import { HouseSeatsMap } from './HouseSeatsMap';
 import { ChamberGraphic } from './ChamberGraphic';
 import { useUi } from './store';
-import { requestHouseDistrictZoom, useMapZoomRequest } from './live-zoom';
+import { Broadcast } from './Broadcast';
 
 import { useViewPreferences, setViewPreference } from './view-preferences';
 export type HouseGraphicView = 'national' | 'state' | 'district';
@@ -19,7 +19,6 @@ export function HouseGraphic({ game, clean = false, initialView = 'national', in
   game: Game; clean?: boolean; initialView?: HouseGraphicView; initialNationalStyle?: NationalStyle; initialState?: string; initialDistrictId?: string;
 }) {
   const ui = useUi();
-  const zoomRequest = useMapZoomRequest();
   const [view, setView] = useState<HouseGraphicView>(initialView);
   const { houseBroadcast, houseResults } = useViewPreferences();
   const style = initialNationalStyle ?? (houseBroadcast === 'chamber' ? 'semicircle' : houseResults);
@@ -33,7 +32,7 @@ export function HouseGraphic({ game, clean = false, initialView = 'national', in
   const races = useMemo(() => game.contests.filter(race => race.kind === 'HOU'), [game]);
   const stateRaces = useMemo(() => races.filter(race => race.state === state).sort((a, b) => a.label.localeCompare(b.label)), [races, state]);
   const selectedRace = races.find(race => race.id === districtId);
-  useEffect(() => { if (view === 'district' && selectedRace) requestHouseDistrictZoom(selectedRace.state, selectedRace.id); }, [view, selectedRace?.id]);
+  if (view === 'district' && selectedRace) return <Broadcast game={game} race={selectedRace} clean={clean} onBack={goNational} />;
   const pageSize = HOUSE_DISTRICTS_PER_PAGE;
   const pageCount = houseDistrictPageCount(stateRaces.length, pageSize);
   const openState = (code: string) => { setState(code); setPage(0); setView('state'); };
@@ -67,10 +66,6 @@ export function HouseGraphic({ game, clean = false, initialView = 'national', in
           <div className="house-state-races">{houseDistrictPage(stateRaces, page, pageSize).map(race => <button key={race.id} type="button" tabIndex={clean ? -1 : 0} aria-disabled={clean} aria-current={race.id === districtId ? 'true' : undefined} onClick={() => { if (!clean) openDistrict(race.id); }}><b>{race.label}</b><span>{race.total ? `${Math.round(race.pctIn * 100)}% counted` : 'Awaiting returns'}</span></button>)}</div>
           <div className="house-state-pagination"><button type="button" disabled={page === 0} onClick={() => setPage(value => Math.max(0, value - 1))}>Previous</button><button type="button" disabled={page + 1 >= pageCount} onClick={() => setPage(value => Math.min(pageCount - 1, value + 1))}>Next</button></div>
         </aside>
-      </div>}
-      {view === 'district' && selectedRace && <div className="house-district-view">
-        <header><h2>{selectedRace.label} · HOUSE</h2>{!clean && <button type="button" disabled={!ui.inspectRace} onClick={() => ui.inspectRace?.(selectedRace.id)}>Analyze &amp; call</button>}</header>
-        <HouseDistrictMap game={game} state={selectedRace.state} stateName={selectedRace.stateName} races={stateRaces} selectedDistrictId={selectedRace.id} onSelect={openDistrict} onBack={() => setView('state')} externalZoom={zoomRequest} zoomSelected showCountyPanel/>
       </div>}
     </div>
   </section>;

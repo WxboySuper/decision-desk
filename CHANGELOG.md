@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Fixed
+- House races use the broadcast scoreboard and call animation. State pages show district results before and after returns, and county percentages fit the table (#142)
+
 ### Added
 - State roundup graphics show reported turnout against the modeled expected total, or say when no estimate is available (#136)
 - The counting report compares pace, first counties and early vote margins across consecutive runs of 2, 5 and 10 nights (#137)
