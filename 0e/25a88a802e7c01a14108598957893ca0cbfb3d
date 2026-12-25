@@ -1,0 +1,26 @@
+CHANGELOG.md
+  s_78b16e01b0cfeb::t_a166e109124e97 16
+src/ui/whats-new.ts
+  s_78b16e01b0cfeb::t_102a3ea2ee92b1 7
+  s_78b16e01b0cfeb::t_b8dc21efc87b53 8-10
+tests/governor-ui.test.tsx
+  s_78b16e01b0cfeb::t_a166e109124e97 43-48
+src/ui/Overview.tsx
+  s_78b16e01b0cfeb::t_a166e109124e97 4,68-70,122-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0e25a88a802e7c01a14108598957893ca0cbfb3d",
+  "prompts": {},
+  "sessions": {
+    "s_78b16e01b0cfeb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-81e2-7120-8944-45e064a04787",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
