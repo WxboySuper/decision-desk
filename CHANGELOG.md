@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
+- The counting report compares pace, first counties and early vote margins across consecutive runs of 2, 5 and 10 nights (#137)
 - The race panel summarizes public polls and shows each poll's margin with a 95% sampling range beside the average (#134)
 - The race panel and broadcast desk explain what feeds model confidence, including poll-free races (#133)
 
