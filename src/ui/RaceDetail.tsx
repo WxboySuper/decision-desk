@@ -124,7 +124,7 @@ function signedMargin(value: number): string {
 function PollSummaryLine({ summary }: { summary: PollSummary }) {
   return <p className="poll-summary" aria-label={`${summary.leader.last} leads the poll average by ${Math.abs(summary.margin).toFixed(1)} points, from ${summary.count} polls; ${pollRecency(summary.newestDaysOut)}`}>
     <b>{summary.leader.last}</b> leads the average by <b>{Math.abs(summary.margin).toFixed(1)} points</b> across {summary.count} public poll{summary.count === 1 ? '' : 's'}.
-    <span>{pollRecency(summary.newestDaysOut)}.</span>
+    <span>{pollRecency(summary.newestDaysOut).replace(/^l/, 'L')}.</span>
   </p>;
 }
 
@@ -133,7 +133,7 @@ function PollDotPlot({ summary }: { summary: PollSummary }) {
   const left = 88;
   const right = 12;
   const rowHeight = 30;
-  const height = 38 + summary.points.length * rowHeight;
+  const height = 46 + summary.points.length * rowHeight + 8;
   const extent = Math.max(5, ...summary.points.map(point => Math.abs(point.low)), ...summary.points.map(point => Math.abs(point.high)), Math.abs(summary.low), Math.abs(summary.high));
   const bound = Math.ceil(extent / 5) * 5;
   const x = (value: number) => left + (value + bound) / (bound * 2) * (width - left - right);
@@ -142,12 +142,14 @@ function PollDotPlot({ summary }: { summary: PollSummary }) {
   return <div className="poll-plot-wrap">
     <p className="poll-plot-title">Poll margin and 95% sampling range <span>{summary.leader.last} over {summary.runnerUp.last}</span></p>
     <svg className="poll-dot-plot" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Poll margin dot plot. Zero is even. Positive values favor ${summary.leader.last}. The average is ${signedMargin(summary.margin)} with a 95 percent sampling range from ${signedMargin(summary.low)} to ${signedMargin(summary.high)}.`}>
-      <line x1={zero} x2={zero} y1="9" y2={height - 6} className="poll-plot-zero" />
+      <line x1={zero} x2={zero} y1="9" y2={height - 14} className="poll-plot-zero" />
+      <text x={zero} y={height - 2} textAnchor="middle" className="poll-plot-days">Even</text>
+      <text x={width - right} y={height - 2} textAnchor="end" className="poll-plot-days">+{bound} pts</text>
+      <text x={left} y={height - 2} className="poll-plot-days">−{bound} pts</text>
       {summary.points.map((point, index) => {
-        const y = 38 + index * rowHeight;
+        const y = 46 + index * rowHeight;
         return <g key={`${point.poll.pollster}-${index}`}>
           <text x="0" y={y + 4} className="poll-plot-label">{point.poll.pollster}</text>
-          <text x={width - right} y={y + 4} textAnchor="end" className="poll-plot-days">{point.poll.daysOut}d ago</text>
           <line x1={x(point.low)} x2={x(point.high)} y1={y} y2={y} className="poll-plot-range" />
           <circle cx={x(point.margin)} cy={y} r="4" className="poll-plot-dot" />
         </g>;
