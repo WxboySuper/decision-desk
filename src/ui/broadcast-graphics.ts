@@ -360,7 +360,7 @@ export function stillCounting(game: GameView, onAir = game, n = 6) {
     const visible = raceRow(contest, false);
     const neededVotes = visible.runnerUp ? visible.leader.votes - visible.runnerUp.votes + 1 : null;
     const row = { ...visible, remainingVotes: expected - counted,
-      requiredShare: neededVotes == null || expected <= counted ? null : neededVotes / (expected - counted) };
+      requiredShare: neededVotes == null || expected <= counted ? null : (expected - counted + neededVotes) / (2 * (expected - counted)) };
     const impact = importance * (1 - row.marginPct / 100) * (1 - row.pctIn);
     rankedRows.push({ row, impact });
   }
