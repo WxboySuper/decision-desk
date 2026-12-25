@@ -24,6 +24,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The Explore race panel now matches the dark board, the desktop update button no longer covers the game unless an update is ready, race names in the turn recap are readable, and the House winner card no longer shows an empty box before its numbers (#117)
 
 ### Changed
+- The viewer's top bar, menus, race panels, audio credits and primary calendar now use the same dark control-room look as the producer, in both light and dark mode (#PRNUM)
 - The viewer uses the producer's broadcast picture and a redesigned Explore workspace for live boards and races. (#116)
 
 - The House desk, broadcast and producer graphics share national, paged state and county views. (#115)

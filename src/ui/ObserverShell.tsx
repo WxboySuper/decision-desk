@@ -8,6 +8,7 @@ import type { PartyControls } from './observer-party';
 import type { WipePhase } from './observer-stage';
 import { ObserverTicker } from './ObserverTicker';
 import { ThemeToggle } from './ThemeToggle';
+import { readableInk } from './station-color';
 import { modeShortcuts, ShortcutHelp } from './ShortcutHelp';
 
 export interface ObserverShellProps {
@@ -86,7 +87,7 @@ export function ObserverShell({ quickSave = true,
   const togglePlaying = () => (party ? party.setPlaying(!party.playing) : game.setPlaying(!game.playing));
   const setSpeed = (idx: number) => (party ? party.setSpeed(idx) : game.setSpeed(idx));
   const fullscreen = async () => { try { await appRef.current?.requestFullscreen(); } catch { /* the layout works without it */ } };
-  const style = { '--station': station.color, '--station-accent': station.accent ?? station.color } as CSSProperties;
+  const style = { '--station': station.color, '--station-accent': station.accent ?? station.color, '--station-ink': readableInk(station.color) } as CSSProperties;
 
   return (
     <div className={'app studio-app observer-app' + (className ? ' ' + className : '')} ref={appRef} style={style}>

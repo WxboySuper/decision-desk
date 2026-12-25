@@ -14,6 +14,7 @@ import { adoptCycle, makeRecord, putSave, type SaveRecord } from './saves';
 import { SavesDialog } from './SavesDialog';
 import type { MpCtx } from './store';
 import { useOutputTop } from './ObserverShell';
+import { readableInk } from './station-color';
 
 type Props = {
   cycle: CycleGame;
@@ -74,7 +75,7 @@ export function CycleDesk({ cycle, onNew, onLoadSave, renderGeneral, mp = null }
 export function ObserverCycleFrame({ cycle, label, onNew, children, className = '' }: { cycle: CycleGame; label: string; onNew: () => void; children: ReactNode; className?: string }) {
   const station = cycle.primary.scenario.observer?.station;
   const name = station?.name ?? 'BROADCAST';
-  const style = { '--station': station?.color ?? '#1e63d6', '--station-accent': station?.accent ?? station?.color ?? '#1e63d6' } as React.CSSProperties;
+  const style = { '--station': station?.color ?? '#1e63d6', '--station-accent': station?.accent ?? station?.color ?? '#1e63d6', '--station-ink': readableInk(station?.color ?? '#1e63d6') } as React.CSSProperties;
   const appRef = useRef<HTMLDivElement>(null);
   useOutputTop(appRef);
   return <div ref={appRef} className={`app studio-app observer-app cycle-stage${className ? ` ${className}` : ''}`} style={style}>
