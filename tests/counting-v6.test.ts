@@ -14,6 +14,8 @@ assert.deepEqual(rollingMetrics(sample, 2), [
 ]);
 
 const before = measure(5), after = measure(6);
+// Fixed-seed baseline until #10 meets both targets in every five-night run.
+const cvPasses = { IN: 20, KY: 17, GA: 19, VA: 21, OH: 19 };
 for (const state of OPENING_STATES) {
   for (const size of [2, 5, 10] as const) {
     for (const data of [before, after]) {
@@ -22,6 +24,9 @@ for (const state of OPENING_STATES) {
       assert.ok(runs.every(run => Number.isFinite(run.cv) && Number.isFinite(run.tiltRange)));
     }
   }
+  const five = rollingMetrics(after[state], 5);
+  assert.ok(five.filter(run => run.cv >= .35).length >= cvPasses[state], state + ' lost pace variation');
+  assert.ok(five.filter(run => run.stories >= 3).length >= (state === 'IN' ? 24 : 26), state + ' lost distinct stories');
   const values = after[state].map(item => item.t50);
   const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
   const sd = Math.sqrt(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length);
