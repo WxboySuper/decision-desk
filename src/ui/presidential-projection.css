@@ -5,24 +5,24 @@
 .pres-projection-art *{box-sizing:border-box}.pres-projection-art h3,.pres-projection-art p{margin:0}
 .pres-signal-field{position:absolute;inset:0;background:linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover}
 /* Winner card layout. */
-.pres-winner-banner{position:absolute;inset:0 0 auto;height:33.5%;display:flex;align-items:center;gap:1.5cqw;padding:1.75cqw 5.8cqw;background:linear-gradient(100deg,#00000018,transparent 75%),var(--pres-party);color:#fff;animation:pres-fade .3s 3.5s both}
+.pres-winner-banner{position:absolute;inset:0 0 auto;height:33.5%;display:flex;align-items:center;gap:1.5cqw;padding:1.75cqw 5.8cqw;background:linear-gradient(100deg,#00000018,transparent 75%),var(--pres-party);color:#fff;animation:pres-fade .48s 5.6s both}
 .pres-check{position:relative;display:grid;place-items:center;width:14.7cqw;height:14cqw;flex-shrink:0;isolation:isolate}
-.pres-check>i{position:absolute;left:0;top:0;width:100%;height:25.2%;background:#f8e44f;z-index:-1;animation:pres-fade .18s 3.55s both}.pres-check>i:nth-child(2){top:25%}.pres-check>i:nth-child(3){top:50%}.pres-check>i:nth-child(4){top:75%}
-.pres-check svg{width:66%;height:65%;fill:#080808;transform:rotate(-1deg);animation:pres-tick-draw .25s 3.65s both}
-.pres-winner-banner h3{font-size:8.45cqw;line-height:.88;letter-spacing:-.035em;font-weight:750;transform:scaleX(.9);transform-origin:left center;animation:pres-fade .25s 3.5s both}
-.pres-winner-name{position:absolute;left:5.4%;top:35.5%;max-width:59%;z-index:2;line-height:.93;animation:pres-fade .25s 3.5s both}
+.pres-check>i{position:absolute;left:0;top:0;width:100%;height:25.2%;background:#f8e44f;z-index:-1;animation:pres-fade .288s 5.68s both}.pres-check>i:nth-child(2){top:25%}.pres-check>i:nth-child(3){top:50%}.pres-check>i:nth-child(4){top:75%}
+.pres-check svg{width:66%;height:65%;fill:#080808;transform:rotate(-1deg);animation:pres-tick-draw .4s 5.84s both}
+.pres-winner-banner h3{font-size:8.45cqw;line-height:.88;letter-spacing:-.035em;font-weight:750;transform:scaleX(.9);transform-origin:left center;animation:pres-fade .4s 5.6s both}
+.pres-winner-name{position:absolute;left:5.4%;top:35.5%;max-width:59%;z-index:2;line-height:.93;animation:pres-fade .4s 5.6s both}
 .pres-winner-name span{display:block;font-size:var(--pres-first-size);font-weight:300;letter-spacing:-.065em;line-height:.96}
 .pres-winner-name strong{display:block;font-size:var(--pres-last-size);font-weight:900;letter-spacing:-.065em;white-space:nowrap;line-height:.94;margin-left:-.3cqw}
-.pres-winner-portrait{position:absolute;inset:1.2% -3% 0 36%;z-index:1;animation:pres-fade .25s 3.5s both}
+.pres-winner-portrait{position:absolute;inset:1.2% -3% 0 36%;z-index:1;animation:pres-fade .4s 5.6s both}
 .pres-winner-portrait .bc-portrait{width:100%;height:100%;background:transparent;overflow:hidden}
 .pres-winner-portrait .bc-portrait>img{object-fit:contain;object-position:right bottom;filter:drop-shadow(-.3cqw 0 .3cqw #26364920)}
 .pres-winner-portrait .bc-silhouette{inset:-17% -8% auto auto;width:91%;height:120%;filter:drop-shadow(-.35cqw .1cqw .2cqw #21374915)}
 .pres-winner-portrait .bc-initials{bottom:4cqw;left:26%;font-family:PresidentialCondensed,sans-serif;font-weight:500;font-size:3.5cqw;letter-spacing:.03em}
-.pres-reveal-lines{position:absolute;inset:auto 0 10% 0;height:3%;z-index:2;overflow:hidden}.pres-reveal-lines i{position:absolute;left:0;top:0;height:33%;width:100%;background:#e4544c;animation:pres-reveal-lines .7s 3.55s linear both}.pres-reveal-lines i+i{top:66%;background:#65b2ed;animation-delay:3.65s}
+.pres-reveal-lines{position:absolute;inset:auto 0 10% 0;height:3%;z-index:2;overflow:hidden}.pres-reveal-lines i{position:absolute;left:0;top:0;height:33%;width:100%;background:#e4544c;animation:pres-reveal-lines 1.12s 5.68s linear both}.pres-reveal-lines i+i{top:66%;background:#65b2ed;animation-delay:5.84s}
 .pres-network-bug{position:absolute;right:5%;bottom:3.5%;z-index:20;max-width:29%;background:#fffffff2;color:#151515;text-align:center;box-shadow:0 .08cqw .18cqw #0001}.pres-network-bug>div{display:flex;align-items:center;gap:.25cqw;padding:.2cqw .65cqw;font:750 1.75cqw/1.1 PresidentialCondensed,sans-serif;white-space:nowrap}.pres-network-bug img{width:2.1cqw;height:2.25cqw}.pres-network-bug b{overflow:hidden;text-overflow:ellipsis}.pres-network-bug>span{display:block;background:#c9cdcb;font:750 1cqw/1.5 Arial,sans-serif;letter-spacing:.3em;padding-left:.3em}
 /* Original Studio Command projection intro: only wipes, fades and the drawn checkmark move. */
-.pres-intro{position:absolute;inset:0;z-index:10;overflow:hidden;pointer-events:none;background:linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover;animation:pres-intro-release 3.6s linear both}
-.pres-intro-scene{position:absolute;inset:0;background:linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover;contain:paint;backface-visibility:hidden;animation:pres-fade .18s .6s both}
+.pres-intro{position:absolute;inset:0;z-index:10;overflow:hidden;pointer-events:none;background:linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover;animation:pres-intro-release 5.76s linear both}
+.pres-intro-scene{position:absolute;inset:0;background:linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover;contain:paint;backface-visibility:hidden;animation:pres-fade .288s .96s both}
 .pres-intro-title{position:absolute;left:26%;top:11.5%;color:#292929;white-space:nowrap}
 .pres-intro-title>div{display:flex;align-items:baseline;gap:.8cqw;line-height:.88}
 .pres-intro-title b{font-size:12.1cqw;letter-spacing:-.055em;font-weight:900;line-height:.9;transform:scaleX(.88);transform-origin:left center;margin-right:-4.9cqw}
@@ -31,18 +31,18 @@
 .pres-intro-blue{position:absolute;left:0;top:0;width:22.5%;height:42.4%;background:#65b2ed}
 .pres-intro-red{position:absolute;right:-.5%;top:60%;width:28.3%;height:16.2%;background:#e4544c}
 .pres-intro-bottom{position:absolute;left:41%;bottom:0;width:60%;height:9.5%;background:#65b2ed}
-.pres-intro-elect{position:absolute;inset:0;color:#292929;background:linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover;display:grid;place-items:center;animation:pres-fade .16s 2.166667s both}
-.pres-intro-elect>b{font-size:38cqw;font-weight:900;letter-spacing:-.055em;line-height:1;transform:scaleX(.86);margin-top:1.5%;animation:pres-elect-reveal .22s 2.166667s ease-out both}.pres-intro-elect:before{content:'';position:absolute;left:0;top:0;bottom:16.8%;width:13.5%;background:#f8e44f}.pres-intro-elect:after{content:'';position:absolute;left:0;right:0;bottom:0;height:16.8%;background:#e4544c}
-.pres-intro-check{position:absolute;inset:0;display:grid;place-items:center;background:#f8e44f;animation:pres-fade .14s 2.8s both}
+.pres-intro-elect{position:absolute;inset:0;color:#292929;background:linear-gradient(155deg,var(--sc-surface,#0F172A),var(--sc-canvas,#070B14)) center/cover;display:grid;place-items:center;animation:pres-fade .256s 3.467s both}
+.pres-intro-elect>b{font-size:38cqw;font-weight:900;letter-spacing:-.055em;line-height:1;transform:scaleX(.86);margin-top:1.5%;animation:pres-elect-reveal .352s 3.467s ease-out both}.pres-intro-elect:before{content:'';position:absolute;left:0;top:0;bottom:16.8%;width:13.5%;background:#f8e44f}.pres-intro-elect:after{content:'';position:absolute;left:0;right:0;bottom:0;height:16.8%;background:#e4544c}
+.pres-intro-check{position:absolute;inset:0;display:grid;place-items:center;background:#f8e44f;animation:pres-fade .224s 4.48s both}
 .pres-intro-check svg{width:23cqw;height:20.7cqw;color:#242424}
-.pres-intro-sweep{position:absolute;inset:0;background:transparent;animation:pres-sweep-wipe .866667s linear both}
-.pres-intro-sweep i{position:absolute;left:0;right:0;top:-8%;height:19%;background:#e4544c;will-change:transform;animation:pres-sweep-bar .766667s .1s linear both}.pres-intro-sweep i:nth-child(2){top:30.5%;animation-delay:.066667s}.pres-intro-sweep i:nth-child(3){top:68.5%;animation-delay:.133333s}
+.pres-intro-sweep{position:absolute;inset:0;background:transparent;animation:pres-sweep-wipe 1.387s linear both}
+.pres-intro-sweep i{position:absolute;left:0;right:0;top:-8%;height:19%;background:#e4544c;will-change:transform;animation:pres-sweep-bar 1.227s .16s linear both}.pres-intro-sweep i:nth-child(2){top:30.5%;animation-delay:.107s}.pres-intro-sweep i:nth-child(3){top:68.5%;animation-delay:.213s}
 .pres-projection-actions{display:flex;gap:10px}.pres-projection-actions>.btn:not(.primary){color:#edf3f7;background:#25364a;border:1px solid #627282;border-radius:0}.pres-projection-controls .pres-projection-actions{flex-shrink:0}.pres-projection-controls>div:first-child{min-width:0}
 /* Decorative bars translate; the scene, typography, portrait, and check stay fixed. */
 @keyframes pres-sweep-wipe{0%,3.85%{opacity:0}7.7%,96.15%{opacity:1}100%{opacity:0}}
 @keyframes pres-sweep-bar{0%{transform:translate3d(-101%,0,0);animation-timing-function:cubic-bezier(.18,.6,.32,1)}47.83%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.3,0,.72,.65)}60.87%{transform:translate3d(0,0,0)}100%{transform:translate3d(101%,0,0)}}
 @keyframes pres-elect-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes pres-intro-release{0%,96.3%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes pres-intro-release{0%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @keyframes pres-fade{from{opacity:0}to{opacity:1}}
 @keyframes pres-tick-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes pres-reveal-lines{from{transform:translateX(100%)}to{transform:translateX(-101%)}}
@@ -54,10 +54,10 @@
 .pres-intro-scene,.pres-intro-elect,.pres-intro-check,.pres-intro-sweep,.pres-winner-banner,.pres-winner-portrait,.pres-winner-name{backface-visibility:hidden}
 .pres-intro{will-change:opacity}.pres-intro-sweep{isolation:isolate}
 
-.pres-intro-sweep::before{content:"";position:absolute;inset:0;background:#f7f7f7;will-change:transform;animation:pres-sweep-paper .866667s linear both}
+.pres-intro-sweep::before{content:"";position:absolute;inset:0;background:#f7f7f7;will-change:transform;animation:pres-sweep-paper 1.387s linear both}
 @keyframes pres-sweep-paper{0%,15.38%{opacity:0;transform:translate3d(0,0,0)}23.08%,61.54%{opacity:1;transform:translate3d(0,0,0)}100%{opacity:1;transform:translate3d(101%,0,0)}}
 
-.pres-intro-check svg path{stroke-dasharray:1;stroke-dashoffset:0;animation:pres-center-check-draw .266667s 2.8s cubic-bezier(.25,.1,.35,1) both}
+.pres-intro-check svg path{stroke-dasharray:1;stroke-dashoffset:0;animation:pres-center-check-draw .427s 4.48s cubic-bezier(.25,.1,.35,1) both}
 @keyframes pres-center-check-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
 /* Prime the filtered photo before the stationary title card fades in. */

@@ -8,6 +8,7 @@ import { PrimaryNominationProjection, PrimaryStateProjection } from './PrimaryPr
 import { PrimaryPartyContext, type PrimaryParty } from './primary-party';
 import { PrimaryRundown } from './ObserverPrimaryRundown';
 import { ObserverPrimaryExplore } from './ObserverPrimaryExplore';
+import { graphicCue } from './audio-cues';
 import { useObserverAudio, useObserverFeed, useObserverPlaybackKeys } from './observer-hooks';
 import { ObserverShell } from './ObserverShell';
 import { useStageWipe, useWipeLeave } from './observer-stage';
@@ -184,7 +185,7 @@ export function ObserverPrimaryDesk({ game, onNew, onSeasonDone, cycleLabel, roo
     duckKey: presented?.id,
     stinger: presented ? {
       key: presented.id,
-      kind: presented.kind === 'nomination' ? 'president' : presented.kind === 'night' ? 'closing' : 'call',
+      cue: graphicCue(game.byId, presented),
     } : null,
   });
 

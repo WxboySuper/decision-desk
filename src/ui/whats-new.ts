@@ -32,6 +32,10 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     ],
   },
   {
+    title: 'Race calls and broadcast sound',
+    items: ['Race calls take longer to reveal their results, and observer broadcasts have a shuffled music playlist and new credited sound cues.'],
+  },
+  {
     title: 'Find your keyboard shortcuts',
     items: [
       'Press ? or choose Keyboard shortcuts in the header to see the keys for the screen you are on.',
