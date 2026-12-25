@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_c16ea2692e0cf9::t_de301d578ee904 16
+src/ui/onair-cards.css
+  s_c16ea2692e0cf9::t_964d2da63ebb45 224-231
+src/ui/whats-new.ts
+  s_c16ea2692e0cf9::t_c9acec88b3e1a5 3-8
+tests/onair-rail-scale.test.ts
+  s_c16ea2692e0cf9::t_ef9ddc4d8f83a2 25-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "14e7f9c6bd36a33bd34bfd44608759620d04e81a",
+  "prompts": {},
+  "sessions": {
+    "s_c16ea2692e0cf9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab03-dd62-7ef0-910f-ac95ea15381e",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
