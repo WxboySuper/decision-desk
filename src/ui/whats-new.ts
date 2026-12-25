@@ -5,6 +5,10 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     items: ['Race details summarize the public poll leader, margin, count and newest poll, with a dot plot showing poll margins and sampling ranges.'],
   },
   {
+    title: 'What confidence means',
+    items: ['Race cards explain how reported votes, remaining votes and available polls shape the model estimate, including when polls are absent.'],
+  },
+  {
     title: 'Counting changes from state to state',
     items: ['On new general-election nights, every state gets its own reporting pace, and one large county is delayed for hours.'],
   },

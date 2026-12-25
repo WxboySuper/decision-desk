@@ -8,6 +8,7 @@ import { useUi } from './store';
 import { RaceNotes } from './RaceNotes';
 import { gameRaceDeskStatus } from './election-bulletins';
 import { pollRecency, summarizePolls, type PollSummary } from './poll-presentation';
+import { confidenceExplanation } from './confidence-explanation';
 import { LatestDrops, VoteTypes } from './VoteFlow';
 import {
   fmtClock,
@@ -442,6 +443,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
               </div>
             </div>
           )}
+          {assist === 'rookie' && (c.total > 0 || (!c.polls.length && !c.exit)) && <p className="muted small">{confidenceExplanation(c)}</p>}
           <div className="mrow">
             <span>Outstanding (est.)</span>
             <b>{fmtCompact(m.remaining)} votes</b>
