@@ -1,0 +1,21 @@
+src/ui/ChamberGraphic.tsx
+  s_ba07ce28b1b697::t_55fa828eab4add 96
+tests/view-preferences.test.tsx
+  s_ba07ce28b1b697::t_fea9d3f5ff3d0b 5-6,43-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d296600a46b562ceb8c471604d8c6c3970c394f1",
+  "prompts": {},
+  "sessions": {
+    "s_ba07ce28b1b697": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ad30-e069-75b0-8b25-812fd36beacd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
