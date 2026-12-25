@@ -1,0 +1,19 @@
+src/ui/whats-new.ts
+  s_19b59849939fd4::t_7754a16ad15fae 3-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "04d6f7ccb8d0753330ed2f807b7140a49c5dfa55",
+  "prompts": {},
+  "sessions": {
+    "s_19b59849939fd4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-9568-7002-9f24-803bcf106154",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
