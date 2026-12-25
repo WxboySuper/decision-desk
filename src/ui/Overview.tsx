@@ -126,8 +126,7 @@ export function Overview({ game }: { game: Game }) {
             const timing = ownCall ? `${Math.abs(call.t - ownCall.t)} min ${call.t < ownCall.t ? 'before' : 'after'} your desk` : null;
             return <li key={`${contest.id}:${station}`} role="button" tabIndex={0} onClick={() => select(contest.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(contest.id); } }}>
               <span className="k">{kindLabel(contest.kind).slice(0, 3)}</span>
-              <span className="t">{contest.title.replace(/ — .*/, '')}<small>{station} called {contest.cands[call.cand]?.last ?? 'a candidate'} at {fmtClock(call.t, env.year)}</small></span>
-              <span className="x">{timing ?? 'No desk call to compare'}</span>
+              <span className="t">{contest.title.replace(/ — .*/, '')}<small style={{ display: 'block' }}>{station} called {contest.cands[call.cand]?.last ?? 'a candidate'} at {fmtClock(call.t, env.year)}</small>{timing && <small style={{ display: 'block' }}>{timing}</small>}</span>
             </li>;
           })}</ul>}
         </section>
