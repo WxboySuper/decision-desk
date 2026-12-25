@@ -1,0 +1,41 @@
+src/ui/ObserverShell.tsx
+  s_4e449e2993a612::t_9ee5be0aacf21c 1,28,69,141,147
+CHANGELOG.md
+  s_4e449e2993a612::t_9ee5be0aacf21c 14
+src/ui/broadcaster.css
+  s_4e449e2993a612::t_9ee5be0aacf21c 91-97,100
+src/ui/PresidentialProjection.tsx
+  s_4e449e2993a612::t_4bd4c4a3468504 1,31,36-42
+src/ui/PrimaryProjection.tsx
+  s_4e449e2993a612::t_4bd4c4a3468504 1,74,144-150
+src/ui/observer-stage.ts
+  s_4e449e2993a612::t_9ee5be0aacf21c 1,4,27-29
+src/ui/CallEntrance.tsx
+  s_4e449e2993a612::t_4bd4c4a3468504 1-20
+src/ui/BroadcasterParts.tsx
+  s_4e449e2993a612::t_9ee5be0aacf21c 91-95,126
+src/ui/CallGraphic.tsx
+  s_4e449e2993a612::t_4bd4c4a3468504 1,62
+src/ui/ObserverPrimaryDesk.tsx
+  s_4e449e2993a612::t_9ee5be0aacf21c 135,217
+src/ui/ObserverDesk.tsx
+  s_4e449e2993a612::t_9ee5be0aacf21c 83-84,219
+src/ui/BroadcastOutput.tsx
+  s_4e449e2993a612::t_9ee5be0aacf21c 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ac4f3ee45895041dfc82863ca7efd277b0ad8ec",
+  "prompts": {},
+  "sessions": {
+    "s_4e449e2993a612": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-5f1a-72a0-8644-a04a88c0ce9b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
