@@ -7,6 +7,7 @@ import { activeCall, CandRows, pLabel, PctBar } from './common';
 import { useUi } from './store';
 import { RaceNotes } from './RaceNotes';
 import { gameRaceDeskStatus } from './election-bulletins';
+import { confidenceExplanation } from './confidence-explanation';
 import { LatestDrops, VoteTypes } from './VoteFlow';
 import {
   fmtClock,
@@ -398,6 +399,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
               </div>
             </div>
           )}
+          {assist === 'rookie' && <p className="muted small">{confidenceExplanation(c)}</p>}
           <div className="mrow">
             <span>Outstanding (est.)</span>
             <b>{fmtCompact(m.remaining)} votes</b>

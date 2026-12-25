@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'What confidence means',
+    items: ['Race cards explain how reported votes, remaining votes and available polls shape the model estimate, including when polls are absent.'],
+  },
+  {
     title: 'Counting changes from state to state',
     items: ['On new general-election nights, every state gets its own reporting pace, and one large county is delayed for hours.'],
   },

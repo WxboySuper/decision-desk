@@ -3,6 +3,7 @@ import type { Game } from '../sim/engine';
 import type { BroadcastDeskDecision } from '../shared/broadcast';
 import { fmtCloseHour, fmtPct, leaderIdx, leadMargin, partyColor } from './format';
 import { broadcasterRaceTag } from './broadcaster-race-tag';
+import { confidenceExplanation } from './confidence-explanation';
 
 /** The human decision desk's call card for one race: project a winner, declare it too close, or retract the call.
  *  A decision goes to the room; nothing airs until Graphics takes it. */
@@ -32,6 +33,7 @@ export function BroadcastDeskCall({ game, contestId, aired, onDecide, readOnly, 
       <div><dt>Margin</dt><dd>{total ? fmtPct(leadMargin(contest)) : '—'}</dd></div>
       <div><dt>Model</dt><dd>{confidence !== undefined ? fmtPct(confidence, 0) : '—'}</dd></div>
     </dl>
+    {confidence !== undefined && <p className="bcr-hint">{confidenceExplanation(contest)}</p>}
     <ul className="bcr-deskcall-cands">{contest.cands.map((cand, i) => <li key={i} className={i === leader ? 'is-leading' : ''}>
       <i style={{ background: partyColor(cand.party) }} aria-hidden="true" /><b>{cand.name}</b>
       <span>{total ? fmtPct((contest.votes?.[i] ?? 0) / total) : '—'}</span>

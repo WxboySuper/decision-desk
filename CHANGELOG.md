@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Added
+- The race panel and broadcast desk explain what feeds model confidence, including poll-free races (#23)
+
 ### Sim
 - New general-election nights vary each state's reporting pace and delay one large county by hours; generations 1-5 still replay unchanged (#132)
 ### Added
