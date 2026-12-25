@@ -16,5 +16,5 @@ export function telemetryFileName(seed: string, complete: boolean, at: Date): st
   return `telemetry-${safeSeed}-${complete ? 'complete' : 'partial'}-${stamp}.json`;
 }
 
-/** Generation version for new solo nights (not primaries, not multiplayer, which stay on v3). */
-export const SOLO_GENERATION_VERSION = 5;
+/** Generation version for new solo general-election nights. */
+export const SOLO_GENERATION_VERSION = 6;

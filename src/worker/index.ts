@@ -60,7 +60,7 @@ function optionsForCreate(value: unknown): RoomOptions | null {
   const collectiveReports = input.collectiveReports === undefined ? defaults.collectiveReports : input.collectiveReports;
   const tooCloseProjections = input.tooCloseProjections === undefined ? defaults.tooCloseProjections : input.tooCloseProjections;
   if (typeof tooCloseProjections !== 'boolean') return null;
-  if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5) return null;
+  if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5 && generationVersion !== 6) return null;
   const difficulty = generationVersion >= 4 ? input.difficulty ?? 'normal' : 'normal';
   if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2 && houseGeographyVersion !== 3) return null;
   if (houseGeographyVersion === 3 && (generationVersion ?? 5) < 4) return null;

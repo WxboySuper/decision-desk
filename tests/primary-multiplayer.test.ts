@@ -138,7 +138,7 @@ const v4PrimaryOptions: RoomOptions = {
   modes: { pres: true, sen: false, hou: false },
   turnMinutes: 10,
 };
-assert.equal(MP_PROTOCOL_VERSION, 20, 'protocol 20 adds random races in the auto feed');
+assert.equal(MP_PROTOCOL_VERSION, 21, 'protocol 21 adds v6 counting variation after protocol 20 added random races in the auto feed');
 assert.ok(canJoinRoom(v4PrimaryOptions, MP_PROTOCOL_VERSION), 'current clients can join new v4 primary rooms');
 assert.equal(canJoinRoom(v4PrimaryOptions, 11), false, 'protocol 11 clients must refresh before joining v4 primary rooms');
 assert.equal(canJoinRoom(v4PrimaryOptions, 12), false, 'new rooms require the current geography protocol');

@@ -84,7 +84,7 @@ function fixture() {
   async function join(name, credential, connection = 'crew', extra = {}) {
     const socket = new Socket();
     state.sockets.push(socket);
-    await send(socket, { type: 'join', name, protocolVersion: 20, ...(credential ? { broadcast: { connection, credential } } : {}), ...extra });
+    await send(socket, { type: 'join', name, protocolVersion: 21, ...(credential ? { broadcast: { connection, credential } } : {}), ...extra });
     return socket;
   }
   const broadcast = () => state.value.broadcast;

@@ -77,7 +77,7 @@ function CreateRoom({ query }: { query: URLSearchParams }) {
     const reckless = recklessParam(query.get('reckless'));
     const roomOptions = {
       ...DEFAULT_ROOM_OPTIONS(seed),
-      generationVersion: SOLO_GENERATION_VERSION as 5,
+      generationVersion: SOLO_GENERATION_VERSION as 6,
       difficulty: difficultyParam(query.get('difficulty')) ?? 'normal',
       ...(cycle ? { cycle, turnMinutes: 10 } : {}),
       modes: { pres: cycle ? true : chambers.includes('p'), sen: chambers.includes('s'), gov: chambers.includes('g'), hou: chambers.includes('h') },

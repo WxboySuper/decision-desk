@@ -1043,7 +1043,7 @@ export class Room extends DurableObject<Env> {
     return calls;
   }
 
-  private normalizeOptions(input: unknown, fallbackGeneration: 1 | 2 | 3 | 4 | 5 = 4, fallbackReports = true, fallbackTooClose = false, fallbackHouseGeography: 1 | 2 | 3 = 1, fallbackDifficulty: NonNullable<RoomOptions['difficulty']> = 'normal'): RoomOptions | null {
+  private normalizeOptions(input: unknown, fallbackGeneration: 1 | 2 | 3 | 4 | 5 | 6 = 4, fallbackReports = true, fallbackTooClose = false, fallbackHouseGeography: 1 | 2 | 3 = 1, fallbackDifficulty: NonNullable<RoomOptions['difficulty']> = 'normal'): RoomOptions | null {
     if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
     const options = input as Partial<RoomOptions>;
     const broadcast = readBroadcastOptions(options);
@@ -1059,7 +1059,7 @@ export class Room extends DurableObject<Env> {
       ? options.difficulty === undefined ? fallbackDifficulty : options.difficulty
       : 'normal';
     if (typeof tooCloseProjections !== 'boolean') return null;
-    if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5) return null;
+    if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5 && generationVersion !== 6) return null;
     if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2 && houseGeographyVersion !== 3) return null;
     if (houseGeographyVersion === 3 && generationVersion < 4) return null;
     if (typeof collectiveReports !== 'boolean') return null;

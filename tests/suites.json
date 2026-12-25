@@ -1,5 +1,6 @@
 {
   "test": [
+    "tsx tests/counting-v6.test.ts",
     "tsx tests/ultrawide-layout.test.ts",
     "tsx tests/house-graphic-views.test.tsx",
     "tsx tests/observer-call-picture-hold.test.ts",

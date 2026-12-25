@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Sim
+- New general-election nights vary each state's reporting pace and delay one large county by hours; generations 1-5 still replay unchanged (#132)
+
 ### Fixed
 - The primary night board's header and poll-closing label now stay inside the frame at 720p and 1080p (#129)
 
