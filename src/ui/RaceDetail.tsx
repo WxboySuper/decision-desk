@@ -399,7 +399,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
               </div>
             </div>
           )}
-          {assist === 'rookie' && <p className="muted small">{confidenceExplanation(c)}</p>}
+          {assist === 'rookie' && (c.total > 0 || (!c.polls.length && !c.exit)) && <p className="muted small">{confidenceExplanation(c)}</p>}
           <div className="mrow">
             <span>Outstanding (est.)</span>
             <b>{fmtCompact(m.remaining)} votes</b>
