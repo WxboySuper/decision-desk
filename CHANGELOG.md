@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
+- The overview lists recent rival calls by network and compares call timing when your desk also called the race. (#141)
 - Race detail summary labels explain the counted vote share, total votes and current lead (#140)
 - Race calls can open with a full-screen station Stinger, including each call in a queue (#143)
 - State roundup graphics show reported turnout against the modeled expected total, or say when no estimate is available (#136)
