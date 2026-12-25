@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_edfae1eaec7f4b::t_382471cf5fb94a 14
+scripts/measure-counting-v6.ts
+  s_edfae1eaec7f4b::t_935c1c5a8c32f4 40-64,66-81
+tests/counting-v6.test.ts
+  s_edfae1eaec7f4b::t_bc420ffd9fd866 4-14,17-18,20-29,38-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6a9a9972c4215504a1c93f6d68b72e939ee23b87",
+  "prompts": {},
+  "sessions": {
+    "s_edfae1eaec7f4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-7d36-7523-b6cc-18781c65da29",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
