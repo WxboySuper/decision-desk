@@ -42,6 +42,7 @@
     "tsx tests/original-boards-fixes.test.tsx",
     "tsx tests/national-county-map.test.tsx",
     "tsx tests/geomap-perf.test.tsx",
+    "tsx tests/view-preferences.test.tsx",
     "tsx tests/house-call-results.test.tsx",
     "tsx tests/call-graphic-timing.test.tsx",
     "tsx tests/presidential-state-results.test.tsx",

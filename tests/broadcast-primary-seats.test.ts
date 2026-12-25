@@ -1,7 +1,7 @@
 import { CycleGame } from '../src/sim/cycle-game';
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
-import { boardOffered, mostRecentClosing } from '../src/ui/broadcast-graphics';
+import { asWeStand, boardOffered, mostRecentClosing } from '../src/ui/broadcast-graphics';
 import { resolveSource } from '../src/ui/broadcaster-autofeed';
 import { emptyObserverBoardRotation, pickObserverBoard, type ObserverBoardRotation } from '../src/ui/observer-director';
 
@@ -60,6 +60,9 @@ function generalNight(): Game {
   ok(pickObserverBoard(game, rotation).kind === 'asWeStand', 'general-election observer rotation still airs As we stand first');
   ok(resolveSource(game, { kind: 'shot', shot: { kind: 'board', board: 'asWeStand' } })?.kind === 'board', 'general-election autofeed keeps As we stand');
   ok(resolveSource(game, { kind: 'shot', shot: { kind: 'board', board: 'primaryNight' } }) === null, 'the primary night board never airs on an election night');
+  const { chambers } = asWeStand(game);
+  ok(chambers.find(c => c.chamber === 'PRES')?.needed === 270, 'President needs 270 electoral votes');
+  ok(chambers.find(c => c.chamber === 'HOU')?.needed === 218, 'House needs 218 seats');
   ok(boardOffered('asWeStand', game) && !boardOffered('primaryNight', game), 'pickers offer As we stand, not the primary board, on an election night');
 }
 

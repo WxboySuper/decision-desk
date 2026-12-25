@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Default views',
+    items: ['Open Controls to choose how House, Senate and presidential results appear. Your choices stay in this browser.'],
+  },
+  {
     title: 'What the trailing candidate needs',
     items: ['The Still counting graphic now shows the share of the remaining vote the second-place candidate needs to take the lead.'],
   },

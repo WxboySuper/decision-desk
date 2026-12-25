@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
+- Choose your default broadcast views in Controls. The game also remembers switches you make on the broadcast (#131)
 - The still-counting broadcast graphic shows the trailing candidate's estimated share of remaining votes needed to take the lead, or says when it cannot be estimated (#20)
 
 ### Fixed
