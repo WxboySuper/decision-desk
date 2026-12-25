@@ -221,7 +221,8 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
         {board.data.rows.length ? <div className="bb-counting-grid bb-list">{rowsOnPage(board.data.rows, page).map(row => <Panel className="bb-counting-row" key={row.contestId}>
           <h2 title={row.title}>{row.title}</h2><b>{pct(row.pctIn)} IN</b>
           <span className="bb-counting-leader" title={row.leader.name}>{row.marginPct === 0 ? 'TIED' : `${row.leader.name} LEADS · ${marginText(row.marginPct)}`}</span>
-          <small>{largeVotes(row.remainingVotes)} VOTES REMAINING</small>
+          <small>{largeVotes(row.remainingVotes)} EST. VOTES REMAINING</small>
+          <strong className="bb-counting-need">{row.requiredShare == null ? 'REQUIRED SHARE CANNOT BE ESTIMATED' : row.requiredShare > 1 ? 'CANNOT CATCH UP WITH ESTIMATED VOTES' : `${row.runnerUp?.name} NEEDS ${pct(row.requiredShare)} OF REMAINING VOTES`}</strong>
         </Panel>)}</div> : <div className="bb-empty">{board.data.nationalPctIn > 0 ? 'NOTHING LEFT THAT COULD CHANGE THE PICTURE' : 'NO VOTES COUNTED YET'}</div>}
       </main>;
     case 'comingUp':

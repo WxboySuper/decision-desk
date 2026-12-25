@@ -357,7 +357,10 @@ export function stillCounting(game: GameView, onAir = game, n = 6) {
     if (!contest.total || contest.pctIn >= 1 || expected <= counted || callFor(onAir, contest)) continue;
     const chamber = chamberOf(contest);
     const importance = chamber === 'PRES' ? contest.ev : chamber === 'HOU' ? 1 : 10;
-    const row = { ...raceRow(contest, false), remainingVotes: expected - counted };
+    const visible = raceRow(contest, false);
+    const neededVotes = visible.runnerUp ? visible.leader.votes - visible.runnerUp.votes + 1 : null;
+    const row = { ...visible, remainingVotes: expected - counted,
+      requiredShare: neededVotes == null || expected <= counted ? null : neededVotes / (expected - counted) };
     const impact = importance * (1 - row.marginPct / 100) * (1 - row.pctIn);
     rankedRows.push({ row, impact });
   }
