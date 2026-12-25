@@ -1,0 +1,35 @@
+src/ui/CallGraphic.tsx
+  s_78b16e01b0cfeb::t_5f6ac95648321c 156
+src/ui/StateCallProjection.tsx
+  s_78b16e01b0cfeb::t_5f6ac95648321c 4,88-90
+tests/call-graphic-timing.test.tsx
+  s_78b16e01b0cfeb::t_5f6ac95648321c 37
+CHANGELOG.md
+  s_78b16e01b0cfeb::t_5f6ac95648321c 12-14
+src/ui/HouseDistrictMap.tsx
+  s_78b16e01b0cfeb::t_5f6ac95648321c 79,196,303,308-310
+src/ui/HouseGraphic.tsx
+  s_78b16e01b0cfeb::t_5f6ac95648321c 1,8,35
+src/ui/whats-new.ts
+  s_78b16e01b0cfeb::t_5f6ac95648321c 3-6
+src/ui/Broadcast.tsx
+  s_78b16e01b0cfeb::t_5f6ac95648321c 12,40,42,56,78,102,111-115
+src/ui/house-county-results.css
+  s_78b16e01b0cfeb::t_5f6ac95648321c 46,52-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "127e662e999e321b18e28b1a112f94247f799a2f",
+  "prompts": {},
+  "sessions": {
+    "s_78b16e01b0cfeb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-81e2-7120-8944-45e064a04787",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
