@@ -276,7 +276,9 @@ export function generatePrimaryScenario(opts: SetupOptions): Scenario {
   if (!config) throw new Error('Choose a party and two to six unique primary candidate names.');
   if ((opts.generationVersion ?? 3) >= 4) {
     const legacy = generatePrimaryScenario({ ...opts, generationVersion: 3, primary: { ...config, version: 1 } });
-    return generatePrimaryV4(legacy, config, opts.labTruthSalt);
+    const generated = generatePrimaryV4(legacy, config, opts.labTruthSalt);
+    if (opts.generationVersion === 6) generated.generationVersion = 6;
+    return generated;
   }
   if (config.version >= 2) {
     const legacy = generatePrimaryScenario({ ...opts, primary: { ...config, version: 1 } });

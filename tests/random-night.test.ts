@@ -65,12 +65,12 @@ assert.equal(saved.observer?.reckless, 'random');
 assert.equal(nightOf(generateScenario(saved)), nightOf(generateScenario(randomOptions)), 'a saved Random night reloads identically');
 
 // Rooms: an older client must not be sent a Random room.
-assert.equal(MP_PROTOCOL_VERSION, 20);
-const randomRoom = { ...DEFAULT_ROOM_OPTIONS('RANDOM1'), difficulty: 'random' as const };
+assert.equal(MP_PROTOCOL_VERSION, 21);
+const randomRoom = { ...DEFAULT_ROOM_OPTIONS('RANDOM1'), generationVersion: 5 as const, difficulty: 'random' as const };
 assert.equal(canJoinRoom(randomRoom, 18), false, 'protocol 18 clients cannot join a Random room');
 assert.equal(canJoinRoom(randomRoom, 19), true);
-assert.equal(canJoinRoom({ ...DEFAULT_ROOM_OPTIONS('RANDOM1'), difficulty: 'wild', houseGeographyVersion: 2 }, 17), true, 'existing difficulties still join on protocol 17');
-const randomWatch = { ...DEFAULT_ROOM_OPTIONS('RANDOM1'), watch: { observer: { reckless: 'random' as const } } };
+assert.equal(canJoinRoom({ ...DEFAULT_ROOM_OPTIONS('RANDOM1'), generationVersion: 4, difficulty: 'wild', houseGeographyVersion: 2 }, 17), true, 'existing difficulties still join on protocol 17');
+const randomWatch = { ...DEFAULT_ROOM_OPTIONS('RANDOM1'), generationVersion: 5 as const, watch: { observer: { reckless: 'random' as const } } };
 assert.equal(canJoinRoom(randomWatch, 18), false, 'protocol 18 clients cannot join a Random desk room');
 assert.equal(canJoinRoom(randomWatch, 19), true);
 assert.equal(readBroadcastOptions({ broadcast: { version: 1, deskMode: 'ai', observer: { reckless: 'random' } } } as never) !== null, true);

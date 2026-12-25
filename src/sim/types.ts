@@ -224,7 +224,7 @@ export interface Scenario {
   cycleSeason?: { version: 1; seed: string; parties: ('D' | 'R')[]; calendar: import('./cycle-calendar').CycleCalendar; pools: Record<'D' | 'R', import('./cycle-rules').PartyPools>; rosters: Record<'D' | 'R', Candidate[]>; events: import('./cycle-dynamics').CampaignEvent[]; newsLevel: import('./cycle-dynamics').NewsLevel; conventions: Record<'D' | 'R', import('./cycle-convention').ConventionResult>; handoff: import('./cycle-handoff').CycleHandoff; generalSeed: string; downBallot?: import('./cycle-downballot').DownBallotPrimaries };
   primary?: { config: PrimaryOptions; startDate: string; totalDelegates: number; needed: number };
   /** Versioned generation preserves the race layout and random stream of older saves. */
-  generationVersion?: 1 | 2 | 3 | 4 | 5;
+  generationVersion?: 1 | 2 | 3 | 4 | 5 | 6;
   shakeup?: {
     version: 1;
     flavor: 'spoiler' | 'deadlock' | 'plurality' | 'majority';
@@ -273,7 +273,7 @@ export interface SetupOptions {
   /** Present for a full election cycle; the general-election settings on this object apply to the November night. */
   cycle?: CycleOptions;
   /** Omit for the current generator. Version 1 is retained only for original saved games. */
-  generationVersion?: 1 | 2 | 3 | 4 | 5;
+  generationVersion?: 1 | 2 | 3 | 4 | 5 | 6;
   /** Independent of desk assist. Used by generation versions 4 and 5. Missing means normal. `random` is resolved from the seed. */
   difficulty?: DifficultyChoice;
   /** Missing/1 preserves legacy House reporting units; new games explicitly request 2. */

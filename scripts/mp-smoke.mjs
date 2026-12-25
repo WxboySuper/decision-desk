@@ -123,7 +123,7 @@ async function reportReconnectCheck() {
   try {
     a.client.send({ type: 'start' });
     const starts = await Promise.all([a.client, b.client].map(client => client.next('started')));
-    assert.equal(starts[0].options.generationVersion, 5, 'partial room options keep the default v5 generation');
+    assert.equal(starts[0].options.generationVersion, 6, 'partial room options keep the default v6 generation');
     assert.deepEqual(starts[0].options, starts[1].options);
     a.client.send({ type: 'submit', turn: 1, calls: [{ contestId: 'PRES-OH', cand: 0 }, { contestId: 'SEN-OH', cand: -1 }] });
     b.client.send({ type: 'submit', turn: 1, calls: [] });
@@ -209,7 +209,7 @@ try {
   while (lobby.players.length < 3) lobby = await alice.next('lobby');
   assert.equal(lobby.players.length, 3);
   assert.equal(lobby.players[0].host, true);
-  assert.equal(lobby.options.generationVersion, 5, 'new general-election rooms use generation 5');
+  assert.equal(lobby.options.generationVersion, 6, 'new general-election rooms use generation 6');
 
   bob.send({ type: 'options', options: { seed: 'SMOKE2', modes: { pres: true, sen: false, hou: true }, assist: 'analyst', turnMinutes: 5, turnSeconds: 0 } });
   assert.match((await bob.next('error')).message, /host/i);

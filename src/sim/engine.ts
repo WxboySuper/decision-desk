@@ -308,7 +308,7 @@ export class Game {
     const generationVersion = s.generationVersion ?? 1;
     const houseGeographyVersion = s.houseGeographyVersion === undefined ? 1 : s.houseGeographyVersion;
     const presidentialCandidates = normalizePresidentialNames(s.presidentialCandidates ?? scenario.presidentialCandidates);
-    if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5) throw new Error('Save uses an unsupported scenario version');
+    if (generationVersion !== 1 && generationVersion !== 2 && generationVersion !== 3 && generationVersion !== 4 && generationVersion !== 5 && generationVersion !== 6) throw new Error('Save uses an unsupported scenario version');
     if (houseGeographyVersion !== 1 && houseGeographyVersion !== 2 && houseGeographyVersion !== 3) throw new Error('Save uses an unsupported House geography version');
     // Original exports identify contests by array position. Regenerate their exact layout and random stream,
     // even when the current generator happens to produce the same number of differently ordered races.

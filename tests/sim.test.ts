@@ -12,7 +12,7 @@ function ok(value: unknown, message = 'assertion failed') { if (!value) throw ne
 {
   const currentRoom = DEFAULT_ROOM_OPTIONS('ROOMVERSION');
   const { generationVersion: _version, houseGeographyVersion: _geography, collectiveReports: _reports, tooCloseProjections: _close, ...originalRoom } = currentRoom;
-  equal(generationForRoom(currentRoom), 5, 'new rooms use the v5 generator');
+  equal(generationForRoom(currentRoom), 6, 'new rooms use the v6 generator');
   equal(generationForRoom(originalRoom), 1, 'unversioned persisted rooms keep the original generator');
   equal(canJoinRoom(originalRoom, undefined), true, 'original clients remain compatible with original rooms');
   equal(canJoinRoom(originalRoom, MP_PROTOCOL_VERSION), true, 'new clients can replay original rooms');
@@ -28,8 +28,8 @@ function ok(value: unknown, message = 'assertion failed') { if (!value) throw ne
   equal(currentRoom.houseGeographyVersion, 3, 'new rooms use district-based presidential counties');
   equal(canJoinRoom(currentRoom, 12), false, 'older clients cannot generate district-based House counties');
   equal(canJoinRoom(currentRoom, 17), false, 'protocol 17 clients cannot join geography 3 rooms');
-  equal(canJoinRoom({ ...currentRoom, houseGeographyVersion: 2 }, 17), true, 'protocol 17 clients still join geography 2 rooms');
-  equal(canJoinRoom({ ...currentRoom, houseGeographyVersion: 2 }, 15), true, 'existing geography 2 rooms still join protocol 15 clients');
+  equal(canJoinRoom({ ...currentRoom, houseGeographyVersion: 2 }, 20), false, 'protocol 20 clients cannot join generation 6 rooms');
+  equal(canJoinRoom({ ...currentRoom, houseGeographyVersion: 2 }, 21), true, 'protocol 21 clients join generation 6 rooms');
   const v3Room = { ...currentRoom, generationVersion: 3 as const, houseGeographyVersion: 1 as const };
   equal(canJoinRoom(v3Room, 10), true, 'existing v3 rooms retain protocol 10 support');
   equal(canJoinRoom({ ...v3Room, tooCloseProjections: false }, 5), true, 'older general-election rooms retain calibrated model compatibility');

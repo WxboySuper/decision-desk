@@ -66,9 +66,9 @@ function replayRoom(options: RoomOptions, turnCount: number) {
 }
 
 const defaults = DEFAULT_ROOM_OPTIONS('MPR4');
-assert.equal(defaults.generationVersion, 5, 'new general-election rooms default to generation 5');
+assert.equal(defaults.generationVersion, 6, 'new general-election rooms default to generation 6');
 assert.equal(defaults.collectiveReports, true, 'new rooms keep shared reports enabled');
-assert.equal(generationForRoom(defaults), 5);
+assert.equal(generationForRoom(defaults), 6);
 
 const v4Options: RoomOptions = {
   ...defaults,
@@ -77,14 +77,14 @@ const v4Options: RoomOptions = {
   turnSeconds: 30,
 };
 const v4 = replayRoom(v4Options, 12);
-assert.equal(v4.host.scenario.generationVersion, 5);
+assert.equal(v4.host.scenario.generationVersion, 6);
 assert.ok(v4.host.contests.some(c => c.kind === 'GOV'), 'v4 multiplayer generates Governor contests');
 assert.ok(v4.host.contests.some(c => c.model), 'v4 multiplayer produces model outputs');
 assert.ok(v4.playerCalls > 0, 'the replay includes network calls and score updates');
 
 const rejoined = buildMpGame(structuredClone(v4Options), players[1], [players[0]]);
 assert.equal(replayLog(rejoined, v4.log, 0, players[1].id, [players[0]]), v4.log.length);
-assert.deepEqual(view(rejoined), view(v4.guest), 'a rejoining v4 client restores every contest, model and score');
+assert.deepEqual(view(rejoined), view(v4.guest), 'a rejoining v6 client restores every contest, model and score');
 
 const oldOptions: RoomOptions = {
   seed: 'OLDROOM',
