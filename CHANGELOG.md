@@ -11,6 +11,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Sim
 - New general-election nights vary each state's reporting pace and delay one large county by hours; generations 1-5 still replay unchanged (#132)
+### Added
+- Choose your default broadcast views in Controls. The game also remembers switches you make on the broadcast (#131)
+- The still-counting broadcast graphic shows the trailing candidate's estimated share of remaining votes needed to take the lead, or says when it cannot be estimated (#20)
 
 ### Fixed
 - The primary night board's header and poll-closing label now stay inside the frame at 720p and 1080p (#129)

@@ -5,6 +5,14 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     items: ['On new general-election nights, every state gets its own reporting pace, and one large county is delayed for hours.'],
   },
   {
+    title: 'Default views',
+    items: ['Open Controls to choose how House, Senate and presidential results appear. Your choices stay in this browser.'],
+  },
+  {
+    title: 'What the trailing candidate needs',
+    items: ['The Still counting graphic now shows the share of the remaining vote the second-place candidate needs to take the lead.'],
+  },
+  {
     title: 'Election night opens at the desk',
     items: ['A new viewer night starts with the Decision Desk theme, poll closing schedule, races to watch, balance of power and the road to 270. Skip it any time.'],
   },

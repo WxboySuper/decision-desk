@@ -18,6 +18,7 @@ import { useGameVersion, useUi } from './store';
 import { useBoardKindRequest, ZOOM_REQUEST_MAX_AGE_MS, requestHouseDistrictZoom, useMapZoomRequest } from './live-zoom';
 import { MapResults } from './MapResults';
 import { LazyBoundary, LazyPortraitEditor } from './lazy-screens';
+import { setViewPreference, useViewPreferences } from './view-preferences';
 
 export function Portrait({ candidate, editable }: { candidate: Candidate; editable: boolean }) {
   const photo = usePortraitSource(candidate);
@@ -38,9 +39,11 @@ export function Portrait({ candidate, editable }: { candidate: Candidate; editab
 export function Broadcast({ game, clean = false, className = '', projection = false, displayCall }: { game: Game; clean?: boolean; className?: string; projection?: boolean; displayCall?: BroadcastCall }) {
   useGameVersion(game);
   const { selected, select, view } = useUi();
+  const preferences = useViewPreferences();
   const zoomRequest = useMapZoomRequest();
   const [kindOverride, setKindOverride] = useState<'PRES' | 'SEN' | 'HOU' | 'GOV' | null>(null);
-  const [presidentialView, setPresidentialView] = useState<'map' | 'totals'>('map');
+  const presidentialView = preferences.presidential;
+  const setPresidentialView = (next: 'map' | 'totals') => setViewPreference('presidential', next);
   const [nationalLabels, setNationalLabels] = useState(false);
   const [nationalCallsOnly, setNationalCallsOnly] = useState(!game.scenario.observer);
   const [nationalDetail, setNationalDetail] = useState<'states' | 'counties'>('states');

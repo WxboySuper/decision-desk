@@ -219,9 +219,9 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       return <main className="bb-content bb-counting">
         <Panel className="bb-national-meter"><span>NATIONAL VOTE COUNTED</span><b>{pct(board.data.nationalPctIn)}</b><Bar value={board.data.nationalPctIn} label="National vote counted" /></Panel>
         {board.data.rows.length ? <div className="bb-counting-grid bb-list">{rowsOnPage(board.data.rows, page).map(row => <Panel className="bb-counting-row" key={row.contestId}>
-          <h2 title={row.title}>{row.title}</h2><b>{pct(row.pctIn)} IN</b>
-          <span className="bb-counting-leader" title={row.leader.name}>{row.marginPct === 0 ? 'TIED' : `${row.leader.name} LEADS · ${marginText(row.marginPct)}`}</span>
-          <small>{largeVotes(row.remainingVotes)} VOTES REMAINING</small>
+          <h2 title={row.title}>{row.title}</h2><b>{pct(row.pctIn)} IN · {largeVotes(row.remainingVotes)} EST. LEFT</b>
+          <span className="bb-counting-leader" title={row.leader.name}>{row.marginPct === 0 ? 'TIED' : `${row.leader.name.split(' ').pop()} +${marginText(row.marginPct)}`}</span>
+          <small className="bb-counting-need">{row.requiredShare == null ? 'NEEDED SHARE UNKNOWN' : row.requiredShare > 1 ? 'CANNOT CATCH UP' : `${row.runnerUp?.name.split(' ').pop()} NEEDS ${pct(row.requiredShare)} OF REST`}</small>
         </Panel>)}</div> : <div className="bb-empty">{board.data.nationalPctIn > 0 ? 'NOTHING LEFT THAT COULD CHANGE THE PICTURE' : 'NO VOTES COUNTED YET'}</div>}
       </main>;
     case 'comingUp':

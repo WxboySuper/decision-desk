@@ -116,7 +116,7 @@ export type RaceRow = { contestId: string; title: string; kind: ContestKind; sta
   /** primaries: one line on why the race is on the watchlist (shown on hover). */ deskReason?: string };
 export type ClosestData = { rows: RaceRow[] };
 
-export type CountingRow = RaceRow & { remainingVotes: number };
+export type CountingRow = RaceRow & { remainingVotes: number; requiredShare: number | null };
 export type StillCountingData = { nationalPctIn: number; rows: CountingRow[] };
 
 export type ComingUpState = { state: string; stateName: string; ev: number; races: { contestId: string; title: string; kind: ContestKind }[] };
