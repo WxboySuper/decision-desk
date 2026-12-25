@@ -1,0 +1,31 @@
+src/ui/broadcast.css
+  s_0c3b8a8b9d3069::t_361f38277be000 51-54
+src/ui/whats-new.ts
+  s_0c3b8a8b9d3069::t_b37db159c7d0bc 3,8-9,11
+CHANGELOG.md
+  s_0c3b8a8b9d3069::t_b37db159c7d0bc 16
+src/ui/MapResults.tsx
+  s_0c3b8a8b9d3069::t_ae60cdadc27a3b 6,26,31,66
+src/ui/Broadcast.tsx
+  s_0c3b8a8b9d3069::t_361f38277be000 100
+src/ui/PrimaryBroadcast.tsx
+  s_0c3b8a8b9d3069::t_361f38277be000 83
+src/ui/BatchFreshness.tsx
+  s_0c3b8a8b9d3069::t_ae60cdadc27a3b 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "94df29903206d56c1f8d5fb5e4880a3dfe08ba63",
+  "prompts": {},
+  "sessions": {
+    "s_0c3b8a8b9d3069": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-c9d0-77e3-a379-3f614e74f4a0",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
