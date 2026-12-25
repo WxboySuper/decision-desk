@@ -33,4 +33,18 @@ ok(contest, 'the scenario has an Iowa Democratic race');
   ok(!markup.includes('bc-clean'), 'the desk preview keeps its own stage sizing');
 }
 
+game.t = contest.closeT + 2;
+const race = (onAir: boolean) => inUi(<PrimaryBroadcast game={game} contest={contest} onAir={onAir}/>);
+contest.drops = [{ t: game.t - 2, unit: 0, type: 0, votes: [3, 7] }];
+ok(!race(true).includes('Updated'), 'no label before reported votes');
+contest.total = 10;
+contest.votes = contest.cands.map((_, i) => [3, 7][i] ?? 0);
+contest.drops.push({ t: game.t + 1, unit: 0, type: 1, votes: [300, 0] });
+for (const air of [false, true]) {
+  const markup = race(air);
+  ok(markup.includes('Updated 2 min ago') && markup.includes('10 votes') && markup.includes('favored ' + contest.cands[1].last), 'only reported votes in both pictures');
+}
+contest.drops.push({ t: game.t, unit: 0, type: 2, votes: [2, 2] });
+ok(race(true).includes('Updated just now') && race(true).includes('tied'), 'a tied batch has no favorite');
+
 console.log(`broadcast race picture: ${checks} checks passed`);
