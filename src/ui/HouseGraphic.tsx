@@ -5,6 +5,8 @@ import { HouseGrid } from './HouseGrid';
 import { HouseSeatsMap } from './HouseSeatsMap';
 import { ChamberGraphic } from './ChamberGraphic';
 import { useUi } from './store';
+import { activeCall } from './common';
+import { fmtVotes, partyColor, ranked } from './format';
 import { Broadcast } from './Broadcast';
 
 import { useViewPreferences, setViewPreference } from './view-preferences';
@@ -32,7 +34,8 @@ export function HouseGraphic({ game, clean = false, initialView = 'national', in
   const races = useMemo(() => game.contests.filter(race => race.kind === 'HOU'), [game]);
   const stateRaces = useMemo(() => races.filter(race => race.state === state).sort((a, b) => a.label.localeCompare(b.label)), [races, state]);
   const selectedRace = races.find(race => race.id === districtId);
-  if (view === 'district' && selectedRace) return <Broadcast game={game} race={selectedRace} clean={clean} onBack={goNational} />;
+  if (clean && view === 'state') return <HouseDelegation game={game} state={state}/>;
+  if (view === 'district' && selectedRace) return <Broadcast game={game} race={selectedRace} clean={clean} onBack={() => setView('national')} />;
   const pageSize = HOUSE_DISTRICTS_PER_PAGE;
   const pageCount = houseDistrictPageCount(stateRaces.length, pageSize);
   const openState = (code: string) => { setState(code); setPage(0); setView('state'); };
@@ -67,6 +70,46 @@ export function HouseGraphic({ game, clean = false, initialView = 'national', in
           <div className="house-state-pagination"><button type="button" disabled={page === 0} onClick={() => setPage(value => Math.max(0, value - 1))}>Previous</button><button type="button" disabled={page + 1 >= pageCount} onClick={() => setPage(value => Math.min(pageCount - 1, value + 1))}>Next</button></div>
         </aside>
       </div>}
+    </div>
+  </section>;
+}
+
+export const DELEGATION_ROWS = 6;
+
+export function delegationPages(game: Game, state: string) {
+  return houseDistrictPageCount(game.contests.filter(r => r.kind === 'HOU' && r.state === state).length, DELEGATION_ROWS);
+}
+
+export function HouseDelegation({ game, state, page = 0 }: { game: Game; state: string; page?: number }) {
+  const races = game.contests.filter(r => r.kind === 'HOU' && r.state === state).sort((a, b) => a.label.localeCompare(b.label));
+  const count = houseDistrictPageCount(races.length, DELEGATION_ROWS);
+  const index = Math.min(page, count - 1);
+  const rows = houseDistrictPage(races, index, DELEGATION_ROWS);
+  const year = String(game.scenario.env.year);
+  return <section className="bc-stage bc-clean bc-delegation" aria-label="House district results">
+    <header className="bc-header">
+      <div className="bc-mark">{year.slice(0, 2)}<span>{year.slice(2)}</span></div><i/>
+      <h1>{races[0]?.stateName ?? state}</h1>
+      <span className="bc-kicker">HOUSE {races.length === 1 ? 'DISTRICT' : 'DISTRICTS'}{count > 1 && `   ${index + 1} / ${count}`}</span>
+    </header>
+    <div className="delegation-list" data-size={rows.length}>
+      {rows.map(race => {
+        const call = activeCall(game, race);
+        const order = ranked(race);
+        const leaders = call ? [call.cand, ...order.filter(i => i !== call.cand)] : order;
+        const status = call ? call.verdict === 'miscall' ? 'Correction' : 'Projected' : race.total ? `${Math.round(race.pctIn * 100)}% in` : 'Awaiting returns';
+        return <article key={race.id}>
+          <div><strong>{race.label}</strong><small>{status}</small></div>
+          {leaders.slice(0, 2).map(i => {
+            const candidate = race.cands[i];
+            return <div key={i} className="delegation-candidate" style={{ borderColor: candidate.color ?? partyColor(candidate.party) }}>
+              <strong>{call?.cand === i && call.verdict !== 'miscall' && '\u2713 '}{candidate.last}</strong>
+              <small>{candidate.party} &nbsp; {fmtVotes(race.votes[i])} votes</small>
+              <b>{race.total ? `${(race.votes[i] * 100 / race.total).toFixed(1)}%` : ''}</b>
+            </div>;
+          })}
+        </article>;
+      })}
     </div>
   </section>;
 }

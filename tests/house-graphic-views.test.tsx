@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { generateScenario } from '../src/sim/generate';
 import { Game } from '../src/sim/engine';
-import { HOUSE_DISTRICTS_PER_PAGE, HouseGraphic, houseDistrictPage, houseDistrictPageCount } from '../src/ui/HouseGraphic';
+import { DELEGATION_ROWS, HOUSE_DISTRICTS_PER_PAGE, HouseGraphic, houseDistrictPage, houseDistrictPageCount } from '../src/ui/HouseGraphic';
 import { Ctx, type UiCtx } from '../src/ui/store';
 
 const game = new Game(generateScenario({ seed: 'HOUSE-GRAPHIC-VIEWS', modes: { pres: true, sen: true, hou: true }, network: 'Test', assist: 'analyst', playMode: 'live', turnMinutes: 10 } as never));
@@ -35,7 +35,7 @@ assert.equal(states.size, 50);
 for (const state of states) {
   const races = house.filter(r => r.state === state);
   const labels = new Set<string>();
-  for (let page = 0; page < houseDistrictPageCount(races.length, 6); page++) {
+  for (let page = 0; page < houseDistrictPageCount(races.length, DELEGATION_ROWS); page++) {
     const html = render(<ShotPicture picture={game} shot={{ kind: 'house-state', state }} page={page} board={null} primarySeason={false} station={{} as never} year={2028} primaryParties={[]}/>);
     assert.ok(html.includes('bc-stage') && html.includes('Awaiting returns') && !html.includes('<button'), state);
     for (const race of races) if (html.includes(race.label)) {
