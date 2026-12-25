@@ -34,8 +34,8 @@ const BROADCAST_LOG_PAGE = 200;
 const logKey = (chunk: number) => `bcast-log:${chunk}`;
 
 /** The clock needs the stage's poll closings and vote batches. Both are fixed by the stage scenario, so build
- *  it once. Election night stops at each closing. Primaries stop at each primary night opening, the same
- *  minutes `nextNightStop` holds at solo (see primaryNightClosings). */
+ *  it once. Election night stops at each closing. Primaries stop at each primary night opening and at each
+ *  primary poll closing, the same minutes the solo control room holds at (see primaryNightClosings). */
 function broadcastOracle(options: RoomOptions, stage: BroadcastStage = 'night', cache?: BroadcastScenarioCache): ClockOracle {
   const scenario = broadcastScenario(options, stage, cache);
   const primaries = stage === 'primaries';
@@ -43,15 +43,12 @@ function broadcastOracle(options: RoomOptions, stage: BroadcastStage = 'night', 
     ? scenario.contests.filter(contest => contest.primary)
     : scenario.contests.filter(contest => !contest.primary);
   const closings = primaries
-    ? [...new Set(primaryNightClosings(scenario))].sort((a, b) => a - b)
+    ? primaryNightClosings(scenario)
     : [...new Set(contests.map(contest => contest.closeT))].sort((a, b) => a - b);
   const votes = [...new Set(contests.flatMap(contest => contest.units.flatMap(unit => unit.batches.map(batch => batch.t))))].sort((a, b) => a - b);
   const closes = [...new Set(contests.map(contest => contest.closeT))];
   const boundaries = primaries
-    ? [...new Set([
-      ...votes, ...closes, ...closes.map(closeT => closeT - POLLS_COUNTDOWN_MINUTES),
-      ...closings.map(closeT => closeT - POLLS_COUNTDOWN_MINUTES),
-    ])].sort((a, b) => a - b)
+    ? [...new Set([...votes, ...closes, ...closings.map(closeT => closeT - POLLS_COUNTDOWN_MINUTES)])].sort((a, b) => a - b)
     : [];
   const crossesBoundary = (fromT: number, capT: number) => {
     let lo = 0, hi = boundaries.length;
