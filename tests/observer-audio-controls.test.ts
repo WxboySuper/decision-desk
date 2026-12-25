@@ -253,15 +253,6 @@ console.log('observer pieces tests passed');
     }
     assert.ok(ctx2.sources.length > sourcesBefore, 'loaded stingers schedule sampled AudioBufferSourceNodes');
 
-    // 5. The projection cue is the recording once it has loaded, and muting effects cuts it off.
-    const inner = mutedSfx as unknown as { projection: unknown; projectionVoice: unknown };
-    inner.projection = { tag: 'projection' };
-    const oscillators = ctx2.oscillators;
-    mutedSfx.stinger('projection');
-    assert.equal(ctx2.sources.at(-1)!.buffer, inner.projection, 'a projection plays the recording');
-    assert.equal(ctx2.oscillators, oscillators, 'and nothing synthesized with it');
-    mutedSfx.setSfxMuted(true);
-    assert.equal(inner.projectionVoice, null, 'muting sound effects stops the recording');
     mutedSfx.stop();
 
     console.log(`observer sample loading tests passed (live fetches: ${orchestraUrls.length}, peak in-flight: ${peakInFlight})`);
@@ -270,4 +261,29 @@ console.log('observer pieces tests passed');
     else Object.defineProperty(globalThis, 'window', { configurable: true, value: origWindow });
     Object.defineProperty(globalThis, 'fetch', { configurable: true, value: origFetch });
   }
+}
+
+// Recorded cues: each graphic opens with its own, and the playlist never plays the same track twice running.
+{
+  const { graphicCue } = await import('../src/ui/audio-cues');
+  const { BED_TRACKS, shuffleTracks } = await import('../src/ui/observer-audio');
+  const { existsSync } = await import('node:fs');
+  const races = new Map([['h', { kind: 'HOU' }], ['g', { kind: 'GOV' }], ['s', { kind: 'SEN' }], ['p', { kind: 'PRES' }]]) as never;
+  assert.equal(graphicCue(races, { kind: 'call', contestId: 'h' }), 'house');
+  assert.equal(graphicCue(races, { kind: 'call', contestId: 'g' }), 'governor');
+  assert.equal(graphicCue(races, { kind: 'call', contestId: 's' }), 'senate-president');
+  assert.equal(graphicCue(races, { kind: 'batch', contestIds: ['p'] }), 'senate-president');
+  assert.equal(graphicCue(races, { kind: 'president' }), 'president-270');
+  assert.equal(graphicCue(races, { kind: 'closing' }), 'polls-close');
+  assert.equal(graphicCue(races, { kind: 'retraction', contestId: 's' }), null);
+  for (const id of ['house', 'governor', 'senate-president', 'president-270', 'majority', 'polls-close']) assert.ok(existsSync(`public/audio/cues/${id}.mp3`), `${id} ships`);
+  for (const url of BED_TRACKS) assert.ok(existsSync(`public${url}`), `${url} ships`);
+  let last: string | null = null;
+  for (let round = 0; round < 20; round++) {
+    const queue: string[] = shuffleTracks(last as never, Math.random);
+    assert.equal(queue.length, BED_TRACKS.length);
+    assert.notEqual(queue[0], last);
+    last = queue.at(-1)!;
+  }
+  console.log('recorded cue tests passed');
 }

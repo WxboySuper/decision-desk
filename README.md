@@ -113,7 +113,8 @@ How seeded scenarios are generated, versioned, and reported is documented in [Sc
 
 ## Audio credits
 
-- **News Theme** and **Dangerous** by Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under Creative Commons: By Attribution 4.0 License, <http://creativecommons.org/licenses/by/4.0/>. Background music for observer broadcasts (`public/audio/music`).
+- Race and event cues use recordings by code_box, mansardian, Thejack288, Jay_You, Tuben and LulSayer. Their CC0 or CC BY 4.0 terms and source links are listed in [`public/audio/CREDITS.md`](public/audio/CREDITS.md). Freesound files are HQ preview encodes.
+- Background music includes Beyond the Clouds by Matthew Pablo (CC BY 3.0), Miami Viceroy and Tech Live by Kevin MacLeod (CC BY 4.0), and CC0 or CC BY 4.0 Freesound tracks. See [`public/audio/music/CREDITS.md`](public/audio/music/CREDITS.md) for every author, source and licence. Freesound files are HQ preview encodes.
 - Orchestral cue samples (trumpet, French horn, strings, flute, tuba, timpani) from the **FluidR3 GM** SoundFont by Frank Wen, via [MIDI.js Soundfonts](https://github.com/gleitz/midi-js-soundfonts), licensed under [Creative Commons: By Attribution 3.0](https://creativecommons.org/licenses/by/3.0/us/) (`public/audio/orchestra`).
 - Everything else the observer broadcast plays (snare, bass drum, cymbals) is synthesized in the app.
 

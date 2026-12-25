@@ -3,10 +3,14 @@ import type { Game } from '../sim/engine';
 import { Portrait } from './Broadcast';
 import type { PresidentialAnnouncement } from './presidential-projection';
 import { loadPortraitSource } from './portrait-store';
+import { CueMuteButton } from './CueMuteButton';
+import { playCue, stopCue } from './audio-cues';
 import { fitNameCqw } from './name-fit';
 
 // Studio Command presidential projection: an original announcement card built from
 // live game names, portraits, party color and called electoral votes.
+/** How long the card stays on air before an automatic desk moves on. */
+const PRESIDENTIAL_ADVANCE_MS = 14_500;
 const COLORS: Record<string, string> = { D: '#3694db', R: '#e53239', I: '#a77619', L: '#8060b0', G: '#19844d', O: '#566575' };
 
 let sharedAssetsReady: Promise<void> | undefined;
@@ -71,9 +75,15 @@ export function PresidentialProjection({ game, announcement, remaining = 1, fini
 
   useEffect(() => {
     if (!autoAdvance || !ready) return;
-    const timer = window.setTimeout(onContinue, 9000);
+    const timer = window.setTimeout(onContinue, PRESIDENTIAL_ADVANCE_MS);
     return () => window.clearTimeout(timer);
   }, [autoAdvance, ready, onContinue, replay]);
+
+  useEffect(() => {
+    if (embedded || !ready) return;
+    playCue('president-270');
+    return () => stopCue(1200);
+  }, [ready, replay]);
 
   const replayAnimation = () => {
     if (!ready) return;
@@ -141,6 +151,6 @@ export function PresidentialProjection({ game, announcement, remaining = 1, fini
         </div>
       </section>
     </div>
-    <footer className="call-graphic-controls pres-projection-controls"><div><b>{network} · PRESIDENTIAL PROJECTION</b><span>{candidate.last} · {electoralVotes} electoral votes · {decisiveName} called</span></div><div className="pres-projection-actions"><button className="btn" disabled={!ready} onClick={replayAnimation}>Replay animation</button><button className="btn primary" ref={continueButton} onClick={onContinue}>{continueLabel ?? (remaining > 1 ? `Next projection (${remaining - 1}) →` : lastCall && finishOnClose ? 'See final results →' : 'Return to game →')}</button></div></footer>
+    <footer className="call-graphic-controls pres-projection-controls"><div><b>{network} · PRESIDENTIAL PROJECTION</b><span>{candidate.last} · {electoralVotes} electoral votes · {decisiveName} called</span></div><div className="pres-projection-actions"><CueMuteButton/><button className="btn" disabled={!ready} onClick={replayAnimation}>Replay animation</button><button className="btn primary" ref={continueButton} onClick={onContinue}>{continueLabel ?? (remaining > 1 ? `Next projection (${remaining - 1}) →` : lastCall && finishOnClose ? 'See final results →' : 'Return to game →')}</button></div></footer>
   </div>;
 }

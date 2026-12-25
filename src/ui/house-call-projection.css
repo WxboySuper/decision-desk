@@ -7,7 +7,7 @@
   justify-content: center;
   gap: 1.1cqw;
   z-index: 1;
-  animation: state-call-fade .25s .42s both;
+  animation: state-call-fade .7s .3s both;
 }
 .house-call-intro-text > span {
   font-size: 2.4cqw;
@@ -26,7 +26,7 @@
   color: #161616;
   font-size: 3.4cqw;
   line-height: 1;
-  animation: state-call-fade .18s 1.4s both;
+  animation: state-call-fade .6s 1.6s both;
 }
 .house-call-intro-map {
   position: absolute;
@@ -46,7 +46,7 @@
 .house-call-camera[data-house-camera="zoom"] {
   transform-box: view-box;
   transform-origin: 0 0;
-  animation: house-call-zoom var(--beat-zoom-duration,.65s) var(--beat-zoom,1s) cubic-bezier(.22,.61,.36,1) both;
+  animation: house-call-zoom var(--beat-zoom-duration,.9s) var(--beat-zoom,1.2s) cubic-bezier(.22,.61,.36,1) both;
 }
 .house-call-camera path {
   fill: #b6c6d3;
@@ -57,10 +57,10 @@
   vector-effect: non-scaling-stroke;
 }
 .house-call-camera .house-call-neighbor {
-  animation: house-call-dim 1ms var(--beat-slam,1.97s) both;
+  animation: house-call-dim .9s var(--beat-slam,2.7s) both;
 }
 .house-call-camera .house-call-seat {
-  animation: house-call-fill 1ms var(--beat-slam,1.97s) both;
+  animation: house-call-fill .9s var(--beat-slam,2.7s) both;
 }
 .house-call-intro .state-call-stripes {
   z-index: 2;
@@ -112,7 +112,7 @@
 }
 
 /* Facts arrive on their beats: vote share, then margin. */
-.house-call-stats > div:nth-child(1) { animation: projection-hard-in 1ms var(--beat-fact-1,2.83s) both; }
-.house-call-stats > div:nth-child(2) { animation: projection-hard-in 1ms var(--beat-fact-2,3.27s) both; }
+.house-call-stats > div:nth-child(1) { animation: projection-hard-in .7s var(--beat-fact-1,5.2s) both; }
+.house-call-stats > div:nth-child(2) { animation: projection-hard-in .7s var(--beat-fact-2,6.3s) both; }
 /* The stats panel arrives with its first fact, so no empty box sits under the winner. */
-.house-call-stats { animation: projection-hard-in 1ms var(--beat-fact-1,2.83s) both; }
+.house-call-stats { animation: projection-hard-in .7s var(--beat-fact-1,5.2s) both; }

@@ -77,7 +77,7 @@ Some materials come from other sources and remain subject to their own terms or 
 
 - public election and map data used as a baseline, such as 2016, 2020, and 2024 county presidential results, county population data, U.S. Census Bureau cartographic boundaries, and county and state boundary data from public datasets;
 - the Anton, Barlow Condensed, Roboto Condensed, Inter and IBM Plex Mono fonts, licensed under the SIL Open Font License 1.1, with licenses bundled in the Service;
-- background music ("News Theme" and "Dangerous" by Kevin MacLeod) licensed under Creative Commons Attribution 4.0, and orchestra samples from the FluidR3 GM SoundFont by Frank Wen, via MIDI.js Soundfonts, licensed under Creative Commons Attribution 3.0 US, with credits shown in the app and bundled with the files;
+- race and event recordings, background music and orchestra samples under the licences listed in `public/audio/CREDITS.md` and `public/audio/music/CREDITS.md`, with credits shown in the app and bundled with the files;
 - the MODNet portrait model (Apache-2.0) and ONNX Runtime (MIT), with their licenses bundled in the Service.
 
 You do not receive a separate license to take those materials out of the Service and reuse them, except as the

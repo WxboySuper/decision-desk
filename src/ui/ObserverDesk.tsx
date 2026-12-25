@@ -18,6 +18,7 @@ import { PresidentialProjection } from './PresidentialProjection';
 import { ObserverBatchCard } from './ObserverBatchCard';
 import { ObserverRundown } from './ObserverRundown';
 import { pickSpotlight } from './observer-rundown';
+import { graphicCue } from './audio-cues';
 import { useObserverAudio, useObserverFeed, useObserverPlaybackKeys } from './observer-hooks';
 import { ObserverShell } from './ObserverShell';
 import { LiveSidebar } from './LiveSidebar';
@@ -165,7 +166,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
     duckKey: director.current?.id,
     stinger: current && !leadIn ? {
       key: current.id,
-      kind: current.kind === 'president' ? 'president' : current.kind === 'retraction' ? 'retraction' : current.kind === 'closing' ? 'closing' : 'call',
+      ...(current.kind === 'retraction' ? { kind: 'retraction' as const } : { cue: graphicCue(game.byId, current) }),
     } : null,
   });
 

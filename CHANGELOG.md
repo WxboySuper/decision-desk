@@ -10,6 +10,12 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
+- Observer broadcasts use a shuffled music playlist and recorded race, majority and poll closing cues, with credits in the app and audio documentation (#124)
+
+### Changed
+- Race call graphics fade in over a longer sequence and fill the output picture before settling on results (#124)
+
+### Added
 - Press V to open and close the race review panel on the election desk, in turn-based play, in primaries and in the viewer; it is listed under Keyboard shortcuts (#121)
 
 ### Fixed

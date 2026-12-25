@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import type { Game } from '../sim/engine';
 import type { ObserverEvent } from '../sim/observer-types';
 import { observerScore } from './observer-audio';
+import { playCue, type CueId } from './audio-cues';
 import type { TickerItem } from './observer-broadcast-types';
 import { bannerFor, type ChyronBanner } from './ObserverChyron';
 import type { PartyControls } from './observer-party';
@@ -50,7 +51,7 @@ export function useObserverAudio({
 }: {
   game: Game;
   duckKey: string | null | undefined;
-  stinger: { key: string; kind: ObserverStingerKind } | null;
+  stinger: { key: string; kind?: ObserverStingerKind; cue?: CueId | null } | null;
 }) {
   const musicMuted = useSyncExternalStore(observerScore.subscribe, observerScore.isMusicMuted, observerScore.isMusicMuted);
   const sfxMuted = useSyncExternalStore(observerScore.subscribe, observerScore.isSfxMuted, observerScore.isSfxMuted);
@@ -75,10 +76,12 @@ export function useObserverAudio({
 
   const stingerKey = stinger?.key ?? null;
   const stingerKind = stinger?.kind ?? null;
+  const cue = stinger?.cue ?? null;
   useEffect(() => {
-    if (!stingerKey || !stingerKind) return;
-    observerScore.stinger(stingerKind);
-  }, [stingerKey, stingerKind]);
+    if (!stingerKey) return;
+    if (cue) playCue(cue);
+    else if (stingerKind) observerScore.stinger(stingerKind);
+  }, [stingerKey, stingerKind, cue]);
 
   // The arrangement fills out as the night fills up with calls.
   const calledShare = Math.round((game.calls.size / Math.max(1, game.contests.length)) * 20) / 20;
