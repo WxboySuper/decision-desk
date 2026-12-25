@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Polls at a glance',
+    items: ['Race details summarize the public poll leader, margin, count and newest poll, with a dot plot showing poll margins and sampling ranges.'],
+  },
+  {
     title: 'What confidence means',
     items: ['Race cards explain how reported votes, remaining votes and available polls shape the model estimate, including when polls are absent.'],
   },

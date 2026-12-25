@@ -215,6 +215,20 @@ td .pctbar, li .pctbar { width: 54px; background: var(--tile); }
 .chartbox, .pollblock, .rivalbox, .units { margin-bottom: 12px; }
 .chart { width: 100%; background: var(--panel2); border-radius: 8px; }
 .pavg { margin-bottom: 4px; }
+.poll-summary { margin: 2px 0 10px; font-size: 13px; line-height: 1.45; }
+.poll-summary span { display: block; color: var(--muted); font-size: 11px; }
+.poll-plot-wrap { margin: 10px 0 12px; }
+.poll-plot-title { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 5px; font-size: 11px; font-weight: 700; }
+.poll-plot-title span, .poll-plot-footnote { color: var(--muted); font-size: 10px; font-weight: 400; }
+.poll-dot-plot { display: block; width: 100%; height: auto; max-height: 270px; overflow: visible; }
+.poll-plot-zero { stroke: var(--line2); stroke-dasharray: 3 3; }
+.poll-plot-label { fill: var(--fg); font-size: 10px; }
+.poll-plot-days { fill: var(--muted); font-size: 9px; }
+.poll-plot-range { stroke: var(--muted); stroke-width: 2; }
+.poll-plot-dot { fill: var(--accent); stroke: var(--fg); stroke-width: 1; }
+.poll-plot-average-range { stroke: var(--accent); stroke-width: 3; }
+.poll-plot-average { fill: var(--accent); stroke: var(--fg); stroke-width: 1; }
+.poll-plot-footnote { margin: 3px 0 0; }
 .mini { width: 100%; font-size: 12px; border-collapse: collapse; }
 .mini td { padding: 2px 0; border-bottom: 1px solid var(--line); }
 .exit { margin-top: 8px; background: #1d2740; border-left: 3px solid var(--accent); padding: 6px 10px; border-radius: 4px; font-size: 12px; }

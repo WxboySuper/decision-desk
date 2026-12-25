@@ -109,6 +109,7 @@
     "tsx tests/race-lists-marks.test.tsx",
     "tsx tests/race-read.test.ts",
     "tsx tests/race-read-ui.test.tsx",
+    "tsx tests/poll-presentation.test.tsx",
     "tsx tests/event-cards.test.tsx",
     "tsx tests/broadcaster-feed.test.ts",
     "tsx tests/broadcast-graphics.test.ts",
