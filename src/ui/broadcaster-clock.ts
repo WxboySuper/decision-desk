@@ -15,12 +15,12 @@ export function earliestStop(...stops: (number | null)[]): number | null {
 /** The countdown moment (5 sim seconds before the polls close) of the next closing the clock must stop at,
  *  skipping closings the producer has released (countdown run, skipped, or played through). Null if none left.
  *  Primary closings count too: each primary closing airs its countdown just like a general-election closing. */
-export function nextClosingStop(game: Game, released: ReadonlySet<number>): number | null {
+export function nextClosingStop(game: Game, released: ReadonlySet<number>, fromT: number = game.t): number | null {
   let best: number | null = null;
   for (const c of game.contests) {
-    if (released.has(c.closeT) || c.closeT <= game.t + EPS) continue;
+    if (released.has(c.closeT) || c.closeT <= fromT + EPS) continue;
     const stop = c.closeT - POLLS_COUNTDOWN_MINUTES;
-    if (stop < game.t - EPS) continue;
+    if (stop < fromT - EPS) continue;
     if (best === null || stop < best) best = stop;
   }
   return best;
