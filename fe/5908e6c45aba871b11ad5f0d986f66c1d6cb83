@@ -1,0 +1,39 @@
+src/ui/whats-new.ts
+  s_84e9f25a0176f5::t_0ef5a0c4e3e1eb 9-14
+CHANGELOG.md
+  s_84e9f25a0176f5::t_d83cbe32433452 23
+src/shared/broadcast-clock.ts
+  s_84e9f25a0176f5::t_b654dbe596693c 115
+src/shared/broadcast-scenario.ts
+  s_84e9f25a0176f5::t_4ba928e6800cc7 11-13,15-17
+src/ui/BroadcasterDesk.tsx
+  s_84e9f25a0176f5::t_c25b645c99bdcd 16,1048-1049,1055,1175
+src/ui/broadcaster-clock.ts
+  s_84e9f25a0176f5::t_5111f1be0716e2 18,21,23
+src/ui/broadcaster-primary.ts
+  s_84e9f25a0176f5::t_aeb2431355ae32 28-41
+src/worker/room.ts
+  s_84e9f25a0176f5::t_7a214f6c5de747 37-38,46,51
+tests/broadcast-clock.test.ts
+  s_84e9f25a0176f5::t_84acc11ecfc357 89-95
+tests/broadcast-cycle-room.test.mjs
+  s_84e9f25a0176f5::t_ed1a2671dbc388 117,170-172,212-226,229
+tests/broadcaster-primary-closings.test.ts
+  s_84e9f25a0176f5::t_b668f01a529c2d 5,100-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fe5908e6c45aba871b11ad5f0d986f66c1d6cb83",
+  "prompts": {},
+  "sessions": {
+    "s_84e9f25a0176f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a1a93489658b1f09f",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
