@@ -113,8 +113,8 @@ export function ProgramPicture({ game, air, station, year, primarySeason, primar
           <OnAirGraphicView presented={presented} game={game} air={air} station={station} primarySeason={primarySeason} leadIn={leadIn} overlayHeld={overlayHeld} animationStartedAt={animationStartedAt} closingDelayMs={stage.phase === 'idle' ? 0 : REVEAL_MS[stage.kind]} onLeadInDone={onLeadInDone} onClosingDone={onClosingDone} onGraphicDone={onGraphicDone} />
         </div>
         {!presented && <ObserverChyron banners={banners} />}
-        <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
       </main>
+      <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
       <BroadcastRail game={air} lt={lt} shot={program} primarySeason={primarySeason} station={station.name} headline={headline} crawlAuto={crawlAuto} crawlLines={crawlLines} />
     </div>
   </ShotContext>;

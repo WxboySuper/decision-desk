@@ -88,8 +88,8 @@ export const TRANSITIONS: { kind: TransitionKind; label: string; hint: string }[
   { kind: 'dissolve', label: 'Dissolve', hint: 'Soft fade through black' },
   { kind: 'stinger', label: 'Stinger', hint: 'Station logo burst, for big moments' },
 ];
-const COVER_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 520 };
-export const REVEAL_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 480 };
+const COVER_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 1100 };
+export const REVEAL_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 900 };
 export type TransitionPhase = 'idle' | 'cover' | 'reveal';
 
 /** Like the observer's stage wipe, but any transition: cover the picture, swap it while hidden, reveal.
@@ -101,7 +101,7 @@ export function useStageTransition() {
   useEffect(() => () => { timers.current.forEach(window.clearTimeout); }, []);
   const run = useCallback((kind: TransitionKind, swap: () => void, after?: () => void): boolean => {
     if (active.current) return false;
-    if (kind === 'cut') { swap(); after?.(); return true; }
+    if (kind === 'cut' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { swap(); after?.(); return true; }
     active.current = true;
     setState({ phase: 'cover', kind });
     timers.current.push(window.setTimeout(() => {

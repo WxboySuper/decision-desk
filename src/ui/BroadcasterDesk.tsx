@@ -290,7 +290,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const [cutTx, setCutTx] = useState<TransitionKind>('wipe');
   const [takeTx, setTakeTx] = useState<TransitionKind | ''>('');
   const [autoReady, setAutoReady] = useState(false);
-  const [callTx, setCallTx] = useState<TransitionKind>('cut');
+  const [callTx, setCallTx] = useState<TransitionKind>('stinger');
   const seed = String((game.scenario as { seed?: string }).seed ?? 'broadcaster');
   const [shelf, setShelf] = useState<ShelfItem[]>(() => link ? [] : loadShelf(seed));
   useEffect(() => { if (!linkRef.current) saveShelf(seed, shelf); }, [seed, shelf]);
@@ -529,7 +529,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const busy = queue.length > 0;
   const enqueue = (items: AirGraphic[], tx: TransitionKind) => {
     if (!items.length || quiet.current) return;
-    items.forEach((item, i) => txFor.current.set(item.id, i === 0 ? tx : 'wipe'));
+    items.forEach(item => txFor.current.set(item.id, tx));
     // Under a take's own cover the first graphic goes on air inside that same transition, not after a second one.
     if (covering.current && queueRef.current.length <= 1) presentFor(items[0]!);
     setQueue(q => [...q, ...items]);
@@ -640,7 +640,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   /** The transition a graphic gets when the take doesn't choose one. */
   function defaultOverlayTx(overlay: OverlaySpec): TransitionKind {
     if (overlay.kind === 'calls') return overlay.style === 'alert' && callTx === 'cut' ? 'stinger' : callTx;
-    return overlay.kind === 'correction' || (overlay.kind === 'closing' && overlay.mode === 'live') ? 'wipe' : callTx;
+    return overlay.kind === 'closing' && overlay.mode === 'live' ? 'wipe' : callTx;
   }
   /** The transition that covers a take: the take's own choice, else its first graphic's, else the picture's. */
   function takeCoverTx(steps: TakeStep[], auto: boolean, explicit: TransitionKind | '' | undefined): TransitionKind {
@@ -655,7 +655,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       airCalls(items, overlay.method, override || (overlay.style === 'alert' && callTx === 'cut' ? 'stinger' : callTx), overlay.style ?? 'cutscene');
     } else if (overlay.kind === 'correction') {
       const item = feedRef.current.items.find(entry => entry.id === overlay.feedId);
-      if (item?.kind === 'retraction') airCorrection(item, overlay.method, override || undefined);
+      if (item?.kind === 'retraction') airCorrection(item, overlay.method, override || callTx);
     } else if (overlay.kind === 'closing') {
       const item = feedRef.current.items.find(entry => entry.kind === 'closing' && entry.closeT === overlay.closeT);
       const states = item?.kind === 'closing' ? item.states : closingsAt(game, overlay.closeT);
