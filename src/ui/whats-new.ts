@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'A control-room look for viewers',
+    items: [
+      'Watching a station now has the same dark top bar, menus and panels as producing one.',
+    ],
+  },
+  {
     title: 'Primary countdowns in shared rooms',
     items: [
       'Rooms now stop and count down at every primary poll closing, as solo nights do.',

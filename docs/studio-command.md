@@ -228,13 +228,10 @@ These are intentionally **not** changed in #187 and are tracked here so the scre
 - **Playing desk (`.studio-app` / `.desk-top`, `.view`, `.card`, `.tbl`, `.detail`, modals):** still the light
   paper desk. Keeps old ink via the light-theme guard so no existing text drops below 4.5:1; replace its light
   surfaces and per-component colors with the Studio Command tokens in #189.
-- **Observer views (`.observer-app`, `.observer-explore-body`, `.observer-tabs`, `.observer-races`,
-  `.observer-detail`):** still the light paper layout outside the broadcast stage; the observer app keeps old ink in
-  the light theme until #190 restyles it.
 - **Start screen, setup, menus, lobbies and dialogs (`.setup`, `.ds-*`, `.menu`, `.modalcard`):** still the light
   paper layout with their own light backgrounds and dark ink; restyle in #191.
-- **Primary and cycle desks (`.primary-app`, `.cycle-stage`, `.observer-primary`):** still the old light desk
-  palette; restyle with the desk screens in #189/#190.
+- **Primary and cycle desks (`.primary-app`, and `.cycle-stage` outside the viewer):** still the old light desk
+  palette; restyle with the desk screens in #189.
 - **Broadcaster control room (`.bcr-app`):** already dark with its own `--bcr-*`/`--shell-*` palette and Arial
   typography; keep readable as-is now, then migrate its panels to Studio Command tokens and bundled fonts in #188.
 - **On-air broadcast graphics (`.bc-stage`, projections, boards):** keep the existing bright reference artwork and
@@ -304,6 +301,13 @@ loaded after the broadcaster-scoped sheets.
   and a delegate ledger layout; primary broadcasts use map-left / candidate-card rail-right.
 - **Chyrons and boards:** lower thirds, ticker, banners, lead-ins, event cards and all broadcast boards use the same
   dark glass surfaces and token text contrast rules.
+
+## Observer viewer (#32)
+
+`src/ui/observer.css` uses only tokens. The viewer's bar, Explore, race panel, credits and primary calendar are dark in
+both themes, like the producer; party fills and the station color stay. Chrome rules are scoped to
+`.observer-app:not(.bcr-frame):not(.bcr-cycle-frame)` so the broadcaster's frames are not touched. The keyboard
+shortcuts dialog is shared with other screens and still follows the site theme.
 
 ## Menus, setup, lobbies and dialogs (#191)
 

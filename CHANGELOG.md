@@ -13,6 +13,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Observer broadcasts use a shuffled music playlist and recorded race, majority and poll closing cues, with credits in the app and audio documentation (#124)
 
 ### Changed
+- The viewer's top bar, menus, race panels, audio credits and primary calendar now use the same dark control-room look as the producer, in both light and dark mode (#126)
 - Race call graphics fade in over a longer sequence and fill the output picture before settling on results (#124)
 
 ### Added
