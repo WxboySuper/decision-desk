@@ -37,5 +37,8 @@ const markup = renderToStaticMarkup(<Ctx.Provider value={{ game, mp: null, selec
 ok(markup.includes('poll-dot-plot'), 'race details render the poll dot plot');
 ok(markup.includes('95% sampling range') && markup.includes('latest poll is'), 'race details render uncertainty and recency labels');
 ok(markup.includes('positive values favor') || markup.includes('Positive values favor'), 'the plot explains which direction favors the leader');
+ok(markup.includes('class="stat-label" tabindex="0" title="Share of expected votes reported so far. This appears after polls close."'), 'vote counted explains the reporting share and can receive keyboard focus');
+ok(markup.includes('class="stat-label" tabindex="0" title="Total votes counted so far across this race&#x27;s reporting areas."'), 'votes reported explains the total and can receive keyboard focus');
+ok(markup.includes('class="stat-label" tabindex="0" title="Current vote margin between the leader and the runner-up. It is not a projection."'), 'lead explains the raw margin and can receive keyboard focus');
 
 console.log(`poll presentation: passed (${checks} checks)`);
