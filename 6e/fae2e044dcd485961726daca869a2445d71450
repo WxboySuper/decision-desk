@@ -1,0 +1,24 @@
+src/ui/Broadcast.tsx
+  s_8a21842b3b2347::t_e9f9777a1f2040 77
+CHANGELOG.md
+  s_8a21842b3b2347::t_713be0eaec998c 13
+tests/chamber-on-air.test.tsx
+  s_8a21842b3b2347::t_51be2df260b1b3 38
+  s_8a21842b3b2347::t_5480cb4c5a6873 36-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6efae2e044dcd485961726daca869a2445d71450",
+  "prompts": {},
+  "sessions": {
+    "s_8a21842b3b2347": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-6e91-7d82-be7f-22adbde32674",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
