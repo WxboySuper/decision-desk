@@ -1,0 +1,41 @@
+src/ui/BroadcasterPrep.tsx
+  s_020e45be8a945d::t_b3a46c96f83f75 93
+src/ui/broadcast-graphics.ts
+  s_020e45be8a945d::t_b3a46c96f83f75 1,271,279,457-479,492
+CHANGELOG.md
+  s_020e45be8a945d::t_b3a46c96f83f75 15
+src/ui/BroadcasterDesk.tsx
+  s_020e45be8a945d::t_b3a46c96f83f75 406
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_020e45be8a945d::t_b3a46c96f83f75 86-87,154-155,230-234
+src/ui/broadcaster-types.ts
+  s_020e45be8a945d::t_b3a46c96f83f75 51
+src/ui/whats-new.ts
+  s_020e45be8a945d::t_b3a46c96f83f75 3-6
+src/worker/broadcast-validation.ts
+  s_020e45be8a945d::t_b3a46c96f83f75 56
+src/ui/broadcast-graphics-types.ts
+  s_020e45be8a945d::t_b3a46c96f83f75 73,150,155
+src/ui/BroadcastBoards.tsx
+  s_020e45be8a945d::t_c03bd672c585e4 270-282,306
+src/ui/broadcast-boards.css
+  s_020e45be8a945d::t_f2611d5988067c 446-452
+tests/broadcast-graphics-preview.tsx
+  s_020e45be8a945d::t_9838fd3ac18267 112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "21c6ba121d2fd05538b20cfd5ceb30d554bb98d7",
+  "prompts": {},
+  "sessions": {
+    "s_020e45be8a945d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aece-4ebf-7921-b994-d102f192d238",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
