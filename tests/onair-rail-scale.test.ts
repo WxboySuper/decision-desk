@@ -22,3 +22,9 @@ assert.match(css, /\.obr-clock\s*\{[^}]*white-space:\s*nowrap/, 'the poll-closin
 assert.match(css, /body:has\(\.studio-app\.observer-app\) \.du-root\s*\{[^}]*top:/, 'the updates button stays off the ticker');
 assert.match(css, /\.observer-main > \.observer-explore-body\s*\{[^}]*align-self:\s*stretch/, 'Explore fills the screen, so its map is visible');
 assert.match(css, /\.mr-race\s*\{\s*grid-template-rows:\s*max\(17%,\s*7cqw\)/, 'the state name is not cut on a wide, short watch screen');
+
+// Boards with no band of their own squeeze back above the banner stack, further for each banner, and only while one is up (#95).
+const cards = readFileSync('src/ui/onair-cards.css', 'utf8');
+const squeeze = [...cards.matchAll(/:has\(> \.observer-chyron \.observer-chyron-banner[^\n]*?> \.bcr-layer:not\(:has\(\.bb-frame,[^\n]*?> :first-child \{ transform: scale\(([\d.]+)\)/g)].map(m => Number(m[1]));
+assert.deepEqual(squeeze, [0.91, 0.845, 0.78], 'one, two and three banners each get their own room');
+console.log('onair banner room: ok');

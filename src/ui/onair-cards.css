@@ -221,6 +221,14 @@
 #root .bcr-frame .bcr-stage:has(> .observer-chyron .observer-chyron-banner:nth-child(3)) .bb-frame.bb-bars-on .bb-layout { grid-template-rows: 13cqh minmax(0, 1fr) 20.5cqh; }
 #root .bcr-frame .bcr-stage:has(> .observer-chyron) .bb-frame.bb-bars-on .bb-page-floating { top: auto; bottom: 1.6cqh; }
 
+/* Every other board (maps, chambers, House, primary) has no band of its own: the whole board squeezes back above the stack, so footers,
+   legends and calendar rows stay readable and nothing is re-flowed or clipped. Full-screen graphics keep the whole frame. */
+#root .bcr-frame .bcr-stage:has(> .observer-chyron) { background: var(--sc-canvas); }
+#root .bcr-frame .bcr-stage:has(> .observer-chyron) > .bcr-layer > :first-child { transform-origin: 50% 0; }
+#root .bcr-frame .bcr-stage:has(> .observer-chyron .observer-chyron-banner) > .bcr-layer:not(:has(.bb-frame, .call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card, .primary-night-open-layer)) > :first-child { transform: scale(0.91); }
+#root .bcr-frame .bcr-stage:has(> .observer-chyron .observer-chyron-banner:nth-child(2)) > .bcr-layer:not(:has(.bb-frame, .call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card, .primary-night-open-layer)) > :first-child { transform: scale(0.845); }
+#root .bcr-frame .bcr-stage:has(> .observer-chyron .observer-chyron-banner:nth-child(3)) > .bcr-layer:not(:has(.bb-frame, .call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card, .primary-night-open-layer)) > :first-child { transform: scale(0.78); }
+
 /* Poll closings: the whole picture, and every closing state on screen at once (no row runs under the footer). */
 #root .bcr-stage .poll-closing-art { width: 100%; height: 100%; max-width: none; max-height: none; aspect-ratio: auto; margin: 0; }
 #root .bcr-stage .poll-closing-state-list:has(> article:nth-child(13)) { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); align-content: stretch; gap: 0.6cqw; margin-top: 0; padding-block: 0.6cqw; min-height: 0; transform: none; }

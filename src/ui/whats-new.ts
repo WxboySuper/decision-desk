@@ -1,6 +1,12 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Banners leave room',
+    items: [
+      'On-air banners no longer cover the figures and dates at the bottom of a board.',
+    ],
+  },
+  {
     title: 'A control-room look for viewers',
     items: [
       'Watching a station now has the same dark top bar, menus and panels as producing one.',
