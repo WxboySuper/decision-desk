@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CycleGame } from '../src/sim/cycle-game';
 import { BALANCE_LAYOUTS, loadBalanceLayout, saveBalanceLayout } from '../src/ui/balance-layout';
@@ -146,6 +147,15 @@ const clinchedSenate = asWeStand([presidency(214, 187), senate(51, 45, 'D'), hou
     }
   }
   ok(orderChecks > 0 && barChecks > 0, 'the primary night bar and ranking checks ran');
+}
+
+// The primary night header kicker wraps to three lines. Keep its line box within the 13cqh header at both broadcast sizes.
+{
+  const css = readFileSync(new URL('../src/ui/broadcast-boards.css', import.meta.url), 'utf8');
+  const rule = css.match(/#root \.bb-kind-primaryNight\.bb-restyled \.bb-kicker\s*\{([^}]*)\}/)?.[1] ?? '';
+  ok(/font-size:\s*calc\(1\.5\s*\*\s*var\(--graphic-unit\)\)/.test(rule), 'primary-night kicker uses a size that fits the header');
+  ok(/line-height:\s*1\.05/.test(rule), 'primary-night kicker keeps a compact line height');
+  ok(/padding-block:\s*calc\(\.25\s*\*\s*var\(--graphic-unit\)\)/.test(rule), 'primary-night kicker keeps vertical padding inside the header');
 }
 
 console.log(`broadcast stand layout: ${checks} checks passed`);
