@@ -1,0 +1,19 @@
+src/ui/Overview.tsx
+  s_edfae1eaec7f4b::t_69eb77fd323723 129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4d49fd44f1c8d66e6a60ce84e01fc89098e1834e",
+  "prompts": {},
+  "sessions": {
+    "s_edfae1eaec7f4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-7d36-7523-b6cc-18781c65da29",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
