@@ -40,6 +40,10 @@ ok(tiles.includes('North Carolina — Governor') && tiles.includes('no governor 
 const overview = render(<Overview game={game}/>);
 ok(overview.includes('Governors elected') && overview.includes('11 races this election'), 'priorities count governor wins without a win threshold');
 ok(!overview.includes('0 to win'), 'governors never display an invented zero-seat threshold');
+race.rivalCalls[0] = { t: 42, cand: 0 };
+game.calls.set(race.id, { contestId: race.id, cand: 0, t: 30, pctIn: .5, verdict: 'pending', points: 0 });
+const rivalBoard = render(<Overview game={game}/>);
+ok(rivalBoard.includes('Rival call board') && rivalBoard.includes('Beacon News called') && rivalBoard.includes('12 min after your desk'), 'rival call board names the station and compares timing when both calls exist');
 // Close evidence alone is guidance; an explicit projection persists on every race view.
 game.t = race.closeT + 60;
 race.votes = race.cands.map((_, index) => index === 0 ? 50_250 : index === 1 ? 49_750 : 0);
