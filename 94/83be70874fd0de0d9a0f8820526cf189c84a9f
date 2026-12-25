@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_020e45be8a945d::t_0df610066210fc 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9483be70874fd0de0d9a0f8820526cf189c84a9f",
+  "prompts": {},
+  "sessions": {
+    "s_020e45be8a945d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aece-4ebf-7921-b994-d102f192d238",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
