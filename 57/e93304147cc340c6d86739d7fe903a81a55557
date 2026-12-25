@@ -1,0 +1,93 @@
+CHANGELOG.md
+  s_824107d21c96f6::t_4d191a5ad88517 12-14
+tests/room-report.test.mjs
+  s_824107d21c96f6::t_61bb4bf91e9b7d 129,131
+  s_824107d21c96f6::t_832ec26ab810e9 135,137,148-150
+  s_824107d21c96f6::t_16ce76cd037869 73,110,114,116,120
+src/shared/protocol.ts
+  s_824107d21c96f6::t_bd063cd4f04b49 99
+  s_824107d21c96f6::t_ccab195d88f8b6 15,100-101,117,144
+scripts/mp-smoke.mjs
+  s_824107d21c96f6::t_999b9e4425f41a 126
+  s_824107d21c96f6::t_bd0235df31d944 212
+src/sim/primary.ts
+  s_824107d21c96f6::t_6f9bec9202dc47 279-281
+src/ui/BroadcastRoom.tsx
+  s_824107d21c96f6::t_d4e2e5ab775fb4 80
+src/worker/index.ts
+  s_824107d21c96f6::t_4d191a5ad88517 63
+src/worker/room.ts
+  s_824107d21c96f6::t_ccab195d88f8b6 1062
+  s_824107d21c96f6::t_ded752193bde75 1046
+tests/multiplayer-v4.test.ts
+  s_824107d21c96f6::t_832ec26ab810e9 69,71,80,87
+src/sim/types.ts
+  s_824107d21c96f6::t_ccab195d88f8b6 227,276
+tests/suites.json
+  s_824107d21c96f6::t_854753dcc3498a 3
+src/sim/engine.ts
+  s_824107d21c96f6::t_7c990ded15ec2f 311
+scripts/measure-counting-v6.ts
+  s_824107d21c96f6::t_b48ce1b80f9d6c 1-41,43-44,46-47,50-54
+  s_824107d21c96f6::t_8465148d21e8a6 42,45,48-49
+docs/scenario-generation.md
+  s_824107d21c96f6::t_97a73308fd4eaf 26
+  s_824107d21c96f6::t_4d191a5ad88517 3,25
+tests/primary-multiplayer.test.ts
+  s_824107d21c96f6::t_c652b1428b9742 141
+tests/broadcast-room.test.mjs
+  s_824107d21c96f6::t_bb24278e9589be 182
+  s_824107d21c96f6::t_4a82a2c36fb067 77
+  s_824107d21c96f6::t_c652b1428b9742 98
+  s_824107d21c96f6::t_9a70a6ebf2427c 99-100,131-132
+  s_824107d21c96f6::t_21c50302bd1704 101
+src/ui/whats-new.ts
+  s_824107d21c96f6::t_2ce06100c944b6 3-6
+tests/random-night.test.ts
+  s_824107d21c96f6::t_c652b1428b9742 68
+  s_824107d21c96f6::t_d1ea805aa0b013 69,72-73
+tests/broadcast-cycle-room.test.mjs
+  s_824107d21c96f6::t_9634544f3f8edb 87
+src/sim/counting-v6.ts
+  s_824107d21c96f6::t_7c990ded15ec2f 23-25,29-32
+  s_824107d21c96f6::t_bd063cd4f04b49 49-50
+  s_824107d21c96f6::t_3df983122b8b75 1-22,26-28,33-48,51-54
+  s_0500b853f9f62a::t_66ab9efb933120 55-58
+tests/sim.test.ts
+  s_824107d21c96f6::t_45f52bd1fd26fe 31-32
+  s_824107d21c96f6::t_832ec26ab810e9 15
+src/sim/generate.ts
+  s_824107d21c96f6::t_97a73308fd4eaf 416
+  s_824107d21c96f6::t_ccab195d88f8b6 15
+src/ui/lab.ts
+  s_824107d21c96f6::t_4d191a5ad88517 19
+  s_824107d21c96f6::t_ccab195d88f8b6 20
+tests/counting-v6.test.ts
+  s_824107d21c96f6::t_ecc11dc48d0ecb 25-29,31,34
+  s_824107d21c96f6::t_9b39e6bc99932d 30,32-33
+  s_824107d21c96f6::t_a876747d445191 1-24,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "57e93304147cc340c6d86739d7fe903a81a55557",
+  "prompts": {},
+  "sessions": {
+    "s_0500b853f9f62a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ad15-08ec-73b0-9fce-9b6505bf1d75",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_824107d21c96f6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ad14-b97b-7523-96bc-8ed29a0b0a06",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
