@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_72d9db66d7b6be::t_c1e0da5a6909a3 1,16,87,114,119,214,218,221,259-260,265,272-273,279,284,286,288,290,293,296,318,357,385
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "87cdf3b818d87328812a207acc981cfeba0ee1f0",
+  "prompts": {},
+  "sessions": {
+    "s_72d9db66d7b6be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5be06b5d8a910aa2",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
