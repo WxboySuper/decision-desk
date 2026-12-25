@@ -1,0 +1,19 @@
+tests/broadcast-rail-ui.test.tsx
+  s_9aa89d0d1ad615::t_518e6e3df9e37f 87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "58ea4ed8ed007aad672a0fee9ec65a2d562ee24e",
+  "prompts": {},
+  "sessions": {
+    "s_9aa89d0d1ad615": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2abba-1e88-75c2-af71-5afed79f84ac",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
