@@ -13,7 +13,7 @@
 .observer-opening-lines p{margin:0;padding:clamp(.8rem,2vh,1.4rem);border-left:.45rem solid var(--sc-cyan,#39b9df);background:linear-gradient(100deg,#14283b,#0c1a29);font:600 clamp(1.2rem,2.7vw,2.65rem)/1.05 var(--sc-font-display,Impact,sans-serif);animation:observerOpeningIn .4s ease both}
 .board-title h1{font-size:clamp(8rem,24vw,24rem);color:var(--sc-gold-text,#f2c75c)}
 .board-title .observer-opening-lines p{font-size:clamp(1.8rem,4vw,4rem)}
-.board-closings h1{font-size:clamp(4rem,10vw,9rem)}
+.board-closings h1{font-size:clamp(2.6rem,min(5vw,8vh),6rem)}.board-closings .opening-close-row{padding-block:.25rem}.board-closings .opening-close-row span{padding-block:.1rem}
 .observer-opening-schedule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1rem;margin-top:clamp(1rem,2.5vh,2rem);min-height:0}
 .opening-close-row{display:grid;grid-template-columns:clamp(6rem,11vw,10rem) minmax(0,1fr);align-items:center;gap:1rem;padding:.5rem .8rem;background:linear-gradient(100deg,#172c40,#0e1b2a);border-left:.35rem solid var(--sc-gold,#e5b83b);min-width:0}
 .opening-close-row>b{font:700 clamp(1.35rem,2.4vw,2.35rem) var(--sc-font-display,Impact,sans-serif);white-space:nowrap}
