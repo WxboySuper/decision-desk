@@ -5,6 +5,10 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     items: ['House races use the same scoreboard as Senate races. State graphics show each district’s candidates, votes and call status.'],
   },
   {
+    title: 'Race summary numbers',
+    items: ['Focus or hover over Vote counted, Votes reported and Lead to see what each number means.'],
+  },
+  {
     title: 'Votes left by county',
     items: ['In Graphics, pick a race to see which counties have the most votes left and how those votes may split.'],
   },

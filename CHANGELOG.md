@@ -13,6 +13,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - House races use the broadcast scoreboard and call animation. State pages show district results before and after returns, and county percentages fit the table (#142)
 
 ### Added
+- Race detail summary labels explain the counted vote share, total votes and current lead (#140)
 - State roundup graphics show reported turnout against the modeled expected total, or say when no estimate is available (#136)
 - The counting report compares pace, first counties and early vote margins across consecutive runs of 2, 5 and 10 nights (#137)
 - The race panel summarizes public polls and shows each poll's margin with a 95% sampling range beside the average (#134)
