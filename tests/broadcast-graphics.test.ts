@@ -212,6 +212,8 @@ for (const seed of ['BCR-GFX-1', 'BCR-GFX-2']) {
       };
       ok(counted.rows.length <= 6 && counted.rows.every((row, i, all) => (!i || impact(all[i - 1]) >= impact(row)) &&
         row.leader.votes > 0 && row.remainingVotes > 0 && row.pctIn < 1 && !onAir.game.calls.has(row.contestId)), 'Still counting ranks up to six uncalled races with outstanding votes by impact');
+      ok(counted.rows.every(row => row.requiredShare === null || Math.abs(row.requiredShare -
+        (row.remainingVotes + row.leader.votes - row.runnerUp!.votes + 1) / (2 * row.remainingVotes)) < 1e-9), 'trailing candidate needs over half of the remaining top-two vote');
       ok(coming === null || coming.closeT > game.t, 'coming up selects a future poll close');
       ok(stand.chambers.length === 4 && stand.t === game.t && pickupRows.rows.every((r,i,a)=>i===0||a[i-1].t>=r.t), 'standing and pickup board shapes/order');
       ok(topOfHour(game,onAir.game,0).toT === game.t && watchlist(game,onAir.game,game.contests.slice(0,3).map(c=>c.id)).rows.length === 3, 'top-of-hour and watchlist shapes');
