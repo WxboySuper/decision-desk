@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
+- Race detail summary labels explain the counted vote share, total votes and current lead (#140)
 - The race panel summarizes public polls and shows each poll's margin with a 95% sampling range beside the average (#134)
 - The race panel and broadcast desk explain what feeds model confidence, including poll-free races (#133)
 

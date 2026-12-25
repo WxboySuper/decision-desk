@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Race summary numbers',
+    items: ['Focus or hover over Vote counted, Votes reported and Lead to see what each number means.'],
+  },
+  {
     title: 'Votes left by county',
     items: ['In Graphics, pick a race to see which counties have the most votes left and how those votes may split.'],
   },
