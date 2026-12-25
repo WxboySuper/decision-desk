@@ -134,7 +134,7 @@ export type TopOfHourData = {
 /** watchlist: the races the producer flagged in prep, as a results table. */
 export type WatchlistData = { rows: RaceRow[] };
 /** stateRoundup: every race in one state (President, Senate, governor, House) on one board. */
-export type StateRoundupData = { state: string; stateName: string; pctIn: number; rows: RaceRow[] };
+export type StateRoundupData = { state: string; stateName: string; pctIn: number; turnout?: number | null; expectedTurnout?: number | null; rows: RaceRow[] };
 
 export type BoardData =
   | { kind: 'asWeStand'; data: AsWeStandData }
