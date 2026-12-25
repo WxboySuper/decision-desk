@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_6417482055089c 12-14
+src/ui/BroadcastRail.tsx
+  s_55a6ce4d6e8c2d::t_cea4ae77a37fc5 199
+src/ui/broadcast-boards.css
+  s_55a6ce4d6e8c2d::t_02232b0c83e06a 338
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_8161905f9334bd 6-10
+tests/broadcast-rail-ui.test.tsx
+  s_55a6ce4d6e8c2d::t_bbfe2f44d2de2e 87
+tests/broadcast-stand-layout.test.tsx
+  s_55a6ce4d6e8c2d::t_d60271a884b2db 2,152-160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "86a14c598c81b8edfec15fd49f01792fbfb41e5a",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
