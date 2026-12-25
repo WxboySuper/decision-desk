@@ -196,7 +196,7 @@ function DelegateSlide({ game, party }: { game: Game; party?: PrimaryParty }): R
 /** The state (or race) line in the closing box: sized to fit the box's width, so the name shows whole. */
 function PollName({ text }: { text: string }): ReactNode {
   const name = text.toUpperCase();
-  return <i style={{ fontSize: railNameSize(name, 1.8, 0) }}>{name}</i>;
+  return <i style={{ fontSize: railNameSize(name, 1.5, 0) }}>{name}</i>;
 }
 
 /** The yellow box: the next poll closing and its countdown, or call progress once every poll has closed. */

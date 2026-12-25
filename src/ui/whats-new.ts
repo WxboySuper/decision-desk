@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Primary night graphics fit',
+    items: ['The primary night board header and poll-closing state name stay inside the frame at 720p and 1080p.'],
+  },
+  {
     title: 'Banners leave room',
     items: [
       'On-air banners no longer cover the figures and dates at the bottom of a board.',

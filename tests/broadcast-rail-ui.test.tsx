@@ -84,5 +84,6 @@ ok(title === placeOf(longest).toUpperCase(), "the longest place name shows whole
 ok(/<small[^>]*>(PRESIDENT|SENATE|HOUSE|GOVERNOR)[^<]*% IN<\/small>/.test(three), "the office and the count sit on the line below the place");
 ok(/class="rail-name" style="font-size:min\(/.test(three), "a candidate surname is sized to fit its segment");
 ok(/<i style="font-size:min\(/.test(three), "the closing box state name is sized to fit its box");
+ok(three.includes('font-size:min(1.5rem'), 'the closing state name uses a size that fits the poll box');
 
 console.log(`broadcast rail UI: ${checks} checks passed`);
