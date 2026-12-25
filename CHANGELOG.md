@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Added
+- Choose your default broadcast views in Controls. The game also remembers switches you make on the broadcast (#131)
+
 ### Fixed
 - The primary night board's header and poll-closing label now stay inside the frame at 720p and 1080p (#129)
 

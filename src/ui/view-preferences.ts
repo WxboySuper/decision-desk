@@ -13,10 +13,14 @@ const listeners = new Set<() => void>();
 let current = { ...DEFAULT_VIEW_PREFERENCES };
 type Field = keyof ViewPreferences;
 
+export function readViewPreference(key: Field, storage: Pick<Storage, 'getItem'>) {
+  const value = storage.getItem(keys[key]);
+  return value === alternatives[key] ? value : 'map';
+}
+
 function load(key: Field) {
   try {
-    const value = localStorage.getItem(keys[key]);
-    current = { ...current, [key]: value === alternatives[key] ? value : 'map' };
+    current = { ...current, [key]: readViewPreference(key, localStorage) };
   } catch { /* Keep the session value. */ }
 }
 const fields = Object.keys(keys) as Field[];

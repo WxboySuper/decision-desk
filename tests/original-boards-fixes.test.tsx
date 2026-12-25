@@ -1,4 +1,4 @@
-import { sessionDisplay } from '../src/ui/ChamberGraphic';
+import { setViewPreference } from '../src/ui/view-preferences';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { ComponentProps, ReactNode } from 'react';
@@ -95,7 +95,7 @@ function polygonsOverlap(a: [number, number][], b: [number, number][]) {
   return true;
 }
 for (const [kind, view, width, height] of [['senate', 'senate', 29, 21], ['house', 'house', 13, 10]] as const) {
-  sessionDisplay[view === 'senate' ? 'SEN' : 'HOU'] = 'chamber';
+  setViewPreference(view === 'senate' ? 'senateBroadcast' : 'houseBroadcast', 'chamber');
   const markup = view === 'house' ? render(<HouseGraphic game={game} clean initialNationalStyle="semicircle"/>) : board(null, { clean: true }, view);
   const plate = /class="chamber-center-plate"[^>]*>[\s\S]*?<rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.-]+)" height="([\d.-]+)"/.exec(markup);
   ok(plate, `${kind}: chamber center plate renders`);
