@@ -9,6 +9,10 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Added
+- The race panel summarizes public polls and shows each poll's margin with a 95% sampling range beside the average (#134)
+- The race panel and broadcast desk explain what feeds model confidence, including poll-free races (#133)
+
 ### Sim
 - New general-election nights vary each state's reporting pace and delay one large county by hours; generations 1-5 still replay unchanged (#132)
 ### Added
