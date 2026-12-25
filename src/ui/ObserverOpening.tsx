@@ -26,12 +26,17 @@ export function ObserverOpening({ game, onDone }: { game: Game; onDone: () => vo
   return <section className="observer-opening" aria-label="Election night opening" aria-live="polite" data-beat={beat.id}>
     <div className="observer-opening-grid" aria-hidden="true" />
     <div className="observer-opening-content" key={beat.id}>
-      <div className="observer-opening-brand"><span>DD</span><b>DECISION DESK</b></div>
-      <p className="observer-opening-eyebrow">{beat.eyebrow}</p>
-      <h1>{beat.title}</h1>
-      <div className={`observer-opening-lines${beat.id === 'closings' ? ' is-schedule' : ''}`}>
-        {beat.lines.map(line => <p key={line}>{line}</p>)}
-      </div>
+      <header className="observer-opening-brand"><img src="/broadcast/decision-desk-mark.svg" alt=""/><b>DECISION DESK</b><span>ELECTION NIGHT {game.scenario.env.year}</span></header>
+      <main className={`observer-opening-board board-${beat.id}`}>
+        <p className="observer-opening-eyebrow">{beat.eyebrow}</p>
+        <h1>{beat.title}</h1>
+        {beat.id === 'closings' ? <div className="observer-opening-schedule">{beat.lines.map(line => {
+          const [time, states = ''] = line.split(/\s{2,}/);
+          return <div className="opening-close-row" key={line}><b>{time}</b><div>{states.split(' · ').map(state => <span key={state}>{state}</span>)}</div></div>;
+        })}</div> : <div className="observer-opening-lines">{beat.lines.map((line, i) => <p key={line} className={`opening-line line-${i}`}>{line}</p>)}</div>}
+        {beat.id === '270' && <div className="opening-270"><div><i/><i/><i/><i/></div><b>270</b><span>ELECTORAL VOTES TO WIN</span></div>}
+        {beat.id === 'balance' && <div className="opening-seat-bars"><div><b>HOUSE</b><span><i className="d"/><i className="r"/></span><strong>218 to control</strong></div><div><b>SENATE</b><span><i className="d"/><i className="r"/></span><strong>50 / 51 seats</strong></div></div>}
+      </main>
       <div className="observer-opening-progress" aria-label={`Part ${index + 1} of ${beats.length}`}>
         {beats.map((item, i) => <i key={item.id} className={i <= index ? 'on' : ''} />)}
       </div>
