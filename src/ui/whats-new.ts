@@ -1,8 +1,13 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+<<<<<<< HEAD
     title: 'Race summary numbers',
     items: ['Focus or hover over Vote counted, Votes reported and Lead to see what each number means.'],
+=======
+    title: 'Fresh vote updates',
+    items: ['Broadcast race graphics show when the latest vote batch arrived, its size and which candidate it favored.'],
+>>>>>>> 889d1c7 (feat: show reported vote batches on broadcast maps)
   },
   {
     title: 'Votes left by county',

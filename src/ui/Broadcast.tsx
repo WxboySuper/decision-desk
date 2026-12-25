@@ -97,7 +97,7 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
   const liveCandidates = contest ? liveOrder.map(i => presidentialNominee(game, contest, contest.cands[i])) : candidates;
   const labelSwitcher = <button type="button" aria-pressed={nationalLabels} onClick={() => setNationalLabels(v => !v)}>Labels</button>;
   const nationalSwitcher = <><nav className="chamber-view-switch" aria-label="National map detail"><button type="button" aria-pressed={nationalDetail === 'states'} onClick={() => setNationalDetail('states')}>States</button><button type="button" aria-pressed={nationalDetail === 'counties'} onClick={() => setNationalDetail('counties')}>Counties</button>{nationalDetail === 'states' && <button type="button" aria-pressed={nationalCallsOnly} onClick={() => setNationalCallsOnly(v => !v)}>{nationalCallsOnly ? 'Calls' : 'Live leads'}</button>}{labelSwitcher}</nav>{presidentialSwitcher}</>;
-  return <MapResults contest={contest} kind={kind} year={year} time={time.time} clean={clean} className={className} showFooter={landing}
+  return <MapResults contest={contest} kind={kind} year={year} time={time.time} simT={game.t} clean={clean} className={className} showFooter={landing}
     counted={counted} total={contest?.total ?? total} band={band ?? 'ELECTION NIGHT'} caption={caption} needed={tally.needed} otherTally={tally.called[2]} onNational={() => select(null)}
     candidates={liveCandidates.map((candidate, row) => {
       const index = liveOrder[row];

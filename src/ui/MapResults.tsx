@@ -3,6 +3,7 @@ import type { Candidate, Contest } from '../sim/types';
 import { fmtVotes, kindLabel } from './format';
 import { fitNameCqw } from './name-fit';
 import { RoadTo270Mark } from './RoadTo270Mark';
+import { BatchFreshness } from './BatchFreshness';
 
 export interface MapResultCandidate {
   candidate: Candidate;
@@ -22,11 +23,12 @@ const COLORS: Record<string, [string, string]> = {
 };
 
 /** Shared live and post-projection results artwork; animation reels stay separate. */
-export function MapResults({ contest, kind, year, time, candidates, counted, total, band, caption, map, modes, displaySwitch, clean, className, needed, otherTally = 0, onNational, detailView = 'map', officeLabel, showFooter = false, footerLabel }: {
+export function MapResults({ contest, kind, year, time, simT = 0, candidates, counted, total, band, caption, map, modes, displaySwitch, clean, className, needed, otherTally = 0, onNational, detailView = 'map', officeLabel, showFooter = false, footerLabel }: {
   contest?: Contest;
   kind: 'PRES' | 'SEN' | 'HOU' | 'GOV';
   year: string;
   time: string;
+  simT?: number;
   candidates: MapResultCandidate[];
   counted: number;
   total: number;
@@ -61,6 +63,7 @@ export function MapResults({ contest, kind, year, time, candidates, counted, tot
         <div className="mr-reporting"><b>{percentIn.toFixed(1)}<small>% IN</small></b><span><i style={{ width: `${percentIn}%` }}/></span></div>
       </>}
     </header>
+    <BatchFreshness contest={contest} now={simT}/>
     <aside className="mr-scoreboard" aria-label={national ? 'Electoral vote totals' : 'Current race results'}>
       {!national && <>
         <div className="mr-statewide">{contest.kind === 'HOU' ? 'DISTRICTWIDE' : 'STATEWIDE'}</div>

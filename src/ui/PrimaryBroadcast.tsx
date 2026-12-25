@@ -80,7 +80,7 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
   if (projection && contest) {
     const allocation = contest.primary!.downBallot ? primaryRule(contest).toUpperCase() : `${contest.primary!.delegates} DELEGATES · ${primaryRule(contest)}`;
     const primaryLabel = `${sideWord ? `${sideWord.toUpperCase()} ` : ''}${contest.kind === 'SEN' ? 'SENATE PRIMARY' : contest.kind === 'GOV' ? 'GOVERNOR PRIMARY' : contest.kind === 'HOU' ? 'HOUSE PRIMARY' : 'PRIMARY'}`;
-    return <MapResults contest={contest} kind={contest.kind === 'PRES_CD' ? 'PRES' : contest.kind} officeLabel={primaryLabel} year={year} time={`${date.day.toUpperCase()} ${year} · ${date.time}`}
+    return <MapResults contest={contest} kind={contest.kind === 'PRES_CD' ? 'PRES' : contest.kind} officeLabel={primaryLabel} year={year} time={`${date.day.toUpperCase()} ${year} · ${date.time}`} simT={game.t}
       clean className="primary-map-results" showFooter needed={standing.needed} counted={contest.pctIn} total={contest.total}
       band="PROJECTED WINNER" caption={`${caption} ${allocation}`} footerLabel={allocation}
       candidates={[projection.index, ...order.filter(index => index !== projection.index)].map(index => ({
