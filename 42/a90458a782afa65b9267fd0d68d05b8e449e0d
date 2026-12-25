@@ -1,0 +1,23 @@
+src/ui/Overview.tsx
+  s_f26fb2bb22d1f4::t_e3856f0c2b558e 4,68-70,122-133
+CHANGELOG.md
+  s_f26fb2bb22d1f4::t_8c3149cf1e464e 13
+tests/governor-ui.test.tsx
+  s_f26fb2bb22d1f4::t_36507db09d633b 43-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42a90458a782afa65b9267fd0d68d05b8e449e0d",
+  "prompts": {},
+  "sessions": {
+    "s_f26fb2bb22d1f4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-8895-74a1-a70e-22c00d2b4de6",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
