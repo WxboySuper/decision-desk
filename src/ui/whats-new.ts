@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Rival call board',
+    items: ['The overview lists the latest calls from rival networks and how they compare with your desk.'],
+  },
+  {
     title: 'Votes left by county',
     items: ['In Graphics, pick a race to see which counties have the most votes left and how those votes may split.'],
   },
