@@ -1,0 +1,19 @@
+tests/house-graphic-views.test.tsx
+  s_78b16e01b0cfeb::t_633c3e79d29e6b 1-2,23,31-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ea2841aae1f82a9f15712dde3f34c05b39dc0c55",
+  "prompts": {},
+  "sessions": {
+    "s_78b16e01b0cfeb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-81e2-7120-8944-45e064a04787",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
