@@ -1,0 +1,32 @@
+src/ui/poll-presentation.ts
+  s_e6c85ed34ec314::t_a3577067429bd1 31-33
+  s_e6c85ed34ec314::t_2f3995b06bc1d8 1-30,34-60
+src/ui/styles.css
+  s_e6c85ed34ec314::t_240043445bc756 218-231
+tests/suites.json
+  s_e6c85ed34ec314::t_92cfc223344ddf 112,231
+src/ui/whats-new.ts
+  s_e6c85ed34ec314::t_114125df7d5f85 3-6
+src/ui/RaceDetail.tsx
+  s_e6c85ed34ec314::t_26bbecc3d7fe75 10,76,84-85,120-162
+CHANGELOG.md
+  s_e6c85ed34ec314::t_c9c4b5dd0fa7a1 12-14
+tests/poll-presentation.test.tsx
+  s_e6c85ed34ec314::t_9964fae8ffd3b3 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bc3467dd5821eb367f2e545331e2d9af47f03af9",
+  "prompts": {},
+  "sessions": {
+    "s_e6c85ed34ec314": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aeca-8caf-72d3-b96b-27959bbb06be",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
