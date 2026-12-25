@@ -1,0 +1,32 @@
+tests/view-preferences.test.tsx
+  s_ba07ce28b1b697::t_7a6d24b6578934 1-6,13-48
+  s_ba07ce28b1b697::t_0d8b4eee674771 7-12
+tests/broadcast-primary-seats.test.ts
+  s_ba07ce28b1b697::t_7a6d24b6578934 4,63-65
+CHANGELOG.md
+  s_ba07ce28b1b697::t_e71963d5323163 12-14
+src/ui/view-preferences.ts
+  s_ba07ce28b1b697::t_40b256f136df01 16-20,23
+src/ui/whats-new.ts
+  s_ba07ce28b1b697::t_90515860470605 3-6
+tests/original-boards-fixes.test.tsx
+  s_ba07ce28b1b697::t_69736279364842 1,98
+tests/suites.json
+  s_ba07ce28b1b697::t_ca9002a8e0d23e 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5be5feb94d16719c532cb267d4992605367d0982",
+  "prompts": {},
+  "sessions": {
+    "s_ba07ce28b1b697": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ad30-e069-75b0-8b25-812fd36beacd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
