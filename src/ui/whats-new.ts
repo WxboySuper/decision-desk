@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'What the trailing candidate needs',
+    items: ['The Still counting graphic now shows the share of the remaining vote the second-place candidate needs to take the lead.'],
+  },
+  {
     title: 'Election night opens at the desk',
     items: ['A new viewer night starts with the Decision Desk theme, poll closing schedule, races to watch, balance of power and the road to 270. Skip it any time.'],
   },
