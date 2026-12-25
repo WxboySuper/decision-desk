@@ -7,6 +7,7 @@ import { activeCall, CandRows, pLabel, PctBar } from './common';
 import { useUi } from './store';
 import { RaceNotes } from './RaceNotes';
 import { gameRaceDeskStatus } from './election-bulletins';
+import { pollRecency, summarizePolls, type PollSummary } from './poll-presentation';
 import { LatestDrops, VoteTypes } from './VoteFlow';
 import {
   fmtClock,
@@ -72,6 +73,7 @@ function MarginChart({ c }: { c: Contest }) {
 function PollBlock({ game, c }: { game: Game; c: Contest }) {
   const closed = game.t >= c.closeT;
   const top = c.cands.map((_, i) => i).slice(0, 3);
+  const summary = summarizePolls(c.polls, c.cands);
   return (
     <div className="pollblock">
       <h5>Pre-election polling · {ratingLabel(c)}</h5>
@@ -79,11 +81,8 @@ function PollBlock({ game, c }: { game: Game; c: Contest }) {
         <p className="muted small">No public polling in this race. Ratings come from fundamentals only.</p>
       ) : (
         <>
-          {c.pollAvg && (
-            <p className="pavg">
-              Average of {c.polls.length}: <b>{marginText(c.pollAvg, c.cands)}</b>
-            </p>
-          )}
+          {summary && <PollSummaryLine summary={summary} />}
+          {summary && <PollDotPlot summary={summary} />}
           <table className="mini">
             <tbody>
               {c.polls.slice(0, 8).map((p, i) => (
@@ -116,6 +115,49 @@ function PollBlock({ game, c }: { game: Game; c: Contest }) {
       ) : null}
     </div>
   );
+}
+
+function signedMargin(value: number): string {
+  return `${value >= 0 ? '+' : '−'}${Math.abs(value).toFixed(1)} pts`;
+}
+
+function PollSummaryLine({ summary }: { summary: PollSummary }) {
+  return <p className="poll-summary" aria-label={`${summary.leader.last} leads the poll average by ${Math.abs(summary.margin).toFixed(1)} points, from ${summary.count} polls; ${pollRecency(summary.newestDaysOut)}`}>
+    <b>{summary.leader.last}</b> leads the average by <b>{Math.abs(summary.margin).toFixed(1)} points</b> across {summary.count} public poll{summary.count === 1 ? '' : 's'}.
+    <span>{pollRecency(summary.newestDaysOut)}.</span>
+  </p>;
+}
+
+function PollDotPlot({ summary }: { summary: PollSummary }) {
+  const width = 360;
+  const left = 88;
+  const right = 12;
+  const rowHeight = 30;
+  const height = 38 + summary.points.length * rowHeight;
+  const extent = Math.max(5, ...summary.points.map(point => Math.abs(point.low)), ...summary.points.map(point => Math.abs(point.high)), Math.abs(summary.low), Math.abs(summary.high));
+  const bound = Math.ceil(extent / 5) * 5;
+  const x = (value: number) => left + (value + bound) / (bound * 2) * (width - left - right);
+  const zero = x(0);
+  const averageY = 20;
+  return <div className="poll-plot-wrap">
+    <p className="poll-plot-title">Poll margin and 95% sampling range <span>{summary.leader.last} over {summary.runnerUp.last}</span></p>
+    <svg className="poll-dot-plot" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Poll margin dot plot. Zero is even. Positive values favor ${summary.leader.last}. The average is ${signedMargin(summary.margin)} with a 95 percent sampling range from ${signedMargin(summary.low)} to ${signedMargin(summary.high)}.`}>
+      <line x1={zero} x2={zero} y1="9" y2={height - 6} className="poll-plot-zero" />
+      {summary.points.map((point, index) => {
+        const y = 38 + index * rowHeight;
+        return <g key={`${point.poll.pollster}-${index}`}>
+          <text x="0" y={y + 4} className="poll-plot-label">{point.poll.pollster}</text>
+          <text x={width - right} y={y + 4} textAnchor="end" className="poll-plot-days">{point.poll.daysOut}d ago</text>
+          <line x1={x(point.low)} x2={x(point.high)} y1={y} y2={y} className="poll-plot-range" />
+          <circle cx={x(point.margin)} cy={y} r="4" className="poll-plot-dot" />
+        </g>;
+      })}
+      <line x1={x(summary.low)} x2={x(summary.high)} y1={averageY} y2={averageY} className="poll-plot-average-range" />
+      <path d={`M ${x(summary.margin)} ${averageY - 6} L ${x(summary.margin) + 6} ${averageY} L ${x(summary.margin)} ${averageY + 6} L ${x(summary.margin) - 6} ${averageY} Z`} className="poll-plot-average" />
+      <text x="0" y={averageY + 4} className="poll-plot-label">Average</text>
+    </svg>
+    <p className="poll-plot-footnote">Positive values favor {summary.leader.last}. Ranges show sampling error only.</p>
+  </div>;
 }
 
 function RaceSection({ label, hint, children }: { label: string; hint: string; children: ReactNode }) {

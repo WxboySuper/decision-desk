@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Polls at a glance',
+    items: ['Race details summarize the public poll leader, margin, count and newest poll, with a dot plot showing poll margins and sampling ranges.'],
+  },
+  {
     title: 'Counting changes from state to state',
     items: ['On new general-election nights, every state gets its own reporting pace, and one large county is delayed for hours.'],
   },
