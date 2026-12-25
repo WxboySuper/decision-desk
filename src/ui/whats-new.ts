@@ -5,6 +5,10 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     items: ['House races use the same scoreboard as Senate races. State graphics show each district’s candidates, votes and call status.'],
   },
   {
+    title: 'Rival call board',
+    items: ['The overview lists the latest calls from rival networks and how they compare with your desk.'],
+  },
+  {
     title: 'Race summary numbers',
     items: ['Focus or hover over Vote counted, Votes reported and Lead to see what each number means.'],
   },
