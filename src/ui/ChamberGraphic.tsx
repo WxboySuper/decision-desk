@@ -62,15 +62,15 @@ function seatDetail(game: Game, seat: Seat): string {
   return `${seat.label} · ${fmtVotes(contest.total)} votes · ${fmtPct(contest.pctIn, 0)} counted`;
 }
 
-/** Map is the default; a player's own switch lasts until the app is closed. */
-export const sessionDisplay: Partial<Record<'SEN' | 'HOU', 'chamber' | 'map'>> = {};
+import { useViewPreferences, setViewPreference } from './view-preferences';
 
 export function ChamberGraphic({ game, kind, clean = false, onOpenState }: { game: Game; kind: 'SEN' | 'HOU'; clean?: boolean; onOpenState?: (state: string) => void }) {
   const version = useGameVersion(game);
   const parent = useUi();
   const { select } = parent;
-  const [display, setDisplayState] = useState<'chamber' | 'map'>(() => sessionDisplay[kind] ?? 'map');
-  const setDisplay = (next: 'chamber' | 'map') => { sessionDisplay[kind] = next; setDisplayState(next); };
+  const field = kind === 'SEN' ? 'senateBroadcast' : 'houseBroadcast';
+  const display = useViewPreferences()[field];
+  const setDisplay = (next: 'chamber' | 'map') => setViewPreference(field, next);
   const [mapSelected, setMapSelected] = useState<string | null>(null);
   const mapCtx = useMemo(() => ({ ...parent, selected: mapSelected, select: setMapSelected }), [parent, mapSelected]);
   const [hovered, setHovered] = useState<Seat | null>(null);

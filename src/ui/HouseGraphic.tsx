@@ -7,6 +7,7 @@ import { ChamberGraphic } from './ChamberGraphic';
 import { useUi } from './store';
 import { requestHouseDistrictZoom, useMapZoomRequest } from './live-zoom';
 
+import { useViewPreferences, setViewPreference } from './view-preferences';
 export type HouseGraphicView = 'national' | 'state' | 'district';
 type NationalStyle = 'map' | 'tiles' | 'semicircle';
 export const HOUSE_DISTRICTS_PER_PAGE = 12;
@@ -14,13 +15,18 @@ export function houseDistrictPageCount(count: number, pageSize = HOUSE_DISTRICTS
 export function houseDistrictPage<T>(items: readonly T[], page: number, pageSize = HOUSE_DISTRICTS_PER_PAGE) { return items.slice(page * pageSize, (page + 1) * pageSize); }
 
 /** Shared House presentation and navigation for the desk, broadcast and graphics library. */
-export function HouseGraphic({ game, clean = false, initialView = 'national', initialNationalStyle = 'map', initialState, initialDistrictId }: {
+export function HouseGraphic({ game, clean = false, initialView = 'national', initialNationalStyle, initialState, initialDistrictId }: {
   game: Game; clean?: boolean; initialView?: HouseGraphicView; initialNationalStyle?: NationalStyle; initialState?: string; initialDistrictId?: string;
 }) {
   const ui = useUi();
   const zoomRequest = useMapZoomRequest();
   const [view, setView] = useState<HouseGraphicView>(initialView);
-  const [style, setStyle] = useState<NationalStyle>(initialNationalStyle);
+  const { houseBroadcast, houseResults } = useViewPreferences();
+  const style = initialNationalStyle ?? (houseBroadcast === 'chamber' ? 'semicircle' : houseResults);
+  function setStyle(next: NationalStyle) {
+    if (next !== 'semicircle') setViewPreference('houseResults', next);
+    setViewPreference('houseBroadcast', next === 'semicircle' ? 'chamber' : 'map');
+  }
   const [state, setState] = useState(initialState ?? '');
   const [districtId, setDistrictId] = useState(initialDistrictId ?? '');
   const [page, setPage] = useState(0);

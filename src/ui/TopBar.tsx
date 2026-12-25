@@ -1,3 +1,4 @@
+import { useViewPreferences, setViewPreference } from './view-preferences';
 import { useEffect, useRef, useState } from 'react';
 import { Game, SPEEDS } from '../sim/engine';
 import { clockParts, SPEED_LABELS } from './format';
@@ -12,6 +13,7 @@ export function TopBar({ game, onNew, hidden = false, onTutorial }: { game: Game
   const [skipCalledRaces, setSkipCalledRaces] = useState(() => {
     try { return localStorage.getItem('dd-skip-called-races') === 'true'; } catch { return false; }
   });
+  const defaults = useViewPreferences();
   const [menu, setMenu] = useState<'controls' | 'game' | null>(null);
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -47,6 +49,14 @@ export function TopBar({ game, onNew, hidden = false, onTutorial }: { game: Game
         <button className="btn desk-next" onClick={() => game.stepNextBatch()} disabled={fin} title="Process the next batch of votes (→)">Next returns →</button>
       </div>}
       <div className="menuwrap"><button className="btn ghost" aria-expanded={menu === 'controls'} onClick={() => setMenu(menu === 'controls' ? null : 'controls')}>Controls ▾</button>{menu === 'controls' && <div className="menu desk-popover">
+        <details>
+          <summary>Default views</summary>
+          {([['houseBroadcast', 'House', 'chamber', 'Semicircle'], ['senateBroadcast', 'Senate', 'chamber', 'Semicircle'],
+            ['presidential', 'President', 'totals', 'Totals'], ['houseResults', 'House results', 'tiles', 'Tiles']] as const).map(([key, label, option, title]) =>
+            <label key={key}>{label} <select value={defaults[key]} onChange={e => setViewPreference(key, e.target.value === option ? option : 'map')}>
+              <option value="map">Map</option><option value={option}>{title}</option>
+            </select></label>)}
+        </details>
         <h3>Run the night</h3>
         <label><input type="checkbox" checked={skipCalledRaces} onChange={e => {
           const value = e.target.checked;
