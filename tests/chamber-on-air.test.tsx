@@ -33,5 +33,8 @@ ok(!governors.includes('<button'), 'on air the governors picture renders no butt
 const presBoard = render(<Broadcast game={game} clean />);
 ok(!presBoard.includes('>Map<') && !presBoard.includes('>Totals<'), 'on air the president picture has no Map/Totals switch');
 ok(!presBoard.includes('>Labels<'), 'on air the president picture has no Labels switch');
+const houseBoard = render(<Ctx.Provider value={{ ...ui, view: 'house' } as UiCtx}><Broadcast game={game} clean /></Ctx.Provider>);
+ok(houseBoard.includes('ROAD TO 218'), 'the on-air House balance names the 218-seat control target');
+ok(houseBoard.includes('>435<'), 'the on-air House balance shows the full seat count');
 
 console.log(`chamber on-air controls: ${checks} checks passed`);
