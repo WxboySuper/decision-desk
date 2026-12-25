@@ -1,3 +1,4 @@
+import { CallEntrance } from './CallEntrance';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Game } from '../sim/engine';
 import { Portrait } from './Broadcast';
@@ -27,12 +28,18 @@ function prepareSharedAssets(): Promise<void> {
   ]).then(() => {});
 }
 
-export function PresidentialProjection({ game, announcement, remaining = 1, finishOnClose = false, onContinue, network = game.scenario.network, artworkNetwork, autoAdvance = false, continueLabel, embedded = false }: {
+type PresidentialProjectionProps = {
   /** Play inside the broadcast stage instead of as a full-screen cutscene: no controls, no focus trap. */
   embedded?: boolean;
   network?: string; artworkNetwork?: string; autoAdvance?: boolean; continueLabel?: string;
   game: Game; announcement: PresidentialAnnouncement; remaining?: number; finishOnClose?: boolean; onContinue: () => void;
-}) {
+};
+
+export function PresidentialProjection(props: PresidentialProjectionProps) {
+  return <CallEntrance embedded={props.embedded} station={props.artworkNetwork ?? props.network ?? props.game.scenario.network}><PresidentialProjectionDialog {...props} /></CallEntrance>;
+}
+
+function PresidentialProjectionDialog({ game, announcement, remaining = 1, finishOnClose = false, onContinue, network = game.scenario.network, artworkNetwork, autoAdvance = false, continueLabel, embedded = false }: PresidentialProjectionProps) {
   const { candidate, electoralVotes, decisiveContestId } = announcement;
   const [replay, setReplay] = useState(0);
   const [preparedCandidate, setPreparedCandidate] = useState<string | null>(null);

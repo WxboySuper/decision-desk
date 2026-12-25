@@ -88,7 +88,11 @@ export const TRANSITIONS: { kind: TransitionKind; label: string; hint: string }[
   { kind: 'dissolve', label: 'Dissolve', hint: 'Soft fade through black' },
   { kind: 'stinger', label: 'Stinger', hint: 'Station logo burst, for big moments' },
 ];
-const COVER_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 1100 };
+export function StationStinger({ phase, station }: { phase: TransitionPhase; station: string }) {
+  return <div className={'bcr-stinger is-' + phase} aria-hidden="true"><i /><b>{station}</b></div>;
+}
+
+export const COVER_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 1100 };
 export const REVEAL_MS: Record<TransitionKind, number> = { cut: 0, wipe: 420, push: 380, dissolve: 360, stinger: 900 };
 export type TransitionPhase = 'idle' | 'cover' | 'reveal';
 
@@ -119,7 +123,7 @@ export function useStageTransition() {
 export function TransitionOverlays({ phase, kind, station }: { phase: TransitionPhase; kind: TransitionKind; station: string }) {
   return <>
     <div className={'observer-wipe is-' + (kind === 'wipe' ? phase : 'idle')} aria-hidden="true"><i /></div>
-    <div className={'bcr-stinger is-' + (kind === 'stinger' ? phase : 'idle')} aria-hidden="true"><i /><b>{station}</b></div>
+    <StationStinger phase={kind === 'stinger' ? phase : 'idle'} station={station} />
   </>;
 }
 

@@ -80,7 +80,8 @@ export function ObserverDesk({ game, onNew, onLoadSave, party, openingToken }: {
   headRef.current = director.current;
   useEffect(() => {
     if (opening || mode === 'explore' || presented || !director.current) return;
-    wipeTo(() => {
+    const kind = director.current.kind;
+    stage.run(kind === 'event' || kind === 'closing' ? 'wipe' : 'stinger', () => {
       const head = headRef.current;
       if (!head) return;
       setBoardOnAir(null);
@@ -215,7 +216,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party, openingToken }: {
       finished={finished}
       finishedLabel="COUNT COMPLETE"
       busy={busy}
-      wipePhase={stage.phase}
+      wipePhase={stage.phase} stinger={stage.kind === 'stinger'}
       musicMuted={audio.musicMuted}
       sfxMuted={audio.sfxMuted}
       onToggleMusic={audio.toggleMusic}

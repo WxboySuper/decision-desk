@@ -132,7 +132,7 @@ export function ObserverPrimaryDesk({ game, onNew, onSeasonDone, cycleLabel, roo
   // Head of the queue airs after the wipe, and leaves through another.
   useEffect(() => {
     if (presented || !queue.length) return;
-    wipeTo(() => setPresented(prev => prev ?? queue[0] ?? null));
+    stage.run(queue[0].kind === 'night' ? 'wipe' : 'stinger', () => setPresented(prev => prev ?? queue[0] ?? null));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queue, presented, stage.phase]);
   const leave = useWipeLeave(wipeTo, () => { setQueue(prev => prev.slice(1)); setPresented(null); });
@@ -214,7 +214,7 @@ export function ObserverPrimaryDesk({ game, onNew, onSeasonDone, cycleLabel, roo
       finished={finished}
       finishedLabel="PRIMARIES COMPLETE"
       busy={busy}
-      wipePhase={stage.phase}
+      wipePhase={stage.phase} stinger={stage.kind === 'stinger'}
       musicMuted={audio.musicMuted}
       sfxMuted={audio.sfxMuted}
       onToggleMusic={audio.toggleMusic}
