@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
+import { BroadcastOutputView } from '../src/ui/BroadcastOutput';
+import { buildBroadcastOutputFrame } from '../src/ui/broadcaster-output';
 import { Broadcast } from '../src/ui/Broadcast';
 import { Ctx, type MpCtx, type View } from '../src/ui/store';
 import { DEFAULT_VIEW_PREFERENCES, getViewPreferences, readViewPreference, setViewPreference } from '../src/ui/view-preferences';
@@ -37,6 +39,32 @@ for (const observer of [undefined, {}]) {
       assert.match(mount('senate', clean, mp), /chamber-arch/);
       assert.match(mount('broadcast', clean, mp), /pres-totals-candidate/);
     }
+  }
+  if (observer) {
+    const frame = buildBroadcastOutputFrame({
+      sourceId: 'host-1',
+      game,
+      aired: [],
+      station: game.scenario.observer!.station,
+      primarySeason: false,
+      primaryParties: [],
+      nightOver: null,
+      program: { kind: 'chamber', view: 'president' },
+      programBoard: null,
+      page: 0,
+      stage: { phase: 'idle', kind: 'cut' },
+      presented: null,
+      leadIn: false,
+      overlayHeld: false,
+      lt: { kind: 'auto' },
+      banners: [],
+      crawlAuto: true,
+      crawlLines: [],
+      headline: null,
+    });
+    const output = renderToStaticMarkup(<BroadcastOutputView frame={frame} scenario={frame.scenario!}/>);
+    assert.match(output, /pres-totals-candidate/);
+    assert.doesNotMatch(output, /chamber-view-switch/);
   }
   setViewPreference('houseBroadcast', 'map');
   setViewPreference('senateBroadcast', 'map');
