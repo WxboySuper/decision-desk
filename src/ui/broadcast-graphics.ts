@@ -1,4 +1,4 @@
-import type { Game } from '../sim/engine';
+import { outstanding, type Game } from '../sim/engine';
 import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
 import { cachedPrimaryStandings } from '../sim/primary';
@@ -268,6 +268,7 @@ export function isPrimaryNight(game: Game): boolean {
 }
 /** Pickers offer As we stand on election nights and the primary night board during a primary season. */
 export function boardOffered(kind: BoardKind, game: Game): boolean {
+  if (kind === 'countyVote') return !isPrimaryNight(game) && game.contests.length > 0;
   if (kind === 'delegateCount') return isPrimaryNight(game);
   return isPrimaryNight(game) ? kind !== 'asWeStand' : kind !== 'primaryNight';
 }
@@ -275,6 +276,7 @@ export function boardOffered(kind: BoardKind, game: Game): boolean {
  *  so saved playlists, pins and cues keep working. The primary board never airs on an election night. */
 export function airableShot(shot: Shot, game: Game): Shot | null {
   if (shot.kind !== 'board') return shot;
+  if (shot.board === 'countyVote') return boardOffered(shot.board, game) && game.contests.some(c => c.id === shot.contestId) ? shot : null;
   if (isPrimaryNight(game)) return shot.board === 'asWeStand' ? { ...shot, board: 'primaryNight' } : shot;
   return shot.board === 'primaryNight' ? null : shot;
 }
@@ -452,7 +454,29 @@ export function stateRoundup(game:GameView,onAir:GameView,state:string):StateRou
  const cs=game.contests.filter(c=>eligible(c)&&c.state===state).sort((a,b)=>{const order:Record<Contest['kind'],number>={PRES:0,PRES_CD:1,SEN:2,GOV:3,HOU:4};return order[a.kind]-order[b.kind]||a.label.localeCompare(b.label)});
  return {state,stateName:cs[0]?.stateName??state,pctIn:cs.length?cs.reduce((a,c)=>a+c.pctIn,0)/cs.length:0,rows:cs.map(c=>raceRow(c,Boolean(callFor(onAir,c))))};
 }
-export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { watchlist?: string[]; deskWatch?: string[]; deskMarks?: DeskMarks; state?: string; fromT?: number; closeT?: number; office?: Chamber; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {
+// Estimate the D minus R margin of the unreported vote using the desk's
+// county prior and type shifts. No future batch contents enter the board.
+export function countyVote(c?: Contest) {
+  const rows = [];
+  if (!c) return { title: 'Select a race', rows: [] };
+  const d = c.cands.findIndex(candidate => candidate.party === 'D');
+  const r = c.cands.findIndex(candidate => candidate.party === 'R');
+  for (const unit of c.units) {
+    // District pieces can share a name. Keep the estimate paired with its unit.
+    const estimate = outstanding({ ...c, units: [unit] })[0];
+    if (!estimate || estimate.remaining < 1) continue;
+    const left = unit.expShare.map((share, i) =>
+      Math.max(0, unit.expected * share - unit.repT[i].reduce((a, b) => a + b, 0)));
+    const total = left.reduce((a, b) => a + b, 0);
+    const mix = total ? left.map(n => n / total) : unit.expShare;
+    const tilt = mix.reduce((sum, share, i) => sum + share * (c.shiftHat[i] ?? 0), 0);
+    const margin = Math.max(-1, Math.min(1, (unit.prior[d] ?? 0) - (unit.prior[r] ?? 0) + tilt));
+    rows.push({ name: unit.name, reported: unit.total, remaining: Math.round(estimate.remaining), mix, margin });
+  }
+  return { title: title(c), rows: rows.sort((a, b) => b.remaining - a.remaining).slice(0, 10) };
+}
+
+export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { contestId?: string; watchlist?: string[]; deskWatch?: string[]; deskMarks?: DeskMarks; state?: string; fromT?: number; closeT?: number; office?: Chamber; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {
   const { office } = opts;
   switch (kind) {
     case 'asWeStand': return { kind, data: asWeStand(onAir) };
@@ -465,6 +489,7 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
     case 'justClosed': return { kind, data: justClosed(game, onAir, opts.closeT, opts.airedTimes) };
     case 'topOfHour': return { kind, data: topOfHour(game, onAir, opts.fromT ?? Math.floor(game.t / 60) * 60) };
     case 'watchlist': return { kind, office, data: watchlist(game, onAir, opts.watchlist ?? [], opts.deskWatch ?? [], opts.deskMarks, office) };
+    case 'countyVote': return { kind, data: countyVote(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'stateRoundup': return { kind, data: stateRoundup(game, onAir, opts.state ?? closestRaces(game, onAir, 1).rows[0]?.state ?? '') };
   }
 }

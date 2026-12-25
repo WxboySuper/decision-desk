@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Votes left by county',
+    items: ['In Graphics, pick a race to see which counties have the most votes left and how those votes may split.'],
+  },
+  {
     title: 'Counting changes from state to state',
     items: ['On new general-election nights, every state gets its own reporting pace, and one large county is delayed for hours.'],
   },

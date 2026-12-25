@@ -12,6 +12,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ### Sim
 - New general-election nights vary each state's reporting pace and delay one large county by hours; generations 1-5 still replay unchanged (#132)
 ### Added
+- Broadcasters can show the ten counties with the most votes left, their estimated vote mix and expected margin. (#134)
 - Choose your default broadcast views in Controls. The game also remembers switches you make on the broadcast (#131)
 - The still-counting broadcast graphic shows the trailing candidate's estimated share of remaining votes needed to take the lead, or says when it cannot be estimated (#20)
 

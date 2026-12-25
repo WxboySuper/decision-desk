@@ -109,7 +109,7 @@ function Preview() {
     <header><h1>Election-night graphics preview</h1><label>App theme <select value={theme} onChange={e => setTheme(e.target.value)}><option value="dark">Dark</option><option value="light">Light</option></select></label></header>
     {[...boardKinds.map(kind => ({ kind, empty: false })), ...(['asWeStand', 'pickups', 'watchlist', 'stateRoundup'] as const).map(kind => ({ kind, empty: true }))].map(({ kind, empty }) => {
       const source = empty ? opening : game;
-      const board = boardData(kind, source, source, { state: 'CA', watchlist: empty ? [] : watched });
+      const board = boardData(kind, source, source, { contestId: source.contests.find(c => c.state === 'CA')?.id, state: 'CA', watchlist: empty ? [] : watched });
       return <Pair key={`${kind}:${empty}`} name={`${BOARD_LABEL[kind]}${empty ? ' before the first call' : ''}`}>
         <BoardGraphic board={board} station={station} year={year} />
       </Pair>;

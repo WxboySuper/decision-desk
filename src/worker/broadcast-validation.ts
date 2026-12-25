@@ -53,6 +53,7 @@ function shot(value: unknown): boolean {
   if (fields(value, 'kind view') && value.kind === 'chamber') return oneOf(value.view, ['president', 'senate', 'governors', 'house']);
   if (fields(value, 'kind contestId') && value.kind === 'race') return id(value.contestId);
   if (fields(value, 'kind view party') && value.kind === 'primary') return value.view === 'delegates' && (value.party === undefined || oneOf(value.party, ['D', 'R']));
+  if (fields(value, 'kind board contestId') && value.kind === 'board' && value.board === 'countyVote') return id(value.contestId);
   return fields(value, 'kind board state closeT office') && value.kind === 'board'
     && oneOf(value.board, ['asWeStand', 'primaryNight', 'delegateCount', 'pickups', 'closest', 'stillCounting', 'comingUp', 'justClosed', 'topOfHour', 'watchlist', 'stateRoundup'])
     && (value.state === undefined || (typeof value.state === 'string' && /^[A-Z]{2}$/.test(value.state)))

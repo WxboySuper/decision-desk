@@ -443,3 +443,10 @@
 #root .bb-restyled .bb-dc-banner b { font-size: calc(2.6 * var(--graphic-unit)); color: var(--bb-ink); }
 #root .bb-restyled .bb-dc-banner span { font-size: calc(1.7 * var(--graphic-unit)); color: var(--bb-muted); }
 #root .bb-restyled .bb-dc-legend { display: flex; gap: calc(3 * var(--graphic-unit)); margin: 0; font-size: calc(1.5 * var(--graphic-unit)); color: var(--bb-muted); letter-spacing: .08em; }
+
+.bb-counties { flex: 1; color: #172436; }
+.bb-counties table { width: 100%; border-collapse: collapse; font-size: calc(1.45 * var(--graphic-unit)); font-variant-numeric: tabular-nums; }
+.bb-counties :is(th, td) { text-align: right; padding: calc(.52 * var(--graphic-unit)); line-height: 1.2; }
+.bb-counties th:first-child { text-align: left; }
+.bb-counties thead { background: #172436; color: white; }
+.bb-counties tbody tr:nth-child(even) { background: #dce5ee; }

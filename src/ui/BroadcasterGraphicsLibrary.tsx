@@ -83,6 +83,8 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
   const [filter, setFilter] = useState<Filter>(props.mode === 'cue' ? props.initialFilter ?? 'Full screen' : 'Full screen');
   const [query, setQuery] = useState('');
   const [selectedRace, setSelectedRace] = useState<string | null>(null);
+  const [countyId, setCountyId] = useState('');
+  const countyRace = game.contests.find(c => c.id === countyId) ?? game.contests[0];
   const [selectedState, setSelectedState] = useState('');
   const [boardOffices, setBoardOffices] = useState<Partial<Record<BoardKind, Chamber | ''>>>({});
   const [bannerTag, setBannerTag] = useState(BANNER_TAGS[0].tag);
@@ -149,6 +151,8 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
     ...(isPrimary ? delegateGraphics : chambers.map(({ view, label }) => shotGraphic(label, { kind: 'chamber', view }) as Graphic)),
     ...(game.scenario.modes.hou && houseStateGraphic ? [houseStateGraphic] : []),
     ...BOARDS.filter(board => boardOffered(board, game)).map(board => {
+      if (board === 'countyVote' && countyRace) return shotGraphic(
+        BOARD_LABEL[board], { kind: 'board', board, contestId: countyRace.id });
       const office = boardOffices[board] || undefined;
       return shotGraphic(boardLabel(board, office), {
         kind: 'board', board,
@@ -223,7 +227,11 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
             </select>);
             if (shot?.kind !== 'board') return tile(item);
             const { board } = shot;
-            const picker = board === 'stateRoundup'
+            const picker = board === 'countyVote'
+              ? <select aria-label="County vote race" value={shot.contestId} onChange={event => setCountyId(event.target.value)}>
+                {game.contests.map(c => <option key={c.id} value={c.id}>{c.title || c.label}</option>)}
+              </select>
+              : board === 'stateRoundup'
               ? <select aria-label="State roundup state" value={state ?? ''} onChange={event => setSelectedState(event.target.value)}>
                 <option value="">Random state</option>
                 {states.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
