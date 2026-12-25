@@ -1,0 +1,27 @@
+src/ui/broadcast-graphics.ts
+  s_dff22a43af21ad::t_1da9a8f8b04774 360-363
+src/ui/BroadcastBoards.tsx
+  s_dff22a43af21ad::t_1da9a8f8b04774 224-225
+src/ui/broadcast-graphics-types.ts
+  s_dff22a43af21ad::t_1da9a8f8b04774 119
+tests/broadcast-boards.test.tsx
+  s_dff22a43af21ad::t_843164cdd627fd 23,47-50,88
+CHANGELOG.md
+  s_dff22a43af21ad::t_44977bf5f82f21 12-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f6af30d537ab2fc718ce983cfccafca3029c0239",
+  "prompts": {},
+  "sessions": {
+    "s_dff22a43af21ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ad13-56c2-7363-9197-c99b1a043342",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
