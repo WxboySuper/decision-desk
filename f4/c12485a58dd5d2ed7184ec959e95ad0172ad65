@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_19b59849939fd4::t_24a20c6950f963 13
+src/ui/whats-new.ts
+  s_19b59849939fd4::t_24a20c6950f963 3-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f4c12485a58dd5d2ed7184ec959e95ad0172ad65",
+  "prompts": {},
+  "sessions": {
+    "s_19b59849939fd4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-9568-7002-9f24-803bcf106154",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
