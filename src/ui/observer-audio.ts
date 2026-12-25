@@ -110,6 +110,7 @@ export class ObserverScore {
   private sfxMuted: boolean;
   private ducks = 0;
   private externalMusic = false;
+  private openingTheme = false;
   private intensity = 0.6;
   private listeners = new Set<() => void>();
 
@@ -126,6 +127,15 @@ export class ObserverScore {
   isDucked = () => this.ducks > 0;
   /** Silence only the built-in bed while a local playlist owns background music. */
   setExternalMusic(active: boolean) { this.externalMusic = active; this.syncBed(); this.applyGain(); }
+  /** Queue the existing Decision Desk theme first, then return to the shuffled background playlist. */
+  setOpeningTheme(active: boolean) {
+    if (this.openingTheme === active) return;
+    this.openingTheme = active;
+    if (active) {
+      const theme = '/audio/music/beyond-the-clouds.mp3';
+      this.bedQueue = [theme, ...shuffleTracks(theme).filter(track => track !== theme)];
+    }
+  }
   /** Stingers and cues for calls, 270, retractions and poll closings. */
   isSfxMuted = () => this.sfxMuted;
   private emit() { this.listeners.forEach(fn => fn()); }

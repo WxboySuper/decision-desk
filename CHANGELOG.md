@@ -13,6 +13,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The primary night board's header and poll-closing label now stay inside the frame at 720p and 1080p (#129)
 
 ### Added
+- New viewer nights open with full-screen Decision Desk boards for poll closings, races to watch, balance of power and the road to 270. The opening can be skipped and does not replay when a night resumes. (#128)
 - Observer broadcasts use a shuffled music playlist and recorded race, majority and poll closing cues, with credits in the app and audio documentation (#124)
 
 ### Changed
