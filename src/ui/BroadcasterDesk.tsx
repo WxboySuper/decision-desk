@@ -481,7 +481,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const [leadIn, setLeadIn] = useState(false);
   const finishLeadIn = useCallback(() => setLeadIn(false), []);
   /** A take waiting for the stage (or for the graphic on air to leave), with the transition that covers it. */
-  const pendingTake = useRef<{ run: () => void; tx: TransitionKind } | null>(null);
+  const pendingTake = useRef<{ run: () => void; tx: TransitionKind; coverCall: boolean } | null>(null);
   /** Puts a graphic on air, its lead-in first where it has one. */
   const presentFor = (item: AirGraphic) => {
     setPresented(item);
@@ -527,11 +527,15 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     return () => window.clearTimeout(timer);
   }, [presented?.id, leadIn, leave, overlayHeld]);
   const busy = queue.length > 0;
+  const enteredUnderCover = useRef(false);
   const enqueue = (items: AirGraphic[], tx: TransitionKind) => {
     if (!items.length || quiet.current) return;
     items.forEach(item => txFor.current.set(item.id, tx));
     // Under a take's own cover the first graphic goes on air inside that same transition, not after a second one.
-    if (covering.current && queueRef.current.length <= 1) presentFor(items[0]!);
+    if (covering.current && !enteredUnderCover.current && queueRef.current.length <= (presentedRef.current ? 1 : 0)) {
+      enteredUnderCover.current = true;
+      presentFor(items[0]!);
+    }
     setQueue(q => [...q, ...items]);
   };
 
@@ -640,9 +644,15 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   /** The transition a graphic gets when the take doesn't choose one. */
   function defaultOverlayTx(overlay: OverlaySpec): TransitionKind {
     if (overlay.kind === 'calls') return overlay.style === 'alert' && callTx === 'cut' ? 'stinger' : callTx;
-    return overlay.kind === 'closing' && overlay.mode === 'live' ? 'wipe' : callTx;
+    if (overlay.kind === 'correction' || overlay.kind === 'nomination') return callTx;
+    return overlay.kind === 'closing' && overlay.mode === 'live' ? 'wipe' : 'cut';
   }
   /** The transition that covers a take: the take's own choice, else its first graphic's, else the picture's. */
+  function startsWithCall(steps: TakeStep[]) {
+    const first = steps.find(step => step.kind === 'overlay')?.overlay;
+    return first?.kind === 'nomination' || (first?.kind === 'calls' && first.method === 'batch')
+      || ((first?.kind === 'calls' || first?.kind === 'correction') && first.method === 'graphic');
+  }
   function takeCoverTx(steps: TakeStep[], auto: boolean, explicit: TransitionKind | '' | undefined): TransitionKind {
     if (explicit) return explicit;
     const first = steps.find((step): step is Extract<TakeStep, { kind: 'overlay' }> => step.kind === 'overlay');
@@ -655,21 +665,21 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       airCalls(items, overlay.method, override || (overlay.style === 'alert' && callTx === 'cut' ? 'stinger' : callTx), overlay.style ?? 'cutscene');
     } else if (overlay.kind === 'correction') {
       const item = feedRef.current.items.find(entry => entry.id === overlay.feedId);
-      if (item?.kind === 'retraction') airCorrection(item, overlay.method, override || callTx);
+      if (item?.kind === 'retraction') airCorrection(item, overlay.method, override || defaultOverlayTx(overlay));
     } else if (overlay.kind === 'closing') {
       const item = feedRef.current.items.find(entry => entry.kind === 'closing' && entry.closeT === overlay.closeT);
       const states = item?.kind === 'closing' ? item.states : closingsAt(game, overlay.closeT);
       if (overlay.mode === 'live' && item?.kind === 'closing' && item.status === 'new' && game.t <= item.closeT && (linkRef.current || closingAt(game, released.current) === item.closeT)) runCountdown(item, override || undefined);
-      else enqueue([{ id: `closing:${overlay.mode}:${overlay.closeT}:${Date.now()}`, kind: 'closingCue', closeT: overlay.closeT, states, mode: overlay.mode === 'replay' ? 'replay' : 'preview' }], override || callTx);
+      else enqueue([{ id: `closing:${overlay.mode}:${overlay.closeT}:${Date.now()}`, kind: 'closingCue', closeT: overlay.closeT, states, mode: overlay.mode === 'replay' ? 'replay' : 'preview' }], override || defaultOverlayTx(overlay));
     } else if (overlay.kind === 'night') {
       const item = feedRef.current.items.find(entry => entry.kind === 'night' && (entry.id === overlay.feedId || entry.date === overlay.date));
-      airNight(overlay.date, item?.status === 'new' ? item.id : undefined, override || callTx);
+      airNight(overlay.date, item?.status === 'new' ? item.id : undefined, override || defaultOverlayTx(overlay));
     } else if (overlay.kind === 'nomination') {
       const item = feedRef.current.items.find(entry => entry.kind === 'nomination' && (entry.id === overlay.feedId || (entry.party === overlay.party && entry.index === overlay.index)));
-      airNomination(overlay.party, overlay.index, item?.status === 'new' ? item.id : undefined, override || callTx);
+      airNomination(overlay.party, overlay.index, item?.status === 'new' ? item.id : undefined, override || defaultOverlayTx(overlay));
     } else if (overlay.kind === 'event') {
       const event = nightEvents.find(entry => entry.id === overlay.eventId) ?? overlay.event;
-      if (event) enqueue([{ id: event.id, kind: 'event', event }], override || callTx);
+      if (event) enqueue([{ id: event.id, kind: 'event', event }], override || defaultOverlayTx(overlay));
     } else {
       const item = feedRef.current.items.find(entry => entry.id === overlay.feedId);
       if (item?.kind === 'rival' || item?.kind === 'tooClose') airAlert(item);
@@ -713,6 +723,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     }
     pendingTake.current = {
       run: () => executeSteps(plan.steps, takeTx, page, [], takeAuto ? { how: takeTx || autoTx, quiet: false, page } : null),
+      coverCall: startsWithCall(plan.steps),
       tx: takeCoverTx(plan.steps, takeAuto, takeTx),
     };
   };
@@ -811,12 +822,13 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     const pending = pendingTake.current;
     if (!pending || stage.isBusy()) return;
     pendingTake.current = null;
-    if (!presentedRef.current) { pending.run(); return; }
+    if (!presentedRef.current && !pending.coverCall) { pending.run(); return; }
     // A graphic on air leaves under the take's own transition, so nothing behind it shows before the take lands.
     transition(pending.tx, () => {
       covering.current = true;
+      enteredUnderCover.current = false;
       try {
-        graphicOff();
+        if (presentedRef.current) graphicOff();
         // A take made by the producer replaces the results a projection was going to leave on air.
         afterGraphics.current = null;
         pending.run();
@@ -869,7 +881,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
         // Live takes wait for any transition in progress and take the current graphic off first, as in solo.
         if (isQuiet) { execute(); return; }
         const before = pendingTake.current;
-        pendingTake.current = { run: before ? () => { before.run(); execute(); } : execute, tx: before?.tx ?? takeCoverTx(steps, auto, op.transition) };
+        pendingTake.current = { run: before ? () => { before.run(); execute(); } : execute, coverCall: before?.coverCall || startsWithCall(steps),
+          tx: before?.tx ?? overlayTx[0] ?? takeCoverTx(steps, auto, op.transition) };
         return;
       }
       case 'overlay': if (!isQuiet) applyOverlayAction(op.action); return;
@@ -1674,7 +1687,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       <b className="bcr-tally">● On air</b><span>{nightOver ? 'Election night · Count complete' : <>{source === 'auto' ? 'Auto feed · ' : ''}{shotLabel(program)}</>}</span>
       <button type="button" className="bcr-fullscreen" onClick={toggleProgramFull} aria-label="Full-screen on air" title="Full screen (Esc returns)">⛶</button>
     </div>
-    <Fit className="bcr-program-fit">
+    <Fit className="bcr-program-fit" fill={stage.kind === 'stinger' && stage.phase !== 'idle'}>
       <ProgramPicture
         game={game} air={air} station={station} year={year} primarySeason={primarySeason} primaryParties={primaryParties}
         nightOver={nightOver} program={program} programBoard={programBoard} page={programPages.index}
