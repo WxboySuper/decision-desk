@@ -281,7 +281,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
           </table>}
       </Panel></main>;
     case 'stateRoundup':
-      return <main className="bb-content bb-roundup"><Panel className="bb-state-total"><span title={board.data.stateName}>{board.data.stateName || 'STATE RESULTS'}</span><b>{pct(board.data.pctIn)}</b><small>VOTE COUNTED</small><Bar value={board.data.pctIn} label={`${board.data.stateName} vote counted`} /></Panel><RaceTable rows={racesOnPage(board.data.rows, page).map(row => ({ ...row, title: row.title.replace(`${board.data.stateName} — `, '') }))} empty="NO RACES REPORTED FOR THIS STATE" /></main>;
+      return <main className="bb-content bb-roundup"><Panel className="bb-state-total"><span title={board.data.stateName}>{board.data.stateName || 'STATE RESULTS'}</span><b>{pct(board.data.pctIn)}</b><small>VOTE COUNTED</small><Bar value={board.data.pctIn} label={`${board.data.stateName} vote counted`} /><small>{board.data.turnout == null || board.data.expectedTurnout == null ? 'TURNOUT ESTIMATE UNAVAILABLE' : `${fmtCompact(board.data.turnout)} REPORTED / ${fmtCompact(board.data.expectedTurnout)} EXPECTED`}</small></Panel><RaceTable rows={racesOnPage(board.data.rows, page).map(row => ({ ...row, title: row.title.replace(`${board.data.stateName} — `, '') }))} empty="NO RACES REPORTED FOR THIS STATE" /></main>;
   }
 }
 
