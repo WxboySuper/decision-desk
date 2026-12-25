@@ -9,7 +9,7 @@ import { presidentialNominee } from './presidential-projection';
 export type BroadcastCall = { candidateIndex: number; network: string; artworkNetwork?: string; incorrect?: boolean };
 import { clockParts, kindLabel, priorWinnerParty, ranked } from './format';
 import { GeoMap } from './GeoMap';
-import { HouseDistrictMap } from './HouseDistrictMap';
+import { HouseRaceMap } from './HouseDistrictMap';
 import { HouseGraphic } from './HouseGraphic';
 import { ChamberGraphic } from './ChamberGraphic';
 import { PresidentialTotals } from './PresidentialTotals';
@@ -109,8 +109,7 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
         lastWon: !!contest && candidate.party === priorWinnerParty(contest) };
     })}
     map={contest?.kind === 'HOU'
-      ? <HouseDistrictMap key={contest.id} game={game} state={contest.state} stateName={contest.stateName} races={[contest]}
-          selectedDistrictId={contest.id} clean zoomSelected onSelect={() => {}} onBack={() => {}}/>
+      ? <HouseRaceMap game={game} contest={contest}/>
       : <GeoMap game={game} kind={kind as 'PRES' | 'SEN' | 'GOV'} layer="results" broadcast fillContainer hideControls={clean} reportedOnly={!!displayCall} initialZoomState={contest?.state} isolatedState={!!contest} externalZoom={landing ? null : zoomRequest} nationalArtwork={!contest} showLabels={nationalLabels} callsOnly={!contest && nationalCallsOnly} nationalDetail={nationalDetail}/>}
     modes={clean ? null : modeSwitcher} displaySwitch={contest?.kind === 'HOU' ? <button type="button" disabled={!inspectRace} onClick={() => inspectRace?.(contest.id)}>Analyze &amp; call</button> : !contest && kind === 'PRES' ? nationalSwitcher : labelSwitcher}/>;
 }

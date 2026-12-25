@@ -51,6 +51,11 @@ function delegationColors(game: Game): Map<string, string> {
   }));
 }
 
+export function HouseRaceMap({ game, contest }: { game: Game; contest: Contest }) {
+  return <HouseDistrictMap key={contest.id} game={game} state={contest.state} stateName={contest.stateName}
+    races={[contest]} selectedDistrictId={contest.id} clean zoomSelected onSelect={() => {}} onBack={() => {}}/>;
+}
+
 export function HouseDistrictMap({ game, state, stateName, races, selectedDistrictId, onSelect, onBack, regional = false, clean = false, externalZoom, zoomSelected = false, showCountyPanel = false }: {
   game: Game; state: string; stateName: string; races: Contest[]; selectedDistrictId: string | null; onSelect: (id: string) => void; onBack: () => void;
   /** Regular results board: surrounding geography and city-first labeling. */

@@ -1,13 +1,10 @@
-import { useMemo, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import type { Game } from '../sim/engine';
 import type { Contest } from '../sim/types';
 import { PRIMARY_COLORS } from '../sim/primary-colors';
 import { Portrait } from './Broadcast';
 import { GeoMap } from './GeoMap';
-import { HouseDistrictMap } from './HouseDistrictMap';
-import { HouseGraphic } from './HouseGraphic';
-import type { MapZoomRequest } from './live-zoom';
-import { useUi } from './store';
+import { HouseRaceMap } from './HouseDistrictMap';
 import { currentPrimaryNight, primaryNights, type PrimaryNight } from './primary-schedule';
 import { MapResults } from './MapResults';
 import { fmtVotes, ranked } from './format';
@@ -44,13 +41,7 @@ export function primaryRule(contest: Contest) {
   return rule.allocation === 'winner-take-all' ? 'Winner takes all delegates' : `Proportional · ${Math.round(rule.threshold * 100)}% threshold`;
 }
 
-/** A House primary is drawn the way election night draws a House race: the district map, opened on the district on air. */
-function PrimaryHouseMap({ game, contest }: { game: Game; contest: Contest }) {
-  const { select } = useUi();
-  const races = useMemo(() => game.contests.filter(race => race.kind === 'HOU' && race.state === contest.state && partyOf(race) === partyOf(contest)), [game, contest]);
-  const zoom = useMemo<MapZoomRequest>(() => ({ state: contest.state, districtId: contest.id, n: 1, at: Date.now() }), [contest]);
-  return <HouseDistrictMap game={game} state={contest.state} stateName={contest.stateName} races={races} selectedDistrictId={contest.id} onSelect={select} onBack={() => undefined} externalZoom={zoom} clean/>;
-}
+
 
 export function PrimaryBroadcast({ game, contest, projection, zoom = false, stateZoom, onAir = false }: { game: Game; contest?: Contest; projection?: { index: number; network: string }; zoom?: boolean; /** Open the map on this state's counties, as the state view does. */ stateZoom?: string; /** On the program: fills the frame and shows no map controls. */ onAir?: boolean }) {
   const season = game.scenario.primary!;
@@ -89,7 +80,7 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
         portrait: <Portrait key={cands[index].name} candidate={cands[index]} editable={false}/>,
         called: projection.index === index, hold: true, lastWon: false,
       }))}
-      map={contest.kind === 'HOU' ? <HouseGraphic game={game} clean initialView="district" initialState={contest.state} initialDistrictId={contest.id}/> : <GeoMap game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls reportedOnly isolatedState initialZoomState={contest.state}/>}
+      map={contest.kind === 'HOU' ? <HouseRaceMap game={game} contest={contest}/> : <GeoMap game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls reportedOnly isolatedState initialZoomState={contest.state}/>}
       modes={null} onNational={() => {}}/>;
   }
   return <section className={`bc-stage primary-broadcast${onAir ? ' bc-clean' : ''}`} aria-label="Primary election broadcast">
@@ -116,7 +107,7 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
       })}</div>
       <footer className="bc-footer"><span>{contest ? `${(contest.pctIn * 100).toFixed(1)}% OF EXPECTED VOTES COUNTED` : `${standing.allocated.toLocaleString()} OF ${standing.total.toLocaleString()} DELEGATES ALLOCATED`}</span><div className="bc-progress"><i style={{ width: `${100 * (contest ? contest.pctIn : standing.allocated / standing.total)}%` }}/></div><small>{contest ? `${fmtVotes(contest.total)} votes reported · ${contest.unitsDone}/${contest.units.length} counties complete` : `${standing.remaining.toLocaleString()} delegates remain · Completed counts determine allocations`}</small></footer>
     </section>
-    <section className="bc-map primary-bc-map" aria-label="Primary state and county map"><div className="primary-map-frame">{contest?.kind === 'HOU' ? <PrimaryHouseMap key={contest.id} game={game} contest={contest}/> : <GeoMap key={stateZoom ? `${stateZoom}:${contest?.id ?? ''}` : zoom ? contest?.id : 'primary-map'} game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls={onAir} initialZoomState={stateZoom ?? (zoom ? contest?.state : undefined)} focusStates={stateZoom || zoom ? undefined : contest ? [contest.state] : night?.states} isolatedState={!!(stateZoom || zoom)}/>}</div><PrimarySchedule nights={nights} current={night}/><div className="primary-map-legend">{cands.map((candidate, index) => <span key={index}><i style={{ background: primaryColor(candidate.color, index) }}/>{candidate.last}</span>)}</div></section>
+    <section className="bc-map primary-bc-map" aria-label="Primary state and county map"><div className="primary-map-frame">{contest?.kind === 'HOU' ? <HouseRaceMap key={contest.id} game={game} contest={contest}/> : <GeoMap key={stateZoom ? `${stateZoom}:${contest?.id ?? ''}` : zoom ? contest?.id : 'primary-map'} game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls={onAir} initialZoomState={stateZoom ?? (zoom ? contest?.state : undefined)} focusStates={stateZoom || zoom ? undefined : contest ? [contest.state] : night?.states} isolatedState={!!(stateZoom || zoom)}/>}</div><PrimarySchedule nights={nights} current={night}/><div className="primary-map-legend">{cands.map((candidate, index) => <span key={index}><i style={{ background: primaryColor(candidate.color, index) }}/>{candidate.last}</span>)}</div></section>
   </section>;
 }
 
