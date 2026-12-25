@@ -1,0 +1,22 @@
+tests/broadcast-stand-layout.test.tsx
+  s_9aa89d0d1ad615::t_b0ab2a38a97d52 2,152-154,156-160
+  s_9aa89d0d1ad615::t_0e88a6472ab862 155
+tests/broadcast-rail-ui.test.tsx
+  s_9aa89d0d1ad615::t_f4df1ffe825621 87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4a3b56427619816bc150c9649d8916e8a97fc191",
+  "prompts": {},
+  "sessions": {
+    "s_9aa89d0d1ad615": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2abba-1e88-75c2-af71-5afed79f84ac",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
