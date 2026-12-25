@@ -1,0 +1,19 @@
+docs/studio-command.md
+  s_2af64a77d64c2a::t_9cc16bd5935032 35-38,350
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1b4a999afa26b5383632bc4c4b4d6db02dcfbba",
+  "prompts": {},
+  "sessions": {
+    "s_2af64a77d64c2a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-935c-7483-b797-9741d7613f16",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
