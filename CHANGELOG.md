@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
-- The overview lists recent rival calls by network and compares call timing when your desk also called the race. (#21)
+- The overview lists recent rival calls by network and compares call timing when your desk also called the race. (#141)
 - The race panel summarizes public polls and shows each poll's margin with a 95% sampling range beside the average (#134)
 - The race panel and broadcast desk explain what feeds model confidence, including poll-free races (#133)
 
