@@ -335,6 +335,7 @@
 #root .bb-restyled .bb-year > span { color: var(--bb-cyan); }
 #root .bb-restyled .bb-header h1 { color: var(--bb-ink) !important; font-family: var(--bb-font); font-weight: 700; font-size: calc(4.6 * var(--graphic-unit)); letter-spacing: .02em; }
 #root .bb-restyled .bb-kicker { background: none; border-left: 0; color: var(--bb-cyan); font-family: var(--bb-font); font-weight: 700; font-size: calc(1.9 * var(--graphic-unit)); letter-spacing: .04em; }
+#root .bb-kind-primaryNight.bb-restyled .bb-kicker { font-size: calc(1.5 * var(--graphic-unit)); line-height: 1.05; padding-block: calc(.25 * var(--graphic-unit)); }
 #root .bb-restyled .bb-footer {
   background: linear-gradient(90deg, color-mix(in srgb, var(--station) 55%, var(--bb-foot)), var(--bb-foot) 70%);
   color: var(--bb-soft);
