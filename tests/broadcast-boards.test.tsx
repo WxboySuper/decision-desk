@@ -20,7 +20,7 @@ const cases: Array<{ board: BoardData; expected: string; name: string }> = [
   { name: 'as we stand', expected: 'BALANCE OF POWER AT', board: { kind: 'asWeStand', data: { t: 222, chambers: [standing], callsAired: 84, contests: 110, pickups: { D: 3, R: 1 } } } },
   { name: 'pickups', expected: 'Alex Rivera', board: { kind: 'pickups', data: { rows: [pickup], net: { SEN: { D: 2, R: -2 } } } } },
   { name: 'closest races', expected: 'Morgan Lee', board: { kind: 'closest', data: { rows: [race] } } },
-  { name: 'still counting', expected: '1.2M EST. VOTES REMAINING', board: { kind: 'stillCounting', data: { nationalPctIn: 0.64, rows: [{ ...race, pctIn: 0.73, remainingVotes: 1_200_000, requiredShare: 0.4 }] } } },
+  { name: 'still counting', expected: '1.2M EST. LEFT', board: { kind: 'stillCounting', data: { nationalPctIn: 0.64, rows: [{ ...race, pctIn: 0.73, remainingVotes: 1_200_000, requiredShare: 0.4 }] } } },
   { name: 'coming up', expected: 'NEXT POLLS CLOSE', board: { kind: 'comingUp', data: { closeT: 360, states: [{ state: 'CA', stateName: 'CALIFORNIA', ev: 54, races: [{ contestId: 'pres-ca', title: 'CALIFORNIA PRESIDENT', kind: 'PRES' }] }], totalEv: 54, senateSeats: 1, governorRaces: 0, houseSeats: 52 } } },
   { name: 'top of hour', expected: 'The last hour', board: { kind: 'topOfHour', data: { fromT: 120, toT: 180, calls: [{ contestId: 'sen-ga', title: 'GEORGIA SENATE', winner: 'Alex Rivera', party: 'D', t: 173 }], pickups: [pickup], chambers: [standing], next: null } } },
   { name: 'watchlist empty', expected: 'NO RACES ON THE WATCHLIST', board: { kind: 'watchlist', data: { rows: [] } } },
@@ -45,9 +45,9 @@ includes(emptyPickups, 'NO SEATS HAVE CHANGED HANDS YET', 'pickups has an empty 
 const zeroCounting = renders({ kind: 'stillCounting', data: { nationalPctIn: 0, rows: [] } });
 includes(zeroCounting, 'NO VOTES COUNTED YET', 'still-counting with no votes says none are counted yet');
 const cannotEstimate = renders({ kind: 'stillCounting', data: { nationalPctIn: .5, rows: [{ ...race, remainingVotes: 100, requiredShare: null }] } });
-includes(cannotEstimate, 'REQUIRED SHARE CANNOT BE ESTIMATED', 'still-counting says when the required share cannot be estimated');
+includes(cannotEstimate, 'NEEDED SHARE UNKNOWN', 'still-counting says when the required share cannot be estimated');
 const impossibleCatchup = renders({ kind: 'stillCounting', data: { nationalPctIn: .5, rows: [{ ...race, remainingVotes: 100, requiredShare: 1.2 }] } });
-includes(impossibleCatchup, 'CANNOT CATCH UP WITH ESTIMATED VOTES', 'still-counting says when the required share exceeds all estimated votes');
+includes(impossibleCatchup, 'CANNOT CATCH UP', 'still-counting says when the required share exceeds all estimated votes');
 const governors = renders({ kind: 'asWeStand', data: {
   t: 0, chambers: [{ ...standing, chamber: 'GOV', label: 'GOVERNORS', d: 2, r: 1, other: 0, needed: 0, total: 11, uncalled: 8 }],
   callsAired: 3, contests: 11, pickups: { D: 0, R: 0 },
