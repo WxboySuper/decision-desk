@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
+- State roundup graphics show reported turnout against the modeled expected total, or say when no estimate is available (#136)
 - The race panel summarizes public polls and shows each poll's margin with a 95% sampling range beside the average (#134)
 - The race panel and broadcast desk explain what feeds model confidence, including poll-free races (#133)
 

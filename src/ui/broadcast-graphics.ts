@@ -452,7 +452,9 @@ export function watchlist(game: GameView, onAir: GameView, contestIds: string[],
 }
 export function stateRoundup(game:GameView,onAir:GameView,state:string):StateRoundupData {
  const cs=game.contests.filter(c=>eligible(c)&&c.state===state).sort((a,b)=>{const order:Record<Contest['kind'],number>={PRES:0,PRES_CD:1,SEN:2,GOV:3,HOU:4};return order[a.kind]-order[b.kind]||a.label.localeCompare(b.label)});
- return {state,stateName:cs[0]?.stateName??state,pctIn:cs.length?cs.reduce((a,c)=>a+c.pctIn,0)/cs.length:0,rows:cs.map(c=>raceRow(c,Boolean(callFor(onAir,c))))};
+ const expectedTurnout = cs.reduce((sum, c) => sum + c.units.reduce((n, unit) => n + unit.expected, 0), 0);
+ const turnout = cs.reduce((sum, c) => sum + c.total, 0);
+ return {state,stateName:cs[0]?.stateName??state,pctIn:cs.length?cs.reduce((a,c)=>a+c.pctIn,0)/cs.length:0,turnout:expectedTurnout > 0 ? turnout : null,expectedTurnout:expectedTurnout > 0 ? expectedTurnout : null,rows:cs.map(c=>raceRow(c,Boolean(callFor(onAir,c))))};
 }
 // Estimate the D minus R margin of the unreported vote using the desk's
 // county prior and type shifts. No future batch contents enter the board.
