@@ -1,3 +1,4 @@
+import { BatchFreshness } from './BatchFreshness';
 import { useEffect, useMemo, useState } from 'react';
 import type { Game } from '../sim/engine';
 import { HouseDistrictMap } from './HouseDistrictMap';
@@ -69,7 +70,7 @@ export function HouseGraphic({ game, clean = false, initialView = 'national', in
         </aside>
       </div>}
       {view === 'district' && selectedRace && <div className="house-district-view">
-        <header><h2>{selectedRace.label} · HOUSE</h2>{!clean && <button type="button" disabled={!ui.inspectRace} onClick={() => ui.inspectRace?.(selectedRace.id)}>Analyze &amp; call</button>}</header>
+        <header><h2>{selectedRace.label} · HOUSE</h2>{!selectedRace.primary && <BatchFreshness contest={selectedRace} now={game.t}/>}{!clean && <button type="button" disabled={!ui.inspectRace} onClick={() => ui.inspectRace?.(selectedRace.id)}>Analyze &amp; call</button>}</header>
         <HouseDistrictMap game={game} state={selectedRace.state} stateName={selectedRace.stateName} races={stateRaces} selectedDistrictId={selectedRace.id} onSelect={openDistrict} onBack={() => setView('state')} externalZoom={zoomRequest} zoomSelected showCountyPanel/>
       </div>}
     </div>

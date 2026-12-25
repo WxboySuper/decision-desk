@@ -1,15 +1,25 @@
-import type { Contest } from '../sim/types';
+﻿import type { Contest } from '../sim/types';
 
-/** Describes only batches already reported in this shared game state. */
+/** Use the picture's reported drops, never the scheduled batches in its units. */
 export function BatchFreshness({ contest, now }: { contest?: Contest; now: number }) {
-  const batch = contest?.drops?.at(-1);
-  if (!batch) return null;
-  const age = Math.max(0, Math.floor(now - batch.t));
-  const votes = batch.votes.reduce((sum, count) => sum + count, 0);
-  const favored = batch.votes.reduce((best, count, index) => count > (batch.votes[best] ?? -1) ? index : best, 0);
-  const name = contest?.cands[favored]?.last ?? 'No candidate';
-  return <div className="mr-batch-freshness" key={`${batch.t}:${batch.unit}`} aria-live="polite">
-    <span>{age === 0 ? 'Updated just now' : `Updated ${age} min ago`}</span>
-    <b>{votes.toLocaleString()} votes</b><span>favored {name}</span>
-  </div>;
+  if (!contest?.total || now < contest.closeT) return null;
+  const drops = contest.drops;
+  if (!drops) return null;
+  for (let i = drops.length - 1; i >= 0; i--) {
+    const batch = drops[i];
+    if (batch.t > now) continue;
+    const size = batch.votes.reduce((sum, count) => sum + count, 0);
+    if (!size) continue;
+    const high = Math.max(...batch.votes);
+    const leader = batch.votes.indexOf(high);
+    const tied = batch.votes.lastIndexOf(high) !== leader;
+    const age = Math.floor(now - batch.t);
+    const when = age ? `Updated ${age} min ago` : 'Updated just now';
+    const result = tied ? 'tied' : `favored ${contest.cands[leader].last}`;
+    const key = [contest.id, batch.t, batch.unit, batch.type, size].join(':');
+    return <span className="race-read-chip tone-pace mr-batch-freshness" key={key}>
+      {when} · {size.toLocaleString('en-US')} {size === 1 ? 'vote' : 'votes'} · {result}
+    </span>;
+  }
+  return null;
 }

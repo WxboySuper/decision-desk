@@ -63,7 +63,6 @@ export function MapResults({ contest, kind, year, time, simT = 0, candidates, co
         <div className="mr-reporting"><b>{percentIn.toFixed(1)}<small>% IN</small></b><span><i style={{ width: `${percentIn}%` }}/></span></div>
       </>}
     </header>
-    <BatchFreshness contest={contest} now={simT}/>
     <aside className="mr-scoreboard" aria-label={national ? 'Electoral vote totals' : 'Current race results'}>
       {!national && <>
         <div className="mr-statewide">{contest.kind === 'HOU' ? 'DISTRICTWIDE' : 'STATEWIDE'}</div>
@@ -93,6 +92,7 @@ export function MapResults({ contest, kind, year, time, simT = 0, candidates, co
     <section className="mr-map" aria-label={primaryOffice ? 'Primary state and county map' : kind === 'HOU' ? 'House races' : 'Interactive state and county map'}>
       {!national && <h3 className="mr-map-heading">{detailView === 'tiles' ? 'HOUSE DISTRICTS' : kind === 'HOU' ? 'LEADING IN DISTRICT' : 'LEADING IN COUNTY'}</h3>}
       {map}
+      <BatchFreshness contest={contest} now={simT}/>
       {clean ? null : <div className="mr-map-tools">{!national && <button type="button" onClick={onNational}>← National results</button>}{displaySwitch}</div>}
       {modes}
     </section>
