@@ -114,7 +114,7 @@ function oracleExpectation(options, stage) {
   const primaries = sourceStage === 'primaries';
   const contests = primaries ? scenario.contests.filter(contest => contest.primary) : scenario.contests.filter(contest => !contest.primary);
   const closings = primaries
-    ? [...new Set(scenarioModule.primaryNightClosings(scenario))].sort((a, b) => a - b)
+    ? scenarioModule.primaryNightClosings(scenario)
     : [...new Set(contests.map(contest => contest.closeT))].sort((a, b) => a - b);
   const votes = [...new Set(contests.flatMap(contest => contest.units.flatMap(unit => unit.batches.map(batch => batch.t))))].sort((a, b) => a - b);
   return { closings, votes, endT: votes.at(-1) ?? null };
@@ -167,8 +167,9 @@ try {
   const primaryRoomStops = scenarioModule.primaryNightClosings(primaries);
   const nightClosings = [...new Set(night.contests.map(contest => contest.closeT))].sort((a, b) => a - b);
   assert.ok(primaryStops.length > 0 && nightClosings.length > 0);
-  assert.deepEqual(primaryRoomStops, primaryStops.map(stop => stop + engineModule.POLLS_COUNTDOWN_MINUTES),
-    'the primary room oracle holds at night openings, not at every primary poll close');
+  const primaryCloses = primaries.contests.map(contest => contest.closeT);
+  assert.deepEqual(primaryRoomStops, [...new Set([...primaryStops.map(stop => stop + engineModule.POLLS_COUNTDOWN_MINUTES), ...primaryCloses])].sort((a, b) => a - b),
+    'the primary room oracle holds at night openings and at every primary poll close');
   const firstPrimaryStop = primaryStops[0];
   const firstNightStop = nightClosings[0] - engineModule.POLLS_COUNTDOWN_MINUTES;
   assert.notEqual(firstPrimaryStop, firstNightStop, 'the stages stop at different minutes');
@@ -208,12 +209,24 @@ try {
   const closeStopDue = now + (closeStop - f.broadcast().clock.anchorT) / engineModule.speedValue(f.broadcast().clock.speedIdx) * 1000;
   now = closeStopDue + 60_000;
   await f.alarm();
+  assert.equal(f.broadcast().program.clock.playing, false, 'the room clock holds at the primary poll close countdown moment');
+  assert.ok(Math.abs(f.broadcast().clock.anchorT - closeStop) < 1e-9, `the room sits at closeT - 5 (${f.broadcast().clock.anchorT} vs ${closeStop})`);
+  assert.deepEqual(f.broadcast().clock.holds.map(hold => hold.closeT), [firstPollClose], 'one hold for that closing');
+
+  // The countdown runs in the room, the clock lands on the close, then the night resumes after the card.
+  await f.op(director, { kind: 'take', graphics: { overlays: [{ spec: { kind: 'closing', closeT: firstPollClose, mode: 'live' }, transition: 'wipe' }] } });
+  assert.ok(f.broadcast().clock.countdown, director.last('broadcast-error')?.message);
+  now += clockModule.POLL_COUNTDOWN_MS;
+  await f.alarm();
+  assert.ok(Math.abs(f.broadcast().clock.anchorT - firstPollClose) < 1e-9, 'the countdown ends on the closing minute');
+  assert.ok(f.broadcast().clock.releasedClosings.includes(firstPollClose));
+  now += clockModule.CLOSING_CARD_MS;
+  await f.alarm();
+  assert.equal(f.broadcast().program.clock.playing, true, 'the night resumes after the closing card');
+  now += 60_000;
   const roomClockState = f.broadcast().clock;
   const roomTarget = Math.min(roomClockState.anchorT + (now - roomClockState.anchorMs) / 1000 * engineModule.speedValue(roomClockState.speedIdx), f.broadcast().program.clock.nextCapT ?? Infinity);
-  assert.ok(roomTarget > firstPollClose,
-    'after the Director plays the opening hold, room time crosses the primary poll close without another close hold');
-  assert.ok(!f.broadcast().clock.holds.some(hold => hold.reason === 'closing' && hold.closeT === firstPollClose),
-    'the primary poll close does not create a room hold with no corresponding closing item');
+  assert.ok(roomTarget > firstPollClose, 'room time moves past the primary poll close');
 
   // Follow the exact client catch-up pattern used in link mode. Observer events must be drained between
   // bounded runTo calls or the engine intentionally pauses at each countdown/closing event boundary.

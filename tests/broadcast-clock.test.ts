@@ -86,3 +86,10 @@ assert.equal(c.targetT(20_000_000), 60 - POLLS_COUNTDOWN_MINUTES);
   assert.ok(resumed.releasedClosings?.includes(60), 'playing through a held closing publishes it as released');
 }
 console.log('broadcast clock tests passed');
+
+// Skipping to the closing the clock is already held at must not stack a second hold for it.
+const heldAgain = make({ anchorT: 50 });
+heldAgain.skip('closing', 3, 0); heldAgain.advance(100_000, oracle);
+heldAgain.skip('closing', 3, 100_000, 60 - POLLS_COUNTDOWN_MINUTES); heldAgain.advance(100_001, oracle);
+assert.equal(heldAgain.toJSON().holds.length, 1, 'one hold per closing');
+assert.equal(heldAgain.toJSON().playing, false, 'the clock stays held');

@@ -7,6 +7,12 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     ],
   },
   {
+    title: 'Primary countdowns in shared rooms',
+    items: [
+      'Rooms now stop and count down at every primary poll closing, as solo nights do.',
+    ],
+  },
+  {
     title: 'Race review on a key',
     items: [
       'Press V to open and close the race review panel.',

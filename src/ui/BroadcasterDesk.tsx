@@ -13,7 +13,7 @@ import { CallGraphic } from './CallGraphic';
 import { PrimaryBroadcast, primaryClock } from './PrimaryBroadcast';
 import { PrimaryNightOpen } from './PrimaryNightOpen';
 import { catchUpLinkedPrimary, isLinkCatchingUp, LINK_CATCH_UP_FRAME_MS } from './broadcaster-link-catchup';
-import { deadTimeTarget, expireNights, nextNightStop, nextPrimaryNightJump, nightAt, primaryFeedItems, skipDeadTime } from './broadcaster-primary';
+import { deadTimeTarget, expireNights, linkSkipCap, nextNightStop, nextPrimaryNightJump, nightAt, primaryFeedItems, skipDeadTime } from './broadcaster-primary';
 import { BroadcasterAlerts, BroadcasterInbox, inboxActions, type InboxEntry } from './BroadcasterInbox';
 import { PitchTray } from './BroadcasterPitchTray';
 import { pitchSentConfirmation } from './crew-feedback';
@@ -1045,13 +1045,14 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           // still replaying the log must not move the room.
           if (primarySeason && l.role === 'director' && l.live && l.logReady && !manualRoomPause.current && !game.isFinished() && queueRef.current.length === 0 && game.t >= target - 1e-9 && !isLinkCatchingUp(target, game.t)) {
             const dealt = feedRef.current.items.find((item): item is Extract<FeedItem, { kind: 'night' }> => item.kind === 'night' && item.status !== 'new' && item.status !== 'missed'
-              && item.openT <= game.t + 1e-9 && item.closeT > game.t && !nightReleaseSent.current.has(item.date));
+              // Only while the room is still at the opening: later, a held room is at a poll closing, which this must not release.
+              && Math.abs(item.openT - game.t) <= 1e-6 && !nightReleaseSent.current.has(item.date));
             if (dealt) {
               nightReleaseSent.current.add(dealt.date);
               if (!l.playing) l.send({ kind: 'play', playing: true });
             }
             if (l.playing || dealt) {
-              const deadTarget = deadTimeTarget(game, releasedNights.current);
+              const deadTarget = deadTimeTarget(game, releasedNights.current, released.current);
               if (deadTarget !== null) {
                 const key = Math.round(deadTarget * 1e6);
                 if (!deadSkipSent.current.has(key)) {
@@ -1171,22 +1172,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       const after = ffAfterRef.current === 'mine' ? l.speedIdx : ffAfterRef.current;
       const roomT = l.targetT();
       let capT = until === 'call' ? game.nextDeskCallTime() ?? undefined : undefined;
-      if (primarySeason) {
-        const activeNight = game.contests.some(contest => contest.primary && contest.closeT > roomT && contest.closeT - 30 <= roomT + 1e-9);
-        const jump = nextPrimaryNightJump(game, roomT);
-        if (!activeNight && jump !== null) capT = jump;
-        else if (until === 'closing') capT = game.contests.filter(contest => contest.primary && contest.closeT > roomT + 1e-9)
-          .map(contest => contest.closeT).sort((a, b) => a - b)[0] ?? jump ?? undefined;
-        else if (until === 'votes') {
-          capT = game.contests.filter(contest => contest.primary)
-            .flatMap(contest => contest.units.flatMap(unit => unit.batches.map(batch => batch.t)))
-            .filter(t => t > roomT + 1e-9).sort((a, b) => a - b)[0] ?? jump ?? undefined;
-        } else if (capT !== undefined && capT <= roomT + 1e-9) {
-          capT = game.contests.filter(contest => contest.primary)
-            .flatMap(contest => contest.units.flatMap(unit => unit.batches.map(batch => batch.t)))
-            .filter(t => t > roomT + 1e-9).sort((a, b) => a - b)[0] ?? jump ?? undefined;
-        }
-      }
+      if (primarySeason) capT = linkSkipCap(game, until, roomT, released.current, capT);
       if (!l.live) l.send({ kind: 'go-live' });
       l.send({ kind: 'skip', until, afterSpeedIdx: after, ...(capT !== undefined ? { capT } : {}) });
       return;

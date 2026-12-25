@@ -2,7 +2,7 @@ import { CycleGame } from '../src/sim/cycle-game';
 import { POLLS_COUNTDOWN_MINUTES, SPEEDS } from '../src/sim/engine';
 import { applyEvents, emptyFeed } from '../src/ui/broadcaster-feed';
 import { closingAt, earliestStop, nextClosingStop, stepClock } from '../src/ui/broadcaster-clock';
-import { nextNightStop, nightAt, skipDeadTime } from '../src/ui/broadcaster-primary';
+import { linkSkipCap, nextNightStop, nightAt, skipDeadTime } from '../src/ui/broadcaster-primary';
 import { releaseHoldForPlay } from '../src/ui/broadcaster-play';
 import type { FeedItem } from '../src/ui/broadcaster-types';
 
@@ -95,6 +95,18 @@ const primaryCloses = (game: ReturnType<typeof makeSeason>) =>
     stepClock(game, 0.25, { holdAt: earliestStop(nextNightStop(game, nights), nextClosingStop(game, released)), stopAt: null });
     ok(game.t > heldAt + 1e-9, 'Play at a primary closing lets the night run on, not pause again at once');
   }
+}
+
+// 3. A room director's manual skip to the next closing is sent as the countdown moment, not the close itself.
+{
+  const game = makeSeason('PRIMARY-CR-SKIP');
+  const [first, second] = primaryCloses(game);
+  const none = new Set<number>();
+  const openT = nextNightStop(game, new Set())!;
+  ok(linkSkipCap(game, 'closing', game.t, none) === openT, 'before the first night a skip goes to its opening card');
+  ok(linkSkipCap(game, 'closing', openT, none) === first! - POLLS_COUNTDOWN_MINUTES, 'on a night, skip to closing sends the countdown moment');
+  ok(linkSkipCap(game, 'closing', first! - POLLS_COUNTDOWN_MINUTES, new Set([first!]))! <= second! - POLLS_COUNTDOWN_MINUTES,
+    'after a released closing the skip goes to the next stop');
 }
 
 console.log(`Primary control-room closings: ${checks} checks passed.`);

@@ -25,6 +25,20 @@ export function nextPrimaryNightJump(game: Game, afterT = game.t): number | null
   return null;
 }
 
+/** The minute a room director's fast-forward sends as its `skip` cap in primaries, from the room's minute.
+ *  Between nights it is the next night's opening card. A skip to the next closing stops where solo does: at
+ *  that closing's countdown moment, not the close itself. `callT` is the desk's next call, if it has one. */
+export function linkSkipCap(game: Game, until: 'votes' | 'closing' | 'call', roomT: number, releasedCloses: ReadonlySet<number>, callT?: number): number | undefined {
+  const jump = nextPrimaryNightJump(game, roomT);
+  if (until === 'closing') return earliestStop(jump, nextClosingStop(game, releasedCloses, roomT)) ?? undefined;
+  const activeNight = game.contests.some(contest => contest.primary && contest.closeT > roomT && contest.closeT - NIGHT_OPEN_LEAD_MIN <= roomT + EPS);
+  if (!activeNight && jump !== null) return jump;
+  if (until === 'call' && (callT === undefined || callT > roomT + EPS)) return callT;
+  return game.contests.filter(contest => contest.primary)
+    .flatMap(contest => contest.units.flatMap(unit => unit.batches.map(batch => batch.t)))
+    .filter(t => t > roomT + EPS).sort((a, b) => a - b)[0] ?? jump ?? undefined;
+}
+
 /** The unreleased primary night whose opening minute the clock is sitting at, if any. */
 export function nightAt(game: Game, released: ReadonlySet<string>): PrimaryNight | null {
   for (const night of primaryNights(game)) {
