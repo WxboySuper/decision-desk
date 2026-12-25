@@ -6,7 +6,9 @@ import { CallPresentationQueue, presidentialNominee } from './presidential-proje
 import { StateCallProjection } from './StateCallProjection';
 import { HouseCallProjection } from './HouseCallProjection';
 import { callGraphicTiming, isPresidentialStateProjection } from './call-graphic-timing';
-import { projectionBeatStyle } from './projection-beats';
+import { PROJECTION_BEATS, projectionBeatStyle } from './projection-beats';
+import { CueMuteButton } from './CueMuteButton';
+import { playCue, raceCue, stopCue } from './audio-cues';
 import { captureStateCallResults, type StateCallResults } from './state-call-results';
 
 /** Explicit successful-call events avoid replaying saves, verdict updates or retractions. */
@@ -96,12 +98,19 @@ function CallGraphicDialog({ game, contestId, results, remaining = 1, nextPresid
   };
 
   // The beats run from the moment the projection goes on air, the same moment the sound cue starts. Readiness only
-  // gates the buttons, so a slow asset load cannot move the slam off the sound.
+  // gates the buttons, so a slow asset load cannot move the picture off the sound. It counts as landed once the
+  // hand-off fade has finished.
   useEffect(() => {
-    const timer = window.setTimeout(() => setLanded(true), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : timing.resultsMs);
+    const timer = window.setTimeout(() => setLanded(true), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : timing.resultsMs + PROJECTION_BEATS.resultsFadeMs);
     return () => window.clearTimeout(timer);
   }, [replay, timing.resultsMs]);
 
+  // The broadcast and watch-only desks play their own cue when the graphic goes on air.
+  useEffect(() => {
+    if (embedded || !animated) return;
+    playCue(raceCue(contest));
+    return () => stopCue(1200);
+  }, [replay]);
   useEffect(() => {
     if (embedded) return;
     const previous = document.activeElement as HTMLElement | null;
@@ -148,6 +157,6 @@ function CallGraphicDialog({ game, contestId, results, remaining = 1, nextPresid
         {contest.kind === 'HOU' ? <HouseCallProjection {...projectionProps}/> : <StateCallProjection {...projectionProps} candidates={candidates} artRef={art}/>}
       </div>}
     </div>
-    <footer className="call-graphic-controls state-call-controls"><div><b>{correction ? 'CALL CORRECTION' : displayCall ? `${network} · PROJECTION` : '✓ CALL RECORDED'}</b><span>{contest.title} · {candidate.name}</span></div><div className="state-call-actions">{animated && presidentialState && <button className="btn" disabled={!ready || landed} onClick={() => setLanded(true)}>Show results</button>}{animated && <button className="btn" ref={replayButton} disabled={!ready} onClick={replayAnimation}>Replay animation</button>}<button className="btn primary" ref={button} onClick={onContinue}>{continueLabel ?? (nextPresidential ? 'Presidential projection →' : remaining > 1 ? `Next projection (${remaining - 1}) →` : lastCall && finishOnClose ? 'See final results →' : 'Return to game →')}</button></div></footer>
+    <footer className="call-graphic-controls state-call-controls"><div><b>{correction ? 'CALL CORRECTION' : displayCall ? `${network} · PROJECTION` : '✓ CALL RECORDED'}</b><span>{contest.title} · {candidate.name}</span></div><div className="state-call-actions"><CueMuteButton/>{animated && presidentialState && <button className="btn" disabled={!ready || landed} onClick={() => setLanded(true)}>Show results</button>}{animated && <button className="btn" ref={replayButton} disabled={!ready} onClick={replayAnimation}>Replay animation</button>}<button className="btn primary" ref={button} onClick={onContinue}>{continueLabel ?? (nextPresidential ? 'Presidential projection →' : remaining > 1 ? `Next projection (${remaining - 1}) →` : lastCall && finishOnClose ? 'See final results →' : 'Return to game →')}</button></div></footer>
   </div>;
 }

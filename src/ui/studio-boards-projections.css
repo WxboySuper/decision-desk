@@ -30,14 +30,14 @@
   background: transparent !important;
   color: var(--sc-text);
   border: 0;
-  animation: pres-fade .3s 3.5s both;
+  animation: pres-fade .48s 5.6s both;
 }
 #root .pres-check { display: grid; place-items: center; width: 4.8cqw; height: 4.8cqw; flex: none; background: var(--sc-gold); color: var(--sc-ink-on-gold); border-radius: 12px; }
 #root .pres-check > i { display: none; }
-#root .pres-check svg { width: 56%; height: 56%; fill: var(--sc-ink-on-gold); transform: none; animation: pres-tick-draw .25s 3.65s both; }
+#root .pres-check svg { width: 56%; height: 56%; fill: var(--sc-ink-on-gold); transform: none; animation: pres-tick-draw .4s 5.84s both; }
 #root .pres-banner-copy { display: flex; flex-direction: column; gap: 0.25cqw; min-width: 0; }
 #root .pres-banner-copy > span { color: var(--sc-cyan-text); font: 600 1.05cqw/1 var(--sc-font-mono); letter-spacing: 0.14em; }
-#root .pres-winner-banner h3 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: 4.1cqw; line-height: 0.92; letter-spacing: 0.015em; transform: none; animation: pres-fade .25s 3.5s both; }
+#root .pres-winner-banner h3 { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: 4.1cqw; line-height: 0.92; letter-spacing: 0.015em; transform: none; animation: pres-fade .4s 5.6s both; }
 #root .pres-winner-name {
   position: absolute;
   left: 4.5%;
@@ -48,7 +48,7 @@
   flex-direction: column;
   align-items: flex-start;
   line-height: 0.94;
-  animation: pres-fade .25s 3.5s both;
+  animation: pres-fade .4s 5.6s both;
 }
 #root .pres-winner-name span { display: block; color: var(--sc-text-secondary); font-family: var(--sc-font-display); font-weight: 600; font-size: min(var(--pres-first-size), 3.2cqw); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
 #root .pres-winner-name strong { display: block; color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: min(var(--pres-last-size), 11.5cqw); letter-spacing: -0.01em; line-height: 0.94; white-space: nowrap; margin-left: 0; }
@@ -65,15 +65,15 @@
   border-top: 5px solid var(--pres-party);
   border-radius: 16px;
   overflow: hidden;
-  animation: pres-fade .25s 3.5s both;
+  animation: pres-fade .4s 5.6s both;
 }
 #root .pres-winner-portrait .bc-portrait { width: 100%; height: 100%; background: transparent; overflow: hidden; }
 #root .pres-winner-portrait .bc-portrait > img { object-fit: contain; object-position: center bottom; filter: none; width: 100%; height: 100%; }
 #root .pres-winner-portrait .bc-silhouette { inset: 8% 0 0; width: 100%; height: 100%; filter: none; opacity: 0.85; }
 #root .pres-winner-portrait .bc-initials { bottom: 1.5cqw; left: 0; width: 100%; text-align: center; color: var(--sc-text); background: transparent; font: 600 2.4cqw/1 var(--sc-font-mono); letter-spacing: 0.04em; }
 #root .pres-reveal-lines { position: absolute; inset: auto 4.5% 5% 4.5%; height: 0.45cqw; z-index: 3; display: flex; gap: 0.4cqw; overflow: hidden; }
-#root .pres-reveal-lines i { position: static; display: block; height: 100%; flex: 1; background: var(--pres-party) !important; animation: pres-reveal-lines .7s 3.55s linear both; }
-#root .pres-reveal-lines i + i { flex: 0 0 18%; background: var(--sc-cyan) !important; animation-delay: 3.65s; }
+#root .pres-reveal-lines i { position: static; display: block; height: 100%; flex: 1; background: var(--pres-party) !important; animation: pres-reveal-lines 1.12s 5.68s linear both; }
+#root .pres-reveal-lines i + i { flex: 0 0 18%; background: var(--sc-cyan) !important; animation-delay: 5.84s; }
 #root .pres-network-bug {
   position: absolute;
   right: 4.5%;
@@ -105,9 +105,9 @@
   pointer-events: none;
   background: var(--sb-field) !important;
   background-size: var(--sb-field-size) !important;
-  animation: pres-intro-release 3.6s linear both;
+  animation: pres-intro-release 5.76s linear both;
 }
-#root .pres-intro-scene { position: absolute; inset: 0; display: grid; place-items: center; background: var(--sb-field); background-size: var(--sb-field-size); contain: paint; backface-visibility: hidden; animation: pres-fade .18s .6s both; }
+#root .pres-intro-scene { position: absolute; inset: 0; display: grid; place-items: center; background: var(--sb-field); background-size: var(--sb-field-size); contain: paint; backface-visibility: hidden; animation: pres-fade .288s .96s both; }
 #root .pres-intro-title { position: static; display: flex; flex-direction: column; align-items: center; gap: 0.7cqw; color: var(--sc-text); text-align: center; white-space: normal; }
 #root .pres-intro-title > span { color: var(--sc-cyan-text); font: 600 1.4cqw/1 var(--sc-font-mono); letter-spacing: 0.18em; }
 #root .pres-intro-title > div { display: block; }
@@ -117,18 +117,18 @@
 #root .pres-intro-blue { position: absolute; left: 4.5%; top: 12%; bottom: 12%; width: 0.55cqw; background: var(--sc-cyan); border-radius: 999px; }
 #root .pres-intro-red { position: absolute; right: 5%; top: 18%; width: 11%; height: 0.45cqw; background: var(--pres-party, var(--sc-violet)); border-radius: 999px; }
 #root .pres-intro-bottom { position: absolute; left: 16%; right: 16%; bottom: 9%; height: 0.35cqw; background: var(--sc-gold); border-radius: 999px; }
-#root .pres-intro-elect { position: absolute; inset: 0; display: grid; place-items: center; background: var(--sb-field) !important; background-size: var(--sb-field-size) !important; color: var(--sc-text); animation: pres-fade .16s 2.166667s both; }
+#root .pres-intro-elect { position: absolute; inset: 0; display: grid; place-items: center; background: var(--sb-field) !important; background-size: var(--sb-field-size) !important; color: var(--sc-text); animation: pres-fade .256s 3.467s both; }
 #root .pres-intro-elect::before,
 #root .pres-intro-elect::after { display: none; }
-#root .pres-intro-elect > b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: 27cqw; line-height: 1; letter-spacing: 0.01em; transform: none; margin-top: 0; animation: pres-elect-reveal .22s 2.166667s ease-out both; }
-#root .pres-intro-check { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--sc-canvas) 84%, transparent); animation: pres-fade .14s 2.8s both; }
+#root .pres-intro-elect > b { color: var(--sc-text); font-family: var(--sc-font-display); font-weight: 700; font-size: 27cqw; line-height: 1; letter-spacing: 0.01em; transform: none; margin-top: 0; animation: pres-elect-reveal .352s 3.467s ease-out both; }
+#root .pres-intro-check { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--sc-canvas) 84%, transparent); animation: pres-fade .224s 4.48s both; }
 #root .pres-intro-check svg { width: 14cqw; height: 12.6cqw; color: var(--sc-gold); }
-#root .pres-intro-check svg path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: pres-center-check-draw .266667s 2.8s cubic-bezier(.25,.1,.35,1) both; }
-#root .pres-intro-sweep { position: absolute; inset: 0; background: transparent; overflow: hidden; animation: sb-signal-sweep .866667s linear both; }
+#root .pres-intro-check svg path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: pres-center-check-draw .427s 4.48s cubic-bezier(.25,.1,.35,1) both; }
+#root .pres-intro-sweep { position: absolute; inset: 0; background: transparent; overflow: hidden; animation: sb-signal-sweep 1.387s linear both; }
 #root .pres-intro-sweep::before { display: none; }
-#root .pres-intro-sweep i { position: absolute; left: 0; right: 0; top: 14%; height: 0.7cqw; background: var(--pres-party, var(--sc-violet)); will-change: transform; animation: sb-bar-sweep .766667s .1s linear both; }
-#root .pres-intro-sweep i:nth-child(2) { top: 48%; height: 0.4cqw; background: var(--sc-cyan); animation-delay: .066667s; }
-#root .pres-intro-sweep i:nth-child(3) { top: 78%; height: 0.4cqw; background: var(--sc-gold); animation-delay: .133333s; }
+#root .pres-intro-sweep i { position: absolute; left: 0; right: 0; top: 14%; height: 0.7cqw; background: var(--pres-party, var(--sc-violet)); will-change: transform; animation: sb-bar-sweep 1.227s .16s linear both; }
+#root .pres-intro-sweep i:nth-child(2) { top: 48%; height: 0.4cqw; background: var(--sc-cyan); animation-delay: .107s; }
+#root .pres-intro-sweep i:nth-child(3) { top: 78%; height: 0.4cqw; background: var(--sc-gold); animation-delay: .213s; }
 @keyframes sb-signal-sweep { 0%, 3.85% { opacity: 0; } 7.7%, 96.15% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes sb-bar-sweep { 0% { transform: translate3d(-101%, 0, 0); animation-timing-function: cubic-bezier(.18,.6,.32,1); } 47.83% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(.3,0,.72,.65); } 60.87% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(101%, 0, 0); } }
 #root .pres-projection-art[data-ready="false"] *,
@@ -148,13 +148,13 @@
 #root .primary-nomination-art .pres-winner-banner h3 { font-size: 3.5cqw; line-height: 0.95; letter-spacing: 0.01em; transform: none; }
 #root .primary-nomination-art .pres-winner-name { top: 25%; max-width: 52%; }
 #root .primary-nomination-art .pres-winner-portrait { inset: 8% 4.5% 12% 59%; }
-#root .primary-nomination-award { position: absolute; left: 4.5%; bottom: 10%; z-index: 4; display: flex; align-items: center; gap: 0.9cqw; padding: 0.55cqw 0.9cqw; background: color-mix(in srgb, var(--sc-surface-raised) 88%, transparent); border: 1px solid var(--sc-line-strong); border-left: 4px solid var(--pres-party); border-radius: 10px; animation: pres-fade .3s 3.5s both; line-height: 1; }
+#root .primary-nomination-award { position: absolute; left: 4.5%; bottom: 10%; z-index: 4; display: flex; align-items: center; gap: 0.9cqw; padding: 0.55cqw 0.9cqw; background: color-mix(in srgb, var(--sc-surface-raised) 88%, transparent); border: 1px solid var(--sc-line-strong); border-left: 4px solid var(--pres-party); border-radius: 10px; animation: pres-fade .48s 5.6s both; line-height: 1; }
 #root .primary-nomination-award > strong { color: var(--sc-text); font-family: var(--sc-font-mono); font-size: 3.4cqw; font-weight: 600; letter-spacing: -0.04em; }
 #root .primary-nomination-award > span { color: var(--sc-text-secondary); font: 700 1.05cqw/1.2 var(--sc-font-ui); letter-spacing: 0.06em; }
 #root .primary-nomination-award small { color: var(--sc-cyan-text); font: 600 0.82cqw/1.3 var(--sc-font-mono); letter-spacing: 0.04em; }
 #root .primary-nomination-art .pres-intro-title { left: auto; right: auto; top: auto; }
 #root .primary-nomination-art .pres-reveal-lines { bottom: 0; }
-#root .primary-nomination-animation-layer { position: absolute; inset: 0; z-index: 2; background: var(--sc-canvas); display: flex; align-items: center; justify-content: center; container-type: size; animation: primary-nomination-results .3s 7.3s both; pointer-events: none; }
+#root .primary-nomination-animation-layer { position: absolute; inset: 0; z-index: 2; background: var(--sc-canvas); display: flex; align-items: center; justify-content: center; container-type: size; animation: primary-nomination-results .48s 11.68s both; pointer-events: none; }
 #root .primary-nomination-animation-layer[data-ready="false"] { animation-play-state: paused; }
 #root .primary-nomination-animation-layer[data-landed="true"] { visibility: hidden !important; opacity: 0 !important; }
 #root .primary-state-projection .call-graphic-screen { overflow: hidden; align-items: center; }

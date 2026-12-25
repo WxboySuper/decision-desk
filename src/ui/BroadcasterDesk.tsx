@@ -34,6 +34,7 @@ import { rotationViews, type DirectorItem } from './observer-director';
 import { broadcasterRaceTag } from './broadcaster-race-tag';
 import { crawlItems } from './observer-ticker';
 import { observerScore } from './observer-audio';
+import { graphicCue, playCue } from './audio-cues';
 import { CallPresentationQueue } from './presidential-projection';
 import { clockParts, speedLabel } from './format';
 import { readableInk } from './station-color';
@@ -1232,7 +1233,10 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   useEffect(() => { if (!head) return; observerScore.duck(true); return () => observerScore.duck(false); }, [head?.id]);
   useEffect(() => {
     if (!presented || leadIn) return;
-    observerScore.stinger(presented.kind === 'retraction' ? 'retraction' : presented.kind === 'closing' ? 'closing' : 'projection');
+    if (presented.kind === 'retraction') { observerScore.stinger('retraction'); return; }
+    const cue = graphicCue(game.byId, presented);
+    // The countdown waits for the transition to clear, and so does its sound.
+    if (cue) playCue(cue, presented.kind === 'closing' && stage.phase !== 'idle' ? REVEAL_MS[stage.kind] : 0);
   }, [presented?.id, leadIn]);
   const calledShare = Math.round((onAir.aired().size / Math.max(1, game.contests.length)) * 20) / 20;
   useEffect(() => { observerScore.setIntensity(0.55 + 0.45 * calledShare); }, [calledShare]);

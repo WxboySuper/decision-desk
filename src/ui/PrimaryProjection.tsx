@@ -8,6 +8,9 @@ import { StateCallProjection } from './StateCallProjection';
 import { Ctx, useUi } from './store';
 import { PRIMARY_NOMINATION_RESULTS_MS, PRIMARY_STATE_ADVANCE_MS, PRIMARY_STATE_RESULTS_MS, replayProjection } from './primary-projection';
 import { primaryStandingsCached } from './primary-standings';
+import { projectionBeatStyle } from './projection-beats';
+import { CueMuteButton } from './CueMuteButton';
+import { playCue, raceCue, stopCue } from './audio-cues';
 import { fitNameCqw } from './name-fit';
 import { contestParty, partyLabel } from './primary-party';
 
@@ -90,14 +93,19 @@ function PrimaryStateProjectionDialog({ game, call, next, auto = false, embedded
     const advance = auto ? window.setTimeout(next, PRIMARY_STATE_ADVANCE_MS) : undefined;
     return () => { window.clearTimeout(timer); if (advance !== undefined) window.clearTimeout(advance); };
   }, [ready, replay, next, auto]);
+  useEffect(() => {
+    if (embedded || !ready) return;
+    playCue(raceCue(contest));
+    return () => stopCue(1200);
+  }, [ready, replay]);
   const replayAnimation = () => { if (ready) { replayProjection(reel.current); setLanded(false); setReplay(value => value + 1); } };
   return <div className={`call-graphic state-call-dialog primary-state-projection${embedded ? ' is-embedded' : ''}`} ref={dialog} role="dialog" aria-modal={!embedded} aria-labelledby={titleId}>
     <h2 className="call-graphic-sr" id={titleId}>{call.network} projects {candidate.name} to win the {contest.stateName} {sideWord ? `${sideWord} ` : ''}primary</h2>
-    <div className="call-graphic-screen">
+    <div className="call-graphic-screen" style={projectionBeatStyle()}>
       <div className="primary-state-results" aria-hidden={!landed} inert={!landed}><Ctx.Provider value={ctx}><PrimaryBroadcast game={game} contest={contest} projection={{ index: call.index, network: call.network }} zoom/></Ctx.Provider></div>
       <div ref={reel} className="state-call-animation-layer" data-ready={ready ? 'true' : 'false'} data-landed={landed ? 'true' : 'false'} aria-hidden={landed}><StateCallProjection contest={contest} candidate={candidate} network={call.network} year={game.scenario.env.year} onReady={onReady} artRef={art}/></div>
     </div>
-    <footer className="call-graphic-controls state-call-controls"><div><b>✓ {sideWord ? `${sideWord.toUpperCase()} ` : ''}PRIMARY PROJECTION</b><span>{contest.stateName} · {candidate.name}</span></div><div className="state-call-actions">
+    <footer className="call-graphic-controls state-call-controls"><div><b>✓ {sideWord ? `${sideWord.toUpperCase()} ` : ''}PRIMARY PROJECTION</b><span>{contest.stateName} · {candidate.name}</span></div><div className="state-call-actions"><CueMuteButton/>
       {!landed && <button className="btn" onClick={() => setLanded(true)}>Show results</button>}
       <button className="btn" disabled={!ready} onClick={replayAnimation}>Replay animation</button><button className="btn primary" ref={continueButton} onClick={next}>{auto ? 'Next projection →' : 'Return to desk →'}</button>
     </div></footer>
@@ -158,6 +166,11 @@ export function PrimaryNominationProjection({ game, index, onClose, party, embed
     const timer = window.setTimeout(() => setLanded(true), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PRIMARY_NOMINATION_RESULTS_MS);
     return () => window.clearTimeout(timer);
   }, [ready, qualified, replay]);
+  useEffect(() => {
+    if (embedded || !ready || !qualified) return;
+    playCue('president-270');
+    return () => stopCue(1200);
+  }, [ready, qualified, replay]);
   // Nobody presses Continue on the watch-only desk: hold the delegate board, then move on.
   useEffect(() => {
     if (!embedded || !landed) return;
@@ -171,7 +184,7 @@ export function PrimaryNominationProjection({ game, index, onClose, party, embed
       <div className="primary-delegate-projection-results primary-workspace" aria-hidden={!landed} inert={!landed}><PrimaryDelegates game={game} party={party}/></div>
       {qualified && <div className="primary-nomination-animation-layer" ref={reel} data-ready={ready ? 'true' : 'false'} data-landed={landed ? 'true' : 'false'} aria-hidden={landed}><PrimaryNominationArt candidate={row!.candidate} allocated={row!.allocated} needed={totals.needed} network={game.scenario.network} ready={ready} artRef={art}/></div>}
     </div>
-    <footer className="call-graphic-controls pres-projection-controls"><div><b>{landed ? 'DELEGATE STANDINGS' : 'NOMINATION PROJECTION'}</b><span>{qualified ? `${row!.candidate.name} · ${row!.allocated.toLocaleString()} allocated delegates` : `${totals.needed.toLocaleString()} delegates needed`}</span></div><div className="pres-projection-actions">
+    <footer className="call-graphic-controls pres-projection-controls"><div><b>{landed ? 'DELEGATE STANDINGS' : 'NOMINATION PROJECTION'}</b><span>{qualified ? `${row!.candidate.name} · ${row!.allocated.toLocaleString()} allocated delegates` : `${totals.needed.toLocaleString()} delegates needed`}</span></div><div className="pres-projection-actions"><CueMuteButton/>
       {!landed && <button className="btn" onClick={() => setLanded(true)}>Show delegates</button>}
       {qualified && <button className="btn" disabled={!ready} onClick={replayAnimation}>Replay animation</button>}<button className="btn primary" ref={continueButton} onClick={onClose}>Continue season →</button>
     </div></footer>

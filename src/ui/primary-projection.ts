@@ -1,10 +1,11 @@
 import type { Candidate, Contest } from '../sim/types';
 import { contestDelegates } from '../sim/primary';
+import { PROJECTION_BEATS } from './projection-beats';
 import { PRIMARY_COLORS } from '../sim/primary-colors';
 
-export const PRIMARY_STATE_RESULTS_MS = 4700;
-export const PRIMARY_STATE_ADVANCE_MS = 8000;
-export const PRIMARY_NOMINATION_RESULTS_MS = 7600;
+export const PRIMARY_STATE_RESULTS_MS = PROJECTION_BEATS.resultsMs + PROJECTION_BEATS.resultsFadeMs;
+export const PRIMARY_STATE_ADVANCE_MS = PROJECTION_BEATS.settledMs;
+export const PRIMARY_NOMINATION_RESULTS_MS = 12_200;
 
 /** A state projection identifies a winner; it does not award that winner the entire delegation.
  *  Senate, governor and House primaries have no delegates: their projection names the party's nominee. */

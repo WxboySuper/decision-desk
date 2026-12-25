@@ -10,16 +10,16 @@ let checks = 0;
 const ok = (value: unknown, message: string) => { checks++; if (!value) throw new Error(message); };
 const b = PROJECTION_BEATS;
 
-// The beats run in this order, and the slam is the recording's slam at 1.97 seconds.
-ok(b.slamMs === 1970, 'the winner reveal lands on the sound cue slam at 1.97 seconds');
+// The beats run in this order, and the picture keeps a readable pace of its own.
+ok(b.slamMs >= 2500 && b.factOneMs - b.slamMs >= 2000, 'the matchup and then the winner each stay long enough to read');
 const order = [b.riserMs, b.slamMs, b.factOneMs, b.factTwoMs, b.resultsMs, b.settledMs];
 ok(order.every((ms, i) => i === 0 || ms > order[i - 1]), 'riser, slam, facts, results and settle run in order');
 
-// Every office, including the presidential comparison, uses the same beats: results at 7.4 s, settled at 12 s.
+// Every office, including the presidential comparison, uses the same beats: results at 9 s, settled at 14.5 s.
 for (const kind of ['SEN', 'HOU', 'PRES', 'PRES_CD', 'GOV'] as const) {
   const timing = callGraphicTiming({ kind } as Pick<Contest, 'kind' | 'primary'>);
-  ok(timing.resultsMs === 7_400, `${kind}: the results picture arrives at the chord, 7.4 seconds`);
-  ok(timing.autoAdvanceMs === 12_000, `${kind}: the projection settles and ends at 12 seconds`);
+  ok(timing.resultsMs === 9_000, `${kind}: the results picture arrives at 9 seconds`);
+  ok(timing.autoAdvanceMs === 14_500, `${kind}: the projection settles and ends at 14.5 seconds`);
 }
 
 // The program does not go back to the picture it covered: the race the projection called stays on air.
