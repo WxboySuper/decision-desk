@@ -41,7 +41,7 @@ const racesOnPage = (rows: readonly RaceRow[], page: number) => paginate(rows, R
 
 function RaceTable({ rows, empty }: { rows: RaceRow[]; empty: string }) {
   if (!rows.length) return <div className="bb-empty">{empty}</div>;
-  return <div className="bb-race-list bb-list">
+  return <div className="bb-race-list bb-list" data-count={rows.length}>
     {rows.map(row => <article className="bb-race-row" key={row.contestId}>
       <div className="bb-race-title">
         <b title={row.title}>{row.title}</b>
@@ -218,7 +218,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
     case 'stillCounting':
       return <main className="bb-content bb-counting">
         <Panel className="bb-national-meter"><span>{board.data.primary ? 'VOTE COUNTED IN CLOSED PRIMARIES' : 'NATIONAL VOTE COUNTED'}</span><b>{pct(board.data.nationalPctIn)}</b><Bar value={board.data.nationalPctIn} label="National vote counted" /></Panel>
-        {board.data.rows.length ? <div className="bb-counting-grid bb-list">{rowsOnPage(board.data.rows, page).map(row => <Panel className="bb-counting-row" key={row.contestId}>
+        {board.data.rows.length ? <div className="bb-counting-grid bb-list" data-count={rowsOnPage(board.data.rows, page).length}>{rowsOnPage(board.data.rows, page).map(row => <Panel className="bb-counting-row" key={row.contestId}>
           <h2 title={row.title}>{row.title}</h2><b>{pct(row.pctIn)} IN · {largeVotes(row.remainingVotes)} EST. LEFT</b>
           <span className="bb-counting-leader" title={row.leader.name}>{row.marginPct === 0 ? 'TIED' : `${row.leader.name.split(' ').pop()} +${marginText(row.marginPct)}`}</span>
           <small className="bb-counting-need">{row.requiredShare == null ? 'NEEDED SHARE UNKNOWN' : row.requiredShare > 1 ? 'CANNOT CATCH UP' : `${row.runnerUp?.name.split(' ').pop()} NEEDS ${pct(row.requiredShare)} OF REST`}</small>
@@ -256,7 +256,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       const data = board.data;
       const calls = rowsOnPage(hourRows(data), page);
       return <main className={`bb-content bb-hour${calls.length ? '' : ' bb-hour-quiet'}`}>
-        <Panel className="bb-hour-calls"><h2>CALLS AND PICKUPS</h2>{calls.length ? <div className="bb-hour-call-list bb-list">{calls.map(call => <article key={call.contestId}>
+        <Panel className="bb-hour-calls"><h2>CALLS AND PICKUPS</h2>{calls.length ? <div className="bb-hour-call-list bb-list" data-count={calls.length}>{calls.map(call => <article key={call.contestId}>
           <div className="bb-hour-parties">
             {call.from && <><b className="bb-party-chip" data-party={call.from} style={partyStyle(call.from)}>{call.from}</b><b className="bb-arrow">→</b></>}
             <b className="bb-party-chip" data-party={call.party} style={partyStyle(call.party)}>{call.party}</b>

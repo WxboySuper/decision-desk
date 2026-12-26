@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Full screen graphics fill the picture',
+    items: ['With only a few races or states to show, full screen graphics now use the whole picture with large type.'],
+  },
+  {
     title: 'Primary night broadcasts',
     items: ['The producer shows live primary results and upcoming dates. Auto feed skips empty boards.'],
   },
