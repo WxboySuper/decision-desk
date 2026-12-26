@@ -11,6 +11,15 @@ export function voteTypeSummary(c: Contest) {
     return { k, votes, total: sum(votes), expectedShare: expected > 0 ? planned / expected : null };
   });
 }
+/** How the counted margin compares with the desk's pre-election expectation, naming who is ahead of it. */
+export function baselineNote(c: Contest): string | null {
+  if (c.primary || c.cands.length < 2 || c.total <= 0) return null;
+  const [a, b] = c.priorState.map((_, i) => i).sort((x, y) => c.priorState[y] - c.priorState[x]);
+  const shift = ((c.votes[a] - c.votes[b]) / c.total - (c.priorState[a] - c.priorState[b])) * 100;
+  if (Math.abs(shift) < 0.1) return 'The counted margin matches what the desk expected before the night.';
+  const [who, other] = shift > 0 ? [a, b] : [b, a];
+  return `In votes counted so far, ${c.cands[who].last} is doing ${Math.abs(shift).toFixed(1)} points better against ${c.cands[other].last} than the desk expected before the night. Which places and vote types have reported can change that.`;
+}
 const TYPE_SHORT = ['Early/mail', 'Election Day', 'Late'] as const;
 const TYPE_CLASS = ['t-early', 't-eday', 't-late'] as const;
 
@@ -43,9 +52,7 @@ export function VoteTypes({ c }: { c: Contest }) {
   if (c.total <= 0) return null;
   const order = ranked(c).slice(0, 2);
   const byType = voteTypeSummary(c);
-  const expectedMargin = c.cands.length > 1 ? c.units.reduce((n, u) => n + u.expected * (u.prior[0] - u.prior[1]), 0) : 0;
-  const reportedMargin = c.total > 0 ? (c.votes[0] - (c.votes[1] ?? 0)) / c.total : 0;
-  const shift = (reportedMargin - expectedMargin / Math.max(1, c.units.reduce((n, u) => n + u.expected, 0))) * 100;
+  const note = baselineNote(c);
   return (
     <div className="flowbox">
       <h5>How the votes were cast</h5>
@@ -81,7 +88,7 @@ export function VoteTypes({ c }: { c: Contest }) {
           ))}
         </tbody>
       </table>
-      <p className="muted small">{Math.abs(shift) < 0.1 ? 'The reported margin is close to the desk baseline.' : `The reported margin is ${Math.abs(shift).toFixed(1)} points ${shift > 0 ? 'above' : 'below'} the desk baseline, a current-count shift that may reflect a vote-type mirage.`} Unreported vote types are not zero. This describes reported batches only, not the final result.</p>
+      <p className="muted small">{note && `${note} `}Early/mail and Election Day votes usually lean differently, so the counting order can make a lead look bigger or smaller than it will end up.</p>
     </div>
   );
 }
