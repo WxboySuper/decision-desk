@@ -20,6 +20,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Race details compare reported vote types with desk expectations and explain current margin shifts without revealing unreported results. (#14)
 
 ### Added
+- When a primary night wraps up, the control room stops the clock and offers to skip to the next one, naming its date and states. Stay here keeps a "Next primary" button in the header. (#154)
 - Presidential and House path boards show each party's route through undecided seats, including vote leaders in open races (#147)
 - Broadcast graphics show called results and seats needed for the presidency and House control (#17)
 

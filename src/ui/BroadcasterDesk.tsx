@@ -10,10 +10,11 @@ import { useBoardPageClock } from './use-board-page-clock';
 import { hasBoardContent, boardData, deskFlagEvents, deskWatchIds, preShowWatch, preShowSummaryEvent, emptyTracker, eventChannel, scanEvents, airableShot, boardOffered } from './broadcast-graphics';
 import type { EventTracker, NightEvent } from './broadcast-graphics-types';
 import { CallGraphic } from './CallGraphic';
-import { PrimaryBroadcast, primaryClock } from './PrimaryBroadcast';
+import { NIGHT_OPEN_LEAD_MIN } from './primary-schedule';
+import { PrimaryBroadcast, primaryClock, primaryDate } from './PrimaryBroadcast';
 import { PrimaryNightOpen } from './PrimaryNightOpen';
 import { catchUpLinkedPrimary, isLinkCatchingUp, LINK_CATCH_UP_FRAME_MS } from './broadcaster-link-catchup';
-import { deadTimeTarget, expireNights, linkSkipCap, nextNightStop, nextPrimaryNightJump, nightAt, primaryFeedItems, skipDeadTime } from './broadcaster-primary';
+import { deadTimeTarget, expireNights, finishedPrimaryNight, linkSkipCap, nextNightStop, nextPrimaryNightJump, nightAt, primaryFeedItems, skipDeadTime } from './broadcaster-primary';
 import { BroadcasterAlerts, BroadcasterInbox, inboxActions, type InboxEntry } from './BroadcasterInbox';
 import { PitchTray } from './BroadcasterPitchTray';
 import { pitchSentConfirmation } from './crew-feedback';
@@ -964,6 +965,10 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   /** Primary nights whose card has been run or skipped; the clock holds at the next night that is not in here. */
   const releasedNights = useRef(new Set<string>(init?.releasedNights ?? []));
   const heldNight = useRef<string | null>(null);
+  /** The finished primary night whose next-primary offer has already stopped the clock, and the one the
+   *  director chose to stay on. */
+  const offeredNight = useRef<string | null>(null);
+  const [stayedNight, setStayedNight] = useState<string | null>(null);
   /** Link mode, director only: nights whose room hold this client has already asked the room to release,
    *  and dead-time skip targets it has already sent, so a frame loop never sends the same op twice. */
   const nightReleaseSent = useRef(new Set<string>());
@@ -1053,6 +1058,12 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           // Cross the same event boundaries for election night as for primaries: quiet days advance in one step,
           // and the recovery slice lets a slow browser keep the room's 60 sim-min/s pace.
           catchUpLinkedPrimary(game, target, now, LINK_CATCH_UP_FRAME_MS, () => performance.now(), 40, () => game.setPlaying(false));
+          // A finished primary night stops the room clock once, so the director can be offered the next one.
+          const wrapped = primarySeason && l.role === 'director' && l.live && l.logReady && queueRef.current.length === 0 && game.t >= target - 1e-9 && !isLinkCatchingUp(target, game.t) ? finishedPrimaryNight(game) : null;
+          if (wrapped && offeredNight.current !== wrapped.date) {
+            offeredNight.current = wrapped.date;
+            if (l.playing) { manualRoomPause.current = true; l.send({ kind: 'play', playing: false }); }
+          }
           // Primary dead time, director only: the room clock holds at each night opening (its published
           // caps), exactly where the solo clock holds. Once this browser has dealt with tonight's card
           // and nothing is queued, the director releases that hold with `play` (the room's way through a
@@ -1089,6 +1100,13 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
         if (step === 'held') {
           heldClosing.current = closingAt(game, released.current);
           if (primarySeason) heldNight.current = nightAt(game, releasedNights.current)?.date ?? null;
+        }
+        // A finished primary night stops the clock once, so the next one can be offered instead of jumped to.
+        const wrapped = primarySeason && game.playing ? finishedPrimaryNight(game) : null;
+        if (wrapped && offeredNight.current !== wrapped.date && queueRef.current.length === 0) {
+          offeredNight.current = wrapped.date;
+          game.setPlaying(false);
+          stopFfRef.current();
         }
         // A primary season's quiet stretches between contest nights pass in an instant, up to the next night's card.
         if (primarySeason && game.playing && !game.isFinished() && queueRef.current.length === 0 && heldNight.current === null) skipDeadTime(game, releasedNights.current, released.current);
@@ -1210,6 +1228,25 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     check();
     return game.subscribe(check);
   }, [ff, game, stopFf]);
+
+  // ── Between primary nights ─────────────────────────────────────────────────────────────────────────────────
+  /** Jump to a later primary night's opening card and carry on. The same clock walk the dead-time skip makes. */
+  const goToPrimary = (openT: number) => {
+    const l = linkRef.current;
+    if (l) {
+      manualRoomPause.current = false;
+      if (!l.live) l.send({ kind: 'go-live' });
+      l.send({ kind: 'skip', until: 'call', afterSpeedIdx: ffAfterRef.current === 'mine' ? l.speedIdx : ffAfterRef.current, capT: openT });
+      return;
+    }
+    stopFf();
+    resume.current = false;
+    heldClosing.current = null;
+    heldNight.current = null;
+    if (!live) setLive(true);
+    game.fastForward(openT);
+    game.setPlaying(true);
+  };
 
   // ── Score, keys ────────────────────────────────────────────────────────────────────────────────────────────
   const [musicOn, setMusicOn] = useState(false);
@@ -1872,6 +1909,15 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     </div>
     : null;
 
+  // ── The next primary, offered once a night has wrapped (control room only, never the program) ───────────────
+  const wrappedNight = primarySeason && runsClock && !catchingUp ? finishedPrimaryNight(game) : null;
+  const nextPrimary = wrappedNight && {
+    date: primaryDate(wrappedNight.next.date),
+    openT: wrappedNight.next.closeT - NIGHT_OPEN_LEAD_MIN,
+    states: [...new Set(wrappedNight.next.contests.map(contest => contest.stateName))].sort(),
+  };
+  const uncalled = waiting.filter(item => item.kind === 'call').length;
+
   // ── Screens without a control room: the viewer's program, the anchor's script, the desk's race list ─────────
   if (link && (role === 'viewer' || role === 'anchor' || role === 'desk')) {
     const chambers = (['PRES', 'SEN', 'GOV', 'HOU'] as const).filter(kind => game.contests.some(c => c.kind === kind));
@@ -1969,15 +2015,12 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
               {primarySeason && link && <button className="btn" type="button" disabled={finished || catchingUp || nextPrimaryNightJump(game, link.targetT()) === null} onClick={() => {
                 if (catchingUp) return;
                 const target = nextPrimaryNightJump(game, link.targetT());
-                if (target !== null) {
-                  manualRoomPause.current = false;
-                  if (!link.live) link.send({ kind: 'go-live' });
-                  link.send({ kind: 'skip', until: 'call', afterSpeedIdx: ffAfterRef.current === 'mine' ? link.speedIdx : ffAfterRef.current, capT: target });
-                }
+                if (target !== null) goToPrimary(target);
                 close();
               }}>Next primary night</button>}
             </>}
           </Popover>}
+          {nextPrimary && stayedNight === wrappedNight.date && <button type="button" className="btn bcr-next-primary" title={nextPrimary.states.join(', ')} onClick={() => goToPrimary(nextPrimary.openT)}>Next primary: {nextPrimary.date} →</button>}
           {roomBar}
           {!link && <button type="button" className="btn ghost bcr-save" onClick={() => void saveNamed(false)} title="Save this night now (Ctrl+S). Resume it from Saves.">Save</button>}
           {!link && <button type="button" className="btn ghost" onClick={() => setSavesOpen(true)} title="Every saved game in this browser">Saves</button>}
@@ -2038,7 +2081,17 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
         <ShortcutSettings keymap={keymap} onChange={changeKeymap} onClose={() => setKeyboardPanel(null)} />
       </AccessibleDialog>
     </div>}
-    {finished && onFinished && !presented && <div className="bcr-finale" role="status"><b>{station.name} · season complete</b>{!link || role === 'director' ? <button type="button" className="btn primary" onClick={onFinished.run}>{onFinished.label}</button> : <span>{onFinished.label === 'On to the conventions →' ? 'Waiting for the director to go on to the conventions' : 'Waiting for the director to go on to election night'}</span>}</div>}
+    {finished && onFinished && !presented && <div className="bcr-finale" role="status"><b>{station.name} · season complete</b>{primarySeason && <span>Every primary is done. Next stop: the conventions.</span>}{!link || role === 'director' ? <button type="button" className="btn primary" onClick={onFinished.run}>{onFinished.label}</button> : <span>{onFinished.label === 'On to the conventions →' ? 'Waiting for the director to go on to the conventions' : 'Waiting for the director to go on to election night'}</span>}</div>}
+    {nextPrimary && stayedNight !== wrappedNight.date && !presented && !busy && <div className="bcr-finale bcr-next-night" role="dialog" aria-label="Skip to the next primary">
+      <div>
+        <b>Tonight is done. Skip to the next primary?</b>
+        {wrappedNight.counting && <small>Late ballots are still being counted. Skipping finishes them.</small>}
+        <span><strong>{nextPrimary.date}</strong> · {nextPrimary.states.length > 6 ? `${nextPrimary.states.slice(0, 6).join(', ')} and ${nextPrimary.states.length - 6} more` : nextPrimary.states.join(', ')}</span>
+        {uncalled > 0 && <small>{uncalled} desk call{uncalled === 1 ? '' : 's'} from tonight still waiting to air</small>}
+      </div>
+      <button type="button" className="btn" onClick={() => { offeredNight.current = wrappedNight.date; setStayedNight(wrappedNight.date); }}>Stay here</button>
+      <button type="button" className="btn primary" onClick={() => goToPrimary(nextPrimary.openT)}>Skip to {nextPrimary.date} →</button>
+    </div>}
     {nightOverBanner}
     {recapDialog}
     {savesOpen && <LazyBoundary label="Loading saves…"><LazySavesDialog game={null} only="broadcast" onLoad={openFromControlRoom} onClose={() => setSavesOpen(false)} /></LazyBoundary>}
