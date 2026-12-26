@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CycleGame } from '../src/sim/cycle-game';
-import { cachedPrimaryStandings } from '../src/sim/primary';
+import { cachedPrimaryStandings, primaryStandings } from '../src/sim/primary';
 import { boardData, boardOffered, delegateCountData } from '../src/ui/broadcast-graphics';
+import { makeOnAir } from '../src/ui/broadcaster-onair';
 import { BoardGraphic } from '../src/ui/BroadcastBoards';
 
 // The on-air delegate count: both parties on one fitted 16:9 board, no scrolling, estimates labelled,
@@ -46,6 +47,20 @@ const first = Math.min(...game.contests.map(contest => contest.closeT));
     includes(markup, 'ESTIMATED', 'the legend names estimated delegates');
   }
   ok(found, 'the scenario reaches a moment with estimated delegates');
+}
+
+// Live: the on-air picture is its own view of the game, so a board built again later in the night must
+// show the current totals, not the first ones it computed.
+{
+  const live = season('BCR-DELEGATE-LIVE');
+  const air = makeOnAir(live as never).game;
+  delegateCountData(air);
+  advance(live, Math.max(...live.contests.map(contest => contest.closeT)) + 2000);
+  for (const party of delegateCountData(air).parties) {
+    const truth = primaryStandings(air, party.party);
+    ok(truth.allocated > 0 && party.allocated === truth.allocated, `the ${party.party} board total follows the count: ${party.allocated} of ${truth.allocated}`);
+    ok(party.rows.every(row => row.delegates === truth.rows[row.index]!.allocated), 'every candidate total is current');
+  }
 }
 
 // Fit: no more than four candidates per party in a cycle, the rest counted as "+N MORE", and the states
