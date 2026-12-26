@@ -1,3 +1,4 @@
+import { BatchFreshness } from './BatchFreshness';
 import type { CSSProperties } from 'react';
 import type { Game } from '../sim/engine';
 import type { Contest } from '../sim/types';
@@ -71,7 +72,7 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
   if (projection && contest) {
     const allocation = contest.primary!.downBallot ? primaryRule(contest).toUpperCase() : `${contest.primary!.delegates} DELEGATES · ${primaryRule(contest)}`;
     const primaryLabel = `${sideWord ? `${sideWord.toUpperCase()} ` : ''}${contest.kind === 'SEN' ? 'SENATE PRIMARY' : contest.kind === 'GOV' ? 'GOVERNOR PRIMARY' : contest.kind === 'HOU' ? 'HOUSE PRIMARY' : 'PRIMARY'}`;
-    return <MapResults contest={contest} kind={contest.kind === 'PRES_CD' ? 'PRES' : contest.kind} officeLabel={primaryLabel} year={year} time={`${date.day.toUpperCase()} ${year} · ${date.time}`}
+    return <MapResults contest={contest} kind={contest.kind === 'PRES_CD' ? 'PRES' : contest.kind} officeLabel={primaryLabel} year={year} time={`${date.day.toUpperCase()} ${year} · ${date.time}`} simT={game.t}
       clean className="primary-map-results" showFooter needed={standing.needed} counted={contest.pctIn} total={contest.total}
       band="PROJECTED WINNER" caption={`${caption} ${allocation}`} footerLabel={allocation}
       candidates={[projection.index, ...order.filter(index => index !== projection.index)].map(index => ({
@@ -107,7 +108,7 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
       })}</div>
       <footer className="bc-footer"><span>{contest ? `${(contest.pctIn * 100).toFixed(1)}% OF EXPECTED VOTES COUNTED` : `${standing.allocated.toLocaleString()} OF ${standing.total.toLocaleString()} DELEGATES ALLOCATED`}</span><div className="bc-progress"><i style={{ width: `${100 * (contest ? contest.pctIn : standing.allocated / standing.total)}%` }}/></div><small>{contest ? `${fmtVotes(contest.total)} votes reported · ${contest.unitsDone}/${contest.units.length} counties complete` : `${standing.remaining.toLocaleString()} delegates remain · Completed counts determine allocations`}</small></footer>
     </section>
-    <section className="bc-map primary-bc-map" aria-label="Primary state and county map"><div className="primary-map-frame">{contest?.kind === 'HOU' ? <HouseRaceMap key={contest.id} game={game} contest={contest}/> : <GeoMap key={stateZoom ? `${stateZoom}:${contest?.id ?? ''}` : zoom ? contest?.id : 'primary-map'} game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls={onAir} initialZoomState={stateZoom ?? (zoom ? contest?.state : undefined)} focusStates={stateZoom || zoom ? undefined : contest ? [contest.state] : night?.states} isolatedState={!!(stateZoom || zoom)}/>}</div><PrimarySchedule nights={nights} current={night}/><div className="primary-map-legend">{cands.map((candidate, index) => <span key={index}><i style={{ background: primaryColor(candidate.color, index) }}/>{candidate.last}</span>)}</div></section>
+    <section className="bc-map primary-bc-map" aria-label="Primary state and county map"><div className="primary-map-frame">{contest?.kind === 'HOU' ? <HouseRaceMap key={contest.id} game={game} contest={contest}/> : <GeoMap key={stateZoom ? `${stateZoom}:${contest?.id ?? ''}` : zoom ? contest?.id : 'primary-map'} game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls={onAir} initialZoomState={stateZoom ?? (zoom ? contest?.state : undefined)} focusStates={stateZoom || zoom ? undefined : contest ? [contest.state] : night?.states} isolatedState={!!(stateZoom || zoom)}/>}</div><BatchFreshness contest={contest} now={game.t}/><PrimarySchedule nights={nights} current={night}/><div className="primary-map-legend">{cands.map((candidate, index) => <span key={index}><i style={{ background: primaryColor(candidate.color, index) }}/>{candidate.last}</span>)}</div></section>
   </section>;
 }
 
