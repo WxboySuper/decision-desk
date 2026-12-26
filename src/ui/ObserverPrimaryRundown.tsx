@@ -1,3 +1,4 @@
+import { tonightIds } from '../shared/primary-schedule';
 import { useEffect, useState } from 'react';
 import type { Game } from '../sim/engine';
 import type { Contest } from '../sim/types';
@@ -24,20 +25,23 @@ export function slidesFor(game: Game, featured: string | null, party?: PrimaryPa
   const parties = game.scenario.cycleSeason?.parties ?? [undefined];
   // Results first: races still counting, then the latest projections. Delegate balances wait until no state is counting.
   const slides: Slide[] = [];
-  const open = game.contests
+  // Race slides are about tonight's primaries only; the delegate balances below keep the whole season.
+  const tonight = tonightIds(game);
+  const contests = game.contests.filter(contest => !tonight || tonight.has(contest.id));
+  const open = contests
     .filter(contest => contest.id !== featured && contest.total > 0 && !game.calls.has(contest.id) && contest.pctIn < 1 && (!party || !contest.primary?.cycle || contest.primary.cycle.party === party))
     .sort((a, b) => b.total - a.total).slice(0, 4);
   for (const contest of open) slides.push({ id: `race:${contest.id}:${Math.round(contest.pctIn * 20)}`, kind: 'race', contestId: contest.id });
-  const won = [...game.calls.entries()].filter(([id, call]) => id !== featured && call.verdict !== 'retracted' && call.verdict !== 'miscall').slice(-3);
+  const won = [...game.calls.entries()].filter(([id, call]) => id !== featured && call.verdict !== 'retracted' && call.verdict !== 'miscall' && (!tonight || tonight.has(id))).slice(-3);
   for (const [id] of won) slides.push({ id: `winner:${id}`, kind: 'winner', contestId: id });
   // Before the polls close, tonight's races go up with their fields.
   if (!open.length) {
-    const soon = game.contests
+    const soon = contests
       .filter(contest => contest.id !== featured && contest.pctIn < 1 && contest.closeT - game.t <= 180 && (contest.closeT > game.t || contest.total === 0) && (!party || !contest.primary?.cycle || contest.primary.cycle.party === party))
       .sort((a, b) => a.closeT - b.closeT || b.cands.length - a.cands.length).slice(0, 4);
     for (const contest of soon) slides.unshift({ id: `race:${contest.id}:upcoming`, kind: 'race', contestId: contest.id });
   }
-  const counting = game.contests.some(contest => contest.pctIn < 1 && contest.closeT - game.t <= 180);
+  const counting = contests.some(contest => contest.pctIn < 1 && contest.closeT - game.t <= 180);
   if (!counting || !slides.length) slides.push(...parties.map(side => ({ id: `delegates:${side ?? 'all'}`, kind: 'delegates' as const, party: side })));
   return slides;
 }

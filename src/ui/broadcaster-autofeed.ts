@@ -2,6 +2,7 @@ import type { Game } from '../sim/engine';
 import type { Contest, Kind } from '../sim/types';
 import { pickSpotlight } from './observer-rundown';
 import { airableShot } from './broadcast-graphics';
+import { tonightIds } from '../shared/primary-schedule';
 import { leadMargin } from './format';
 import type { AutoFeedItem, AutoFeedSource, AutoFeedState, CalledChance, FeedSlot, RandomOffice, RandomRaceOptions, Shot, TransitionKind } from './broadcaster-types';
 
@@ -103,11 +104,14 @@ function importance(game: Game, contestId: string): number {
 
 /** Resolve a smart slot against the current game state. */
 export function resolveSource(game: Game, source: AutoFeedSource, avoid?: Shot | null): Shot | null {
-  if (source.kind === 'shot') return airableShot(source.shot, game);
+  if (source.kind === 'shot') return autoShot(game, source.shot);
+  const race = (contestId: string): Shot => tonight ? { kind: 'race', contestId, tonight: true } : { kind: 'race', contestId };
+  const tonight = tonightIds(game);
+  const onTonight = (contestId: string) => !tonight || tonight.has(contestId);
   const avoidId = avoid?.kind === 'race' ? avoid.contestId : null;
   if (source.slot === 'closest') {
     if (game.contests.some(contest => contest.primary)) {
-      const primary = game.contests.filter(contest => contest.primary && contest.closeT <= game.t && !game.calls.has(contest.id)
+      const primary = game.contests.filter(contest => contest.primary && onTonight(contest.id) && contest.closeT <= game.t && !game.calls.has(contest.id)
         && (contest.total > 0 || game.t - contest.closeT <= 120))
         .sort((a, b) => {
           const margin = (contest: Contest) => {
@@ -118,25 +122,42 @@ export function resolveSource(game: Game, source: AutoFeedSource, avoid?: Shot |
           return margin(a) - margin(b) || b.pctIn - a.pctIn || a.id.localeCompare(b.id);
         });
       const pick = primary.find(contest => contest.id !== avoidId) ?? primary[0];
-      return pick ? { kind: 'race', contestId: pick.id } : null;
+      return pick ? race(pick.id) : null;
     }
     const exclude = new Set(avoidId ? [avoidId] : []);
     const pick = pickSpotlight(game, exclude, 2)[0];
-    return pick ? { kind: 'race', contestId: pick.contestId } : null;
+    return pick ? race(pick.contestId) : null;
   }
   // Random races picks with a per-period history and a seed, so it is not a pure lookup: see nextRandomRace.
   if (source.slot === 'random') return null;
   if (source.slot === 'latestCall') {
     const call = [...game.calls.values()]
-      .filter(item => item.verdict !== 'retracted')
+      .filter(item => item.verdict !== 'retracted' && onTonight(item.contestId))
       .sort((a, b) => b.t - a.t || a.contestId.localeCompare(b.contestId))[0];
-    return call ? { kind: 'race', contestId: call.contestId } : null;
+    return call ? race(call.contestId) : null;
   }
   const closed = game.contests
-    .filter(contest => contest.closeT <= game.t && (game.contests.some(item => item.primary) ? contest.primary : !contest.primary))
+    .filter(contest => contest.closeT <= game.t && onTonight(contest.id) && (game.contests.some(item => item.primary) ? contest.primary : !contest.primary))
     .sort((a, b) => b.closeT - a.closeT || importance(game, b.id) - importance(game, a.id) || a.id.localeCompare(b.id));
   const contest = closed.find(item => item.id !== avoidId) ?? closed[0];
-  return contest ? { kind: 'race', contestId: contest.id } : null;
+  return contest ? race(contest.id) : null;
+}
+
+/** What the auto feed may air for a saved or picked shot, or null to skip it. On a primary night race graphics are
+ *  about tonight's races only and nothing previews a later night. Overviews (the delegate count) keep past nights.
+ *  A producer's own takes do not pass through here. */
+export function autoShot(game: Game, requested: Shot): Shot | null {
+  const shot = airableShot(requested, game);
+  const tonight = shot && tonightIds(game);
+  if (!shot || !tonight) return shot;
+  const states = () => new Set(game.contests.filter(contest => tonight.has(contest.id)).map(contest => contest.state));
+  if (shot.kind === 'race') return tonight.has(shot.contestId) ? { ...shot, tonight: true } : null;
+  if (shot.kind === 'house-state') return states().has(shot.state) ? shot : null;
+  if (shot.kind !== 'board') return shot;
+  if (shot.board === 'comingUp') return null;
+  if (shot.board === 'countyVote') return shot.contestId && tonight.has(shot.contestId) ? shot : null;
+  if (shot.board === 'stateRoundup' && shot.state !== undefined && !states().has(shot.state)) return null;
+  return { ...shot, tonight: true };
 }
 
 /** Human-readable name for a smart slot. */
@@ -158,8 +179,9 @@ export function slotLabel(slot: FeedSlot): string {
  *  other smart slots. */
 export function randomRaceCandidates(game: Game): string[] {
   const primaryNight = game.contests.some(contest => contest.primary);
+  const tonight = tonightIds(game);
   return game.contests
-    .filter(contest => contest.closeT <= game.t && (primaryNight ? contest.primary : !contest.primary)
+    .filter(contest => contest.closeT <= game.t && (!tonight || tonight.has(contest.id)) && (primaryNight ? contest.primary : !contest.primary)
       && (contest.total > 0 || game.t - contest.closeT <= 120))
     .map(contest => contest.id)
     .sort();
@@ -206,12 +228,13 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
-/** States a random roundup may show. Primary night: any state with a race that night. Election night: any state
+/** States a random roundup may show. Primary night: any state with a race tonight. Election night: any state
  *  with a closed poll. */
 export function randomStateCandidates(game: Game): string[] {
   const primaryNight = game.contests.some(contest => contest.primary);
+  const tonight = tonightIds(game);
   return [...new Set(game.contests
-    .filter(contest => primaryNight ? contest.primary : !contest.primary && contest.closeT <= game.t)
+    .filter(contest => primaryNight ? contest.primary && tonight!.has(contest.id) : !contest.primary && contest.closeT <= game.t)
     .map(contest => contest.state))].sort();
 }
 
@@ -304,7 +327,7 @@ export function nextRandomPick(game: Game, kind: RandomKind, run: RandomRun, opt
   const rand = seededRandom(randomSeed(game.scenario.seed, run));
   if (kind === 'state') {
     const states = randomStateCandidates(game);
-    const reporting = new Set(game.contests.filter(c => c.primary && (c.total > 0 || isCalledRace(game, c.id))).map(c => c.state));
+    const reporting = new Set(game.contests.filter(c => c.primary && tonightIds(game)!.has(c.id) && (c.total > 0 || isCalledRace(game, c.id))).map(c => c.state));
     const next = pickRandomRace(game.contests.some(c => c.primary) ? states.filter(state => reporting.has(state)) : states, run, rand);
     return next && { id: next.contestId, run: next.run, tier: 1, note: null };
   }

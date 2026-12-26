@@ -6,7 +6,10 @@ import { releaseHoldForPlay } from '../src/ui/broadcaster-play';
 import { stepClock } from '../src/ui/broadcaster-clock';
 import { expireNights, finishedPrimaryNight, nextNightStop, nextPrimaryNightJump, nightAt, primaryFeedItems, skipDeadTime } from '../src/ui/broadcaster-primary';
 import { NIGHT_OPEN_LEAD_MIN, primaryNights } from '../src/ui/primary-schedule';
-import { resolveSource } from '../src/ui/broadcaster-autofeed';
+import { autoShot, randomRaceCandidates, randomStateCandidates, resolveSource } from '../src/ui/broadcaster-autofeed';
+import { slidesFor } from '../src/ui/ObserverPrimaryRundown';
+import { crawlItems } from '../src/ui/observer-ticker';
+import type { BoardKind } from '../src/ui/broadcast-graphics-types';
 import { emptyTracker, scanEvents } from '../src/ui/broadcast-graphics';
 import { makeOnAir } from '../src/ui/broadcaster-onair';
 import { deskStatus } from '../src/ui/desk-marks';
@@ -176,4 +179,56 @@ for (const kind of ['watchlist', 'pickups', 'topOfHour'] as const) {
 ok(!hasBoardContent(boardData('stateRoundup', live, live, { state: 'SC' })), 'upcoming roundup skipped');
 live.t = sc.closeT;
 ok(!hasBoardContent(boardData('comingUp', live, live)), 'skip after final closing');
+// The auto feed over several nights: race graphics use tonight's races only, overviews keep the season,
+// and nothing previews a later night.
+{
+  const season = makeGame();
+  const calendar = primaryNights(season);
+  for (const n of [0, 1, 2, 4]) {
+    const night = calendar[n]!;
+    season.fastForward(Math.max(...night.contests.map(c => c.closeT)) + 45);
+    const tonight = new Set(night.contests.map(c => c.id));
+    const states = new Set(night.contests.map(c => c.state));
+    const where = `night ${n + 1}`;
+    const only = (ids: string[], what: string) => ok(ids.every(id => tonight.has(id)), `${where}: ${what} shows tonight only`);
+    for (const slot of ['closest', 'latestCall', 'justClosed'] as const) {
+      const shot = resolveSource(season, { kind: 'slot', slot });
+      if (shot?.kind === 'race') only([shot.contestId], `the ${slot} slot`);
+    }
+    only(randomRaceCandidates(season), 'random races');
+    ok(randomStateCandidates(season).every(state => states.has(state)), `${where}: random states vote tonight`);
+    const air = (board: BoardKind) => {
+      const shot = autoShot(season, { kind: 'board', board });
+      ok(shot?.kind === 'board' && shot.tonight, `${where}: ${board} airs scoped to tonight`);
+      return boardData(board, season, season, { tonight: true, watchlist: season.contests.map(c => c.id) });
+    };
+    for (const board of ['closest', 'stillCounting', 'watchlist'] as const) {
+      const data = air(board);
+      if (data.kind === 'closest' || data.kind === 'stillCounting' || data.kind === 'watchlist') only(data.data.rows.map(row => row.contestId), board);
+    }
+    const closed = air('justClosed');
+    if (closed.kind === 'justClosed') only(closed.data?.states.flatMap(state => state.races.map(race => race.contestId)) ?? [], 'just closed');
+    const hour = air('topOfHour');
+    if (hour.kind === 'topOfHour') { only(hour.data.calls.map(call => call.contestId), 'top of the hour'); ok(hour.data.next === null, `${where}: top of the hour previews nothing`); }
+    const roundup = air('stateRoundup');
+    if (roundup.kind === 'stateRoundup') only(roundup.data.rows.map(row => row.contestId), 'the state roundup');
+    ok(autoShot(season, { kind: 'board', board: 'comingUp' }) === null, `${where}: coming up stays off the auto feed`);
+    const other = season.contests.find(c => !tonight.has(c.id))!;
+    ok(autoShot(season, { kind: 'race', contestId: other.id }) === null, `${where}: a saved race from another night is skipped`);
+    for (const slide of slidesFor(season, null)) if (slide.kind !== 'delegates') only([slide.contestId], 'the lower third');
+    only(crawlItems(season, 'Test', 40).flatMap(item => item.contestId ? [item.contestId] : []), 'the ticker');
+    ok(autoShot(season, { kind: 'board', board: 'delegateCount' }), `${where}: the delegate count still airs`);
+    if (n > 0) ok(cyclePartyStandings(season).D!.allocated > 0, `${where}: delegates keep earlier nights`);
+  }
+}
+
+// An older count that never finishes does not hold the next night's broadcast on the old one.
+{
+  const season = makeGame();
+  const [first, second] = primaryNights(season);
+  season.fastForward(second!.closeT);
+  first!.contests[0]!.pctIn = 0.98;
+  ok(randomRaceCandidates(season).every(id => second!.contests.some(c => c.id === id)), 'a stuck old count does not keep the old night on');
+}
+
 console.log(`broadcaster primary tests passed (${checks} checks)`);

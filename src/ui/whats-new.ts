@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'Primary auto feed sticks to tonight', items: ['The auto feed, lower third and ticker show only tonight\'s races, with no previews of later nights. Delegate counts still cover the whole season.'] },
   { title: 'Skip to the next primary', items: ['When a primary night wraps up, the control room offers to jump to the next one. Stay here if you are not done yet.'] },
   { title: 'A real Coming up board', items: ['See each state closing next, with its races and candidates, and office counts that add up.'] },
   { title: 'No spoilers on air', items: ['Calls you have not aired, and your desk notes, stay in the control room.'] },

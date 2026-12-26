@@ -44,11 +44,15 @@ export type HoldRules = { closings: boolean; major: boolean; all: boolean };
 export type ShotLogEntry = { t: number; shot: Shot };
 export type Shot =
   | { kind: 'chamber'; view: 'president' | 'senate' | 'governors' | 'house' }
-  | { kind: 'race'; contestId: string }
+  | { kind: 'race'; contestId: string;
+      /** Set by the auto feed on a primary night (see the board shot below): no later dates on screen. */
+      tonight?: boolean }
   /** Shared state-by-state House map and paged district list. */
   | { kind: 'house-state'; state: string }
   /** A full-frame information board (see broadcast-graphics-types.ts). `state` for the state roundup. */
-  | { kind: 'board'; board: BoardKind; contestId?: string; state?: string; closeT?: number; office?: Chamber }
+  | { kind: 'board'; board: BoardKind; contestId?: string; state?: string; closeT?: number; office?: Chamber;
+      /** Set by the auto feed on a primary night: race rows come from tonight's primaries only. */
+      tonight?: boolean }
   /** Primary season: the delegate count (both parties, or one). */
   | { kind: 'primary'; view: 'delegates'; party?: 'D' | 'R' };
 

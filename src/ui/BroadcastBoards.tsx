@@ -289,7 +289,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       return <main className="bb-content"><RaceTable rows={racesOnPage(board.data.rows, page)} empty="NO RACES ON THE WATCHLIST" /></main>;
     case 'stillCounting':
       return <main className="bb-content bb-counting">
-        <Panel className="bb-national-meter"><span>{board.data.primary ? 'VOTE COUNTED IN CLOSED PRIMARIES' : 'NATIONAL VOTE COUNTED'}</span><b>{pct(board.data.nationalPctIn)}</b><Bar value={board.data.nationalPctIn} label="National vote counted" /></Panel>
+        <Panel className="bb-national-meter"><span>{board.data.tonight ? 'VOTE COUNTED TONIGHT' : board.data.primary ? 'VOTE COUNTED IN CLOSED PRIMARIES' : 'NATIONAL VOTE COUNTED'}</span><b>{pct(board.data.nationalPctIn)}</b><Bar value={board.data.nationalPctIn} label="National vote counted" /></Panel>
         {board.data.rows.length ? <div className="bb-counting-grid bb-list" data-count={rowsOnPage(board.data.rows, page).length}>{rowsOnPage(board.data.rows, page).map(row => <Panel className="bb-counting-row" key={row.contestId}>
           <h2 title={row.title}>{row.title}</h2><b>{pct(row.pctIn)} IN · {largeVotes(row.remainingVotes)} EST. LEFT</b>
           <span className="bb-counting-leader" title={row.leader.name}>{row.marginPct === 0 ? 'TIED' : `${row.leader.name.split(' ').pop()} +${marginText(row.marginPct)}`}</span>

@@ -17,6 +17,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - Call graphics: the primary delegate count shows again instead of a blank white box, and small labels on winner and nomination cards are larger. (#149)
 
 ### Changed
+- On primary nights the auto feed, lower third and ticker show races from tonight's primaries only, and no longer preview later nights; delegate counts still cover the season. (#155)
 - Race details compare reported vote types with desk expectations and explain current margin shifts without revealing unreported results. (#14)
 
 ### Added

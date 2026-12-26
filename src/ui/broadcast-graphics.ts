@@ -10,7 +10,7 @@ import { MARKS } from './race-notes';
 import { broadcasterRaceTag } from './broadcaster-race-tag';
 import { gameRaceDeskStatus, closingsAt } from './election-bulletins';
 import { ratingLabel } from './format';
-import { currentPrimaryNight, primaryNights } from '../shared/primary-schedule';
+import { currentPrimaryNight, tonightIds, primaryNights } from '../shared/primary-schedule';
 
 export const DESK_WATCH_MARKS = ['close', 'long', 'flip', 'doubt', 'surprise'] as const;
 const HOUSE_FLAG_MAX_MARGIN_POINTS = 2;
@@ -392,16 +392,16 @@ function pickupsData(onAir: GameView, office?: Chamber): PickupsData {
   return { rows, net };
 }
 export function pickups(onAir: GameView): PickupsData { return pickupsData(onAir); }
-export function closestRaces(game: GameView, onAir: GameView, n = 5, office?: Chamber): ClosestData {
-  return { rows: game.contests.filter(c => (!office || chamberOf(c) === office) && !callFor(onAir, c) && c.total > 0)
+export function closestRaces(game: GameView, onAir: GameView, n = 5, office?: Chamber, only?: ReadonlySet<string> | null): ClosestData {
+  return { rows: game.contests.filter(c => (!only || only.has(c.id)) && (!office || chamberOf(c) === office) && !callFor(onAir, c) && c.total > 0)
     .map(c => raceRow(c, false)).sort((a, b) => a.marginPct - b.marginPct).slice(0, n) };
 }
-export function stillCounting(game: GameView, onAir = game, n = 6) {
+export function stillCounting(game: GameView, onAir = game, n = 6, only?: ReadonlySet<string> | null) {
   const rankedRows: { row: CountingRow; impact: number }[] = [];
   let nationalCounted = 0;
   let nationalExpected = 0;
   for (const contest of game.contests) {
-    if (contest.primary && contest.closeT > game.t) continue;
+    if ((contest.primary && contest.closeT > game.t) || (only && !only.has(contest.id))) continue;
     let counted = 0;
     let expected = 0;
     for (const unit of contest.units) {
@@ -421,7 +421,7 @@ export function stillCounting(game: GameView, onAir = game, n = 6) {
     rankedRows.push({ row, impact });
   }
   rankedRows.sort((a, b) => b.impact - a.impact || a.row.contestId.localeCompare(b.row.contestId));
-  return { primary:isPrimaryNight(game), nationalPctIn: nationalExpected ? nationalCounted / nationalExpected : 0, rows: rankedRows.slice(0, n).map(({ row }) => row) };
+  return { primary:isPrimaryNight(game), tonight: !!only, nationalPctIn: nationalExpected ? nationalCounted / nationalExpected : 0, rows: rankedRows.slice(0, n).map(({ row }) => row) };
 }
 function primaryClosing(contests: Contest[]) {
   const date = contests[0]?.primary?.date;
@@ -555,8 +555,12 @@ export function countyVote(c?: Contest) {
   return { title: title(c).replace(/\s*\u2014\s*/g, ' '), rows: rows.sort((a, b) => b.remaining - a.remaining).slice(0, 10) };
 }
 
-export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { contestId?: string; watchlist?: string[]; deskWatch?: string[]; state?: string; fromT?: number; closeT?: number; office?: Chamber; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {
+export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { contestId?: string; watchlist?: string[]; deskWatch?: string[]; state?: string; fromT?: number; closeT?: number; office?: Chamber; tonight?: boolean; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {
   const { office } = opts;
+  // The auto feed on a primary night: race rows come from tonight's primaries, and no later night is previewed.
+  const only = opts.tonight ? tonightIds(game) : null;
+  const scoped = <T extends GameView>(view: T): T => only ? Object.assign(Object.create(view), { contests: view.contests.filter(c => only.has(c.id)) }) : view;
+  const onlyIds = (ids: string[]) => only ? ids.filter(id => only.has(id)) : ids;
   switch (kind) {
     case 'asWeStand': return { kind, data: asWeStand(onAir) };
     case 'presPath': return { kind, data: pathData(onAir, 'PRES') };
@@ -564,14 +568,17 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
     case 'primaryNight': return { kind, data: primaryNightData(onAir) };
     case 'delegateCount': return { kind, data: delegateCountData(onAir) };
     case 'pickups': return { kind, office, data: pickupsData(onAir, office) };
-    case 'closest': return { kind, office, data: closestRaces(game, onAir, Infinity, office) };
-    case 'stillCounting': return { kind, data: stillCounting(game, onAir, Infinity) };
+    case 'closest': return { kind, office, data: closestRaces(game, onAir, Infinity, office, only) };
+    case 'stillCounting': return { kind, data: stillCounting(game, onAir, Infinity, only) };
     case 'comingUp': return { kind, data: comingUp(game) };
-    case 'justClosed': return { kind, data: justClosed(game, onAir, opts.closeT, opts.airedTimes) };
-    case 'topOfHour': return { kind, data: topOfHour(game, onAir, opts.fromT ?? Math.floor(game.t / 60) * 60) };
-    case 'watchlist': return { kind, office, data: watchlist(game, onAir, opts.watchlist ?? [], opts.deskWatch ?? [], office) };
+    case 'justClosed': return { kind, data: justClosed(scoped(game), onAir, opts.closeT, opts.airedTimes) };
+    case 'topOfHour': {
+      const data = topOfHour(scoped(game), scoped(onAir), opts.fromT ?? Math.floor(game.t / 60) * 60);
+      return { kind, data: only ? { ...data, next: null } : data };
+    }
+    case 'watchlist': return { kind, office, data: watchlist(game, onAir, onlyIds(opts.watchlist ?? []), onlyIds(opts.deskWatch ?? []), office) };
     case 'countyVote': return { kind, data: countyVote(onAir.contests.find(c => c.id === opts.contestId)) };
-    case 'stateRoundup': return { kind, data: stateRoundup(game, onAir, opts.state ?? closestRaces(game, onAir, 1).rows[0]?.state ?? '') };
+    case 'stateRoundup': return { kind, data: stateRoundup(scoped(game), onAir, opts.state ?? closestRaces(game, onAir, 1, undefined, only).rows[0]?.state ?? '') };
   }
 }
 
