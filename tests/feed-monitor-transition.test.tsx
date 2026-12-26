@@ -10,11 +10,14 @@ assert.match(markup, /class="bcr-stage bcr-monitor-stage tx-\w+ is-idle"/);
 assert.match(markup, /class="bcr-layer"[^>]*><b>picture<\/b>/);
 assert.match(markup, /observer-wipe/);
 assert.match(markup, /bcr-stinger[\s\S]*Harbor Eleven/);
-console.log('feed monitor transition test passed');
+Object.defineProperty(globalThis, 'window', { configurable: true, value: new EventTarget() });
+try {
+  assert.equal(renderToStaticMarkup(<CallEntrance station="Desk">result</CallEntrance>), 'result');
+} finally { Reflect.deleteProperty(globalThis, 'window'); }
 
 assert.ok(COVER_MS.stinger >= 1000 && REVEAL_MS.stinger >= 800);
 for (const reduced of [false, true]) {
-  Object.defineProperty(globalThis, 'window', { configurable: true, value: { matchMedia: () => ({ matches: reduced }) } });
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: { setTimeout, matchMedia: () => ({ matches: reduced }) } });
   try {
     const enter = (embedded: boolean) => renderToStaticMarkup(<CallEntrance embedded={embedded} station="Harbor Eleven"><b>result</b></CallEntrance>);
     assert.equal(enter(true), '<b>result</b>');
@@ -28,3 +31,5 @@ for (const reduced of [false, true]) {
 const desk = readFileSync('src/ui/BroadcasterDesk.tsx', 'utf8');
 assert.doesNotMatch(desk, /if \(!presentedRef.current\) \{ pending.run\(\)/);
 assert.match(desk, /items.forEach\(item => txFor.current.set\(item.id, tx\)\)/);
+
+console.log('feed monitor transition test passed');
