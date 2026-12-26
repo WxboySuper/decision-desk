@@ -1,3 +1,8 @@
+import { Game } from '../src/sim/engine';
+import { generateScenario } from '../src/sim/generate';
+import { Broadcast } from '../src/ui/Broadcast';
+import { snapshotOnAir } from '../src/ui/broadcaster-onair';
+
 import type React from 'react';
 import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -46,5 +51,25 @@ for (const air of [false, true]) {
 }
 contest.drops.push({ t: game.t, unit: 0, type: 2, votes: [2, 2] });
 ok(race(true).includes('Updated just now') && race(true).includes('tied'), 'a tied batch has no favorite');
+
+const general = new Game(generateScenario({
+  seed: 'DESK-OUT-1', network: 'x', modes: { pres: true, sen: true, hou: true, gov: true },
+  assist: 'analyst', playMode: 'live', generationVersion: 5, houseGeographyVersion: 2,
+}));
+for (let i = 0; i < 8000 && general.t < 300; i++) general.stepNextBatch();
+const preview = snapshotOnAir(general);
+general.t += 10;
+for (const kind of ['PRES', 'PRES_CD', 'SEN', 'GOV', 'HOU']) {
+  const c = preview.contests.find(item => item.kind === kind && item.total && item.drops?.length);
+  assert.ok(c, kind);
+  const last = c.drops!.at(-1)!;
+  const age = Math.floor(preview.t - last.t);
+  const expected = age ? `Updated ${age} min ago` : 'Updated just now';
+  for (const clean of [true, false]) {
+    const context = { ...ui, game: preview, selected: c.id };
+    const html = renderToStaticMarkup(<Ctx.Provider value={context}><Broadcast game={preview} clean={clean}/></Ctx.Provider>);
+    ok(html.includes(expected), kind + ' displays the picture clock');
+  }
+}
 
 console.log(`broadcast race picture: ${checks} checks passed`);
