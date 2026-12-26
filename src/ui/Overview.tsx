@@ -1,7 +1,7 @@
 import type { Game } from '../sim/engine';
 import type { Contest, Tally } from '../sim/types';
 import { activeCall, pLabel, PctBar } from './common';
-import { fmtCloseHour, fmtPct, kindLabel, partyColor, ratingLabel } from './format';
+import { fmtCloseHour, fmtClock, fmtPct, kindLabel, partyColor, ratingLabel } from './format';
 import { useUi } from './store';
 
 export function SeatBar({ t, label, unit }: { t: Tally; label: string; unit: string }) {
@@ -65,6 +65,9 @@ export function Overview({ game }: { game: Game }) {
     .filter((c) => c.rivalCalls.some(Boolean))
     .sort((a, b) => b.weight - a.weight)
     .slice(0, 4);
+  const rivalCalls = game.contests.flatMap((contest) => contest.rivalCalls.flatMap((call, index) => call ? [{ contest, call, station: sc.rivals[index]?.name ?? `Network ${index + 1}` }] : []))
+    .sort((a, b) => b.call.t - a.call.t)
+    .slice(0, 8);
   const counting = open
     .filter((c) => c.total > 0 && c.pctIn < 0.995 && (!c.model || c.model.p < 0.97) && c.kind !== 'HOU')
     .sort((a, b) => b.weight - a.weight || b.pctIn - a.pctIn)
@@ -115,6 +118,17 @@ export function Overview({ game }: { game: Game }) {
           ) : (
             <ul className="list">{rivalAhead.map((c) => row(c, <span className="warn">{c.rivalCalls.filter(Boolean).length} nets</span>))}</ul>
           )}
+        </section>
+        <section className="card">
+          <h4>Rival call board</h4>
+          {rivalCalls.length === 0 ? <p className="muted">No rival calls yet.</p> : <ul className="list rival-call-board">{rivalCalls.map(({ contest, call, station }) => {
+            const ownCall = game.calls.get(contest.id);
+            const timing = ownCall ? `${Math.abs(call.t - ownCall.t)} min ${call.t < ownCall.t ? 'before' : 'after'} your desk` : null;
+            return <li key={`${contest.id}:${station}`} role="button" tabIndex={0} onClick={() => select(contest.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(contest.id); } }}>
+              <span className="k">{kindLabel(contest.kind).slice(0, 3)}</span>
+              <span className="t">{contest.title.replace(/ — .*/, '')}<small style={{ display: 'block' }}>{station} called {contest.cands[call.cand]?.last ?? 'a candidate'} at {fmtClock(call.t, env.year)}</small>{timing && <small style={{ display: 'block' }}>{timing}</small>}</span>
+            </li>;
+          })}</ul>}
         </section>
         <section className="card">
           <h4>Still counting · big races</h4>
