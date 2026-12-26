@@ -1,0 +1,19 @@
+src/ui/studio-boards-base.css
+  s_55a6ce4d6e8c2d::t_83f5002ae61e64 824-827,830-836,839-842,845
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b76e4a05c3f384bf2cffab4df638aecdfb5ab5c",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
