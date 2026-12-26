@@ -120,3 +120,21 @@ ok(primaryFeedItems(finishedFeed, game).items.filter(item => item.kind === 'nomi
 }
 
 console.log(`broadcaster primary tests passed (${checks} checks)`);
+import { closestRaces, stillCounting, comingUp, justClosed, stateRoundup, watchlist, primaryNightData, delegateCountData, topOfHour } from '../src/ui/broadcast-graphics';
+
+const live = makeGame();
+const nh = live.contests.find(c => c.state === 'NH' && c.kind === 'PRES')!;
+live.t = nh.closeT + 45;
+nh.total = 100;
+nh.pctIn = 0.23;
+nh.votes = nh.cands.map((_, i) => [52, 48][i] ?? 0);
+ok(nh.total > 0, 'NH fixture has returns');
+ok(closestRaces(live, live, 100).rows.some(r => r.contestId === nh.id), 'Closest shows NH');
+ok(stillCounting(live, live, 100).rows.some(r => r.contestId === nh.id), 'Still Counting shows NH');
+const next = comingUp(live);
+ok(next?.states.some(s => s.state === 'SC'), 'Coming Up shows SC');
+ok(justClosed(live, live)?.states.some(s => s.state === 'NH'), 'Just Closed shows NH');
+const roundup = stateRoundup(live, live, 'NH');
+ok(roundup.pctIn > 0 && roundup.rows.some(r => r.contestId === nh.id), 'NH roundup has live totals');
+ok(watchlist(live, live, [nh.id]).rows[0]?.leader.votes, 'watchlist has votes');
+ok(topOfHour(live, live, live.t - 60).next?.states.length, 'hour recap has next closing');
