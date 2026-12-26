@@ -209,6 +209,7 @@ export function ObserverPrimaryDesk({ game, onNew, onSeasonDone, cycleLabel, roo
       onNew={onNew}
       party={room}
       className="observer-primary"
+      onAir={mode === 'broadcast'}
       brandSubtitle={`ELECTION ${game.scenario.env.year} · ${cycleLabel ?? 'PRIMARIES'} · DECISION DESK`}
       clock={clock}
       finished={finished}
