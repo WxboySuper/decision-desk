@@ -821,6 +821,16 @@
 #root .bb-standing-counts > div[data-party="R"] b { color: var(--sc-red-text); }
 #root .bb-standing-counts > div[data-party="I"] b { color: var(--sc-gold-text); }
 #root .bb-balance { background: var(--sc-glass); border: 1px solid var(--sc-line); border-radius: 4px; overflow: hidden; }
+#root .bb-path { display:flex; flex-direction:column; justify-content:center; gap:4vh; text-align:center; padding:3vh 5vw; }
+#root .bb-path h2 { font-size:clamp(24px,4vw,64px); margin:0; }
+#root .bb-path-sides { display:grid; grid-template-columns:1fr .55fr 1fr; align-items:stretch; gap:2vw; }
+#root .bb-path-sides section,#root .bb-path-remaining { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:1vh; padding:3vh 1vw; border:1px solid var(--sc-line); background:var(--sc-glass); }
+#root .bb-path-sides section[data-party="D"] { --party:var(--sc-blue,#3478d4); }
+#root .bb-path-sides section[data-party="R"] { --party:var(--sc-red,#d44b4b); }
+#root .bb-path-sides strong { color:var(--party); font-size:clamp(56px,12vw,190px); line-height:1; }
+#root .bb-path-sides section > span { font-size:clamp(18px,3vw,44px); }
+#root .bb-path-remaining b { font-size:clamp(30px,6vw,96px); }
+#root .bb-path>p { font-size:clamp(12px,1.6vw,24px); letter-spacing:.12em; }
 #root .bb-balance > i { background: var(--party); }
 #root .bb-majority-marker { background: var(--sc-gold); box-shadow: 0 0 0 1px var(--sc-canvas); }
 #root .bb-standing-foot { color: var(--sc-text-secondary); }

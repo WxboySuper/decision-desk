@@ -194,6 +194,11 @@ function DelegateCountBody({ data }: { data: DelegateCountData }) {
 
 function BoardBody({ board, year, page, layout }: { board: BoardData; year: number; page: number; layout: BalanceLayout }) {
   switch (board.kind) {
+    case 'presPath': case 'housePath': {
+      const c = board.data.standing, majority = c.needed, total = c.total;
+      const available = Math.max(0, total - c.d - c.r - c.other);
+      return <main className="bb-content bb-path"><h2>{c.label} · {majority} TO CONTROL</h2><div className="bb-path-sides"><section data-party="D"><b>DEMOCRATS</b><strong>{c.d}</strong><span>{Math.max(0, majority - c.d)} NEEDED</span></section><div className="bb-path-remaining"><b>{available}</b><span>UNDECIDED</span></div><section data-party="R"><b>REPUBLICANS</b><strong>{c.r}</strong><span>{Math.max(0, majority - c.r)} NEEDED</span></section></div><p>CALLED RESULTS ON AIR · {total} TOTAL</p></main>;
+    }
     case 'asWeStand': {
       const summary = <BalanceFooter callsAired={board.data.callsAired} pickups={board.data.pickups} />;
       if (!board.data.chambers.length) return <main className="bb-content bb-stand-body"><div className="bb-empty">NO CHAMBER RESULTS REPORTED</div>{summary}</main>;
@@ -293,6 +298,8 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
   const index = page === undefined ? clock.index : clampPage(page, count);
   let kicker: string;
   switch (board.kind) {
+    case 'presPath': kicker = 'CALLED ELECTORAL VOTES AND THE ROAD TO 270'; break;
+    case 'housePath': kicker = 'CALLED SEATS AND THE ROAD TO 218'; break;
     case 'asWeStand': kicker = `BALANCE OF POWER AT ${time(board.data.t, year)}`; break;
     case 'primaryNight': kicker = 'DELEGATES TO WIN AND TONIGHT\u2019S STATES'; break;
     case 'delegateCount': kicker = 'WHO IS WINNING THE NOMINATION'; break;

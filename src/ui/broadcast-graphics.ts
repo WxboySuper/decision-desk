@@ -392,6 +392,7 @@ export function hasBoardContent(board: BoardData | null): boolean {
     case 'stateRoundup': return board.data.rows.some(row => row.called || row.pctIn > 0 || row.leader.votes > 0);
     case 'topOfHour': return board.data.calls.length + board.data.pickups.length > 0;
     case 'asWeStand': return board.data.chambers.length > 0;
+    case 'presPath': case 'housePath': return true;
     case 'delegateCount':
     case 'primaryNight': return board.data.parties.some(p => p.rows.length > 0);
     default: return board.data.rows.length > 0;
@@ -516,6 +517,8 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
   const { office } = opts;
   switch (kind) {
     case 'asWeStand': return { kind, data: asWeStand(onAir) };
+    case 'presPath': return { kind, data: { standing: asWeStand(onAir).chambers.find(c => c.chamber === 'PRES')! } };
+    case 'housePath': return { kind, data: { standing: asWeStand(onAir).chambers.find(c => c.chamber === 'HOU')! } };
     case 'primaryNight': return { kind, data: primaryNightData(onAir) };
     case 'delegateCount': return { kind, data: delegateCountData(onAir) };
     case 'pickups': return { kind, office, data: pickupsData(onAir, office) };
