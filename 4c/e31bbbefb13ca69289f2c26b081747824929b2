@@ -1,0 +1,19 @@
+tests/feed-monitor-transition.test.tsx
+  s_4e449e2993a612::t_d34a38643c5293 13-16,20,34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4ce31bbbefb13ca69289f2c26b081747824929b2",
+  "prompts": {},
+  "sessions": {
+    "s_4e449e2993a612": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-5f1a-72a0-8644-a04a88c0ce9b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
