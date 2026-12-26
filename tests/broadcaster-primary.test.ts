@@ -4,7 +4,7 @@ import { cyclePartyStandings } from '../src/sim/primary';
 import { emptyFeed } from '../src/ui/broadcaster-feed';
 import { releaseHoldForPlay } from '../src/ui/broadcaster-play';
 import { stepClock } from '../src/ui/broadcaster-clock';
-import { expireNights, nextNightStop, nextPrimaryNightJump, nightAt, primaryFeedItems, skipDeadTime } from '../src/ui/broadcaster-primary';
+import { expireNights, finishedPrimaryNight, nextNightStop, nextPrimaryNightJump, nightAt, primaryFeedItems, skipDeadTime } from '../src/ui/broadcaster-primary';
 import { NIGHT_OPEN_LEAD_MIN, primaryNights } from '../src/ui/primary-schedule';
 import { resolveSource } from '../src/ui/broadcaster-autofeed';
 import { emptyTracker, scanEvents } from '../src/ui/broadcast-graphics';
@@ -21,6 +21,28 @@ function makeGame() {
     modes: { pres: true, sen: false, hou: false },
     network: 'Test', assist: 'analyst', playMode: 'live', turnMinutes: 10, observer: {},
   }).primary;
+}
+
+// Walking the whole season: each finished night offers exactly the next one, and jumping there keeps results.
+{
+  const season = makeGame();
+  const calendar = primaryNights(season);
+  ok(finishedPrimaryNight(season) === null, 'no offer before the first night has been counted');
+  for (let i = 0; i < calendar.length - 1; i++) {
+    const next = calendar[i + 1]!;
+    const nextOpen = next.closeT - NIGHT_OPEN_LEAD_MIN;
+    season.fastForward(nextOpen - 1e-3);
+    const over = finishedPrimaryNight(season);
+    ok(over, `night ${i + 1} wraps before the next one opens`); if (!over) continue;
+    ok(over.date === calendar[i]!.date && over.next.date === next.date, `night ${i + 1} offers night ${i + 2}`);
+    const calls = () => season.contests.filter(c => c.primary!.date === over.date).map(c => season.deskCallFor(c.id)?.cand ?? '-').join();
+    const before = calls();
+    season.fastForward(nextOpen);
+    ok(finishedPrimaryNight(season) === null, 'the offer is gone once the next night opens');
+    ok(before.split(',').every((cand, k) => cand === '-' || calls().split(',')[k] === cand), 'calls made on the night stand after the jump');
+  }
+  season.fastForward(1e9);
+  ok(finishedPrimaryNight(season) === null, 'the last night leads to the season-complete step, not another night');
 }
 
 // The clock holds for the first primary night, and not before it.

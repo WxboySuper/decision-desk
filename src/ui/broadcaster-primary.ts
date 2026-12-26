@@ -39,6 +39,23 @@ export function linkSkipCap(game: Game, until: 'votes' | 'closing' | 'call', roo
     .filter(t => t > roomT + EPS).sort((a, b) => a - b)[0] ?? jump ?? undefined;
 }
 
+/** How long after a night's first polls close it is offered as over even if a race is still uncalled. */
+export const PRIMARY_NIGHT_GIVE_UP_MIN = 12 * 60;
+
+/** The primary night that has just wrapped up, with the one after it: every race is called (or counted out), or a
+ *  night has passed on a count that drags, and the next night has not opened yet. Null at any other time, including
+ *  after the last night of the season (the season-complete banner covers that). `counting` says ballots are left. */
+export function finishedPrimaryNight(game: Game): { date: string; next: PrimaryNight; counting: boolean } | null {
+  const nights = primaryNights(game);
+  const over = (night: PrimaryNight) => night.done || (night.closeT + PRIMARY_NIGHT_GIVE_UP_MIN <= game.t)
+    || night.contests.every(contest => contest.closeT <= game.t && (contest.pctIn >= 1 || game.deskCallFor(contest.id) !== null));
+  let last = nights.length - 1;
+  while (last >= 0 && !over(nights[last]!)) last--;
+  const next = nights[last + 1];
+  if (last < 0 || !next || next.opened) return null;
+  return { date: nights[last]!.date, next, counting: !nights[last]!.done };
+}
+
 /** The unreleased primary night whose opening minute the clock is sitting at, if any. */
 export function nightAt(game: Game, released: ReadonlySet<string>): PrimaryNight | null {
   for (const night of primaryNights(game)) {

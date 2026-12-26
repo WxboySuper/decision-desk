@@ -384,3 +384,8 @@ html:not([data-theme=dark]) .bcr-app .bcr-frame .primary-workspace{color:#17232e
 #root .bcr-frame .observer-batch-card { max-height: 720px; }
 #root .bcr-frame .primary-delegate-projection-results { padding: 30px 170px; }
 #root .bcr-frame .primary-retraction { padding: 48px; }
+
+/* Offered between primary nights: wraps on narrow windows, with the date and states stacked. */
+.bcr-next-night{width:max-content;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:flex-end}.bcr-next-night>div{display:grid;gap:4px;max-width:520px;margin-right:auto}
+
+.bcr-finale .btn:not(.primary){background:#eef1f4;color:#171b20;border:1px solid #aab4bc}
