@@ -13,7 +13,6 @@
 .primary-state-projection .state-call-portrait{top:30%}
 .primary-state-projection .state-call-award>div>span{max-width:17cqw;font-size:2.55cqw}
 .primary-state-projection .state-call-award>div>span small{display:block;font-size:2cqw;line-height:1.4;font-weight:750}
-.primary-state-projection .state-call-award strong{padding:.15cqw .65cqw;background:#fff}
 .primary-nomination-screen{position:relative;align-items:stretch;overflow:hidden}
 .primary-delegate-projection-results{height:100%;overflow:auto;width:100%;max-width:none;margin:0;padding:30px max(24px,calc((100vw - 1260px)/2));background:#edf0f2;color:#17232e;--text:#17232e;--panel:#fff;--bg:#edf0f2;--line:#c5ced6;--muted:#5b6b78}
 .primary-nomination-animation-layer{position:absolute;inset:0;z-index:2;background:#080c12;display:flex;align-items:center;justify-content:center;container-type:size;animation:primary-nomination-results .3s 7.3s both;pointer-events:none}
