@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Added
+- Presidential and House path boards show each party's route through undecided seats, including vote leaders in open races (#147)
 - Broadcast graphics show called results and seats needed for the presidency and House control (#17)
 
 ### Fixed

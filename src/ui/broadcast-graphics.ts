@@ -3,7 +3,7 @@ import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
 import { cachedPrimaryStandings } from '../sim/primary';
 import { partyOf } from '../shared/primary-schedule';
-import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
+import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
 import type { Shot } from './broadcaster-types';
 import { deskMarkReason, deskMarksFor, deskStatus, type DeskMarks } from './desk-marks';
 import { MARKS } from './race-notes';
@@ -166,6 +166,49 @@ function makeStanding(game: GameView, chamber: Chamber): ChamberStanding {
   const clinched = needed <= 0 ? null : d >= dTarget ? 'D' : r >= rTarget ? 'R' : null;
   const uncalled = game.contests.filter(c => eligible(c) && chamberOf(c) === chamber && !callFor(game, c)).length;
   return { chamber, label: CHAMBER_LABEL[chamber], d, r, other, needed, total, uncalled, clinched };
+}
+export function pathData(game: GameView, chamber: 'PRES' | 'HOU'): PathData {
+  const standing = makeStanding(game, chamber);
+  const undecided = game.contests.filter(c => eligible(c) && chamberOf(c) === chamber && !callFor(game, c));
+  const leaderFor = (totals: Map<Party, number>, votes: number): Party | null => {
+    const rankedVotes = [...totals.entries()].sort((a, b) => b[1] - a[1]);
+    return votes > 0 && rankedVotes.length && rankedVotes[0][1] > (rankedVotes[1]?.[1] ?? -1) ? rankedVotes[0][0] : null;
+  };
+  const races: PathData['races'] = chamber === 'PRES'
+    ? [...undecided.reduce((states, c) => {
+      const state = states.get(c.state) ?? { contestId: c.id, state: c.state, stateName: c.stateName, seats: 0, votes: 0, totals: new Map<Party, number>(), pollsClosed: true };
+      state.seats += c.ev;
+      state.votes += c.votes.reduce((sum, count) => sum + count, 0);
+      c.cands.forEach((candidate, index) => {
+        const p = party(candidate.party);
+        state.totals.set(p, (state.totals.get(p) ?? 0) + c.votes[index]);
+      });
+      state.pollsClosed &&= game.t >= c.closeT;
+      states.set(c.state, state);
+      return states;
+    }, new Map<string, { contestId: string; state: string; stateName: string; seats: number; votes: number; totals: Map<Party, number>; pollsClosed: boolean }>()).values()]
+      .map(({ totals, ...state }) => ({ ...state, leader: leaderFor(totals, state.votes) }))
+    : undecided.map(c => {
+      const votes = c.votes.reduce((sum, count) => sum + count, 0);
+      const totals = new Map<Party, number>();
+      c.cands.forEach((candidate, index) => {
+        const p = party(candidate.party);
+        totals.set(p, (totals.get(p) ?? 0) + c.votes[index]);
+      });
+      return { contestId: c.id, state: c.state, stateName: c.stateName, seats: 1, leader: leaderFor(totals, votes), votes, pollsClosed: game.t >= c.closeT };
+    });
+  const sorted = chamber === 'PRES' ? [...races].sort((a, b) => b.seats - a.seats || a.stateName.localeCompare(b.stateName)) : races;
+  return {
+    standing,
+    races: sorted.slice(0, chamber === 'PRES' ? 8 : sorted.length),
+    hidden: chamber === 'PRES' ? Math.max(0, sorted.length - 8) : 0,
+    houseLeads: chamber === 'HOU' ? {
+      D: races.filter(race => race.leader === 'D').length,
+      R: races.filter(race => race.leader === 'R').length,
+      noVotes: races.filter(race => race.votes === 0).length,
+      tied: races.filter(race => race.votes > 0 && race.leader == null).length,
+    } : { D: 0, R: 0, noVotes: 0, tied: 0 },
+  };
 }
 function winnerParty(c: Contest, call: NonNullable<ReturnType<typeof callFor>>) { return party(c.cands[call.cand]?.party ?? 'I'); }
 function addEvent(tracker: EventTracker, events: NightEvent[], event: NightEvent) {
@@ -520,8 +563,8 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
   const { office } = opts;
   switch (kind) {
     case 'asWeStand': return { kind, data: asWeStand(onAir) };
-    case 'presPath': return { kind, data: { standing: asWeStand(onAir).chambers.find(c => c.chamber === 'PRES')! } };
-    case 'housePath': return { kind, data: { standing: asWeStand(onAir).chambers.find(c => c.chamber === 'HOU')! } };
+    case 'presPath': return { kind, data: pathData(onAir, 'PRES') };
+    case 'housePath': return { kind, data: pathData(onAir, 'HOU') };
     case 'primaryNight': return { kind, data: primaryNightData(onAir) };
     case 'delegateCount': return { kind, data: delegateCountData(onAir) };
     case 'pickups': return { kind, office, data: pickupsData(onAir, office) };

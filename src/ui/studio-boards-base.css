@@ -831,6 +831,23 @@
 #root .bb-path-sides section > span { font-size:clamp(18px,3vw,44px); }
 #root .bb-path-remaining b { font-size:clamp(30px,6vw,96px); }
 #root .bb-path>p { font-size:clamp(12px,1.6vw,24px); letter-spacing:.12em; }
+#root .bb-path { gap:2vh; }
+#root .bb-path h2 { flex:none; }
+#root .bb-path-sides { flex:1 1 auto; min-height:0; }
+#root .bb-path-sides section,#root .bb-path-remaining { gap:1.5vh; }
+#root .bb-path-sides section>b { font-size:clamp(20px,2.3vw,38px); letter-spacing:.1em; }
+#root .bb-path-sides section>span { font-size:clamp(18px,2vw,34px); font-weight:800; letter-spacing:.04em; }
+#root .bb-path-state-list,#root .bb-path-house-detail { width:100%; display:flex; justify-content:center; align-items:stretch; gap:1vw; flex-wrap:wrap; }
+#root .bb-path-state,#root .bb-path-more,#root .bb-path-none,#root .bb-path-house-detail>b { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.35em; min-width:clamp(100px,10vw,180px); min-height:clamp(62px,9vh,112px); padding:.7em 1em; border:1px solid var(--sc-line); border-top:5px solid var(--sc-gold); border-radius:4px; background:var(--sc-glass); }
+#root .bb-path-state[data-party="D"] { border-top-color:var(--sc-blue,#3478d4); }
+#root .bb-path-state[data-party="R"] { border-top-color:var(--sc-red,#d44b4b); }
+#root .bb-path-state>b { font-size:clamp(24px,3vw,48px); line-height:1; }
+#root .bb-path-state>small { font-size:clamp(15px,1.6vw,25px); font-weight:800; }
+#root .bb-path-more,#root .bb-path-none { font-size:clamp(20px,2.2vw,36px); font-weight:900; }
+#root .bb-path-house-detail>b { min-width:clamp(170px,20vw,340px); min-height:clamp(80px,12vh,140px); font-size:clamp(22px,2.5vw,42px); }
+#root .bb-path-house-detail>b[data-party="D"] { color:var(--sc-blue-text); }
+#root .bb-path-house-detail>b[data-party="R"] { color:var(--sc-red-text); }
+#root .bb-path>p { flex:none; margin:0; }
 #root .bb-balance > i { background: var(--party); }
 #root .bb-majority-marker { background: var(--sc-gold); box-shadow: 0 0 0 1px var(--sc-canvas); }
 #root .bb-standing-foot { color: var(--sc-text-secondary); }

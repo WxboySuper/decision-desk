@@ -93,6 +93,9 @@ export type ChamberStanding = {
 
 export type AsWeStandData = { t: number; chambers: ChamberStanding[]; callsAired: number; contests: number; pickups: { D: number; R: number } };
 
+export type PathRace = { contestId: string; state: string; stateName: string; seats: number; leader: Party | null; votes: number; pollsClosed: boolean };
+export type PathData = { standing: ChamberStanding; races: PathRace[]; hidden: number; houseLeads: { D: number; R: number; noVotes: number; tied: number } };
+
 /** delegateCount: one candidate's awarded delegates and the estimate from unfinished states, in one party. */
 export type DelegateCountRow = { index: number; name: string; last: string; delegates: number; estimated: number; wins: number };
 export type DelegateCountParty = { party: 'D' | 'R'; needed: number; allocated: number; estimated: number; rows: DelegateCountRow[]; hidden: number };
@@ -139,7 +142,7 @@ export type StateRoundupData = { state: string; stateName: string; pctIn: number
 
 export type BoardData =
   | { kind: 'asWeStand'; data: AsWeStandData }
-  | { kind: 'presPath' | 'housePath'; data: { standing: ChamberStanding } }
+  | { kind: 'presPath' | 'housePath'; data: PathData }
   | { kind: 'primaryNight'; data: PrimaryNightData }
   | { kind: 'delegateCount'; data: DelegateCountData }
   | { kind: 'pickups'; data: PickupsData; office?: Chamber }

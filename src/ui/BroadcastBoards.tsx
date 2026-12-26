@@ -195,9 +195,33 @@ function DelegateCountBody({ data }: { data: DelegateCountData }) {
 function BoardBody({ board, year, page, layout }: { board: BoardData; year: number; page: number; layout: BalanceLayout }) {
   switch (board.kind) {
     case 'presPath': case 'housePath': {
-      const c = board.data.standing, majority = c.needed, total = c.total;
+      const data = board.data, c = data.standing, majority = c.needed, total = c.total;
       const available = Math.max(0, total - c.d - c.r - c.other);
-      return <main className="bb-content bb-path"><h2>{c.label} · {majority} TO CONTROL</h2><div className="bb-path-sides"><section data-party="D"><b>DEMOCRATS</b><strong>{c.d}</strong><span>{Math.max(0, majority - c.d)} NEEDED</span></section><div className="bb-path-remaining"><b>{available}</b><span>UNDECIDED</span></div><section data-party="R"><b>REPUBLICANS</b><strong>{c.r}</strong><span>{Math.max(0, majority - c.r)} NEEDED</span></section></div><p>CALLED RESULTS ON AIR · {total} TOTAL</p></main>;
+      const partyStatus = (party: 'D' | 'R', called: number) => {
+        if (c.clinched === party) return `${party === 'D' ? 'DEMOCRATS' : 'REPUBLICANS'} CLINCHED`;
+        if (called + available < majority) return `${party === 'D' ? 'DEMOCRATS' : 'REPUBLICANS'} CANNOT REACH ${majority}`;
+        return `NEEDS ${Math.max(0, majority - called)} OF ${available} UNDECIDED`;
+      };
+      const house = board.kind === 'housePath';
+      return <main className={`bb-content bb-path${house ? ' bb-house-path' : ' bb-pres-path'}`}>
+        <h2>{c.label} · {majority} TO CONTROL</h2>
+        <div className="bb-path-sides">
+          <section data-party="D"><b>DEMOCRATS</b><strong>{c.d}</strong><span>{partyStatus('D', c.d)}</span></section>
+          <div className="bb-path-remaining"><b>{available}</b><span>UNDECIDED</span></div>
+          <section data-party="R"><b>REPUBLICANS</b><strong>{c.r}</strong><span>{partyStatus('R', c.r)}</span></section>
+        </div>
+        {house ? <section className="bb-path-house-detail" aria-label="Undecided House seat vote leaders">
+          <b data-party="D">{data.houseLeads.D} D LEADS</b><b data-party="R">{data.houseLeads.R} R LEADS</b>
+          <b>{data.houseLeads.noVotes} NO VOTES YET</b>{data.houseLeads.tied > 0 && <b>{data.houseLeads.tied} TIED</b>}
+        </section> : <section className="bb-path-state-list" aria-label="Largest undecided states">
+          {data.races.map(race => <span className="bb-path-state" data-party={race.pollsClosed && race.votes > 0 ? race.leader ?? 'I' : 'I'} key={race.contestId} title={race.stateName}>
+            <b>{race.state}</b><small>{race.seats} EV</small>
+          </span>)}
+          {data.hidden > 0 && <span className="bb-path-more">+{data.hidden} MORE</span>}
+          {!data.races.length && <span className="bb-path-none">ALL STATES CALLED</span>}
+        </section>}
+        <p>CALLED RESULTS ON AIR · {total} TOTAL</p>
+      </main>;
     }
     case 'asWeStand': {
       const summary = <BalanceFooter callsAired={board.data.callsAired} pickups={board.data.pickups} />;
