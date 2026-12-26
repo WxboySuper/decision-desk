@@ -85,7 +85,7 @@ export function deskWatchIds(marks: DeskMarks, onAir: Game, opts: { preShow?: re
 export function preShowSummaryEvent(game: Game, ids: readonly string[]): NightEvent {
   return {
     id: 'deskflag:preshow', t: game.t, kind: 'deskFlag',
-    headline: `THE DESK IS WATCHING ${ids.length} RACES TONIGHT`,
+    headline: `${ids.length} RACES TO WATCH TONIGHT`,
     detail: ids.slice(0, 5).flatMap(id => {
       const contest = game.byId.get(id);
       return contest ? [broadcasterRaceTag(contest)] : [];

@@ -6,7 +6,7 @@ import { generateScenario } from '../src/sim/generate';
 import { SOLO_GENERATION_VERSION } from '../src/ui/lab';
 import { BoardGraphic } from '../src/ui/BroadcastBoards';
 import { BroadcastRail } from '../src/ui/BroadcastRail';
-import { boardData } from '../src/ui/broadcast-graphics';
+import { boardData, preShowSummaryEvent } from '../src/ui/broadcast-graphics';
 import type { BoardKind } from '../src/ui/broadcast-graphics-types';
 import { crawlItems } from '../src/ui/observer-ticker';
 import { stepClock } from '../src/ui/broadcaster-clock';
@@ -47,6 +47,9 @@ withCalls.forEach((html, i) => assert.doesNotMatch(html, INTERNAL, `on-air pictu
 // The same night with the desk's held calls removed must look identical on air.
 const without = Object.assign(Object.create(Object.getPrototypeOf(game)) as Game, game, { deskCallFor: () => null, calls: new Map() });
 picture(without, makeOnAir(without).game).forEach((html, i) => assert.equal(withCalls[i], html, `a held call does not change ${KINDS[i] ?? `picture ${i}`}`));
+
+// The opening summary card can go to air too.
+assert.doesNotMatch(preShowSummaryEvent(game, ids).headline, INTERNAL, 'the opening summary card has no internal wording');
 
 // A desk call must not drop a watched race off the on-air watch board.
 const marked = { [ids[0]!]: { close: 1 } };

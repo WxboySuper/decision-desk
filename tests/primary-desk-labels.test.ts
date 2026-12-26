@@ -40,7 +40,7 @@ const makePrimary = (seed: string) => new Game(generateScenario({
   const watch = deskWatchIds({}, game, { preShow, game });
   ok(watch.length >= 5, `the desk watches at least five primary races before the night (watching ${watch.length})`);
   ok(watch.every(id => game.byId.get(id)?.primary), 'the pre-night desk watchlist holds only primary races in a primary season');
-  ok(preShowSummaryEvent(game, watch).headline === `THE DESK IS WATCHING ${watch.length} RACES TONIGHT`, 'the pre-night summary counts the races the desk watches');
+  ok(preShowSummaryEvent(game, watch).headline === `${watch.length} RACES TO WATCH TONIGHT`, 'the pre-night summary counts the races the desk watches');
 }
 
 // 3. A race the user stars is on the watchlist board, primary or not.

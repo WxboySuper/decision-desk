@@ -173,7 +173,7 @@ const discovered = new Map<NightEventKind, number>();
   const ids = preShow.map(race => race.contestId);
   const expected = game.contests.filter(c => c.kind !== 'PRES_CD' && (ratingLabel(c) === 'Toss-up' || (c.kind !== 'HOU' && ratingLabel(c).startsWith('Lean'))));
   ok(ids.length > 0 && ids.length === expected.length && expected.every(c => ids.includes(c.id)), 'the pre-show watchlist follows the race board ratings');
-  ok(preShowSummaryEvent(game, ids).headline === `THE DESK IS WATCHING ${ids.length} RACES TONIGHT`, 'the summary counts the pre-show picks');
+  ok(preShowSummaryEvent(game, ids).headline === `${ids.length} RACES TO WATCH TONIGHT`, 'the summary counts the pre-show picks');
   const watched = game.byId.get(ids[0])!;
   ok(watchlist(game, air.game, [], ids).rows[0].status === 'POLLS OPEN', 'the watchlist displays the pre-show poll status');
   watched.total = 100;
