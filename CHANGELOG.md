@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- Full screen graphics with only a few items (closest races, races to watch, state roundup, still counting, top of the hour, primary night) now fill the picture with large type (#146)
 - House races use the broadcast scoreboard and call animation. State pages show district results before and after returns, and county percentages fit the table (#142)
 
 ### Added

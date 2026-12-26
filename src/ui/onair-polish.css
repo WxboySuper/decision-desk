@@ -189,3 +189,45 @@ body:has(.studio-app.observer-app) .du-root { top: 6px; bottom: auto; flex-direc
   #root .studio-app.observer-app:not(.bcr-frame) > :is(.observer-main:not(:has(.observer-explore-body)), .observer-rundown, .observer-ticker) { zoom: min(tan(atan2(100vw, 1440px)), tan(atan2(100vh, 960px))); }
   body:has(.studio-app.observer-app) .du-root { top: 36px; }
 }
+
+/* ── One to four items: the list shares the whole picture, with type sized to the card ───── */
+#root .bcr-frame .bcr-stage :is(.bb-race-list, .bb-counting-grid, .bb-hour-call-list):is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) { --fill: 1; display: grid; flex: 1; min-height: 0; height: 100%; grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); gap: calc(1 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage :is(.bb-race-list, .bb-counting-grid, .bb-hour-call-list)[data-count='2'] { --fill: 1.25; }
+#root .bcr-frame .bcr-stage :is(.bb-race-list, .bb-counting-grid, .bb-hour-call-list)[data-count='1'] { --fill: 1.6; }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-race-row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: 'title title meta' 'people people people' 'counted . status'; gap: calc(.5 * var(--graphic-unit)) calc(1.5 * var(--graphic-unit)); padding: calc(.8 * var(--graphic-unit)) calc(1.8 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-race-title { grid-area: title; font-size: calc(2.7 * var(--fill) * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-race-meta { grid-area: meta; }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) :is(.bb-candidates, .bb-race-row > .bb-runner-placeholder) { grid-area: people; align-self: center; font-size: calc(2.7 * var(--fill) * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-candidates { align-self: stretch; align-content: space-evenly; }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-candidate :is(b, span) { font-size: calc(2.7 * var(--fill) * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-candidate .bb-meter { height: calc(.55 * var(--fill) * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-counted { grid-area: counted; display: flex; gap: calc(1.2 * var(--graphic-unit)); text-align: left; font-size: calc(1.8 * var(--fill) * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-counted > * { font-size: inherit; }
+#root .bcr-frame .bcr-stage .bb-race-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-status { grid-area: status; font-size: calc(1.8 * var(--fill) * var(--graphic-unit)); padding-inline: calc(1 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-counting-grid:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-counting-row { align-content: space-evenly; padding: calc(.8 * var(--graphic-unit)) calc(1.8 * var(--graphic-unit)); min-height: 0; }
+#root .bcr-frame .bcr-stage .bb-counting-grid:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-counting-row :is(h2, b) { font-size: calc(2.8 * var(--fill) * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-counting-grid:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-counting-row > :is(span, small) { font-size: calc(2.3 * var(--fill) * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-counting-grid[data-count='1'] .bb-counting-row { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+#root .bcr-frame .bcr-stage .bb-counting-grid[data-count='1'] .bb-counting-row > :is(b, small) { text-align: center; }
+#root .bcr-frame .bcr-stage .bb-hour-call-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) article { min-height: 0; }
+#root .bcr-frame .bcr-stage .bb-hour-call-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) article :is(strong, small, time) { font-size: calc(2.4 * var(--fill) * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-hour-calls:has(> .bb-hour-call-list:is([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4'])) { display: flex; flex-direction: column; min-height: 0; }
+
+/* Primary night with few states: the state cards are big enough to read across a room. */
+#root .bcr-frame .bcr-stage .bb-restyled .bb-pn-chips:not(:has(> :nth-child(4))) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-pn-chips:not(:has(> :nth-child(4))) .bb-pn-chip { justify-content: center; padding-block: calc(1.8 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-pn-chips:not(:has(> :nth-child(4))) .bb-pn-chip > b { font-size: calc(5 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-pn-chips:not(:has(> :nth-child(4))) .bb-pn-chip > :is(em, small) { font-size: calc(2.8 * var(--graphic-unit)); max-width: none; }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-pn-rows:not(:has(> :nth-child(4))) { justify-content: space-evenly; }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-pn-rows:not(:has(> :nth-child(4))) :is(.bb-pn-name, .bb-pn-count) { font-size: calc(3.8 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-restyled .bb-pn-rows:not(:has(> :nth-child(4))) .bb-pn-track { height: calc(3 * var(--graphic-unit)); }
+
+/* Four make a two by two; longer lists keep two columns and stretch to the bottom of the picture. */
+#root .bcr-frame .bcr-stage :is(.bb-race-list, .bb-counting-grid)[data-count='4'] { --fill: .85; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#root .bcr-frame .bcr-stage .bb-hour-call-list[data-count='4'] { --fill: .9; }
+#root .bcr-frame .bcr-stage :is(.bb-race-list, .bb-counting-grid):not([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) { flex: 1; min-height: 0; height: 100%; align-content: stretch; grid-auto-rows: minmax(0, 1fr); gap: calc(.8 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-counting-grid:not([data-count='1'], [data-count='2'], [data-count='3'], [data-count='4']) .bb-counting-row { align-content: space-evenly; }
+/* A quiet hour with no chamber panel: the next closing sits in the middle of its space. */
+#root .bcr-frame .bcr-stage .bb-hour-quiet:not(:has(> .bb-hour-balance)) .bb-hour-next { align-items: center; align-content: center; font-size: calc(3 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-hour-quiet:not(:has(> .bb-hour-balance)) .bb-hour-next span { font-size: calc(3.6 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-hour-quiet:not(:has(> .bb-hour-balance)) .bb-hour-next b { font-size: calc(9 * var(--graphic-unit)); }
