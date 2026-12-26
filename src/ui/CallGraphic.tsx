@@ -1,3 +1,4 @@
+import { CallEntrance } from './CallEntrance';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from '../sim/engine';
 import { Broadcast, type BroadcastCall } from './Broadcast';
@@ -57,7 +58,7 @@ type CallGraphicProps = {
 };
 export function CallGraphic(props: CallGraphicProps) {
   // Consecutive calls share the same modal slot; each race needs its own prepared timeline.
-  return <CallGraphicDialog key={`${props.contestId}:${props.displayCall?.candidateIndex ?? ''}:${props.displayCall?.network ?? ''}`} {...props}/>;
+  return <CallEntrance key={`${props.contestId}:${props.displayCall?.candidateIndex ?? ''}:${props.displayCall?.network ?? ''}`} embedded={props.embedded} station={props.displayCall?.artworkNetwork ?? props.displayCall?.network ?? props.game.scenario.network}><CallGraphicDialog {...props} /></CallEntrance>;
 }
 function CallGraphicDialog({ game, contestId, results, remaining = 1, nextPresidential = false, finishOnClose = false, onContinue, displayCall, autoAdvance = false, continueLabel, embedded = false }: CallGraphicProps) {
   const parent = useUi();

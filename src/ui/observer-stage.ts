@@ -1,9 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { DirectorItem, ObserverDirectorItem } from './observer-director';
 
-/** A station-colored wipe sweeps across the stage to cover a change of picture. Times match the CSS. */
-export const WIPE_COVER_MS = 420;
-export const WIPE_REVEAL_MS = 420;
+import { useStageTransition } from './BroadcasterParts';
 /** How long the "alert" card holds before a projection graphic. */
 export const LEAD_IN_MS = 1600;
 
@@ -26,23 +24,9 @@ export const raceAfterGraphic = (selected: string | null, item: ObserverDirector
 /** Cuts become transitions: wipe over the stage, make the change while it is fully covered, then wipe away.
  *  Only one wipe runs at a time; a request made during one is declined so the caller can try again. */
 export function useStageWipe() {
-  const [phase, setPhase] = useState<WipePhase>('idle');
-  const active = useRef(false);
-  const timers = useRef<number[]>([]);
-  useEffect(() => () => { timers.current.forEach(window.clearTimeout); }, []);
-  const wipeTo = useCallback((swap: () => void, after?: () => void): boolean => {
-    if (active.current) return false;
-    active.current = true;
-    setPhase('cover');
-    timers.current.push(window.setTimeout(() => {
-      swap();
-      setPhase('reveal');
-      timers.current.push(window.setTimeout(() => { setPhase('idle'); active.current = false; after?.(); }, WIPE_REVEAL_MS));
-    }, WIPE_COVER_MS));
-    return true;
-  }, []);
-  const isBusy = useCallback(() => active.current, []);
-  return { phase, wipeTo, isBusy };
+  const { phase, kind, run, isBusy } = useStageTransition();
+  const wipeTo = useCallback((swap: () => void, after?: () => void) => run('wipe', swap, after), [run]);
+  return { phase, kind, run, wipeTo, isBusy };
 }
 
 /** Leave the current on-air item through a stage wipe, retrying after 150ms if another wipe is already in flight. */

@@ -1,3 +1,4 @@
+import { StationStinger } from './BroadcasterParts';
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Game, SLOW_SPEEDS, SPEEDS } from '../sim/engine';
 import { speedLabel } from './format';
@@ -24,6 +25,7 @@ export interface ObserverShellProps {
   finishedLabel: string;
   busy: boolean;
   wipePhase: WipePhase;
+  stinger?: boolean;
   musicMuted: boolean;
   sfxMuted: boolean;
   onToggleMusic: () => void;
@@ -64,7 +66,7 @@ export function ObserverShell({ quickSave = true,
   finished,
   finishedLabel,
   busy,
-  wipePhase,
+  wipePhase, stinger,
   musicMuted,
   sfxMuted,
   onToggleMusic,
@@ -136,12 +138,13 @@ export function ObserverShell({ quickSave = true,
       </header>
       <main className="main broadcast-main observer-main">
         {children}
-        <div className={'observer-wipe is-' + wipePhase} aria-hidden="true"><i /></div>
+        <div className={'observer-wipe is-' + (stinger ? 'idle' : wipePhase)} aria-hidden="true"><i /></div>
         {stageAfterWipe}
       </main>
       {!busy && <ObserverChyron banners={banners} />}
       {rundown}
       <ObserverTicker game={game} station={station.name} recent={recent} />
+      {stinger && <StationStinger phase={wipePhase} station={station.name} />}
       {finale}
       {dialogs}
     </div>

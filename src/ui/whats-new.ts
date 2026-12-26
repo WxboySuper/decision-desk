@@ -17,6 +17,10 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     items: ['Focus or hover over Vote counted, Votes reported and Lead to see what each number means.'],
   },
   {
+    title: 'Full-screen race calls',
+    items: ['Your station fills the screen before each race call. In the control room, choose Stinger under Default call graphic transition.'],
+  },
+  {
     title: 'Votes left by county',
     items: ['In Graphics, pick a race to see which counties have the most votes left and how those votes may split.'],
   },
