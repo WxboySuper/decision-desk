@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'Primary night broadcasts',
+    items: ['The producer shows live primary results and upcoming dates. Auto feed skips empty boards.'],
+  },
+  {
     title: 'Fresh vote updates',
     items: ['Broadcast race graphics show when the latest vote batch arrived, its size and which candidate it favored.'],
   },

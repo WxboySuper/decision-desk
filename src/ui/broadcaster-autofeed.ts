@@ -303,7 +303,9 @@ export type RandomPick = { id: string; run: RandomRun; tier: RandomTier; note: s
 export function nextRandomPick(game: Game, kind: RandomKind, run: RandomRun, options: RandomRaceOptions = RANDOM_RACE_DEFAULTS): RandomPick | null {
   const rand = seededRandom(randomSeed(game.scenario.seed, run));
   if (kind === 'state') {
-    const next = pickRandomRace(randomStateCandidates(game), run, rand);
+    const states = randomStateCandidates(game);
+    const reporting = new Set(game.contests.filter(c => c.primary && (c.total > 0 || isCalledRace(game, c.id))).map(c => c.state));
+    const next = pickRandomRace(game.contests.some(c => c.primary) ? states.filter(state => reporting.has(state)) : states, run, rand);
     return next && { id: next.contestId, run: next.run, tier: 1, note: null };
   }
   const pick = randomRacePick(game, options, run, rand);

@@ -268,6 +268,7 @@ export function isPrimaryNight(game: Game): boolean {
 }
 /** Pickers offer As we stand on election nights and the primary night board during a primary season. */
 export function boardOffered(kind: BoardKind, game: Game): boolean {
+  if (kind === 'pickups') return !isPrimaryNight(game);
   if (kind === 'countyVote') return !isPrimaryNight(game) && game.contests.length > 0;
   if (kind === 'delegateCount') return isPrimaryNight(game);
   return isPrimaryNight(game) ? kind !== 'asWeStand' : kind !== 'primaryNight';
@@ -276,6 +277,7 @@ export function boardOffered(kind: BoardKind, game: Game): boolean {
  *  so saved playlists, pins and cues keep working. The primary board never airs on an election night. */
 export function airableShot(shot: Shot, game: Game): Shot | null {
   if (shot.kind !== 'board') return shot;
+  if (shot.board === 'pickups' && isPrimaryNight(game)) return null;
   if (shot.board === 'countyVote') return boardOffered(shot.board, game) && game.contests.some(c => c.id === shot.contestId) ? shot : null;
   if (isPrimaryNight(game)) return shot.board === 'asWeStand' ? { ...shot, board: 'primaryNight' } : shot;
   return shot.board === 'primaryNight' ? null : shot;
@@ -294,7 +296,13 @@ export function primaryNightData(onAir: GameView): PrimaryNightData {
   });
   const tonight = currentPrimaryNight(primaryNights(onAir));
   const races = [...(tonight?.contests ?? [])].sort((a, b) => a.closeT - b.closeT || a.state.localeCompare(b.state));
-  const states: PrimaryNightState[] = races.map(contest => {
+  // One chip per state and party: the presidential race speaks for the state when it has one.
+  const headline = new Map<string, Contest>();
+  for (const race of races) {
+    const key = `${race.state}:${partyOf(race) ?? ''}`;
+    if (!headline.has(key) || race.kind === 'PRES') headline.set(key, race);
+  }
+  const states: PrimaryNightState[] = [...headline.values()].map(contest => {
     const call = callFor(onAir, contest);
     const leaderIndex = contest.total > 0 ? contest.votes.indexOf(Math.max(...contest.votes)) : -1;
     const leader = call ? winnerName(contest, call.cand) : leaderIndex >= 0 ? contest.cands[leaderIndex]?.last ?? '' : '';
@@ -339,7 +347,7 @@ function pickupsData(onAir: GameView, office?: Chamber): PickupsData {
 }
 export function pickups(onAir: GameView): PickupsData { return pickupsData(onAir); }
 export function closestRaces(game: GameView, onAir: GameView, n = 5, office?: Chamber): ClosestData {
-  return { rows: game.contests.filter(c => eligible(c) && (!office || chamberOf(c) === office) && !callFor(onAir, c) && c.total > 0)
+  return { rows: game.contests.filter(c => (!office || chamberOf(c) === office) && !callFor(onAir, c) && c.total > 0)
     .map(c => raceRow(c, false)).sort((a, b) => a.marginPct - b.marginPct).slice(0, n) };
 }
 export function stillCounting(game: GameView, onAir = game, n = 6) {
@@ -347,7 +355,7 @@ export function stillCounting(game: GameView, onAir = game, n = 6) {
   let nationalCounted = 0;
   let nationalExpected = 0;
   for (const contest of game.contests) {
-    if (!eligible(contest)) continue;
+    if (contest.primary && contest.closeT > game.t) continue;
     let counted = 0;
     let expected = 0;
     for (const unit of contest.units) {
@@ -358,32 +366,53 @@ export function stillCounting(game: GameView, onAir = game, n = 6) {
     nationalExpected += expected;
     if (!contest.total || contest.pctIn >= 1 || expected <= counted || callFor(onAir, contest)) continue;
     const chamber = chamberOf(contest);
-    const importance = chamber === 'PRES' ? contest.ev : chamber === 'HOU' ? 1 : 10;
+    const importance = contest.primary ? 1 : chamber === 'PRES' ? contest.ev : chamber === 'HOU' ? 1 : 10;
     const visible = raceRow(contest, false);
     const neededVotes = visible.runnerUp ? visible.leader.votes - visible.runnerUp.votes + 1 : null;
     const row = { ...visible, remainingVotes: expected - counted,
-      requiredShare: neededVotes == null || expected <= counted ? null : (expected - counted + neededVotes) / (2 * (expected - counted)) };
+      requiredShare: contest.cands.length > 2 && contest.primary || neededVotes == null || expected <= counted ? null : (expected - counted + neededVotes) / (2 * (expected - counted)) };
     const impact = importance * (1 - row.marginPct / 100) * (1 - row.pctIn);
     rankedRows.push({ row, impact });
   }
   rankedRows.sort((a, b) => b.impact - a.impact || a.row.contestId.localeCompare(b.row.contestId));
-  return { nationalPctIn: nationalExpected ? nationalCounted / nationalExpected : 0, rows: rankedRows.slice(0, n).map(({ row }) => row) };
+  return { primary:isPrimaryNight(game), nationalPctIn: nationalExpected ? nationalCounted / nationalExpected : 0, rows: rankedRows.slice(0, n).map(({ row }) => row) };
 }
+function primaryClosing(contests: Contest[]) {
+  const date = contests[0]?.primary?.date;
+  if (!date) return {};
+  const day = new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  return { day, primaries: contests.length };
+}
+
+export function hasBoardContent(board: BoardData | null): boolean {
+  if (!board?.data) return false;
+  switch (board.kind) {
+    case 'comingUp':
+    case 'justClosed': return board.data.states.length > 0;
+    case 'stateRoundup': return board.data.rows.some(row => row.called || row.pctIn > 0 || row.leader.votes > 0);
+    case 'topOfHour': return board.data.calls.length + board.data.pickups.length > 0;
+    case 'asWeStand': return board.data.chambers.length > 0;
+    case 'delegateCount':
+    case 'primaryNight': return board.data.parties.some(p => p.rows.length > 0);
+    default: return board.data.rows.length > 0;
+  }
+}
+
 export function comingUp(game: GameView): ComingUpData {
   const closeT = game.contests.map(c=>c.closeT).filter(t=>t>game.t).sort((a,b)=>a-b)[0];
   if (closeT == null) return null;
-  const contests = game.contests.filter(c=>eligible(c)&&c.closeT===closeT), states = new Map<string,Contest[]>();
+  const contests = game.contests.filter(c=>c.closeT===closeT), states = new Map<string,Contest[]>();
   for (const c of contests) { const a=states.get(c.state)??[]; a.push(c); states.set(c.state,a); }
-  return { closeT, states: [...states].map(([state,cs])=>({ state,stateName:cs[0].stateName,ev:cs.reduce((a,c)=>a+c.ev,0),races:cs.map(c=>({contestId:c.id,title:title(c),kind:c.kind})) })), totalEv:contests.filter(c=>c.kind==='PRES').reduce((a,c)=>a+c.ev,0), senateSeats:contests.filter(c=>c.kind==='SEN').length, governorRaces:contests.filter(c=>c.kind==='GOV').length, houseSeats:contests.filter(c=>c.kind==='HOU').length };
+  return { ...primaryClosing(contests), closeT, states: [...states].map(([state,cs])=>({ state,stateName:cs[0].stateName,ev:cs.reduce((a,c)=>a+c.ev,0),races:cs.map(c=>({contestId:c.id,title:title(c),kind:c.kind})) })), totalEv:contests.filter(c=>c.kind==='PRES').reduce((a,c)=>a+c.ev,0), senateSeats:contests.filter(c=>c.kind==='SEN').length, governorRaces:contests.filter(c=>c.kind==='GOV').length, houseSeats:contests.filter(c=>c.kind==='HOU').length };
 }
 export function mostRecentClosing(game: Game): number | undefined {
   return game.contests.reduce<number | undefined>((latest, c) =>
-    eligible(c) && c.closeT <= game.t && (latest === undefined || c.closeT > latest) ? c.closeT : latest, undefined);
+    c.closeT <= game.t && (latest === undefined || c.closeT > latest) ? c.closeT : latest, undefined);
 }
 
 export function justClosed(game: Game, onAir: Game, closeT = mostRecentClosing(game), airedTimes?: ReadonlyMap<string, number>): JustClosedData {
   if (closeT === undefined) return null;
-  const contests = game.contests.filter(c => eligible(c) && c.closeT === closeT);
+  const contests = game.contests.filter(c => c.closeT === closeT);
   if (!contests.length) return null;
   const states = closingsAt(game, closeT).flatMap(({ state, stateName }) => {
     const races = contests.filter(c => c.state === state);
@@ -400,13 +429,13 @@ export function justClosed(game: Game, onAir: Game, closeT = mostRecentClosing(g
           contestId: c.id, kind: c.kind,
           status: call ? `PROJECTED ${winnerName(c, call.cand)}` :
             status.key === 'too-close' ? 'TOO CLOSE' :
-            status.key === 'ready' && leader !== undefined ? `LEANS ${c.cands[leader].party}` : 'TOO EARLY',
+            status.key === 'ready' && leader !== undefined ? `LEANS ${c.primary ? c.cands[leader].last : c.cands[leader].party}` : 'TOO EARLY',
         };
       }),
     }];
   });
   return {
-    closeT, states,
+    ...primaryClosing(contests), closeT, states,
     totalEv: contests.reduce((ev, c) => ev + c.ev, 0),
     senateSeats: contests.filter(c => c.kind === 'SEN').length,
     governorRaces: contests.filter(c => c.kind === 'GOV').length,
@@ -419,7 +448,7 @@ export function justClosed(game: Game, onAir: Game, closeT = mostRecentClosing(g
 
 export function topOfHour(game: GameView,onAir:GameView,fromT:number):TopOfHourData {
   const calls = game.contests.flatMap(c=>{const call=callFor(onAir,c);return call&&call.t>=fromT&&call.t<=game.t?[{contestId:c.id,title:title(c),winner:winnerName(c,call.cand),party:winnerParty(c,call),t:call.t}]:[]}).sort((a,b)=>a.t-b.t);
-  return { fromT,toT:game.t,calls,pickups:pickupsData(onAir).rows.filter(r=>r.t>=fromT&&r.t<=game.t),chambers:CHAMBERS.map(c=>makeStanding(onAir,c)),next:comingUp(game) };
+  return { primary:isPrimaryNight(game),fromT,toT:game.t,calls,pickups:pickupsData(onAir).rows.filter(r=>r.t>=fromT&&r.t<=game.t),chambers:isPrimaryNight(game) ? [] : CHAMBERS.map(c=>makeStanding(onAir,c)),next:comingUp(game) };
 }
 export function watchlist(game: GameView, onAir: GameView, contestIds: string[], deskIds: string[] = [], deskMarks?: DeskMarks, office?: Chamber): WatchlistData {
   const starred = new Set(contestIds);
@@ -451,7 +480,7 @@ export function watchlist(game: GameView, onAir: GameView, contestIds: string[],
   return { rows };
 }
 export function stateRoundup(game:GameView,onAir:GameView,state:string):StateRoundupData {
- const cs=game.contests.filter(c=>eligible(c)&&c.state===state).sort((a,b)=>{const order:Record<Contest['kind'],number>={PRES:0,PRES_CD:1,SEN:2,GOV:3,HOU:4};return order[a.kind]-order[b.kind]||a.label.localeCompare(b.label)});
+ const cs=game.contests.filter(c=>c.state===state).sort((a,b)=>{const order:Record<Contest['kind'],number>={PRES:0,PRES_CD:1,SEN:2,GOV:3,HOU:4};return order[a.kind]-order[b.kind]||a.label.localeCompare(b.label)});
  // Every race in a state shares the same voters, so never add races together.
  // Use the biggest statewide race; a state with only House races adds its districts.
  const expectedOf = (c: (typeof cs)[number]) => c.units.reduce((n, unit) => n + unit.expected, 0);

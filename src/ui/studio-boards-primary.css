@@ -50,7 +50,7 @@
   overflow: hidden;
 }
 #root .primary-broadcast .primary-bc-candidate .bc-portrait { background: color-mix(in srgb, var(--contender) 24%, var(--sc-surface)); }
-#root .primary-broadcast .primary-bc-candidate .bc-initials { color: var(--sc-text); }
+#root .primary-broadcast .primary-bc-candidate .bc-initials { inset: 0; display: grid; place-items: center; line-height: 1; letter-spacing: normal; color: var(--sc-text); background: var(--sc-surface); }
 #root .primary-broadcast .primary-bc-name { background: transparent !important; color: var(--sc-text) !important; text-shadow: none; padding: 0.45cqw 0.7cqw; }
 #root .primary-broadcast .primary-bc-name small { color: var(--sc-cyan-text); font-family: var(--sc-font-ui); font-weight: 600; letter-spacing: 0.07em; }
 #root .primary-broadcast .primary-bc-name strong { font-family: var(--sc-font-display); font-weight: 700; color: var(--sc-text); }
