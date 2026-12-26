@@ -206,3 +206,11 @@
 #root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .explore-live .live-split :is(.chip,.btn,select,input){background:var(--sc-surface-raised);color:var(--sc-text);border-color:var(--sc-line-strong)}
 #root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .explore-live .live-split .chip.on{background:var(--sc-cyan);border-color:var(--sc-cyan);color:var(--sc-ink-on-cyan)}
 #root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) :is(.observer-main,.obx-stage){background:var(--sc-canvas)}
+
+/* Viewer on air: the letterboxed 16:9 canvas under the header. Fixed-position cards and the wipe stay inside it. */
+#root .observer-app > .observer-screen { flex: 1 1 0; min-height: 0; background: var(--sc-canvas); }
+#root .observer-app .observer-canvas { --obs-top: 0px; min-height: 0; }
+#root .observer-app .observer-canvas > :is(.observer-rundown, .observer-ticker) { flex: none; }
+#root .observer-app > .observer-screen > .bcr-fit-inner { pointer-events: auto; }
+#root .observer-app .observer-canvas .obr-clock { padding-inline: 16px; min-width: 290px; }
+#root .observer-app .observer-canvas:has(.call-graphic, .observer-leadin, .observer-batch, .observer-closing, .ec-card, .primary-night-open-layer) > :is(.observer-rundown, .observer-ticker) { display: none; }

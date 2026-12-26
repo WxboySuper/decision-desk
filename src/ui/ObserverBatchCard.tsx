@@ -10,11 +10,13 @@ export function ObserverBatchCard({ game, contestIds, station, onDone, embedded 
     const call = contest && activeCall(game, contest);
     return contest && call ? [{ id, title: contest.title, winner: contest.cands[call.cand]?.name ?? '', party: contest.cands[call.cand]?.party ?? '' }] : [];
   });
+  // No standing calls (withdrawn, or not in this picture yet): no card, rather than an empty one.
+  if (!rows.length) return null;
   const isModal = !embedded && Boolean(onDone);
   return <AccessibleDialog className="observer-batch" modal={isModal} ariaLabel={`${station} projections`} onClose={isModal ? onDone : undefined}>
     <div className="observer-batch-card">
       <small>{station} · PROJECTIONS</small>
-      <h2>{rows.length} races called</h2>
+      <h2>{rows.length} {rows.length === 1 ? 'race' : 'races'} called</h2>
       <ul>{rows.map(row => <li key={row.id}><span className={`observer-batch-party party-${row.party}`}>{row.party}</span><b>{row.winner}</b><span>{row.title}</span></li>)}</ul>
       {isModal && onDone && <button type="button" className="btn primary" onClick={onDone} autoFocus>Continue →</button>}
     </div>

@@ -1,4 +1,4 @@
-import { StationStinger } from './BroadcasterParts';
+import { Fit, StationStinger } from './BroadcasterParts';
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Game, SLOW_SPEEDS, SPEEDS } from '../sim/engine';
 import { speedLabel } from './format';
@@ -15,6 +15,8 @@ import { modeShortcuts, ShortcutHelp } from './ShortcutHelp';
 export interface ObserverShellProps {
   /** False where Ctrl/Cmd+S is not handled. */
   quickSave?: boolean;
+  /** False on browsing views (Explore, Delegates), which are pages rather than the broadcast picture. */
+  onAir?: boolean;
   game: Game;
   onNew: () => void;
   party?: PartyControls;
@@ -56,7 +58,7 @@ export function useOutputTop(app: RefObject<HTMLDivElement | null>) {
 }
 
 /** Shared broadcast chrome for general and primary observer desks: station theme, header bar, stage wipe, chyron, and ticker. */
-export function ObserverShell({ quickSave = true,
+export function ObserverShell({ quickSave = true, onAir = true,
   game,
   onNew,
   party,
@@ -90,6 +92,19 @@ export function ObserverShell({ quickSave = true,
   const setSpeed = (idx: number) => (party ? party.setSpeed(idx) : game.setSpeed(idx));
   const fullscreen = async () => { try { await appRef.current?.requestFullscreen(); } catch { /* the layout works without it */ } };
   const style = { '--station': station.color, '--station-accent': station.accent ?? station.color, '--station-ink': readableInk(station.color) } as CSSProperties;
+
+  // On air the picture is a fixed 16:9 canvas, letterboxed like the producer's. Browsing views fill the window.
+  const picture = <>
+      <main className="main broadcast-main observer-main">
+        {children}
+        <div className={'observer-wipe is-' + (stinger ? 'idle' : wipePhase)} aria-hidden="true"><i /></div>
+        {stageAfterWipe}
+      </main>
+      {!busy && <ObserverChyron banners={banners} />}
+      {rundown}
+      <ObserverTicker game={game} station={station.name} recent={recent} />
+      {stinger && <StationStinger phase={wipePhase} station={station.name} />}
+  </>;
 
   return (
     <div className={'app studio-app observer-app' + (className ? ' ' + className : '')} ref={appRef} style={style}>
@@ -136,15 +151,9 @@ export function ObserverShell({ quickSave = true,
           </div>
         </div>
       </header>
-      <main className="main broadcast-main observer-main">
-        {children}
-        <div className={'observer-wipe is-' + (stinger ? 'idle' : wipePhase)} aria-hidden="true"><i /></div>
-        {stageAfterWipe}
-      </main>
-      {!busy && <ObserverChyron banners={banners} />}
-      {rundown}
-      <ObserverTicker game={game} station={station.name} recent={recent} />
-      {stinger && <StationStinger phase={wipePhase} station={station.name} />}
+      {!onAir ? picture : <Fit className="observer-screen">
+        <div className="observer-app bcr-frame observer-canvas" style={style}>{picture}</div>
+      </Fit>}
       {finale}
       {dialogs}
     </div>

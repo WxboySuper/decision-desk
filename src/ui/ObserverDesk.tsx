@@ -211,6 +211,7 @@ export function ObserverDesk({ game, onNew, onLoadSave, party, openingToken }: {
       onNew={onNew}
       party={party}
       className={exploring ? 'observer-explore' : undefined}
+      onAir={!exploring}
       brandSubtitle={`ELECTION ${game.scenario.env.year} · DECISION DESK`}
       clock={clock}
       finished={finished}

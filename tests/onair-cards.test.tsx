@@ -43,6 +43,8 @@ const game = new Game(generateScenario({
   seed: 'ONAIR-CARDS', network: 'Test', modes: { pres: true, sen: true, hou: true }, assist: 'analyst', playMode: 'live', turnMinutes: 10,
 } as never));
 const ids = game.contests.slice(0, 3).map(contest => contest.id);
+ok(renderToStaticMarkup(<ObserverBatchCard game={game} contestIds={ids} station="Test" embedded />) === '', 'a batch with no standing calls airs no card');
+for (const id of ids) game.calls.set(id, { contestId: id, cand: 0, t: game.t, pctIn: 0, verdict: 'pending', points: 0 });
 const onAir = renderToStaticMarkup(<ObserverBatchCard game={game} contestIds={ids} station="Test" embedded onDone={() => {}} />);
 ok(onAir.includes('races called'), 'the on-air batch card renders its races');
 ok(!onAir.includes('Continue'), 'the on-air batch card shows no Continue button');
