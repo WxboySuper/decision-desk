@@ -21,7 +21,7 @@ const cases: Array<{ board: BoardData; expected: string; name: string }> = [
   { name: 'pickups', expected: 'Alex Rivera', board: { kind: 'pickups', data: { rows: [pickup], net: { SEN: { D: 2, R: -2 } } } } },
   { name: 'closest races', expected: 'Morgan Lee', board: { kind: 'closest', data: { rows: [race] } } },
   { name: 'still counting', expected: '1.2M EST. LEFT', board: { kind: 'stillCounting', data: { nationalPctIn: 0.64, rows: [{ ...race, pctIn: 0.73, remainingVotes: 1_200_000, requiredShare: 0.4 }] } } },
-  { name: 'coming up', expected: 'NEXT POLLS CLOSE', board: { kind: 'comingUp', data: { closeT: 360, states: [{ state: 'CA', stateName: 'CALIFORNIA', ev: 54, races: [{ contestId: 'pres-ca', title: 'CALIFORNIA PRESIDENT', kind: 'PRES' }] }], totalEv: 54, senateSeats: 1, governorRaces: 0, houseSeats: 52 } } },
+  { name: 'coming up', expected: 'NEXT POLLS CLOSE', board: { kind: 'comingUp', data: { closeT: 360, states: [{ state: 'CA', stateName: 'CALIFORNIA', ev: 54, races: [{ contestId: 'pres-ca', title: 'CALIFORNIA PRESIDENT', kind: 'PRES', label: 'President', candidates: [] }] }], totalEv: 54, presidentRaces: 1, senateSeats: 1, governorRaces: 0, houseSeats: 52 } } },
   { name: 'top of hour', expected: 'The last hour', board: { kind: 'topOfHour', data: { fromT: 120, toT: 180, calls: [{ contestId: 'sen-ga', title: 'GEORGIA SENATE', winner: 'Alex Rivera', party: 'D', t: 173 }], pickups: [pickup], chambers: [standing], next: null } } },
   { name: 'watchlist empty', expected: 'NO RACES ON THE WATCHLIST', board: { kind: 'watchlist', data: { rows: [] } } },
   { name: 'state roundup', expected: 'PENNSYLVANIA', board: { kind: 'stateRoundup', data: { state: 'PA', stateName: 'PENNSYLVANIA', pctIn: 0.88, rows: [race] } } },
@@ -93,17 +93,17 @@ const overflowingBoards: BoardData[] = [
     pickups: [{ ...pickup, contestId: '0', title: 'Race #1', winner: 'Pickup winner' }],
   } },
   { kind: 'comingUp', data: {
-    closeT: 120, totalEv: 0, senateSeats: 0, governorRaces: 0, houseSeats: 0,
+    closeT: 120, totalEv: 0, presidentRaces: 0, senateSeats: 0, governorRaces: 0, houseSeats: 0,
     states: makeRows({ ev: 0, races: [] }).map(row => ({ ...row, state: row.contestId, stateName: row.title })),
   } },
   { kind: 'justClosed', data: {
-    closeT: 120, totalEv: 0, senateSeats: 0, governorRaces: 0, projectedAtClose: 0,
+    closeT: 120, totalEv: 0, presidentRaces: 0, houseSeats: 0, senateSeats: 0, governorRaces: 0, projectedAtClose: 0,
     states: makeRows({ ev: 0, houseSeats: 0, races: [] }).map(row => ({ ...row, state: row.contestId, stateName: row.title })),
   } },
 ];
 for (const board of overflowingBoards) {
   const pageTwo = renders(board, 1);
-  const raceCards = board.kind === 'closest' || board.kind === 'stateRoundup';
+  const raceCards = board.kind === 'closest' || board.kind === 'stateRoundup' || board.kind === 'comingUp'; // six a page
   includes(pageTwo, '>2 / 2<', `${board.kind} shows the second page`);
   includes(pageTwo, `>Race #${board.kind === 'topOfHour' ? 1 : 12}<`, `${board.kind} shows its later rows`);
   assert.doesNotMatch(pageTwo, raceCards ? />Race #6</ : />Race #10</, `${board.kind} does not repeat a row from page one`); checks++;
@@ -121,9 +121,20 @@ includes(flagged, 'KEY RACES TONIGHT', 'the watchlist has a viewer-facing kicker
 includes(flagged, '>TOO EARLY TO CALL</span>', 'an uncalled race shows the public status');
 includes(flagged, '>CALLED</span>', 'an aired call reads as called');
 assert.doesNotMatch(flagged, />YOU<|>DESK<|FLAGGED BY/, 'no control-room wording on the watchlist'); checks++;
+// A primary night's next closing: office counts add up to the total, empty offices have no tile, names are on screen.
+const ballot = (n: number, kind: 'PRES' | 'SEN' | 'HOU') => Array.from({ length: n }, (_, i) => ({ contestId: `${kind}${i}`, title: kind, kind, label: `${kind} ${i}`,
+  candidates: [{ name: `${kind} Person ${i}`, last: `Person ${i}`, party: 'D' as const, incumbent: false }] }));
+const upNext = renders({ kind: 'comingUp', data: { day: 'Jan 26', closeT: 60, totalEv: 9, presidentRaces: 2, senateSeats: 2, governorRaces: 0, houseSeats: 9,
+  states: [{ state: 'SC', stateName: 'South Carolina', ev: 9, races: [...ballot(2, 'PRES'), ...ballot(2, 'SEN'), ...ballot(9, 'HOU')] }] } });
+includes(upNext, '13 PRIMARIES IN 1 STATE', 'the total is labelled as the total');
+includes(upNext, '<b>2</b><span>PRESIDENTIAL PRIMARIES</span>', 'presidential primaries are counted');
+includes(upNext, '<b>9</b><span>HOUSE PRIMARIES</span>', 'house primaries are counted');
+includes(upNext, 'PRES Person 0', 'candidates are named');
+includes(upNext, 'MORE HOUSE RACES', 'the rest are counted, not dropped');
+assert.doesNotMatch(upNext, /GOVERNOR|<b>0<\/b>/, 'no empty office tile'); checks++;
 includes(renders({ kind: 'justClosed', data: null }), 'NO POLLS HAVE CLOSED YET', 'just-closed has a pre-show empty state');
 const closed = renders({ kind: 'justClosed', data: {
-  closeT: 60, totalEv: 16, senateSeats: 1, governorRaces: 0, projectedAtClose: 1,
+  closeT: 60, totalEv: 16, presidentRaces: 1, houseSeats: 14, senateSeats: 1, governorRaces: 0, projectedAtClose: 1,
   states: [{ state: 'GA', stateName: 'Georgia', ev: 16, houseSeats: 14, races: [{ contestId: 'sen-ga', kind: 'SEN', status: 'PROJECTED Alex Rivera' }] }],
 } });
 for (const label of ['Polls just closed', '7:00 PM ET', '16 EV', 'PROJECTED Alex Rivera', '14 House races', 'PROJECTED AT CLOSE']) {

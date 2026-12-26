@@ -445,12 +445,20 @@ export function hasBoardContent(board: BoardData | null): boolean {
   }
 }
 
+const OFFICE_ORDER: Contest['kind'][] = ['PRES', 'SEN', 'GOV', 'HOU'];
+function upcomingRace(c: Contest) {
+  const only = c.primary && c.cands.every(cand => cand.party === c.cands[0]?.party) ? c.cands[0]?.party : undefined;
+  const office = c.kind === 'HOU' ? c.label : kindLabel(c.kind);
+  return { contestId: c.id, title: title(c), kind: c.kind, label: only === 'D' ? `${office} · Democrats` : only === 'R' ? `${office} · Republicans` : office,
+    candidates: c.cands.map(cand => ({ name: cand.name, last: cand.last, party: party(cand.party), incumbent: !!cand.incumbent })) };
+}
+
 export function comingUp(game: GameView): ComingUpData {
   const closeT = game.contests.map(c=>c.closeT).filter(t=>t>game.t).sort((a,b)=>a-b)[0];
   if (closeT == null) return null;
   const contests = game.contests.filter(c=>c.closeT===closeT), states = new Map<string,Contest[]>();
   for (const c of contests) { const a=states.get(c.state)??[]; a.push(c); states.set(c.state,a); }
-  return { ...primaryClosing(contests), closeT, states: [...states].map(([state,cs])=>({ state,stateName:cs[0].stateName,ev:cs.reduce((a,c)=>a+c.ev,0),races:cs.map(c=>({contestId:c.id,title:title(c),kind:c.kind})) })), totalEv:contests.filter(c=>c.kind==='PRES').reduce((a,c)=>a+c.ev,0), senateSeats:contests.filter(c=>c.kind==='SEN').length, governorRaces:contests.filter(c=>c.kind==='GOV').length, houseSeats:contests.filter(c=>c.kind==='HOU').length };
+  return { ...primaryClosing(contests), closeT, states: [...states].map(([state,cs])=>({ state,stateName:cs[0].stateName,ev:cs.reduce((a,c)=>a+c.ev,0),races:cs.sort((a,b)=>OFFICE_ORDER.indexOf(a.kind)-OFFICE_ORDER.indexOf(b.kind)).map(upcomingRace) })), presidentRaces:contests.filter(c=>c.kind==='PRES').length, totalEv:contests.filter(c=>c.kind==='PRES').reduce((a,c)=>a+c.ev,0), senateSeats:contests.filter(c=>c.kind==='SEN').length, governorRaces:contests.filter(c=>c.kind==='GOV').length, houseSeats:contests.filter(c=>c.kind==='HOU').length };
 }
 export function mostRecentClosing(game: Game): number | undefined {
   return game.contests.reduce<number | undefined>((latest, c) =>
@@ -482,6 +490,8 @@ export function justClosed(game: Game, onAir: Game, closeT = mostRecentClosing(g
   return {
     ...primaryClosing(contests), closeT, states,
     totalEv: contests.reduce((ev, c) => ev + c.ev, 0),
+    presidentRaces: contests.filter(c => c.kind === 'PRES').length,
+    houseSeats: contests.filter(c => c.kind === 'HOU').length,
     senateSeats: contests.filter(c => c.kind === 'SEN').length,
     governorRaces: contests.filter(c => c.kind === 'GOV').length,
     projectedAtClose: contests.filter(c => {

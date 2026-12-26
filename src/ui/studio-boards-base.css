@@ -1154,3 +1154,43 @@
 #root .bb-race-row > .bb-candidates,
 #root .bb-race-row > .bb-runner-placeholder { grid-area: 3 / 1 / 4 / -1; }
 
+
+/* Coming up: what closes next, then one card per state with the names on the ballot. */
+#root .bb-content.bb-upnext { display: flex; flex-direction: column; gap: calc(.9 * var(--graphic-unit)); min-height: 0; }
+#root .bb-upnext-top { display: flex; gap: calc(.8 * var(--graphic-unit)); flex: 0 0 calc(6.6 * var(--graphic-unit)); }
+#root .bb-upnext-top > .bb-next-close { flex: 0 0 29%; }
+#root .bb-upnext-top > .bb-at-stake { flex: 1; display: flex; }
+#root .bb-upnext-top > .bb-at-stake > * { flex: 1; }
+#root .bb-upnext > h2 { margin: 0; font: 700 calc(2.4 * var(--graphic-unit))/1.1 var(--sc-font-display); letter-spacing: .06em; color: var(--sc-text); }
+#root .bb-upnext-states { flex: 1 1 auto; min-height: 0; display: grid; gap: calc(.8 * var(--graphic-unit)); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+#root .bb-upnext-states[data-count='1'] { grid-template-columns: minmax(0, 1fr); }
+#root .bb-upnext-states:is([data-count='3'], [data-count='5'], [data-count='6']) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#root .bb-upnext-states > .bb-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; gap: calc(.6 * var(--graphic-unit)); padding: calc(1 * var(--graphic-unit)) calc(1.3 * var(--graphic-unit)); }
+#root .bb-upnext-states header { display: flex; align-items: baseline; justify-content: space-between; gap: calc(1 * var(--graphic-unit)); }
+#root .bb-upnext-states header strong { font: 700 calc(4 * var(--graphic-unit))/1 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+#root .bb-upnext-states header b { font: 700 calc(3 * var(--graphic-unit))/1 var(--sc-font-display); color: var(--sc-cyan-text); white-space: nowrap; }
+#root .bb-upnext-states[data-count='1'] header strong { font-size: calc(7 * var(--graphic-unit)); }
+#root .bb-upnext-races { flex: 1 1 auto; min-height: 0; display: grid; grid-auto-rows: max-content; align-content: start; gap: calc(.5 * var(--graphic-unit)); }
+#root .bb-upnext-states[data-count='1'] .bb-upnext-races { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(1.6 * var(--graphic-unit)); }
+#root .bb-upnext-races article { border-top: 1px solid var(--sc-line-strong); padding-top: calc(.4 * var(--graphic-unit)); }
+#root .bb-upnext-races h3 { margin: 0 0 calc(.3 * var(--graphic-unit)); font: 700 calc(1.7 * var(--graphic-unit))/1.1 var(--sc-font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--sc-cyan-text); }
+#root .bb-upnext-races ul { display: flex; flex-wrap: wrap; gap: calc(.3 * var(--graphic-unit)) calc(1.4 * var(--graphic-unit)); margin: 0; padding: 0; list-style: none; }
+#root .bb-upnext-races li { font: 700 calc(2.5 * var(--graphic-unit))/1.1 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); border-left: calc(.45 * var(--graphic-unit)) solid var(--party, var(--sc-line-strong)); padding-left: calc(.6 * var(--graphic-unit)); white-space: nowrap; }
+#root .bb-upnext-races li small { font-size: .65em; color: var(--sc-text-secondary); }
+#root .bb-upnext-states header p { margin: 0 0 0 auto; white-space: nowrap; font: 700 calc(1.8 * var(--graphic-unit))/1 var(--sc-font-display); letter-spacing: .06em; color: var(--sc-text-secondary); }
+/* Two rows of states: the office sits beside its names so both races fit. */
+#root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) header strong { font-size: calc(3 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) .bb-upnext-races article { display: flex; align-items: center; gap: calc(1 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) .bb-upnext-races h3 { flex: 0 0 calc(9 * var(--graphic-unit)); margin: 0; }
+#root .bb-upnext-states:is([data-count='5'], [data-count='6']) .bb-upnext-races li { font-size: calc(1.9 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='5'], [data-count='6']) .bb-upnext-races ul { column-gap: calc(.8 * var(--graphic-unit)); }
+/* A lone state with one or two races: the names fill the card. */
+#root .bb-upnext-states > .bb-upnext-few .bb-upnext-races ul { flex-direction: column; gap: calc(.6 * var(--graphic-unit)); }
+#root .bb-upnext-states > .bb-upnext-few .bb-upnext-races h3 { font-size: calc(2.6 * var(--graphic-unit)); margin-bottom: calc(.6 * var(--graphic-unit)); }
+#root .bb-upnext-states > .bb-upnext-few .bb-upnext-races li { font-size: calc(3 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) > .bb-panel { gap: calc(.3 * var(--graphic-unit)); padding-block: calc(.6 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) .bb-upnext-races { gap: calc(.3 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) .bb-upnext-races ul { flex: 1; min-width: 0; flex-wrap: nowrap; overflow: hidden; }
+#root .bb-upnext-states:is([data-count='5'], [data-count='6']) header p { font-size: calc(1.5 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='5'], [data-count='6']) .bb-upnext-races h3 { flex-basis: calc(7.6 * var(--graphic-unit)); font-size: calc(1.5 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='5'], [data-count='6']) header strong { font-size: calc(2.5 * var(--graphic-unit)); }
