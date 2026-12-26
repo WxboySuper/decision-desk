@@ -5,7 +5,8 @@ import { COVER_MS, REVEAL_MS, StationStinger, type TransitionPhase } from './Bro
  * graphic and its opener only once the station covers the entire screen. */
 export function CallEntrance({ embedded, station, children }: { embedded?: boolean; station: string; children: ReactNode }) {
   const [phase, setPhase] = useState<TransitionPhase>(() =>
-    embedded || typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'idle' : 'cover');
+    embedded || typeof window === 'undefined' || !window.setTimeout
+      || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'idle' : 'cover');
   useEffect(() => {
     if (phase === 'idle') return;
     const covering = phase === 'cover';
