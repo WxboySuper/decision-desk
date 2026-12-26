@@ -41,7 +41,7 @@ p { margin: 0 0 6px; }
 .right { display: flex; flex-direction: column; min-height: 0; background: var(--panel); }
 .view { flex: 1; overflow: auto; padding: 14px; }
 @media (max-width: 1000px) {
-  .main { grid-template-columns: 1fr; overflow: auto; }
+  .main:where(:not(.bcr-frame *)) { grid-template-columns: 1fr; overflow: auto; }
   .app { height: auto; min-height: 100vh; }
 }
 

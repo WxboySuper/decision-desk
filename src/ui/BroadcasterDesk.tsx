@@ -1690,7 +1690,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       <b className="bcr-tally">● On air</b><span>{nightOver ? 'Election night · Count complete' : <>{source === 'auto' ? 'Auto feed · ' : ''}{shotLabel(program)}</>}</span>
       <button type="button" className="bcr-fullscreen" onClick={toggleProgramFull} aria-label="Full-screen on air" title="Full screen (Esc returns)">⛶</button>
     </div>
-    <Fit className="bcr-program-fit" fill={stage.kind === 'stinger' && stage.phase !== 'idle'}>
+    <Fit className="bcr-program-fit">
       <ProgramPicture
         game={game} air={air} station={station} year={year} primarySeason={primarySeason} primaryParties={primaryParties}
         nightOver={nightOver} program={program} programBoard={programBoard} page={programPages.index}

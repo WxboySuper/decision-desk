@@ -11,11 +11,12 @@ for (const layer of ['.call-graphic', '.observer-leadin', '.observer-batch', '.o
 }
 ok(viewer.includes('.observer-wipe{position:fixed;top:var(--obs-top,0);'), 'the transition wipe stays under the app header');
 ok(readFileSync('src/ui/ObserverShell.tsx', 'utf8').includes('useOutputTop(appRef)'), 'the viewer measures where its output starts');
-for (const [w, h] of [[1280, 720], [1920, 1200], [2560, 1440], [1000, 1000]] as const) {
-  const fit = fitFrame(w, h, true);
-  ok(Math.abs(fit.width * fit.scale - w) < 0.01 && Math.abs(fit.height * fit.scale - h) < 0.01, `output ${w}x${h} has no margins`);
+for (const [w, h] of [[1280, 720], [1920, 1200], [2560, 700], [700, 1200], [320, 200]] as const) {
+  const fit = fitFrame(w, h);
+  ok(fit.width / fit.height === 16 / 9, `${w}x${h} keeps a 16:9 canvas`);
+  ok(fit.width * fit.scale <= w + 0.01 && fit.height * fit.scale <= h + 0.01, `${w}x${h} letterboxes, never crops`);
 }
-ok(fitFrame(1920, 1200).height === 900, 'the normal picture stays 16:9');
+for (const file of ['BroadcasterDesk.tsx', 'BroadcastOutput.tsx']) ok(!/<Fit [^>]*fill/.test(readFileSync(`src/ui/${file}`, 'utf8')), `${file}: no output stretches the canvas`);
 // A see-through backdrop lets the bottom bar show through the whole animation.
 for (const [file, rule] of [['onair-cards.css', '#root .bcr-frame .observer-batch {'], ['studio-boards-base.css', '#root .observer-batch {'], ['bcr-studio-chyrons.css', '.bcr-frame .observer-batch {']]) {
   ok(readFileSync(`src/ui/${file}`, 'utf8').includes(`${rule} background: var(--sc-canvas); }`), `${file}: the races-called card covers the picture behind it`);

@@ -13,7 +13,7 @@ import type { BroadcastRecap, Shot, TransitionKind } from './broadcaster-types';
 export { FRAME_W, FRAME_H };
 
 /** Scales a fixed 1600×900 broadcast frame to fit its box, so every monitor shows exactly what a viewer would. */
-export function Fit({ children, className = '', fill = false }: { children: ReactNode; className?: string; fill?: boolean }) {
+export function Fit({ children, className = '' }: { children: ReactNode; className?: string }) {
   const outer = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState([0, 0]);
   useEffect(() => {
@@ -25,7 +25,7 @@ export function Fit({ children, className = '', fill = false }: { children: Reac
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const { scale, width, height } = fitFrame(box[0]!, box[1]!, fill);
+  const { scale, width, height } = fitFrame(box[0]!, box[1]!);
   return <div className={'bcr-fit ' + className} ref={outer}>
     <div className="bcr-fit-inner" style={{ width, height, transform: `translate(-50%, -50%) scale(${scale})` }}>{children}</div>
   </div>;

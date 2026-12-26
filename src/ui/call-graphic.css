@@ -10,7 +10,7 @@
 .house-call-view{display:flex;gap:4px}.house-call-view .btn{border-radius:0;background:#24374a;border:1px solid #627282;color:#eaf1f7}.house-call-view .btn[aria-pressed=true]{background:#efdf17;border-color:#efdf17;color:#111}
 @keyframes call-graphic-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.call-graphic{animation:none}}
-@media(max-width:700px){.call-graphic-controls{gap:12px;padding:12px}.call-graphic-controls>div{display:block}.call-graphic-controls span{display:block;font-size:11px;margin-top:4px}.call-graphic-controls .btn.primary{padding:12px;font-size:12px}.call-graphic-screen .bc-stage.bc-clean:not(.bc-map-results){width:100%;max-height:none;aspect-ratio:auto;grid-template-columns:100%;grid-template-rows:11vw 76vw 70vw}.call-graphic-screen{overflow:auto;align-items:flex-start}.call-graphic .bc-results{grid-template-rows:17% 10% 7% 28% 28% 10%}.call-graphic .bc-race-title h2{font-size:7cqw}.call-graphic .bc-race-title>div{font-size:2.6cqw}.call-graphic .bc-projection{font-size:4.6cqw}.call-graphic .bc-caption{font-size:2.1cqw}.call-graphic .bc-name{padding:3cqw 2cqw}.call-graphic .bc-name small{font-size:4.5cqw}.call-graphic .bc-name strong{font-size:calc(var(--bc-name-size) * 1.7)}.call-graphic .bc-party{font-size:4cqw;height:4.8cqw;min-width:4.8cqw}.call-graphic .bc-call{font-size:3cqw;height:4.8cqw;padding:.6cqw}.call-graphic .bc-incumbent{font-size:1.8cqw}.call-graphic .bc-numbers b{font-size:9cqw!important}.call-graphic .bc-numbers>div{font-size:4cqw}.call-graphic .bc-footer{font-size:2cqw;padding:1.3cqw 2cqw}.call-graphic .bc-footer small{font-size:1.8cqw}.call-graphic .bc-initials{font-size:3cqw}}
+@media(max-width:700px){.call-graphic-controls:where(:not(.bcr-frame *)){gap:12px;padding:12px}.call-graphic-controls>div:where(:not(.bcr-frame *)){display:block}.call-graphic-controls span:where(:not(.bcr-frame *)){display:block;font-size:11px;margin-top:4px}.call-graphic-controls .btn.primary:where(:not(.bcr-frame *)){padding:12px;font-size:12px}.call-graphic-screen .bc-stage.bc-clean:not(.bc-map-results):where(:not(.bcr-frame *)){width:100%;max-height:none;aspect-ratio:auto;grid-template-columns:100%;grid-template-rows:11vw 76vw 70vw}.call-graphic-screen:where(:not(.bcr-frame *)){overflow:auto;align-items:flex-start}.call-graphic .bc-results:where(:not(.bcr-frame *)){grid-template-rows:17% 10% 7% 28% 28% 10%}.call-graphic .bc-race-title h2:where(:not(.bcr-frame *)){font-size:7cqw}.call-graphic .bc-race-title>div:where(:not(.bcr-frame *)){font-size:2.6cqw}.call-graphic .bc-projection:where(:not(.bcr-frame *)){font-size:4.6cqw}.call-graphic .bc-caption:where(:not(.bcr-frame *)){font-size:2.1cqw}.call-graphic .bc-name:where(:not(.bcr-frame *)){padding:3cqw 2cqw}.call-graphic .bc-name small:where(:not(.bcr-frame *)){font-size:4.5cqw}.call-graphic .bc-name strong:where(:not(.bcr-frame *)){font-size:calc(var(--bc-name-size) * 1.7)}.call-graphic .bc-party:where(:not(.bcr-frame *)){font-size:4cqw;height:4.8cqw;min-width:4.8cqw}.call-graphic .bc-call:where(:not(.bcr-frame *)){font-size:3cqw;height:4.8cqw;padding:.6cqw}.call-graphic .bc-incumbent:where(:not(.bcr-frame *)){font-size:1.8cqw}.call-graphic .bc-numbers b:where(:not(.bcr-frame *)){font-size:9cqw!important}.call-graphic .bc-numbers>div:where(:not(.bcr-frame *)){font-size:4cqw}.call-graphic .bc-footer:where(:not(.bcr-frame *)){font-size:2cqw;padding:1.3cqw 2cqw}.call-graphic .bc-footer small:where(:not(.bcr-frame *)){font-size:1.8cqw}.call-graphic .bc-initials:where(:not(.bcr-frame *)){font-size:3cqw}}
 
 /* Keep the shared result board intact after the animation, including on phones. */
 .call-graphic .bc-map-results .mr-map-tools,.call-graphic .bc-map-results .mapreset,.call-graphic .bc-map-results .mapzoom{display:none!important}
@@ -18,7 +18,7 @@
 /* The broadcast picture owns the full output area at every aspect ratio. */
 .call-graphic-screen .bc-stage.bc-clean{width:100%;height:100%;max-height:none;aspect-ratio:auto}
 .call-graphic-screen{overflow:hidden;align-items:stretch}
-@media(max-width:700px){.call-graphic-screen .bc-stage.bc-clean:not(.bc-map-results){grid-template-columns:100%;grid-template-rows:11% 68% 21%}}
+@media(max-width:700px){.call-graphic-screen .bc-stage.bc-clean:not(.bc-map-results):where(:not(.bcr-frame *)){grid-template-columns:100%;grid-template-rows:11% 68% 21%}}
 
 /* The animation art fills the screen too, so 16:10 laptops get no bands. */
 #root .call-graphic .state-call-art,.call-graphic .state-call-art,#root .call-graphic .pres-projection-art{width:100%;height:100%;aspect-ratio:auto}
@@ -40,7 +40,7 @@
 }
 /* A primary's district board gets only the map half, so its county text is enlarged from the screen's width. */
 @media (min-width:2200px){
-  #root .call-graphic-screen .primary-map-results .house-county-panel,#root .call-graphic-screen .primary-map-results .house-district-view>header{zoom:1.6}
+  #root .call-graphic-screen .primary-map-results .house-county-panel:where(:not(.bcr-frame *)),#root .call-graphic-screen .primary-map-results .house-district-view>header:where(:not(.bcr-frame *)){zoom:1.6}
 }
 
 /* A call inside the broadcast picture fades in over it rather than cutting. */
