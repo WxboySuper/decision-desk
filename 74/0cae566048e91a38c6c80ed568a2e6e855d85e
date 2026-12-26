@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_f2739595d23e7c 12-14
+src/ui/studio-boards-calls.css
+  s_55a6ce4d6e8c2d::t_44ae1b3804742e 142-143,161,168,258-259
+src/ui/studio-boards-projections.css
+  s_55a6ce4d6e8c2d::t_5a9e428b423032 57-58,153-154
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_463d6bffef43cb 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "740cae566048e91a38c6c80ed568a2e6e855d85e",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
