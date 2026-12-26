@@ -124,11 +124,11 @@ ok(speedAfterFastForward(-3, 3) === 3, 'a chosen speed wins');
       if (!call || testedAiring) continue;
       const winner = contest.cands[call.cand];
       ok(status.key === 'deskCalled' && status.detail.includes(winner.name), 'a held desk call identifies the projected winner');
-      ok(watchlist(g, onAir.game, [contest.id]).rows[0].deskStatus?.key === 'deskCalled', 'the watchlist distinguishes a held desk call');
+      ok(!watchlist(g, onAir.game, [contest.id]).rows[0].called && watchlist(g, onAir.game, [contest.id]).rows[0].status !== 'CALLED', 'the on-air watchlist hides a held desk call');
       onAir.air([contest.id]);
       const aired = deskStatus(g, contest, onAir.isAired);
       ok(aired.key === 'called' && aired.label === `Called · ${winner.last}`, 'airing updates the label to the projected winner');
-      ok(watchlist(g, onAir.game, [contest.id]).rows[0].deskStatus?.key === 'called', 'the watchlist updates when the call airs');
+      ok(watchlist(g, onAir.game, [contest.id]).rows[0].status === 'CALLED', 'the watchlist updates when the call airs');
       ok(!frozen.deskCallFor(contest.id), 'a frozen preview preserves the earlier desk call state');
       testedAiring = true;
     }

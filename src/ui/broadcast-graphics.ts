@@ -5,7 +5,7 @@ import { cachedPrimaryStandings } from '../sim/primary';
 import { partyOf } from '../shared/primary-schedule';
 import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
 import type { Shot } from './broadcaster-types';
-import { deskMarkReason, deskMarksFor, deskStatus, type DeskMarks } from './desk-marks';
+import { deskMarkReason, type DeskMarks } from './desk-marks';
 import { MARKS } from './race-notes';
 import { broadcasterRaceTag } from './broadcaster-race-tag';
 import { gameRaceDeskStatus, closingsAt } from './election-bulletins';
@@ -85,7 +85,7 @@ export function deskWatchIds(marks: DeskMarks, onAir: Game, opts: { preShow?: re
 export function preShowSummaryEvent(game: Game, ids: readonly string[]): NightEvent {
   return {
     id: 'deskflag:preshow', t: game.t, kind: 'deskFlag',
-    headline: `THE DESK IS WATCHING ${ids.length} RACES TONIGHT`,
+    headline: `${ids.length} RACES TO WATCH TONIGHT`,
     detail: ids.slice(0, 5).flatMap(id => {
       const contest = game.byId.get(id);
       return contest ? [broadcasterRaceTag(contest)] : [];
@@ -471,12 +471,10 @@ export function justClosed(game: Game, onAir: Game, closeT = mostRecentClosing(g
       races: races.filter(c => c.kind !== 'HOU').map(c => {
         const call = callFor(onAir, c);
         const status = gameRaceDeskStatus(onAir, c);
-        const leader = sortedCandidates(c)[0];
         return {
           contestId: c.id, kind: c.kind,
           status: call ? `PROJECTED ${winnerName(c, call.cand)}` :
-            status.key === 'too-close' ? 'TOO CLOSE' :
-            status.key === 'ready' && leader !== undefined ? `LEANS ${c.primary ? c.cands[leader].last : c.cands[leader].party}` : 'TOO EARLY',
+            status.key === 'too-close' ? 'TOO CLOSE' : 'TOO EARLY',
         };
       }),
     }];
@@ -497,7 +495,7 @@ export function topOfHour(game: GameView,onAir:GameView,fromT:number):TopOfHourD
   const calls = game.contests.flatMap(c=>{const call=callFor(onAir,c);return call&&call.t>=fromT&&call.t<=game.t?[{contestId:c.id,title:title(c),winner:winnerName(c,call.cand),party:winnerParty(c,call),t:call.t}]:[]}).sort((a,b)=>a.t-b.t);
   return { primary:isPrimaryNight(game),fromT,toT:game.t,calls,pickups:pickupsData(onAir).rows.filter(r=>r.t>=fromT&&r.t<=game.t),chambers:isPrimaryNight(game) ? [] : CHAMBERS.map(c=>makeStanding(onAir,c)),next:comingUp(game) };
 }
-export function watchlist(game: GameView, onAir: GameView, contestIds: string[], deskIds: string[] = [], deskMarks?: DeskMarks, office?: Chamber): WatchlistData {
+export function watchlist(game: GameView, onAir: GameView, contestIds: string[], deskIds: string[] = [], office?: Chamber): WatchlistData {
   const starred = new Set(contestIds);
   const desk = new Set(deskIds);
   const rows: RaceRow[] = [];
@@ -505,23 +503,11 @@ export function watchlist(game: GameView, onAir: GameView, contestIds: string[],
     const c = game.byId.get(id);
     if (!c || (office && chamberOf(c) !== office)) continue;
     const called = Boolean(callFor(onAir, c));
-    const flaggedBy: NonNullable<RaceRow['flaggedBy']> = [];
-    if (starred.has(id)) flaggedBy.push('you');
-    if (!called && desk.has(id)) flaggedBy.push('desk');
-    if (!flaggedBy.length) continue;
+    if (!starred.has(id) && (called || !desk.has(id))) continue;
 
+    // On air: only the public status. Who flagged the race and what the desk thinks stay in the control room.
     const row = raceRow(c, called);
-    row.flaggedBy = flaggedBy;
-    row.deskStatus = deskStatus(game, c, () => called);
-    if (!called) {
-      const current = deskMarks ? MARKS.filter(({ kind }) => deskMarks[id]?.[kind] !== undefined).map(({ kind }) => kind) : deskMarksFor(game, c);
-      const mark = DESK_WATCH_MARKS.find(kind => current.includes(kind)) ?? current[0];
-      if (mark) {
-        const label = MARKS.find(m => m.kind === mark)?.label;
-        if (label !== row.deskStatus.label) row.deskMark = label;
-      }
-      if (c.primary) row.deskReason = mark ? deskMarkReason(game, c, mark) : `Pre-night rating: ${ratingLabel(c)}.`;
-    }
+    row.status = called ? 'CALLED' : gameRaceDeskStatus(onAir, c).label;
     rows.push(row);
   }
   return { rows };
@@ -559,7 +545,7 @@ export function countyVote(c?: Contest) {
   return { title: title(c).replace(/\s*\u2014\s*/g, ' '), rows: rows.sort((a, b) => b.remaining - a.remaining).slice(0, 10) };
 }
 
-export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { contestId?: string; watchlist?: string[]; deskWatch?: string[]; deskMarks?: DeskMarks; state?: string; fromT?: number; closeT?: number; office?: Chamber; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {
+export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { contestId?: string; watchlist?: string[]; deskWatch?: string[]; state?: string; fromT?: number; closeT?: number; office?: Chamber; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {
   const { office } = opts;
   switch (kind) {
     case 'asWeStand': return { kind, data: asWeStand(onAir) };
@@ -573,7 +559,7 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
     case 'comingUp': return { kind, data: comingUp(game) };
     case 'justClosed': return { kind, data: justClosed(game, onAir, opts.closeT, opts.airedTimes) };
     case 'topOfHour': return { kind, data: topOfHour(game, onAir, opts.fromT ?? Math.floor(game.t / 60) * 60) };
-    case 'watchlist': return { kind, office, data: watchlist(game, onAir, opts.watchlist ?? [], opts.deskWatch ?? [], opts.deskMarks, office) };
+    case 'watchlist': return { kind, office, data: watchlist(game, onAir, opts.watchlist ?? [], opts.deskWatch ?? [], office) };
     case 'countyVote': return { kind, data: countyVote(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'stateRoundup': return { kind, data: stateRoundup(game, onAir, opts.state ?? closestRaces(game, onAir, 1).rows[0]?.state ?? '') };
   }

@@ -15,7 +15,7 @@ export function GovernorGraphic({ game, clean = false }: { game: Game; clean?: b
   const races = game.contests.filter(contest => contest.kind === 'GOV');
   return <section className="governor-graphic" aria-label="Governor races at this hour">
     <header className="governor-heading"><h2>GOVERNORS AT THIS HOUR</h2><p><b>{called}</b> OF {tally.total} RACES CALLED</p></header>
-    <div className="governor-totals" aria-label="Governors projected by your desk">
+    <div className="governor-totals" aria-label="Projected governors">
       <div className="governor-total governor-dem"><b>{tally.called[0]}</b><span>DEMOCRATS<small>PROJECTED WINNERS</small></span></div>
       <div className="governor-total governor-uncalled"><b>{Math.max(0, tally.total - called)}</b><span>UNCALLED<small>RACES THIS ELECTION</small></span></div>
       {tally.called[2] > 0 && <div className="governor-total governor-other"><b>{tally.called[2]}</b><span>OTHER<small>PROJECTED WINNERS</small></span></div>}

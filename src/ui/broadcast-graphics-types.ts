@@ -1,5 +1,4 @@
 import type { Contest } from '../sim/types';
-import type { DeskStatus } from './desk-marks';
 
 /** Shared contract for the night's information graphics (pure data; no React).
  *  Used by broadcaster mode (the producer fires them) and the observer broadcast (its director does).
@@ -113,10 +112,7 @@ export type PickupsData = { rows: PickupRow[]; net: Partial<Record<Chamber, { D:
 
 export type RaceRowCandidate = { name: string; last: string; party: Party; pct: number; votes: number };
 export type RaceRow = { contestId: string; title: string; kind: ContestKind; state: string; leader: RaceRowCandidate; runnerUp: RaceRowCandidate | null; marginPct: number; pctIn: number; called: boolean;
-  /** watchlist: who flagged it (the producer and/or the desk). */ flaggedBy?: ('you' | 'desk')[];
-  /** watchlist: the desk's current read. */ deskStatus?: DeskStatus;
-  deskMark?: string;
-  /** primaries: one line on why the race is on the watchlist (shown on hover). */ deskReason?: string };
+  /** watchlist: the public on-air status. */ status?: string };
 export type ClosestData = { rows: RaceRow[] };
 
 export type CountingRow = RaceRow & { remainingVotes: number; requiredShare: number | null };
