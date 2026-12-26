@@ -1,6 +1,8 @@
 import type { BoardData, Party, TopOfHourData } from './broadcast-graphics-types';
 
 export const BOARD_PAGE_SIZE = 10;
+/** Coming up shows each state's candidates, so it takes fewer states a page. */
+export const NEXT_PAGE_SIZE = 6;
 export const BOARD_PAGE_MS = 8_000;
 /** Race cards (state roundup, closest races, watchlist) are two columns of three, so names and figures read from across a room. */
 export const RACE_PAGE_SIZE = 6;
@@ -44,7 +46,7 @@ export function boardPageCount(board: BoardData): number {
     case 'presPath': case 'housePath':
     case 'primaryNight':
     case 'delegateCount': return 1;
-    case 'comingUp':
+    case 'comingUp': return Math.max(1, Math.ceil((board.data?.states.length ?? 0) / NEXT_PAGE_SIZE));
     case 'justClosed': rows = board.data?.states.length ?? 0; break;
     case 'topOfHour': rows = new Set([...board.data.calls, ...board.data.pickups].map(row => row.contestId)).size; break;
     case 'closest':

@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- Coming up is now a full board: office counts that add up (no zero tiles or bare "13 primaries"), each state large with the races and names on the ballot. Polls just closed uses the same counts. (#152)
 - On-air graphics no longer show control-room notes: a call you have not aired looks like any uncalled race on Races to watch, Polls just closed and the ticker, and the you/desk flags are gone. (#151)
 - Full screen graphics: names and delegate counts no longer overlap or get cut off. Primary night shows the two parties side by side and says when no delegates are awarded yet; poll closings, race cards, still counting and the last hour fit long names and full lists. (#150)
 - Call graphics: the primary delegate count shows again instead of a blank white box, and small labels on winner and nomination cards are larger. (#149)

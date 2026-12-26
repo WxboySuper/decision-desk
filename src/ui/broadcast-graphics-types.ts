@@ -118,9 +118,12 @@ export type ClosestData = { rows: RaceRow[] };
 export type CountingRow = RaceRow & { remainingVotes: number; requiredShare: number | null };
 export type StillCountingData = { primary?: boolean; nationalPctIn: number; rows: CountingRow[] };
 
-export type ComingUpState = { state: string; stateName: string; ev: number; races: { contestId: string; title: string; kind: ContestKind }[] };
-export type ComingUpData = { day?: string; primaries?: number; closeT: number; states: ComingUpState[]; totalEv: number; senateSeats: number; governorRaces: number; houseSeats: number } | null;
-export type JustClosedData = { day?: string; primaries?: number; closeT: number; states: { state: string; stateName: string; ev: number; houseSeats: number; races: { contestId: string; kind: ContestKind; status: string }[] }[]; totalEv: number; senateSeats: number; governorRaces: number; projectedAtClose: number } | null;
+export type ComingUpRace = { contestId: string; title: string; kind: ContestKind; label: string;
+  /** Ballot names only: nothing about who the desk or model expects to win. */
+  candidates: { name: string; last: string; party: Party; incumbent: boolean }[] };
+export type ComingUpState = { state: string; stateName: string; ev: number; races: ComingUpRace[] };
+export type ComingUpData = { day?: string; primaries?: number; closeT: number; states: ComingUpState[]; totalEv: number; presidentRaces: number; senateSeats: number; governorRaces: number; houseSeats: number } | null;
+export type JustClosedData = { day?: string; primaries?: number; closeT: number; presidentRaces: number; houseSeats: number; states: { state: string; stateName: string; ev: number; houseSeats: number; races: { contestId: string; kind: ContestKind; status: string }[] }[]; totalEv: number; senateSeats: number; governorRaces: number; projectedAtClose: number } | null;
 
 export type TopOfHourData = {
   primary?: boolean;

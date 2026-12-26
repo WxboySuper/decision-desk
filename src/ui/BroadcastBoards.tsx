@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { BoardData, Chamber, ChamberStanding, DelegateCountData, Party, PickupRow, PrimaryNightData, PrimaryNightState, RaceRow } from './broadcast-graphics-types';
+import type { BoardData, Chamber, ChamberStanding, ComingUpData, JustClosedData, DelegateCountData, Party, PickupRow, PrimaryNightData, PrimaryNightState, RaceRow } from './broadcast-graphics-types';
 import { boardLabel } from './broadcast-graphics-types';
-import { BOARD_PAGE_SIZE, RACE_PAGE_SIZE, boardPageCount, clampPage, hourRows, paginate } from './broadcast-board-pages';
+import { BOARD_PAGE_SIZE, NEXT_PAGE_SIZE, RACE_PAGE_SIZE, boardPageCount, clampPage, hourRows, paginate } from './broadcast-board-pages';
 import { useBoardPageClock } from './use-board-page-clock';
 import { BALANCE_LAYOUTS, useBalanceLayout, type BalanceLayout } from './balance-layout';
 import { clockParts, fmtCompact, fmtPct, kindLabel, partyColor } from './format';
@@ -16,6 +16,45 @@ const time = (t: number, year: number) => clockParts(t, year).time;
 const marginText = (n: number) => `${Math.abs(n).toFixed(1)} PT`;
 const largeVotes = (n: number) => Math.abs(n) >= 1_000_000 ? `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M` : fmtCompact(n);
 const partyStyle = (party: Party): CSSProperties => ({ '--party': partyColor(party) } as CSSProperties);
+
+/** What is on the ballot, without empty tiles. In a primary season the office tiles add up to the number of primaries. */
+function stakes(data: NonNullable<ComingUpData | JustClosedData>, extra: [string, number][] = []) {
+  const offices: [string, number][] = data.day
+    ? [['PRESIDENTIAL PRIMARIES', data.presidentRaces], ['SENATE PRIMARIES', data.senateSeats], ['GOVERNOR PRIMARIES', data.governorRaces], ['HOUSE PRIMARIES', data.houseSeats]]
+    : [['ELECTORAL VOTES', data.totalEv], ['SENATE SEATS', data.senateSeats], ['GOVERNOR RACES', data.governorRaces], ['HOUSE SEATS', data.houseSeats]];
+  return [...offices, ...extra].filter(([, value]) => value > 0).map(([label, value]) => <Panel key={label}><b>{value}</b><span>{value === 1 ? label.replace(/PRIMARIES$/, 'PRIMARY').replace(/(VOTE|SEAT|RACE)S$/, '$1') : label}</span></Panel>);
+}
+
+/** Races and names shown on each state card, by how many states share the page. */
+const NEXT_FIT = [{ races: 6, names: 5 }, { races: 6, names: 5 }, { races: 3, names: 4 }, { races: 3, names: 3 }, { races: 2, names: 3 }, { races: 2, names: 3 }, { races: 2, names: 3 }];
+
+function ComingUpBoard({ data, year, page }: { data: NonNullable<ComingUpData>; year: number; page: number }) {
+  const states = paginate(data.states, NEXT_PAGE_SIZE)[page] ?? [];
+  const fit = NEXT_FIT[states.length] ?? NEXT_FIT[6]!;
+  const total = data.states.reduce((sum, state) => sum + state.races.length, 0);
+  const noun = data.day ? (total === 1 ? 'PRIMARY' : 'PRIMARIES') : (total === 1 ? 'RACE' : 'RACES');
+  return <main className="bb-content bb-upnext">
+    <div className="bb-upnext-top">
+      <Panel className="bb-next-close"><span>NEXT POLLS CLOSE</span><b>{data.day ?? time(data.closeT, year)}</b></Panel>
+      <div className="bb-at-stake">{stakes(data)}</div>
+    </div>
+    <h2>{total} {noun} IN {data.states.length === 1 ? '1 STATE' : `${data.states.length} STATES`}</h2>
+    <div className="bb-upnext-states" data-count={states.length}>{states.map(state => {
+      // A lone state also lists its House races; shared pages lead with the statewide ones.
+      const shown = state.races.slice(0, fit.races), rest = state.races.slice(fit.races);
+      const restHouse = rest.every(race => race.kind === 'HOU');
+      return <Panel key={state.state} className={states.length === 1 && shown.length <= 2 ? 'bb-upnext-few' : undefined}>
+        <header><strong title={state.stateName}>{state.stateName}</strong>{rest.length > 0 && <p>+ {rest.length} MORE{states.length > 2 ? '' : ` ${restHouse ? 'HOUSE ' : ''}${rest.length === 1 ? 'RACE' : 'RACES'}`}</p>}{!data.day && state.ev > 0 && <b>{state.ev} EV</b>}</header>
+        <div className="bb-upnext-races">{shown.map(race => <article key={race.contestId}>
+          <h3>{race.label}</h3>
+          <ul>{race.candidates.slice(0, fit.names).map(candidate => <li key={candidate.name} style={partyStyle(candidate.party)}>{states.length > 2 ? candidate.last : candidate.name}{candidate.incumbent && <small> (inc.)</small>}</li>)}
+            {race.candidates.length > fit.names && <li className="bb-upnext-more">+{race.candidates.length - fit.names}</li>}</ul>
+        </article>)}</div>
+        
+      </Panel>;
+    })}</div>
+  </main>;
+}
 
 function Header({ year, title, kicker }: { year: number; title: string; kicker: string }) {
   return <header className="bb-header">
@@ -51,8 +90,8 @@ function RaceTable({ rows, empty }: { rows: RaceRow[]; empty: string }) {
   return <div className="bb-race-list bb-list" data-count={rows.length}>
     {rows.map(row => <article className="bb-race-row" key={row.contestId}>
       <div className="bb-race-title">
-        <b title={row.title}>{row.title}</b>
-      </div>
+        <b title={row.title}>{row.title}</b>
+      </div>
       {row.leader.votes > 0 ? <div className="bb-candidates">
         <div className="bb-candidate" data-party={row.leader.party} style={partyStyle(row.leader.party)}><b title={row.leader.name}>{row.leader.name}</b><span>{pctPoints(row.leader.pct)}</span><Bar value={row.leader.pct / 100} label={`${row.leader.name} vote share`} /></div>
         {row.runnerUp ? <div className="bb-candidate" data-party={row.runnerUp.party} style={partyStyle(row.runnerUp.party)}><b title={row.runnerUp.name}>{row.runnerUp.name}</b><span>{pctPoints(row.runnerUp.pct)}</span><Bar value={row.runnerUp.pct / 100} label={`${row.runnerUp.name} vote share`} /></div> : <div className="bb-runner-placeholder">AWAITING RUNNER-UP</div>}
@@ -259,14 +298,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       </main>;
     case 'comingUp':
       if (!board.data) return <main className="bb-content bb-closed"><b>ALL POLLS HAVE CLOSED</b></main>;
-      return <main className="bb-content bb-coming">
-        <Panel className="bb-next-close"><span>NEXT POLLS CLOSE</span><b>{board.data.day ?? time(board.data.closeT, year)}</b></Panel>
-        <div className="bb-at-stake">{[board.data.day ? ['PRIMARIES', board.data.primaries] : ['ELECTORAL VOTES', board.data.totalEv], [board.data.day ? 'SENATE RACES' : 'SENATE SEATS', board.data.senateSeats], ['GOVERNOR RACES', board.data.governorRaces], [board.data.day ? 'HOUSE RACES' : 'HOUSE SEATS', board.data.houseSeats]].map(([label, value]) => <Panel key={label}><b>{value}</b><span>{label}</span></Panel>)}</div>
-        <Panel className="bb-closing-states"><h2>STATES CLOSING</h2>{board.data.states.length ? <div className="bb-closing-list bb-list" data-count={rowsOnPage(board.data.states, page).length}>{rowsOnPage(board.data.states, page).map(state => {
-          const offices = [...new Set(state.races.map(race => kindLabel(race.kind)))].join(' · ');
-          return <article key={state.state}><strong title={state.stateName}>{state.stateName}</strong>{state.ev > 0 && <b>{state.ev} EV</b>}<small title={offices}>{offices}</small></article>;
-        })}</div> : <div className="bb-empty">NO STATES IN THE NEXT CLOSING GROUP</div>}</Panel>
-      </main>;
+      return <ComingUpBoard data={board.data} year={year} page={page} />;
     case 'justClosed': {
       const data = board.data;
       if (!data) return <main className="bb-content bb-closed"><b>NO POLLS HAVE CLOSED YET</b></main>;
@@ -336,7 +368,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'watchlist': kicker = 'KEY RACES TONIGHT'; break;
     case 'stillCounting': kicker = 'WHERE THE VOTES REMAIN'; break;
     case 'justClosed': kicker = board.data ? `${time(board.data.closeT, year)} ET` : ''; break;
-    case 'comingUp': kicker = board.data?.day ? time(board.data.closeT, year) + ' ET' : 'POLL CLOSINGS'; break;
+    case 'comingUp': kicker = board.data ? `${time(board.data.closeT, year)} ET` : ''; break;
     case 'topOfHour': kicker = `${time(board.data.fromT, year)} TO ${time(board.data.toT, year)}`; break;
     case 'countyVote': kicker = board.data.title + ' | Mix and margin of votes left'; break;
     case 'stateRoundup': kicker = ''; break;
