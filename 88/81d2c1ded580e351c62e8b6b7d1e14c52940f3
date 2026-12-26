@@ -1,0 +1,26 @@
+src/ui/whats-new.ts
+  s_78d221d50900d8::t_4ce31bf98be659 3
+tests/vote-type-split.test.ts
+  s_78d221d50900d8::t_4ce31bf98be659 1-7
+src/ui/VoteFlow.tsx
+  s_78d221d50900d8::t_d98c795989b252 46-48,84
+  s_78d221d50900d8::t_6d5a423c6d825f 6-13,45,58,67,72-74
+CHANGELOG.md
+  s_78d221d50900d8::t_d7b35420067f63 12-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8881d2c1ded580e351c62e8b6b7d1e14c52940f3",
+  "prompts": {},
+  "sessions": {
+    "s_78d221d50900d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b316-8837-73f2-bf55-1260a414294a",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
