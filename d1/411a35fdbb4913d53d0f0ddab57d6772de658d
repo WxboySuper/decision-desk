@@ -1,0 +1,27 @@
+src/ui/CallGraphic.tsx
+  s_55a6ce4d6e8c2d::t_e97535aed4f6f1 153
+src/ui/broadcast-graphics.ts
+  s_55a6ce4d6e8c2d::t_aa78dbb705bef1 88
+tests/broadcast-graphics.test.ts
+  s_55a6ce4d6e8c2d::t_e21ae8e3669115 176
+tests/on-air-internal-wording.test.tsx
+  s_55a6ce4d6e8c2d::t_796a23fe751998 9,51-53
+tests/primary-desk-labels.test.ts
+  s_55a6ce4d6e8c2d::t_da07a01887264f 43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1411a35fdbb4913d53d0f0ddab57d6772de658d",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
