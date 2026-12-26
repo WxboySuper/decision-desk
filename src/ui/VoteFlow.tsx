@@ -3,6 +3,23 @@ import type { Contest, Drop } from '../sim/types';
 import { fmtClock, fmtCompact, fmtPct, fmtSwing, fmtVotes, marginColor, marginParty, partyColor, ranked } from './format';
 
 export const TYPE_LABEL = ['Early / mail', 'Election Day', 'Late / provisional'] as const;
+export function voteTypeSummary(c: Contest) {
+  return [0, 1, 2].map((k) => {
+    const votes = c.cands.map((_, i) => c.units.reduce((n, u) => n + (u.repT[k]?.[i] ?? 0), 0));
+    const expected = c.units.reduce((n, u) => n + u.expected, 0);
+    const planned = c.units.reduce((n, u) => n + u.expected * u.expShare[k], 0);
+    return { k, votes, total: sum(votes), expectedShare: expected > 0 ? planned / expected : null };
+  });
+}
+/** How the counted margin compares with the desk's pre-election expectation, naming who is ahead of it. */
+export function baselineNote(c: Contest): string | null {
+  if (c.primary || c.cands.length < 2 || c.total <= 0) return null;
+  const [a, b] = c.priorState.map((_, i) => i).sort((x, y) => c.priorState[y] - c.priorState[x]);
+  const shift = ((c.votes[a] - c.votes[b]) / c.total - (c.priorState[a] - c.priorState[b])) * 100;
+  if (Math.abs(shift) < 0.1) return 'The counted margin matches what the desk expected before the night.';
+  const [who, other] = shift > 0 ? [a, b] : [b, a];
+  return `In votes counted so far, ${c.cands[who].last} is doing ${Math.abs(shift).toFixed(1)} points better against ${c.cands[other].last} than the desk expected before the night. Which places and vote types have reported can change that.`;
+}
 const TYPE_SHORT = ['Early/mail', 'Election Day', 'Late'] as const;
 const TYPE_CLASS = ['t-early', 't-eday', 't-late'] as const;
 
@@ -34,10 +51,8 @@ function dropSwing(c: Contest, d: Drop): number | null {
 export function VoteTypes({ c }: { c: Contest }) {
   if (c.total <= 0) return null;
   const order = ranked(c).slice(0, 2);
-  const byType = [0, 1, 2].map((k) => {
-    const votes = c.cands.map((_, i) => c.units.reduce((n, u) => n + (u.repT[k]?.[i] ?? 0), 0));
-    return { k, votes, total: sum(votes) };
-  });
+  const byType = voteTypeSummary(c);
+  const note = baselineNote(c);
   return (
     <div className="flowbox">
       <h5>How the votes were cast</h5>
@@ -47,6 +62,7 @@ export function VoteTypes({ c }: { c: Contest }) {
             <th>Type</th>
             <th className="r">Counted</th>
             <th className="r">Share</th>
+            <th className="r">Expected</th>
             {order.map((i) => (
               <th key={i} className="r" data-party={c.cands[i].party} style={{ color: partyColor(c.cands[i].party) }}>
                 {c.cands[i].last}
@@ -55,13 +71,14 @@ export function VoteTypes({ c }: { c: Contest }) {
           </tr>
         </thead>
         <tbody>
-          {byType.map(({ k, votes, total }) => (
+          {byType.map(({ k, votes, total, expectedShare }) => (
             <tr key={k} style={{ cursor: 'default' }}>
               <td>
                 <TypeBadge type={k as 0 | 1 | 2} />
               </td>
-              <td className="r">{total > 0 ? fmtCompact(total) : '—'}</td>
-              <td className="r muted">{total > 0 ? fmtPct(total / c.total, 0) : '—'}</td>
+              <td className="r">{total > 0 ? fmtCompact(total) : <span className="muted">Not reported</span>}</td>
+              <td className="r muted">{total > 0 ? fmtPct(total / c.total, 0) : 'Not reported'}</td>
+              <td className="r muted">{expectedShare == null ? 'Unavailable' : fmtPct(expectedShare, 0)}</td>
               {order.map((i) => (
                 <td key={i} className="r">
                   {total > 0 ? fmtPct(votes[i] / total) : '—'}
@@ -71,7 +88,7 @@ export function VoteTypes({ c }: { c: Contest }) {
           ))}
         </tbody>
       </table>
-      <p className="muted small">Early/mail and Election Day votes usually lean differently, and the order they are counted in can make a lead look bigger or smaller than it will end up.</p>
+      <p className="muted small">{note && `${note} `}Early/mail and Election Day votes usually lean differently, so the counting order can make a lead look bigger or smaller than it will end up.</p>
     </div>
   );
 }
