@@ -1,0 +1,26 @@
+src/ui/Overview.tsx
+  s_bc662db72a3115::t_4d5dd20946356a 4,68-70,122-132
+src/ui/whats-new.ts
+  s_bc662db72a3115::t_4d5dd20946356a 7
+  s_bc662db72a3115::t_f858df5e1ff847 8-10
+tests/governor-ui.test.tsx
+  s_bc662db72a3115::t_4d5dd20946356a 43-48
+CHANGELOG.md
+  s_bc662db72a3115::t_4d5dd20946356a 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e98e66b3d97a3581863335d5daba31d3fbc6e257",
+  "prompts": {},
+  "sessions": {
+    "s_bc662db72a3115": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2afa1-8231-7ff2-aad4-b124ac7176da",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
