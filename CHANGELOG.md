@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Fixed
+- House races use the broadcast scoreboard and call animation. State pages show district results before and after returns, and county percentages fit the table (#142)
+
 ### Added
 - The overview lists recent rival calls by network and compares call timing when your desk also called the race. (#141)
 - Race detail summary labels explain the counted vote share, total votes and current lead (#140)

@@ -1,6 +1,10 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
+    title: 'House results on air',
+    items: ['House races use the same scoreboard as Senate races. State graphics show each district’s candidates, votes and call status.'],
+  },
+  {
     title: 'Rival call board',
     items: ['The overview lists the latest calls from rival networks and how they compare with your desk.'],
   },

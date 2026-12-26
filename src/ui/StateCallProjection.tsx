@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import type { Candidate, Contest } from '../sim/types';
 import { Portrait } from './Broadcast';
+import { loadDistricts } from './HouseDistrictMap';
 import { preloadGeo } from './GeoMap';
 import { loadCountyGeometry, type CountyGeometry } from './mapGeometry';
 import { primaryProjectionFacts } from './primary-projection';
@@ -84,7 +85,9 @@ export function StateCallProjection({ contest, candidate, candidates = contest.c
     const portraits = (comparison ? candidates : [candidate]).map(preloadCallPortrait);
     Promise.allSettled([
       preloadStateCallArtwork(), ...portraits,
-      preloadGeo().then(geo => { if (!cancelled) setShape(geo.states[contest.state] ?? null); }),
+      contest.kind === 'HOU'
+        ? loadDistricts().then(geo => { if (!cancelled) setShape(geo.states[contest.state]?.find(d => d.id === contest.label) ?? null); })
+        : preloadGeo().then(geo => { if (!cancelled) setShape(geo.states[contest.state] ?? null); }),
       contest.kind !== 'HOU' ? loadCountyGeometry().then(geometry => { if (!cancelled) setCounties(geometry); }) : Promise.resolve(),
     ]).then(() => {
       if (cancelled) return;
