@@ -1,0 +1,20 @@
+tests/broadcaster-primary.test.ts
+  s_c3f173b8d178b7::t_a2e8494699bce3 123-126,131-140
+  s_c3f173b8d178b7::t_9d8fb12c805db3 127-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ea5fa505b5711aba2f75eeba335c960c88dc7a72",
+  "prompts": {},
+  "sessions": {
+    "s_c3f173b8d178b7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2afa2-65bc-7563-8ec7-359607f7092a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
