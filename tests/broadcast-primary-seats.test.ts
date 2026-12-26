@@ -1,7 +1,7 @@
 import { CycleGame } from '../src/sim/cycle-game';
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
-import { asWeStand, boardOffered, mostRecentClosing } from '../src/ui/broadcast-graphics';
+import { airableShot, asWeStand, boardOffered, mostRecentClosing } from '../src/ui/broadcast-graphics';
 import { resolveSource } from '../src/ui/broadcaster-autofeed';
 import { emptyObserverBoardRotation, pickObserverBoard, type ObserverBoardRotation } from '../src/ui/observer-director';
 
@@ -51,6 +51,7 @@ function generalNight(): Game {
   const resolved = resolveSource(game, { kind: 'shot', shot: { kind: 'board', board: 'asWeStand' } });
   ok(resolved?.kind === 'board' && resolved.board === 'primaryNight', `autofeed did not resolve As we stand to the primary board: ${JSON.stringify(resolved)}`);
   ok(boardOffered('primaryNight', game) && !boardOffered('asWeStand', game), 'pickers offer the primary board, not As we stand, during a primary');
+  ok(!boardOffered('presPath', game) && airableShot({ kind: 'board', board: 'presPath' }, game) === null, 'no path boards during a primary');
 }
 
 // General election: As we stand is still offered and airs.
@@ -64,6 +65,9 @@ function generalNight(): Game {
   ok(chambers.find(c => c.chamber === 'PRES')?.needed === 270, 'President needs 270 electoral votes');
   ok(chambers.find(c => c.chamber === 'HOU')?.needed === 218, 'House needs 218 seats');
   ok(boardOffered('asWeStand', game) && !boardOffered('primaryNight', game), 'pickers offer As we stand, not the primary board, on an election night');
+  ok(boardOffered('presPath', game) && boardOffered('housePath', game), 'path boards are offered on an election night with President and House');
+  game.scenario.modes.hou = false;
+  ok(!boardOffered('housePath', game) && airableShot({ kind: 'board', board: 'housePath' }, game) === null, 'no House path without House races');
 }
 
 console.log(`broadcast primary seats: ${checks} checks passed`);

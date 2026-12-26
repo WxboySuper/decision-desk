@@ -271,6 +271,8 @@ export function boardOffered(kind: BoardKind, game: Game): boolean {
   if (kind === 'pickups') return !isPrimaryNight(game);
   if (kind === 'countyVote') return !isPrimaryNight(game) && game.contests.length > 0;
   if (kind === 'delegateCount') return isPrimaryNight(game);
+  if (kind === 'presPath') return !isPrimaryNight(game) && Boolean(game.scenario.modes.pres);
+  if (kind === 'housePath') return !isPrimaryNight(game) && Boolean(game.scenario.modes.hou);
   return isPrimaryNight(game) ? kind !== 'asWeStand' : kind !== 'primaryNight';
 }
 /** The shot that actually airs for a request, or null. In a primary As we stand airs as the primary night board,
@@ -278,6 +280,7 @@ export function boardOffered(kind: BoardKind, game: Game): boolean {
 export function airableShot(shot: Shot, game: Game): Shot | null {
   if (shot.kind !== 'board') return shot;
   if (shot.board === 'pickups' && isPrimaryNight(game)) return null;
+  if (shot.board === 'presPath' || shot.board === 'housePath') return boardOffered(shot.board, game) ? shot : null;
   if (shot.board === 'countyVote') return boardOffered(shot.board, game) && game.contests.some(c => c.id === shot.contestId) ? shot : null;
   if (isPrimaryNight(game)) return shot.board === 'asWeStand' ? { ...shot, board: 'primaryNight' } : shot;
   return shot.board === 'primaryNight' ? null : shot;
