@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- The on-air delegate count and primary night graphics now follow the count instead of keeping the first totals they showed. (#157)
 - Viewer mode (general and primary) is locked to a letterboxed 16:9 picture, like the control room; an empty "0 races called" card no longer airs. (#156)
 - Broadcast pictures (On air, Up next, full screen, output window) stay 16:9 and scale as one piece, with black bars instead of stretching during transitions and graphics. (#153)
 - Coming up is now a full board: office counts that add up (no zero tiles or bare "13 primaries"), each state large with the races and names on the ballot. Polls just closed uses the same counts. (#152)

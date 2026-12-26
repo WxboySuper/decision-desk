@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'Delegate graphics stay current', items: ['The full-screen delegate count now matches the bottom bar and ticker all season.'] },
   { title: 'Viewer mode stays 16:9', items: ['The broadcast you watch now keeps its shape in any window, and empty projection cards no longer air.'] },
   { title: 'Primary auto feed sticks to tonight', items: ['The auto feed, lower third and ticker show only tonight\'s races, with no previews of later nights. Delegate counts still cover the whole season.'] },
   { title: 'Skip to the next primary', items: ['When a primary night wraps up, the control room offers to jump to the next one. Stay here if you are not done yet.'] },

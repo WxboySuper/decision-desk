@@ -1,7 +1,7 @@
+import { primaryStandingsCached } from './primary-standings';
 import { outstanding, type Game } from '../sim/engine';
 import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
-import { cachedPrimaryStandings } from '../sim/primary';
 import { partyOf } from '../shared/primary-schedule';
 import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
 import type { Shot } from './broadcaster-types';
@@ -333,7 +333,7 @@ export function primaryNightData(onAir: GameView): PrimaryNightData {
   const cycle = onAir.scenario.cycleSeason;
   const parties: ('D' | 'R')[] = cycle ? cycle.parties : [onAir.scenario.primary!.config.party];
   const parts: PrimaryNightParty[] = parties.map(party => {
-    const standing = cachedPrimaryStandings(onAir, cycle ? party : undefined);
+    const standing = primaryStandingsCached(onAir, cycle ? party : undefined);
     // Delegates first, then states won, then votes counted. Projections never rank a candidate.
     const rows = [...standing.rows].sort((a, b) => b.allocated - a.allocated || b.wins - a.wins || b.votes - a.votes || a.index - b.index);
     // Two parties share the frame, so each shows fewer candidates; the rest count as "more".
@@ -365,7 +365,7 @@ export function delegateCountData(onAir: GameView, only?: 'D' | 'R'): DelegateCo
   const cycle = onAir.scenario.cycleSeason;
   const parties: ('D' | 'R')[] = (cycle ? cycle.parties : [onAir.scenario.primary!.config.party]).filter(party => !only || party === only);
   const parts: DelegateCountParty[] = parties.map(party => {
-    const standing = cachedPrimaryStandings(onAir, cycle ? party : undefined);
+    const standing = primaryStandingsCached(onAir, cycle ? party : undefined);
     const rows = [...standing.rows].sort((a, b) => b.allocated - a.allocated || b.wins - a.wins || b.votes - a.votes || a.index - b.index);
     const shown = rows.slice(0, cycle ? 3 : 7).map(row => ({ index: row.index, name: row.candidate.name, last: row.candidate.last, delegates: row.allocated, estimated: row.projected, wins: row.wins }));
     return { party, needed: standing.needed, allocated: standing.allocated, estimated: rows.reduce((total, row) => total + row.projected, 0), rows: shown, hidden: rows.length - shown.length };
