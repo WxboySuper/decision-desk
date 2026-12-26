@@ -263,7 +263,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
           </div>
           <span><strong title={call.title}>{call.title}</strong><small title={call.winner}>{call.winner}</small></span><time>{time(call.t, year)}</time>
         </article>)}</div> : <div className="bb-empty">NO CALLS IN THIS HOUR</div>}</Panel>
-        <Panel className="bb-hour-balance">{data.primary ? <><h2>PRIMARY CALLS THIS HOUR</h2><b>{data.calls.length}</b></> : <><h2>CHAMBERS NOW</h2>{data.chambers.length ? data.chambers.map(c => <div key={c.chamber}><span>{c.label}</span><b style={partyStyle('D')}>D {c.d}</b><b style={partyStyle('R')}>R {c.r}</b>{c.clinched && <strong className="bb-clinched">{c.clinched} CLINCHED</strong>}</div>) : <div className="bb-empty">NO CHAMBER CALLS YET</div>}</>}</Panel>
+        {(!data.primary || data.calls.length > 0) && <Panel className="bb-hour-balance">{data.primary ? <><h2>PRIMARY CALLS THIS HOUR</h2><b>{data.calls.length}</b></> : <><h2>CHAMBERS NOW</h2>{data.chambers.length ? data.chambers.map(c => <div key={c.chamber}><span>{c.label}</span><b style={partyStyle('D')}>D {c.d}</b><b style={partyStyle('R')}>R {c.r}</b>{c.clinched && <strong className="bb-clinched">{c.clinched} CLINCHED</strong>}</div>) : <div className="bb-empty">NO CHAMBER CALLS YET</div>}</>}</Panel>}
         <Panel className="bb-hour-next"><span>NEXT CLOSING</span><b>{data.next ? data.next.day ?? time(data.next.closeT, year) : 'ALL POLLS CLOSED'}</b></Panel>
       </main>;
     }

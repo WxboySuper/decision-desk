@@ -296,7 +296,13 @@ export function primaryNightData(onAir: GameView): PrimaryNightData {
   });
   const tonight = currentPrimaryNight(primaryNights(onAir));
   const races = [...(tonight?.contests ?? [])].sort((a, b) => a.closeT - b.closeT || a.state.localeCompare(b.state));
-  const states: PrimaryNightState[] = races.map(contest => {
+  // One chip per state and party: the presidential race speaks for the state when it has one.
+  const headline = new Map<string, Contest>();
+  for (const race of races) {
+    const key = `${race.state}:${partyOf(race) ?? ''}`;
+    if (!headline.has(key) || race.kind === 'PRES') headline.set(key, race);
+  }
+  const states: PrimaryNightState[] = [...headline.values()].map(contest => {
     const call = callFor(onAir, contest);
     const leaderIndex = contest.total > 0 ? contest.votes.indexOf(Math.max(...contest.votes)) : -1;
     const leader = call ? winnerName(contest, call.cand) : leaderIndex >= 0 ? contest.cands[leaderIndex]?.last ?? '' : '';
