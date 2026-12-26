@@ -10,6 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Fixed
+- Full screen graphics: names and delegate counts no longer overlap or get cut off. Primary night shows the two parties side by side and says when no delegates are awarded yet; poll closings, race cards, still counting and the last hour fit long names and full lists. (#150)
 - Call graphics: the primary delegate count shows again instead of a blank white box, and small labels on winner and nomination cards are larger. (#149)
 
 ### Changed

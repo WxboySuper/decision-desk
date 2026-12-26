@@ -396,21 +396,23 @@
 
 /* Primary night: delegates to win per party, then tonight's states. */
 #root .bb-restyled .bb-primary-night { flex-direction: column; gap: calc(1.2 * var(--graphic-unit)); padding: calc(1.8 * var(--graphic-unit)) calc(2.5 * var(--graphic-unit)); background: none; min-height: 0; }
-#root .bb-restyled .bb-pn-parties { display: flex; flex-direction: column; gap: calc(.9 * var(--graphic-unit)); flex: 1; min-height: 0; }
-#root .bb-restyled .bb-pn-party { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: calc(.5 * var(--graphic-unit)); background: var(--bb-card); border-top: calc(.4 * var(--graphic-unit)) solid var(--bb-cyan); padding: calc(.8 * var(--graphic-unit)) calc(1.4 * var(--graphic-unit)); }
+#root .bb-restyled .bb-pn-parties { display: flex; flex-direction: row; gap: calc(.9 * var(--graphic-unit)); flex: 1; min-height: 0; }
+#root .bb-restyled .bb-pn-party { flex: 1; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: calc(.5 * var(--graphic-unit)); background: var(--bb-card); border-top: calc(.4 * var(--graphic-unit)) solid var(--bb-cyan); padding: calc(.8 * var(--graphic-unit)) calc(1.4 * var(--graphic-unit)); }
 #root .bb-restyled .bb-pn-head { display: flex; justify-content: flex-start; align-items: baseline; gap: calc(1.4 * var(--graphic-unit)); }
 #root .bb-restyled .bb-pn-head b { margin-left: auto; }
 #root .bb-restyled .bb-pn-head h2 { font-size: calc(2.4 * var(--graphic-unit)); font-weight: 700; color: var(--bb-ink); }
 #root .bb-restyled .bb-pn-head b { font-size: calc(3.2 * var(--graphic-unit)); font-weight: 700; color: var(--bb-ink); line-height: 1; }
 #root .bb-restyled .bb-pn-head b small { font-size: calc(1.6 * var(--graphic-unit)); color: var(--bb-muted); }
-#root .bb-restyled .bb-pn-rows { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: calc(.5 * var(--graphic-unit)); }
-#root .bb-restyled .bb-pn-row { display: grid; grid-template-columns: calc(14 * var(--graphic-unit)) calc(11 * var(--graphic-unit)) minmax(0, 1fr); gap: calc(1.2 * var(--graphic-unit)); align-items: center; }
-#root .bb-restyled .bb-pn-name { font-size: calc(2.6 * var(--graphic-unit)); font-weight: 700; color: var(--bb-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#root .bb-restyled .bb-pn-count { display: flex; align-items: center; justify-content: center; background: var(--block); color: #fff; font-size: calc(2.6 * var(--graphic-unit)); line-height: 1.1; font-weight: 700; padding: calc(.1 * var(--graphic-unit)) 0; }
-#root .bb-restyled .bb-pn-track { position: relative; height: calc(2 * var(--graphic-unit)); background: var(--bb-track); }
+/* The rows box is a size container: names, counts and bars scale to the room it has, so rows never overlap.
+   Nothing inside it may use --graphic-unit, which would resolve against this box instead of the frame. */
+#root .bb-restyled .bb-pn-rows { flex: 1; min-height: 0; container-type: size; display: grid; grid-template-rows: repeat(var(--rows, 3), minmax(0, 1fr)); }
+#root .bb-restyled .bb-pn-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name count" "track track"; column-gap: .6em; row-gap: .12em; align-content: center; align-items: center; min-height: 0; font-size: min(calc(56cqh / var(--rows, 3)), 6cqw, 22cqh); }
+#root .bb-restyled .bb-pn-name { grid-area: name; font-size: 1em; line-height: 1.15; font-weight: 700; color: var(--bb-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#root .bb-restyled .bb-pn-count { grid-area: count; min-width: 3.2em; text-align: center; background: var(--block); color: #fff; font-size: 1em; line-height: 1.15; font-weight: 700; padding: 0 .35em; }
+#root .bb-restyled .bb-pn-track { grid-area: track; position: relative; height: .36em; background: var(--bb-track); }
 #root .bb-restyled .bb-pn-track > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--block); }
 #root .bb-restyled .bb-pn-track > em { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--block) 35%, transparent); }
-#root .bb-restyled .bb-pn-track > s { position: absolute; right: 0; top: calc(-.5 * var(--graphic-unit)); bottom: calc(-.5 * var(--graphic-unit)); width: calc(.45 * var(--graphic-unit)); background: #fff; }
+#root .bb-restyled .bb-pn-track > s { position: absolute; right: 0; top: -.1em; bottom: -.1em; width: .12em; background: #fff; }
 #root .bb-restyled .bb-pn-more { font-size: calc(1.6 * var(--graphic-unit)); }
 #root .bb-restyled .bb-pn-states { background: var(--bb-card); border-top: calc(.4 * var(--graphic-unit)) solid var(--bb-cyan); padding: calc(1 * var(--graphic-unit)) calc(1.4 * var(--graphic-unit)); display: flex; flex-direction: column; gap: calc(.8 * var(--graphic-unit)); flex: none; }
 #root .bb-restyled .bb-pn-states h2 { font-size: calc(2 * var(--graphic-unit)); font-weight: 700; color: var(--bb-ink); }
@@ -436,9 +438,10 @@
 #root .bb-frame.bb-bars-on .bb-layout { grid-template-rows: 13cqh minmax(0, 1fr); }
 
 /* The on-air delegate count: the primary night frame with an estimate column and a striped estimate segment. */
-#root .bb-restyled .bb-pn-row.bb-dc-row { grid-template-columns: calc(14 * var(--graphic-unit)) calc(11 * var(--graphic-unit)) minmax(0, 1fr) calc(14 * var(--graphic-unit)); }
-#root .bb-restyled .bb-pn-track > em.bb-dc-est { background: repeating-linear-gradient(135deg, var(--block) 0 calc(.5 * var(--graphic-unit)), transparent calc(.5 * var(--graphic-unit)) calc(1 * var(--graphic-unit))); opacity: .85; }
-#root .bb-restyled .bb-dc-est-label { font-size: calc(1.6 * var(--graphic-unit)); font-weight: 700; color: var(--bb-muted); white-space: nowrap; }
+#root .bb-restyled .bb-pn-row.bb-dc-row { grid-template-areas: "name count" "track est"; }
+#root .bb-restyled .bb-dc-est-label { grid-area: est; }
+#root .bb-restyled .bb-pn-track > em.bb-dc-est { background: repeating-linear-gradient(135deg, var(--block) 0 .14em, transparent .14em .28em); opacity: .85; }
+#root .bb-restyled .bb-dc-est-label { font-size: .62em; font-weight: 700; color: var(--bb-muted); white-space: nowrap; }
 #root .bb-restyled .bb-dc-banner { display: flex; flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: calc(1.6 * var(--graphic-unit)); margin: 0; background: var(--bb-card); border-left: calc(.4 * var(--graphic-unit)) solid var(--bb-cyan); padding: calc(.8 * var(--graphic-unit)) calc(1.6 * var(--graphic-unit)); }
 #root .bb-restyled .bb-dc-banner b { font-size: calc(2.6 * var(--graphic-unit)); color: var(--bb-ink); }
 #root .bb-restyled .bb-dc-banner span { font-size: calc(1.7 * var(--graphic-unit)); color: var(--bb-muted); }
