@@ -1,3 +1,4 @@
+import { CallEntrance } from './CallEntrance';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { Game } from '../sim/engine';
 import type { Candidate } from '../sim/types';
@@ -70,7 +71,7 @@ function useProjectionDialog(close: () => void, embedded = false) {
 
 /** Uses the same stationary, prepared animation as general-election state calls. */
 export function PrimaryStateProjection(props: StateProps) {
-  return <PrimaryStateProjectionDialog key={`${props.call.id}:${props.call.index}:${props.call.network}`} {...props}/>;
+  return <CallEntrance key={`${props.call.id}:${props.call.index}:${props.call.network}`} embedded={props.embedded} station={props.call.network}><PrimaryStateProjectionDialog {...props} /></CallEntrance>;
 }
 function PrimaryStateProjectionDialog({ game, call, next, auto = false, embedded = false }: StateProps) {
   const parent = useUi();
@@ -140,7 +141,13 @@ export function PrimaryNominationArt({ candidate, allocated, needed, network, re
   </section>;
 }
 
-export function PrimaryNominationProjection({ game, index, onClose, party, embedded = false }: { game: Game; index: number; onClose: () => void; party?: 'D' | 'R'; embedded?: boolean }) {
+type PrimaryNominationProjectionProps = { game: Game; index: number; onClose: () => void; party?: 'D' | 'R'; embedded?: boolean };
+
+export function PrimaryNominationProjection(props: PrimaryNominationProjectionProps) {
+  return <CallEntrance embedded={props.embedded} station={props.game.scenario.network}><PrimaryNominationProjectionDialog {...props} /></CallEntrance>;
+}
+
+function PrimaryNominationProjectionDialog({ game, index, onClose, party, embedded = false }: PrimaryNominationProjectionProps) {
   const totals = primaryStandingsCached(game, party);
   const row = totals.rows.find(candidate => candidate.index === index);
   const qualified = !!row && row.allocated >= totals.needed;

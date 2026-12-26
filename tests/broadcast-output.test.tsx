@@ -93,6 +93,11 @@ ok(!html.includes('bcr-board-pages'), 'the output view has no board page buttons
 ok(!html.includes('bcr-onair-gfx'), 'the output view has no on-air graphics controls');
 ok(!html.includes('Control room settings'), 'the output view has no control-room settings');
 ok(!html.includes('Output window'), 'the output view has no button to open itself');
+for (const phase of ['cover', 'reveal'] as const) {
+  const output = renderToStaticMarkup(<BroadcastOutputView frame={{ ...decoded.frame, stage: { kind: 'stinger', phase } }} scenario={decoded.frame.scenario!} />);
+  ok(output.includes('bcr-stinger is-' + phase), 'output mirrors the host stinger ' + phase);
+  ok(output.indexOf('bcr-stinger') > output.indexOf('</main>'), 'the station covers the rail as well as the board');
+}
 const standby = renderToStaticMarkup(<BroadcastOutputView frame={null} scenario={null} />);
 ok(standby.includes('is-standby') && !standby.includes('bcr-frame'), 'without a host frame the output window stays black');
 
