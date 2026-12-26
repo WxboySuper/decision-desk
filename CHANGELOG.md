@@ -9,7 +9,11 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Fixed
+- House races use the broadcast scoreboard and call animation. State pages show district results before and after returns, and county percentages fit the table (#142)
+
 ### Added
+- Broadcast race graphics show when the latest vote batch arrived, its size and which candidate it favored. (#144)
 - The overview lists recent rival calls by network and compares call timing when your desk also called the race. (#141)
 - Race detail summary labels explain the counted vote share, total votes and current lead (#140)
 - Race calls can open with a full-screen station Stinger, including each call in a queue (#143)

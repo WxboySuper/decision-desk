@@ -51,6 +51,11 @@ function delegationColors(game: Game): Map<string, string> {
   }));
 }
 
+export function HouseRaceMap({ game, contest }: { game: Game; contest: Contest }) {
+  return <HouseDistrictMap key={contest.id} game={game} state={contest.state} stateName={contest.stateName}
+    races={[contest]} selectedDistrictId={contest.id} clean zoomSelected onSelect={() => {}} onBack={() => {}}/>;
+}
+
 export function HouseDistrictMap({ game, state, stateName, races, selectedDistrictId, onSelect, onBack, regional = false, clean = false, externalZoom, zoomSelected = false, showCountyPanel = false }: {
   game: Game; state: string; stateName: string; races: Contest[]; selectedDistrictId: string | null; onSelect: (id: string) => void; onBack: () => void;
   /** Regular results board: surrounding geography and city-first labeling. */
@@ -76,7 +81,7 @@ export function HouseDistrictMap({ game, state, stateName, races, selectedDistri
   const wrap = useRef<HTMLDivElement>(null);
   const index = useMemo(() => new Map(races.map(race => [race.label, race])), [races]);
   const selectedRace = races.find(race => race.id === selectedDistrictId);
-  const zoomDistrict = districts?.find(district => district.id === zoomDistrictId);
+  const zoomDistrict = districts?.find(district => district.id === (clean && zoomSelected ? selectedRace?.label : zoomDistrictId));
   const zoomRace = zoomDistrict ? index.get(zoomDistrict.id) : undefined;
   const contextColors = useMemo(() => regional ? delegationColors(game) : new Map<string, string>(), [game, version, regional]);
   // Keep the component usable in the plain Node SSR regression suite as well as
@@ -131,11 +136,11 @@ export function HouseDistrictMap({ game, state, stateName, races, selectedDistri
     observer.observe(wrap.current); return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    if (!districts || zoomDistrictId) return;
+    if (clean && zoomSelected || !districts || zoomDistrictId) return;
     const selected = selectedDistrictId ? races.find(race => race.id === selectedDistrictId) : undefined;
     const target = selected ? wrap.current?.querySelector<SVGElement>(`[data-house-district="${selected.label}"]`) : wrap.current;
     (target ?? wrap.current)?.focus({ preventScroll: true });
-  }, [districts, selectedDistrictId, zoomDistrictId]);
+  }, [clean, zoomSelected, districts, selectedDistrictId, zoomDistrictId]);
   const zoomToDistrict = (district: HouseDistrict) => {
     const race = index.get(district.id);
     if (!race) return;
@@ -193,6 +198,7 @@ export function HouseDistrictMap({ game, state, stateName, races, selectedDistri
     ...displayedLabels.map(label => ({ x: label.x - label.labelFont * (label.rail ? 1.25 : .8), y: label.y - label.labelFont * .8, width: label.labelFont * (label.rail ? 2.5 : 1.6), height: label.labelFont * 1.6 })),
     { x: vb[0], y: vb[1] + vb[3] - px * 16, width: vb[2], height: px * 16 },
   ]), [cityPoints, cityFontPixels, displayedLabels, px, vb[0], vb[1], vb[2], vb[3]]);
+  if (clean && zoomSelected && !zoomDistrict) return <div className="house-district-map">{error || (districts ? 'District map unavailable' : `Loading ${stateName} districts`)}</div>;
   return <div className={`house-district-map${regional ? ' house-district-map-regional' : ''}${zoomDistrict && zoomRace ? ' house-district-map-zoomed' : ''}${clean ? ' house-district-map-clean' : ''}`} ref={wrap} tabIndex={-1} style={{ outline: 'none', ...(regional ? { background: '#263e5c' } : {}) }} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); if (zoomDistrictId) setZoomDistrictId(null); else onBack(); } }}>
     {zoomDistrict && zoomRace ? <DistrictCountyDetail district={zoomDistrict} race={zoomRace} stateName={stateName} clean={clean} showPanel={showCountyPanel} version={version} legacyGeography={(game.scenario.houseGeographyVersion ?? 1) < 2} onBack={() => setZoomDistrictId(null)}/> : <>
     {!clean && districts && <div className="house-district-zoom-tools"><button type="button" disabled={!selectedRace || !districts.some(district => district.id === selectedRace.label)} onClick={() => { const district = districts.find(district => district.id === selectedRace?.label); if (district) zoomToDistrict(district); }}>Zoom selected district →</button><span>Double-click a district for counties</span></div>}
@@ -299,12 +305,14 @@ function DistrictCountyDetail({ district, race, stateName, clean, showPanel, ver
   return <section className={`house-county-view${clean ? ' house-county-clean' : ''}${clean && showPanel ? ' house-county-with-panel' : ''}`} data-house-zoomed-district={district.id} aria-label={`${district.id} county returns`}>
     {!clean && <header className="house-county-toolbar"><button ref={backButton} type="button" onClick={onBack}>← {stateName} districts</button><strong>{district.id} <span>COUNTIES</span></strong></header>}
     <div className="house-county-map" ref={viewport}>
-      <svg viewBox={vb.join(' ')} preserveAspectRatio="xMidYMid meet" role="group" aria-label={`${district.id}: county portions inside the district. Select a county for reported returns. Escape returns to ${stateName} districts.`}>
+      <svg viewBox={vb.join(' ')} preserveAspectRatio="xMidYMid meet" role={clean ? "img" : "group"} aria-label={clean ? `${district.id} county portions` : `${district.id}: county portions inside the district. Select a county for reported returns. Escape returns to ${stateName} districts.`}>
         <title>{district.id} · county portions within the 119th Congress district boundaries</title>
         <defs><clipPath id={clipId}><path d={district.d} fillRule="evenodd" clipRule="evenodd"/></clipPath></defs>
         <path d={district.d} fill="var(--house-county-unavailable,#67717f)" fillRule="evenodd"/>
         <g clipPath={`url(#${clipId})`}>
-          {counties.map(county => <g key={county.fips} data-house-county={county.fips} role="button" tabIndex={clean ? -1 : 0} aria-label={countyDescription(race, county)} aria-pressed={activeCounty?.fips === county.fips} aria-describedby={!clean ? summaryId : undefined} onClick={() => chooseCounty(county.fips)} onKeyDown={event => keyCounty(event, county.fips)} onFocus={() => chooseCounty(county.fips)} onMouseEnter={() => setHoveredFips(county.fips)} onMouseLeave={() => setHoveredFips(null)}>
+          {counties.map(county => clean
+            ? <path key={county.fips} data-house-county={county.fips} d={county.d} fill={countyFill(race, county)} fillRule="evenodd" stroke="#fff" strokeWidth={px * 1.8}/>
+            : <g key={county.fips} data-house-county={county.fips} role="button" tabIndex={clean ? -1 : 0} aria-label={countyDescription(race, county)} aria-pressed={activeCounty?.fips === county.fips} aria-describedby={!clean ? summaryId : undefined} onClick={() => chooseCounty(county.fips)} onKeyDown={event => keyCounty(event, county.fips)} onFocus={() => chooseCounty(county.fips)} onMouseEnter={() => setHoveredFips(county.fips)} onMouseLeave={() => setHoveredFips(null)}>
             <title>{countyDescription(race, county)}</title><path d={county.d} fill={countyFill(race, county)} fillRule="evenodd" stroke="#fff" strokeWidth={px * 1.8} strokeLinejoin="round"/>
           </g>)}
           {!clean && activeCounty && <path data-highlight-house-county={activeCounty.fips} d={activeCounty.d} fill="none" fillRule="evenodd" stroke="#efdf17" strokeWidth={px * 3.3} strokeLinejoin="round" pointerEvents="none"/>}
@@ -334,6 +342,6 @@ function DistrictCountyDetail({ district, race, stateName, clean, showPanel, ver
         {loaded && coverage.unmatchedUnits.length > 0 && <section className="house-county-unmapped" aria-label="Other reporting areas"><h5>OTHER REPORTING AREAS</h5><p>These reporting areas cannot be placed on this county map. Their votes remain in the district totals.</p><table><caption>{fmtVotes(coverage.unmatchedTotal)} votes reported</caption><tbody>{coverage.unmatchedUnits.map(unit => <tr key={unit.index}><th scope="row">{unit.name}</th><td>{fmtVotes(unit.total)}</td></tr>)}</tbody></table></section>}
       </div>
     </aside>}
-    <footer className="house-county-source">119th Congress · {countyStatus}{!clean && <span>Esc: back to districts</span>}</footer>
+    {!clean && <footer className="house-county-source">119th Congress · {countyStatus}<span>Esc: back to districts</span></footer>}
   </section>;
 }

@@ -34,7 +34,7 @@ ok(multiplayerMarkup.includes('--beat-results:9000ms') && multiplayerMarkup.incl
 const senateMarkup = render(senate);
 ok(senateMarkup.includes('--beat-results:9000ms') && !senateMarkup.includes('Show results'), 'Senate calls use the shared beats and no manual results control');
 const houseMarkup = render(house, 0, false, true);
-ok(houseMarkup.includes('data-house-call-art') && houseMarkup.includes('--beat-results:9000ms'), 'House calls use their own animation on the shared beats');
+ok(houseMarkup.includes('data-state-call-art') && houseMarkup.includes('--beat-results:9000ms'), 'House calls use the shared animation on the shared beats');
 ok(houseMarkup.includes('data-landed="false"') && houseMarkup.includes('Replay animation'), 'House projections start before results land and can be replayed');
 ok(!render(house, 0, true).includes('state-call-animation-layer'), 'House corrections go directly to corrected results');
 const correctionMarkup = render(pres, 0, true);

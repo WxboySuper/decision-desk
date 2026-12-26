@@ -5,7 +5,6 @@ import { Broadcast, type BroadcastCall } from './Broadcast';
 import { Ctx, useUi } from './store';
 import { CallPresentationQueue, presidentialNominee } from './presidential-projection';
 import { StateCallProjection } from './StateCallProjection';
-import { HouseCallProjection } from './HouseCallProjection';
 import { callGraphicTiming, isPresidentialStateProjection } from './call-graphic-timing';
 import { PROJECTION_BEATS, projectionBeatStyle } from './projection-beats';
 import { CueMuteButton } from './CueMuteButton';
@@ -155,7 +154,7 @@ function CallGraphicDialog({ game, contestId, results, remaining = 1, nextPresid
     <div className="call-graphic-screen" style={projectionBeatStyle()}>
       <div className="call-graphic-art" aria-hidden={animated && !landed} inert={animated && !landed}><Ctx.Provider value={ctx}><Broadcast key={contestId} game={game} clean projection displayCall={displayCall} /></Ctx.Provider></div>
       {animated && <div ref={reel} className="state-call-animation-layer" data-ready={ready ? 'true' : 'false'} data-landed={landed ? 'true' : 'false'} aria-hidden={landed}>
-        {contest.kind === 'HOU' ? <HouseCallProjection {...projectionProps}/> : <StateCallProjection {...projectionProps} candidates={candidates} artRef={art}/>}
+        {<StateCallProjection {...projectionProps} candidates={candidates} artRef={art}/>}
       </div>}
     </div>
     <footer className="call-graphic-controls state-call-controls"><div><b>{correction ? 'CALL CORRECTION' : displayCall ? `${network} · PROJECTION` : '✓ CALL RECORDED'}</b><span>{contest.title} · {candidate.name}</span></div><div className="state-call-actions"><CueMuteButton/>{animated && presidentialState && <button className="btn" disabled={!ready || landed} onClick={() => setLanded(true)}>Show results</button>}{animated && <button className="btn" ref={replayButton} disabled={!ready} onClick={replayAnimation}>Replay animation</button>}<button className="btn primary" ref={button} onClick={onContinue}>{continueLabel ?? (nextPresidential ? 'Presidential projection →' : remaining > 1 ? `Next projection (${remaining - 1}) →` : lastCall && finishOnClose ? 'See final results →' : 'Return to game →')}</button></div></footer>

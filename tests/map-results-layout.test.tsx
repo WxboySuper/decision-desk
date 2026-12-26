@@ -46,11 +46,8 @@ for (const kind of ['PRES', 'SEN', 'HOU', 'GOV'] as const) {
   returns(race);
   const selected = board(race.id);
   if (kind === 'HOU') {
-    ok(selected.includes('house-graphic') && selected.includes('house-district-view'), 'HOU: selected race uses the shared district view');
-    ok(selected.includes('Analyze &amp; call') && !selected.includes('mr-scoreboard'), 'HOU: the shared district view keeps race desk analysis without a duplicate candidate card');
     const projection = board(race.id, { clean: true, projection: true });
-    ok(projection.includes('house-district-view') && !projection.includes('Analyze &amp; call'), 'HOU: projection landing uses the shared district view without desk controls');
-    continue;
+    ok(projection.includes('bc-map-results') && !projection.includes('house-county-panel'), 'House projection uses the common stage');
   }
   ok(selected.includes('bc-map-results'), `${kind}: selected race uses the regular map layout`);
   const cards = candidateCards(selected);

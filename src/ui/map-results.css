@@ -142,8 +142,6 @@
 .mr-race .mr-map{display:flex;flex-direction:column;background:transparent}
 .mr-race .mr-map-heading{flex-shrink:0;height:4.3cqw;display:grid;place-items:center;margin:0;background:#ffffff6b;color:#56585b;font:400 2.6cqw/1 ElectionReference,'Arial Narrow',sans-serif}
 .mr-race .mr-map .geomap,.mr-race .mr-map .house-district-map{background:transparent!important;height:calc(100% - 4.3cqw)!important;flex:1;min-height:0}
-.mr-race .mr-map:has(.house-district-map-zoomed)>.mr-map-heading,.mr-race .mr-map:has(.house-district-map-zoomed)>.mr-map-tools,.mr-race .mr-map:has(.house-district-map-zoomed)>.bc-mode-switcher{display:none}
-.mr-race .mr-map .house-district-map-zoomed{height:100%!important}
 .mr-race .mr-map .geomap>svg{padding:2cqw .6cqw}
 .mr-race .mr-map-tools{top:4.9cqw}
 .mr-race .mr-map .mapzoom,.mr-race .mr-map .mapreset{top:1cqw!important}
