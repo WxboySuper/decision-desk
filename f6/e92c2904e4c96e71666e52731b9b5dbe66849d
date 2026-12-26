@@ -1,0 +1,47 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_c8a570d3aa306f 13
+src/ui/BroadcastBoards.tsx
+  s_55a6ce4d6e8c2d::t_631b1a2a5fa495 1-370
+src/ui/BroadcasterDesk.tsx
+  s_55a6ce4d6e8c2d::t_7cf68a7e2a9e7b 405,682-683
+src/ui/GovernorGraphic.tsx
+  s_55a6ce4d6e8c2d::t_8bf56138c85c51 18
+src/ui/broadcast-graphics-types.ts
+  s_55a6ce4d6e8c2d::t_e996d41bcbd41d 115
+src/ui/broadcast-graphics.ts
+  s_55a6ce4d6e8c2d::t_2a8f85e63907c8 8,477,498,506,508,510,548,562
+src/ui/desk-marks.ts
+  s_55a6ce4d6e8c2d::t_754fc018cd47ea 184-188
+src/ui/observer-ticker.ts
+  s_55a6ce4d6e8c2d::t_4d363f2f3665c1 133
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_4f1e58abc6a986 3
+tests/broadcast-boards.test.tsx
+  s_55a6ce4d6e8c2d::t_29eb921685237b 117-118,120-123
+tests/broadcast-graphics.test.ts
+  s_55a6ce4d6e8c2d::t_2cc3485aaebdb6 140,144-145,156,163-164,178
+tests/broadcaster-clock.test.ts
+  s_55a6ce4d6e8c2d::t_7865f30a2cab9c 127,131
+tests/on-air-internal-wording.test.tsx
+  s_55a6ce4d6e8c2d::t_8412a072f9770f 1-54
+tests/primary-desk-labels.test.ts
+  s_55a6ce4d6e8c2d::t_a0c7d6bba2acea 51
+tests/suites.json
+  s_55a6ce4d6e8c2d::t_3044b6d67cb526 141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f6e92c2904e4c96e71666e52731b9b5dbe66849d",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
