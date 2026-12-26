@@ -1,3 +1,4 @@
+import { primaryNights } from '../src/shared/primary-schedule';
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
 import { addFeedItem, currentFeedItem, emptyAutoFeed, isCloseRace, isRandomItem, jumpTo, moveFeedItem, nextRandomPick, nextRandomRace, officeOf, pickRandomRace, randomKindOf, randomRaceCandidates, randomRaceOptionsOf, randomRacePick, RANDOM_RACE_DEFAULTS, randomSeed, randomStateCandidates, removeFeedItem, resolveRoundupShot, resolveSource, seededRandom, slotLabel, startRandomRun, stepFeed, updateFeedItem } from '../src/ui/broadcaster-autofeed';
@@ -161,10 +162,11 @@ for (let i = 0; i < stateCandidates.length; i++) {
 ok(seenStates.length === stateCandidates.length && new Set(seenStates).size === stateCandidates.length, 'every eligible state has a turn before any repeats');
 ok(!seenStates.some((code, i) => i > 0 && code === seenStates[i - 1]), 'a state never plays twice in a row');
 
-// Primary night: any state with a race that night, closed or not.
+// Primary night: any state with a race tonight, closed or not. Later nights are not previewed.
 const primaryGame = new Game(generateScenario({ seed: 'BCR-STATE-PRIMARY', network: 'x', modes: { pres: true, sen: true, hou: true, gov: true }, assist: 'analyst', observer: {}, primary: defaultPrimaryOptions() }));
-const primaryStates = [...new Set(primaryGame.contests.filter(c => c.primary).map(c => c.state))].sort();
-ok(JSON.stringify(randomStateCandidates(primaryGame)) === JSON.stringify(primaryStates) && primaryStates.length > 0, 'primary night: states with a race that night, whether or not their polls closed');
+const firstNight = primaryNights(primaryGame)[0]!;
+const primaryStates = [...firstNight.states].sort();
+ok(JSON.stringify(randomStateCandidates(primaryGame)) === JSON.stringify(primaryStates) && primaryStates.length > 0, 'primary night: states with a race tonight, whether or not their polls closed');
 // Called races: a race the desk has called gets only an occasional check-in (1 in 5 picks by default). It never airs
 // back to back while an uncalled race is ready. Three uncalled races and the rest called.
 const callable = randomRaceCandidates(game);

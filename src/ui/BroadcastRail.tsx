@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import type { Game } from '../sim/engine';
 import type { Contest } from '../sim/types';
 import { cyclePartyStandings, primaryStandings } from '../sim/primary';
+import { tonightIds } from '../shared/primary-schedule';
 import { Ticker, type Line } from './BroadcasterParts';
 import { balanceShares, RAIL_MAX_CANDIDATES, railCandidates, raceMeter, railFitRem, railNameSize, rollValue } from './broadcast-rail';
 import type { LowerThird } from './broadcaster-program';
@@ -203,8 +204,12 @@ function PollName({ text }: { text: string }): ReactNode {
 function PollBox({ game, primary }: { game: Game; primary: boolean }): ReactNode {
   const called = <><b>RACES CALLED</b><span><i>{game.calls.size}</i><em>OF {game.contests.length}</em></span></>;
   if (primary) {
-    const next = game.contests.filter(c => c.closeT > game.t).sort((a, b) => a.closeT - b.closeT)[0];
-    return <div className="rail-poll">{next ? <><b>NEXT POLLS CLOSE</b><span><PollName text={next.stateName} /><em>{untilClose(game, next.closeT)}</em></span></> : called}</div>;
+    // Tonight only: a later night's closing is not announced, and the call count is tonight's.
+    const tonight = tonightIds(game);
+    const races = game.contests.filter(c => !tonight || tonight.has(c.id));
+    const next = races.filter(c => c.closeT > game.t).sort((a, b) => a.closeT - b.closeT)[0];
+    return <div className="rail-poll">{next ? <><b>NEXT POLLS CLOSE</b><span><PollName text={next.stateName} /><em>{untilClose(game, next.closeT)}</em></span></>
+      : <><b>RACES CALLED</b><span><i>{races.filter(c => game.calls.has(c.id)).length}</i><em>OF {races.length}</em></span></>}</div>;
   }
   const closing = nextClosing(game);
   return <div className="rail-poll">{closing ? <><b>POLL CLOSINGS</b><span><PollName text={closing.label} /><em>{closing.mmss}</em></span></> : called}</div>;

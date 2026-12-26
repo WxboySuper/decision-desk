@@ -116,7 +116,7 @@ export type RaceRow = { contestId: string; title: string; kind: ContestKind; sta
 export type ClosestData = { rows: RaceRow[] };
 
 export type CountingRow = RaceRow & { remainingVotes: number; requiredShare: number | null };
-export type StillCountingData = { primary?: boolean; nationalPctIn: number; rows: CountingRow[] };
+export type StillCountingData = { tonight?: boolean; primary?: boolean; nationalPctIn: number; rows: CountingRow[] };
 
 export type ComingUpRace = { contestId: string; title: string; kind: ContestKind; label: string;
   /** Ballot names only: nothing about who the desk or model expects to win. */

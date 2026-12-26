@@ -46,14 +46,16 @@ export function primaryNights(game: { contests: Contest[]; t: number }, party?: 
   }).sort((a, b) => a.closeT - b.closeT || a.date.localeCompare(b.date));
 }
 
-/** The night the broadcast is about: the one counting now, else the next night once it opens, else the last
- *  finished night until the next one opens, else the first night still to come. */
+/** The night the broadcast is about: the latest night that has opened, else the first still to come. A finished
+ *  night stays on until the next one opens. An older count that never reaches 100% does not hold the broadcast back. */
 export function currentPrimaryNight(nights: PrimaryNight[]): PrimaryNight | undefined {
-  return nights.find(night => night.live)
-    ?? nights.find(night => night.opened && !night.done)
-    ?? [...nights].reverse().find(night => night.done)
-    ?? nights.find(night => !night.done)
-    ?? nights.at(-1);
+  return [...nights].reverse().find(night => night.opened) ?? nights[0];
+}
+
+/** Ids of the races voting on the current primary night, or null outside a primary season. */
+export function tonightIds(game: { contests: Contest[]; t: number }): ReadonlySet<string> | null {
+  const night = currentPrimaryNight(primaryNights(game));
+  return night ? new Set(night.contests.map(contest => contest.id)) : null;
 }
 
 /** The sim minute each primary night opens at, in order: its first polls closing minus the lead. The same

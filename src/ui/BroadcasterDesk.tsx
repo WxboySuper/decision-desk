@@ -10,7 +10,7 @@ import { useBoardPageClock } from './use-board-page-clock';
 import { hasBoardContent, boardData, deskFlagEvents, deskWatchIds, preShowWatch, preShowSummaryEvent, emptyTracker, eventChannel, scanEvents, airableShot, boardOffered } from './broadcast-graphics';
 import type { EventTracker, NightEvent } from './broadcast-graphics-types';
 import { CallGraphic } from './CallGraphic';
-import { NIGHT_OPEN_LEAD_MIN } from './primary-schedule';
+import { currentPrimaryNight, NIGHT_OPEN_LEAD_MIN, primaryNights } from './primary-schedule';
 import { PrimaryBroadcast, primaryClock, primaryDate } from './PrimaryBroadcast';
 import { PrimaryNightOpen } from './PrimaryNightOpen';
 import { catchUpLinkedPrimary, isLinkCatchingUp, LINK_CATCH_UP_FRAME_MS } from './broadcaster-link-catchup';
@@ -55,7 +55,7 @@ import { LazyBoundary, LazySavesDialog } from './lazy-screens';
 import { localMusic } from './local-music';
 import { deskMarkReason, deskStatus, updateDeskMarks, type DeskMarks } from './desk-marks';
 import { applyEvents, emptyFeed, expireClosings, markAired, markSkipped, pending, recap as buildRecap, releaseClosings, shouldHold } from './broadcaster-feed';
-import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, officeOf, RANDOM_OFFICES, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, randomRaceOptionsOf, removeFeedItem, resolveRoundupShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
+import { addFeedItem, currentFeedItem, emptyAutoFeed, isRandomItem, isRandomSource, jumpTo, moveFeedItem, nextRandomPick, officeOf, RANDOM_OFFICES, RANDOM_PERIOD_SECONDS, RANDOM_RACE_SECONDS, randomKindOf, randomPickShot, randomRaceOptionsOf, removeFeedItem, resolveRoundupShot, autoShot, resolveSource, type RandomKind, type RandomRun, slotLabel, startRandomRun, stepFeed, updateFeedItem } from './broadcaster-autofeed';
 import { RandomRaceFilters } from './broadcaster-random-filters';
 import { Fit, Popover, RecapDialog, ShotContext, TRANSITIONS, TransitionOverlays, TransitionedPicture, TransitionSelect, useStageTransition, useUltrawide, type Line, REVEAL_MS } from './BroadcasterParts';
 import { boardLabel } from './broadcast-graphics-types';
@@ -404,7 +404,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (aired?.kind !== 'board') return null;
     return boardData(aired.board, picture, picture, {
       watchlist: [...picture.starred], deskWatch: snapshot?.deskWatch ?? deskWatch,
-      contestId: aired.contestId, state: aired.state, closeT: aired.closeT, office: aired.office, airedTimes: snapshot?.airedTimes ?? airedTimes,
+      contestId: aired.contestId, state: aired.state, closeT: aired.closeT, office: aired.office, tonight: aired.tonight, airedTimes: snapshot?.airedTimes ?? airedTimes,
     });
   };
   const programBoard = dataForShot(program);
@@ -774,9 +774,11 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (!next) return null;
     randomRun.current = next.run;
     setRandomNote(next.note ? { itemId: item.id, text: next.note } : null);
-    return randomPickShot(kind, next.id);
+    return autoShot(deskGameRef.current, randomPickShot(kind, next.id));
   };
   const playing = currentFeedItem(autoFeed);
+  /** The primary night on air. When the next one opens, the feed picks again straight away. */
+  const feedNight = primarySeason ? currentPrimaryNight(primaryNights(air))?.date : undefined;
   useEffect(() => {
     if (!playing) { setFeedShot(null); return; }
     let shot: Shot | null;
@@ -788,6 +790,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     if (shot?.kind === 'board' && !hasBoardContent(dataForShot(shot))) shot = null;
     setFeedSince(Date.now());
     if (shot) setFeedShot(shot);
+    // Nothing for this item, and what is up belongs to an earlier night: the delegate count takes over.
+    else if (feedShotRef.current && !autoShot(air, feedShotRef.current)) setFeedShot({ kind: 'primary', view: 'delegates' });
     // Skip empty items immediately. After one full loop of them the feed waits
     // a beat per period instead, so a playlist with nothing ready does not spin.
     if (shot) emptyFeedRuns.current = 0;
@@ -802,7 +806,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       setFeedCycle(cycle => cycle + 1);
     }, shot ? playing.seconds * 1000 : moveOn ? 0 : EMPTY_SLOT_MS);
     return () => window.clearTimeout(timer);
-  }, [playing?.id, playing?.seconds, feedCycle]);
+  }, [playing?.id, playing?.seconds, feedCycle, feedNight]);
   useEffect(() => {
     // Random races cut to a new race every raceSeconds until the period (the item's length) ends.
     if (!playing) return;
@@ -813,7 +817,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       if (shot) setFeedShot(shot);
     }, (playing.raceSeconds ?? RANDOM_RACE_SECONDS) * 1000);
     return () => window.clearInterval(cut);
-  }, [playing?.id, playing?.raceSeconds, playing?.randomRaces, feedCycle]);
+  }, [playing?.id, playing?.raceSeconds, playing?.randomRaces, feedCycle, feedNight]);
   useEffect(() => {
     // The auto feed waits while a graphic is up, so it never transitions underneath (or over) an animation.
     if (source !== 'auto' || !feedShot || busy || pendingTake.current || queuedShot || stage.isBusy() || sameShot(feedShot, program)) return;

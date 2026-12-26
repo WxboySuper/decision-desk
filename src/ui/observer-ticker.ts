@@ -4,6 +4,7 @@ import type { ObserverEvent, ObserverTier } from '../sim/observer-types';
 import type { TickerItem } from './observer-broadcast-types';
 import { fmtCloseHour } from './format';
 import { cyclePartyStandings, primaryStandings } from '../sim/primary';
+import { tonightIds } from '../shared/primary-schedule';
 
 const kindForEvent: Record<ObserverEvent['kind'], TickerItem['kind']> = {
   deskCall: 'call',
@@ -129,7 +130,10 @@ export function crawlItems(game: Game, _station: string, limit = 12): TickerItem
     if (item) items.push(item);
   }
 
-  const closeRaces = game.contests
+  // In a primary season the crawl's race lines are about tonight's primaries only; delegate lines keep the season.
+  const tonight = game.scenario.primary || game.contests.some(c => c.primary) ? tonightIds(game) : null;
+  const contests = game.contests.filter(contest => !tonight || tonight.has(contest.id));
+  const closeRaces = contests
     .filter(contest => !game.calls.has(contest.id) && !contest.rivalCalls.some(Boolean))
     .map(contest => closeRaceItem(contest, game.t))
     .filter((item): item is TickerItem => item !== null)
@@ -141,9 +145,9 @@ export function crawlItems(game: Game, _station: string, limit = 12): TickerItem
     .slice(0, 5);
   items.push(...closeRaces);
 
-  const nextClose = game.contests.filter(contest => contest.closeT > game.t).sort((a, b) => a.closeT - b.closeT)[0];
+  const nextClose = contests.filter(contest => contest.closeT > game.t).sort((a, b) => a.closeT - b.closeT)[0];
   if (nextClose) {
-    const closing = game.contests.filter(contest => contest.closeT === nextClose.closeT);
+    const closing = contests.filter(contest => contest.closeT === nextClose.closeT);
     const states = [...new Set(closing.map(contest => contest.stateName))];
     const names = `${states.slice(0, 4).join(', ')}${states.length > 4 ? ` +${states.length - 4} more` : ''}`;
     items.push({
