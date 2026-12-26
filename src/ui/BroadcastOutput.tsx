@@ -14,7 +14,7 @@ import {
   type OutputPictureCache,
 } from './broadcaster-output';
 
-/** Pure view of one output frame: the on-air picture only, scaled to fill the window. */
+/** Pure view of one output frame: the on-air picture only, locked to 16:9 and letterboxed. */
 export function BroadcastOutputView({ frame, scenario }: { frame: BroadcastOutputFrame | null; scenario: Scenario | null }) {
   const root = useRef<HTMLDivElement>(null);
   const pictureCache = useRef<OutputPictureCache | null>(null);
@@ -59,7 +59,7 @@ export function BroadcastOutputView({ frame, scenario }: { frame: BroadcastOutpu
   }, [stagePhase, stageKind, stageStartedAt]);
   if (!frame || !scenario || !picture) return <div ref={root} className="bcr-app bcr-output is-standby" data-output-window="standby" aria-hidden="true" />;
   return <div ref={root} className="bcr-app bcr-output" data-output-window="picture">
-    <Fit className="bcr-output-fit" fill={(frame.stage.kind === 'stinger' && frame.stage.phase !== 'idle') || (!!frame.presented && frame.presented.kind !== 'alert')}>
+    <Fit className="bcr-output-fit">
       <ProgramPicture
         game={picture.game}
         air={picture.air}

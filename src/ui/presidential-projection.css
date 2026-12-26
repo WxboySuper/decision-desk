@@ -46,7 +46,7 @@
 @keyframes pres-fade{from{opacity:0}to{opacity:1}}
 @keyframes pres-tick-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes pres-reveal-lines{from{transform:translateX(100%)}to{transform:translateX(-101%)}}
-@media(max-width:700px){.pres-projection-controls{flex-direction:column;align-items:stretch}.pres-projection-controls>div:first-child{display:flex;align-items:center;gap:10px}.pres-projection-controls b{font-size:10px}.pres-projection-controls span{margin:0;font-size:10px;white-space:normal}.pres-projection-controls .pres-projection-actions{display:flex;justify-content:space-between}.pres-projection-actions>.btn{font-size:11px!important;padding:11px!important}}
+@media(max-width:700px){.pres-projection-controls:where(:not(.bcr-frame *)){flex-direction:column;align-items:stretch}.pres-projection-controls>div:first-child:where(:not(.bcr-frame *)){display:flex;align-items:center;gap:10px}.pres-projection-controls b:where(:not(.bcr-frame *)){font-size:10px}.pres-projection-controls span:where(:not(.bcr-frame *)){margin:0;font-size:10px;white-space:normal}.pres-projection-controls .pres-projection-actions:where(:not(.bcr-frame *)){display:flex;justify-content:space-between}.pres-projection-actions>.btn:where(:not(.bcr-frame *)){font-size:11px!important;padding:11px!important}}
 @media(prefers-reduced-motion:reduce){.pres-projection-art *{animation:none!important}.pres-intro,.pres-reveal-lines{display:none}}
 
 /* Resources are decoded before this shared timeline starts. */

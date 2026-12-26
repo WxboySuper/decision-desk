@@ -377,3 +377,10 @@ html:not([data-theme=dark]) .bcr-app .bcr-frame .primary-workspace{color:#17232e
 }
 
 .bcr-finale{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;padding:12px 18px;background:#fff;color:#171b20;border:1px solid #aab4bc;border-top:4px solid #efdf17;box-shadow:0 10px 30px #0a1a2a40}.bcr-finale b{font:400 20px/1.1 var(--desk-display,inherit);text-transform:uppercase;letter-spacing:.02em}
+
+/* The on-air canvas never sizes from the window: these give viewport-unit rules their value on the 1600x900 canvas. */
+#root .bcr-frame .mr-race .mr-location h1 { font-size: min(var(--mr-title-size), 94.5px); }
+#root .bcr-frame .observer-leadin-band b { font-size: 4.4rem; }
+#root .bcr-frame .observer-batch-card { max-height: 720px; }
+#root .bcr-frame .primary-delegate-projection-results { padding: 30px 170px; }
+#root .bcr-frame .primary-retraction { padding: 48px; }
