@@ -139,8 +139,8 @@
 #root .state-call-award > div + div { display: flex; align-items: center; gap: 0.9cqw; }
 #root .state-call-award strong { color: var(--sc-text); font-family: var(--sc-font-mono); font-size: 5.2cqw; font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
 #root .state-call-award strong.state-call-seat { font-size: 3.7cqw; color: var(--sc-cyan-text); }
-#root .state-call-award > div > span { max-width: 18cqw; color: var(--sc-text-secondary); font: 700 1.35cqw/1.25 var(--sc-font-ui); letter-spacing: 0.06em; text-transform: uppercase; }
-#root .state-call-award > div > span small { display: block; margin-top: 0.2cqw; color: var(--sc-cyan-text); font: 500 0.95cqw/1.2 var(--sc-font-mono); }
+#root .state-call-award > div > span { max-width: 24cqw; color: var(--sc-text-secondary); font: 700 2.1cqw/1.25 var(--sc-font-ui); letter-spacing: 0.06em; text-transform: uppercase; }
+#root .state-call-award > div > span small { display: block; margin-top: 0.2cqw; color: var(--sc-cyan-text); font: 500 1.8cqw/1.2 var(--sc-font-mono); }
 #root .state-call-rule { grid-column: 1 / -1; grid-row: 5; position: static; inset: auto; height: auto; display: flex; overflow: hidden; z-index: 5; }
 #root .state-call-rule i { width: 68%; background: var(--state-call-party) !important; }
 #root .state-call-rule i + i { width: 32%; background: var(--sc-cyan) !important; }
@@ -158,14 +158,14 @@
   border-top: 1px solid var(--sc-line);
   color: var(--sc-text);
   font-family: var(--sc-font-ui);
-  font-size: 1.05cqw;
+  font-size: 1.5cqw;
   z-index: 5;
 }
 #root .state-call-footer > span { display: flex; align-items: center; gap: 0.55cqw; color: var(--sc-text-secondary); font-weight: 600; letter-spacing: 0.05em; }
 #root .state-call-footer > span b { background: var(--sc-surface-raised); color: var(--sc-text); border: 1px solid var(--state-call-party); border-radius: 5px; padding: 0.12cqw 0.4cqw; font-family: var(--sc-font-mono); }
 #root .state-call-footer > div { display: flex; align-items: center; gap: 0.7cqw; max-width: 52%; }
 #root .state-call-footer strong { max-width: 28cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sc-text); font-weight: 700; }
-#root .state-call-footer > div > span { color: var(--sc-text-secondary); font: 600 0.8cqw/1 var(--sc-font-mono); letter-spacing: 0.14em; border-left: 1px solid var(--sc-line-strong); padding-left: 0.7cqw; }
+#root .state-call-footer > div > span { color: var(--sc-text-secondary); font: 600 1.2cqw/1 var(--sc-font-mono); letter-spacing: 0.14em; border-left: 1px solid var(--sc-line-strong); padding-left: 0.7cqw; }
 
 /* State call intro: original signal sweep and check stamp. */
 #root .state-call-intro {
@@ -255,8 +255,8 @@
   color: var(--sc-text);
   line-height: 1;
 }
-#root .house-call-stats dt { color: var(--sc-text-secondary); font: 700 0.9cqw/1.2 var(--sc-font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
-#root .house-call-stats dd { margin: 0.3cqw 0 0; color: var(--sc-text); font-family: var(--sc-font-mono); font-size: 2.2cqw; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
+#root .house-call-stats dt { color: var(--sc-text-secondary); font: 700 1.7cqw/1.2 var(--sc-font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
+#root .house-call-stats dd { margin: 0.3cqw 0 0; color: var(--sc-text); font-family: var(--sc-font-mono); font-size: 3.4cqw; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
 
 /* ── Presidential state comparison board ───────────────────────────────────────────────────────────────────── */
 #root .pres-state-results {
