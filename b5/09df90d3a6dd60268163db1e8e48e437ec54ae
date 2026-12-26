@@ -1,0 +1,23 @@
+src/ui/broadcast-graphics.ts
+  s_12a8861fa2e09a::t_dd8bfb00569be2 274-275,283
+src/worker/broadcast-validation.ts
+  s_12a8861fa2e09a::t_23d53e4456dde8 58
+tests/broadcast-primary-seats.test.ts
+  s_12a8861fa2e09a::t_fde866e1c3b9b3 4,54,68-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b509df90d3a6dd60268163db1e8e48e437ec54ae",
+  "prompts": {},
+  "sessions": {
+    "s_12a8861fa2e09a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f59f9d3d-07e0-4ff2-956a-4ace4d958827",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
