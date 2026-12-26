@@ -32,6 +32,10 @@ implemented screen by screen:
   geometry, slogan, music or trade dress. The original Decision Desk mark
   (`public/broadcast/decision-desk-mark.svg`) replaced the removed election mark and flag textures; all current
   broadcast artwork is original Studio Command work.
+- **Network identity decision (#33):** keep Decision Desk and its existing mark as the product identity. There is no
+  separate fixed fictional network brand. On-air station names remain player-chosen or seed-generated, and those
+  names continue to appear in station-specific broadcast graphics. The Decision Desk mark identifies the product
+  and desk, not a network that overrides the station name.
 - **Color is never the only signal:** party and alert colors always pair with text, initials, labels, patterns or
   position so color-blind players get the same information.
 

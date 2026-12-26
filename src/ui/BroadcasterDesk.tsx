@@ -77,7 +77,7 @@ import { hasTauriShell, openBroadcastOutput } from './desktop';
 import { nightOverState, shouldOpenRecap } from './broadcaster-finale';
 import { airsItself, opToSteps, QUIET_AFTER_MS, ROLE_VIEWS, takeToOp, type DeskLink } from './broadcaster-link';
 import { MapPanel } from './MapPanel';
-import { HouseGraphic } from './HouseGraphic';
+import { delegationPages, HouseGraphic } from './HouseGraphic';
 import { BroadcastDeskCall } from './BroadcastDeskCall';
 import type { BroadcastAcceptedOp, BroadcastProgramOp, PitchSource } from '../shared/broadcast';
 
@@ -407,8 +407,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     });
   };
   const programBoard = dataForShot(program);
-  const programPageCount = programBoard ? boardPageCount(programBoard) : 1;
-  const programPages = useBoardPageClock(programPageCount);
+  const programPageCount = programBoard ? boardPageCount(programBoard) : program.kind === 'house-state' ? delegationPages(air, program.state) : 1;
+  const programPages = useBoardPageClock(programPageCount, { identity: program.kind === 'house-state' ? program.state : undefined });
   const resetProgramPage = programPages.reset;
   /** 'auto' while program follows the auto feed; any other cut takes it back to 'manual'. */
   const [source, setSource] = useState<'manual' | 'auto'>(() => init?.source ?? 'manual');
@@ -1436,7 +1436,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const readiedShot = autoReady ? feedShot : cue.shot;
   const previewShot = readiedShot ?? frozen?.shot ?? program;
   const previewBoard = mirror ? programBoard : dataForShot(previewShot, frozen);
-  const previewPageCount = readiedShot && previewBoard ? boardPageCount(previewBoard) : 1;
+  const previewPageCount = readiedShot && previewBoard ? boardPageCount(previewBoard) : readiedShot?.kind === 'house-state' ? delegationPages(previewGame, readiedShot.state) : 1;
   const previewPages = useBoardPageClock(previewPageCount, { running: false, identity: JSON.stringify(readiedShot) });
   const previewPage = readiedShot ? previewPages.index : frozen?.boardPage ?? programPages.index;
   const readyAuto = () => {
@@ -1709,7 +1709,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
                 </div>
                 <TransitionOverlays phase={stage.phase} kind={stage.kind} station={station.name} />
               </> : kind === 'preview' ? <ShotPicture board={previewBoard} picture={previewGame} page={previewPage} shot={previewShot} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />
-                : <TransitionedPicture shot={shot} how={playing?.transition ?? autoTx} station={station.name}>{shown => <ShotPicture board={dataForShot(shown)} picture={air} shot={shown} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />}</TransitionedPicture>}
+                : <TransitionedPicture shot={shot} how={playing?.transition ?? autoTx} station={station.name}>{shown => <ShotPicture board={dataForShot(shown)} page={programPages.index} picture={air} shot={shown} primarySeason={primarySeason} station={station} year={year} primaryParties={primaryParties} />}</TransitionedPicture>}
               {kind === 'preview' && !nightOver && previewOverlay && <BroadcasterOverlayPreview key={`${previewOverlay.id}:${previewReplay}:${JSON.stringify(previewOverlay.overlay)}`}
                 game={game} air={previewGame} overlay={previewOverlay.overlay} feed={feed.items} events={nightEvents} station={station} />}
             </main>

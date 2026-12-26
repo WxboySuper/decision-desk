@@ -3,6 +3,7 @@ import type { Candidate, Contest } from '../sim/types';
 import { fmtVotes, kindLabel } from './format';
 import { fitNameCqw } from './name-fit';
 import { RoadTo270Mark } from './RoadTo270Mark';
+import { BatchFreshness } from './BatchFreshness';
 
 export interface MapResultCandidate {
   candidate: Candidate;
@@ -22,11 +23,12 @@ const COLORS: Record<string, [string, string]> = {
 };
 
 /** Shared live and post-projection results artwork; animation reels stay separate. */
-export function MapResults({ contest, kind, year, time, candidates, counted, total, band, caption, map, modes, displaySwitch, clean, className, needed, otherTally = 0, onNational, detailView = 'map', officeLabel, showFooter = false, footerLabel }: {
+export function MapResults({ contest, kind, year, time, simT = 0, candidates, counted, total, band, caption, map, modes, displaySwitch, clean, className, needed, otherTally = 0, onNational, detailView = 'map', officeLabel, showFooter = false, footerLabel }: {
   contest?: Contest;
   kind: 'PRES' | 'SEN' | 'HOU' | 'GOV';
   year: string;
   time: string;
+  simT?: number;
   candidates: MapResultCandidate[];
   counted: number;
   total: number;
@@ -90,6 +92,7 @@ export function MapResults({ contest, kind, year, time, candidates, counted, tot
     <section className="mr-map" aria-label={primaryOffice ? 'Primary state and county map' : kind === 'HOU' ? 'House races' : 'Interactive state and county map'}>
       {!national && <h3 className="mr-map-heading">{detailView === 'tiles' ? 'HOUSE DISTRICTS' : kind === 'HOU' ? 'LEADING IN DISTRICT' : 'LEADING IN COUNTY'}</h3>}
       {map}
+      <BatchFreshness contest={contest} now={simT}/>
       {clean ? null : <div className="mr-map-tools">{!national && <button type="button" onClick={onNational}>← National results</button>}{displaySwitch}</div>}
       {modes}
     </section>

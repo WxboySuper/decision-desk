@@ -5,6 +5,14 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
     items: ['The producer shows live primary results and upcoming dates. Auto feed skips empty boards.'],
   },
   {
+    title: 'Fresh vote updates',
+    items: ['Broadcast race graphics show when the latest vote batch arrived, its size and which candidate it favored.'],
+  },
+  {
+    title: 'House results on air',
+    items: ['House races use the same scoreboard as Senate races. State graphics show each district’s candidates, votes and call status.'],
+  },
+  {
     title: 'Rival call board',
     items: ['The overview lists the latest calls from rival networks and how they compare with your desk.'],
   },
