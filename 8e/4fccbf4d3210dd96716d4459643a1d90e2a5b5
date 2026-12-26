@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_4e449e2993a612::t_035b0e92487df4 13
+src/ui/BroadcastBoards.tsx
+  s_4e449e2993a612::t_7bab4bd3c0e3f7 44,221,259
+src/ui/whats-new.ts
+  s_4e449e2993a612::t_0b7d9a1d6dff3b 3-6
+src/ui/onair-polish.css
+  s_55a6ce4d6e8c2d::t_4ebbbc1e0ec4ea 192-233
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8e4fccbf4d3210dd96716d4459643a1d90e2a5b5",
+  "prompts": {},
+  "sessions": {
+    "s_4e449e2993a612": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-5f1a-72a0-8644-a04a88c0ce9b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
