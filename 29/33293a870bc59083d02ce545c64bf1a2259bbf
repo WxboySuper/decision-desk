@@ -1,0 +1,31 @@
+tests/vote-type-split.test.ts
+  s_78d221d50900d8::t_8cebf44517d559 2,8-11
+src/ui/VoteFlow.tsx
+  s_55a6ce4d6e8c2d::t_b1c5a77a183591 14-22,55,91
+tests/suites.json
+  s_55a6ce4d6e8c2d::t_47d6de7ac03a7c 142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2933293a870bc59083d02ce545c64bf1a2259bbf",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_78d221d50900d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b316-8837-73f2-bf55-1260a414294a",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
