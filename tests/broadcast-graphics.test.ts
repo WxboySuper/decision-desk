@@ -137,14 +137,12 @@ const discovered = new Map<NightEventKind, number>();
   const expected = [pres, district, senClose, senWide, gov, house, houseStar].map(c => c.id);
   const order = deskWatchIds(flags, onAir.game);
   ok(order.join() === expected.join(), 'the desk orders by presidential EV, office, then closest margin');
-  const board = boardData('watchlist', game, onAir.game, { watchlist: [houseStar.id, houseStar.id, senWide.id], deskWatch: order, deskMarks: flags });
+  const board = boardData('watchlist', game, onAir.game, { watchlist: [houseStar.id, houseStar.id, senWide.id], deskWatch: order });
   if (board.kind !== 'watchlist') throw new Error('expected watchlist');
   const [star, dual, desk] = board.data.rows;
   ok(board.data.rows.length === expected.length && [star.contestId, dual.contestId, desk.contestId].join() === [houseStar.id, senWide.id, pres.id].join(), 'watchlist de-duplicates flags and keeps starred rows first');
-  ok(star.flaggedBy?.join() === 'you,desk' && desk.flaggedBy?.join() === 'desk', 'watchlist rows identify both flag sources');
-  ok([star, dual, desk].every(row => row.deskStatus?.label && row.deskStatus.detail), 'watchlist rows carry a status and reason');
-  ok(star.deskMark === 'Looks off' && dual.deskMark === 'Long haul' && desk.deskMark === 'Projected flip', 'watchlist rows carry a desk mark alongside the status');
-  const senateWatch = boardData('watchlist', game, onAir.game, { office: 'SEN', watchlist: [houseStar.id, senWide.id], deskWatch: order, deskMarks: flags });
+  ok([star, dual, desk].every(row => row.status && !('flaggedBy' in row) && !('deskStatus' in row) && !('deskMark' in row)), 'watchlist rows carry only the public status');
+  const senateWatch = boardData('watchlist', game, onAir.game, { office: 'SEN', watchlist: [houseStar.id, senWide.id], deskWatch: order});
   ok(senateWatch.kind === 'watchlist' && senateWatch.office === 'SEN' &&
     senateWatch.data.rows.map(row => row.contestId).join() === [senWide.id, senClose.id].join(),
     'the office filter keeps matching stars and desk flags in their original order');
@@ -155,15 +153,15 @@ const discovered = new Map<NightEventKind, number>();
     houseClosest.data.rows.every(row => row.kind === 'HOU'), 'the closest board keeps all matching races available for paging');
   senClose.closeT = 0;
   const closeRow = watchlist(game, onAir.game, [], [senClose.id]).rows[0];
-  ok(closeRow.deskStatus?.key === 'close' || closeRow.deskMark === 'Close race', 'the watchlist can read a close race without a marks snapshot');
+  ok(closeRow.status === 'TOO EARLY TO CALL', 'a close uncalled race reads like any uncalled race');
 
   for (const c of [houseStar, pres]) game.calls.set(c.id, { contestId: c.id, cand: 0, t: game.t, verdict: 'pending', pctIn: c.pctIn, points: 0 });
   ok(deskWatchIds(flags, onAir.game).includes(houseStar.id), 'unaired calls stay on the desk watchlist');
   onAir.air([houseStar.id, pres.id]);
   ok(!deskWatchIds(flags, onAir.game).some(id => id === houseStar.id || id === pres.id), 'an on-air call clears the desk watch flag');
   ok(deskFlagEvents({}, flags, game, onAir.game).every(event => event.contestId !== houseStar.id && event.contestId !== pres.id), 'the desk does not notify for a race already called on air');
-  const afterCall = watchlist(game, onAir.game, [houseStar.id], order, flags).rows;
-  ok(afterCall[0].called && afterCall[0].flaggedBy?.join() === 'you' && afterCall[0].deskStatus?.key === 'called' && !afterCall[0].deskMark, 'an aired star keeps the producer flag and shows the aired status');
+  const afterCall = watchlist(game, onAir.game, [houseStar.id], order).rows;
+  ok(afterCall[0].called && afterCall[0].status === 'CALLED', 'an aired star shows the aired status');
   ok(!afterCall.some(row => row.contestId === pres.id), 'an aired race flagged only by the desk leaves the board');
 }
 
@@ -177,7 +175,7 @@ const discovered = new Map<NightEventKind, number>();
   ok(ids.length > 0 && ids.length === expected.length && expected.every(c => ids.includes(c.id)), 'the pre-show watchlist follows the race board ratings');
   ok(preShowSummaryEvent(game, ids).headline === `THE DESK IS WATCHING ${ids.length} RACES TONIGHT`, 'the summary counts the pre-show picks');
   const watched = game.byId.get(ids[0])!;
-  ok(watchlist(game, air.game, [], ids).rows[0].deskStatus?.label === 'Polls open', 'the watchlist displays the pre-show poll status');
+  ok(watchlist(game, air.game, [], ids).rows[0].status === 'POLLS OPEN', 'the watchlist displays the pre-show poll status');
   watched.total = 100;
   watched.votes = watched.cands.map((_, index) => index === 0 ? 55 : index === 1 ? 45 : 0);
   watched.pctIn = .3;

@@ -51,12 +51,8 @@ function RaceTable({ rows, empty }: { rows: RaceRow[]; empty: string }) {
   return <div className="bb-race-list bb-list" data-count={rows.length}>
     {rows.map(row => <article className="bb-race-row" key={row.contestId}>
       <div className="bb-race-title">
-        <b title={row.title}>{row.title}</b>
-        {row.deskMark && <span className="bb-watch-tag" title={row.deskMark}>{row.deskMark}</span>}
-      </div>
-      <div className="bb-race-meta">
-        {row.flaggedBy?.map(source => <span className="bb-watch-tag" key={source}>{source === 'you' ? 'YOU' : 'DESK'}</span>)}
-      </div>
+        <b title={row.title}>{row.title}</b>
+      </div>
       {row.leader.votes > 0 ? <div className="bb-candidates">
         <div className="bb-candidate" data-party={row.leader.party} style={partyStyle(row.leader.party)}><b title={row.leader.name}>{row.leader.name}</b><span>{pctPoints(row.leader.pct)}</span><Bar value={row.leader.pct / 100} label={`${row.leader.name} vote share`} /></div>
         {row.runnerUp ? <div className="bb-candidate" data-party={row.runnerUp.party} style={partyStyle(row.runnerUp.party)}><b title={row.runnerUp.name}>{row.runnerUp.name}</b><span>{pctPoints(row.runnerUp.pct)}</span><Bar value={row.runnerUp.pct / 100} label={`${row.runnerUp.name} vote share`} /></div> : <div className="bb-runner-placeholder">AWAITING RUNNER-UP</div>}
@@ -65,9 +61,7 @@ function RaceTable({ rows, empty }: { rows: RaceRow[]; empty: string }) {
         <b>{fmtPct(row.pctIn, 0)} IN</b>
         {row.leader.votes > 0 && row.runnerUp && <span>{marginText(row.marginPct)} GAP</span>}
       </div>
-      {row.deskStatus
-        ? <span className="bb-status bb-desk-status" title={row.deskReason ?? row.deskStatus.detail} style={{ backgroundColor: row.deskStatus.tone }}>{row.deskStatus.label}</span>
-        : <span className={`bb-status${row.called ? ' bb-called' : ''}`}>{row.called ? 'CALLED' : 'UNDECIDED'}</span>}
+      <span className={`bb-status${row.called ? ' bb-called' : ''}`}>{row.status ?? (row.called ? 'CALLED' : 'UNDECIDED')}</span>
     </article>)}
   </div>;
 }
@@ -339,7 +333,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'delegateCount': kicker = 'WHO IS WINNING THE NOMINATION'; break;
     case 'pickups': kicker = 'PARTY GAINS AND LOSSES'; break;
     case 'closest': kicker = 'THE TIGHTEST RACES STILL COUNTING'; break;
-    case 'watchlist': kicker = 'FLAGGED BY YOU AND THE DESK'; break;
+    case 'watchlist': kicker = 'KEY RACES TONIGHT'; break;
     case 'stillCounting': kicker = 'WHERE THE VOTES REMAIN'; break;
     case 'justClosed': kicker = board.data ? `${time(board.data.closeT, year)} ET` : ''; break;
     case 'comingUp': kicker = board.data?.day ? time(board.data.closeT, year) + ' ET' : 'POLL CLOSINGS'; break;

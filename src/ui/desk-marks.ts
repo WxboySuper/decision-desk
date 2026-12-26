@@ -181,7 +181,11 @@ export function updateDeskMarks(prev: DeskMarks, game: Game, isCalled: (contestI
   const next: DeskMarks = {};
   for (const contest of game.contests) {
     if (game.t < contest.closeT) continue;
-    const current = isCalled(contest.id) ? [] : deskMarksFor(game, contest);
+    // A call still waiting to air keeps its earlier marks: losing them would drop the race from the on-air watch
+    // board and tell viewers the desk has decided.
+    const current = isCalled(contest.id) ? []
+      : game.deskCallFor(contest.id) ? Object.keys(prev[contest.id] ?? {}) as MarkKind[]
+      : deskMarksFor(game, contest);
     if (!current.length) continue;
     const prior = prev[contest.id] ?? {};
     const marks: Partial<Record<MarkKind, number>> = {};

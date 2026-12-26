@@ -138,6 +138,7 @@
     "tsx tests/desk-marks.test.ts",
     "tsx tests/primary-desk-labels.test.ts",
     "tsx tests/broadcast-boards.test.tsx",
+    "tsx tests/on-air-internal-wording.test.tsx",
     "tsx tests/broadcast-path-data.test.tsx",
     "tsx tests/vote-type-split.test.ts",
     "tsx tests/broadcast-stand-layout.test.tsx",

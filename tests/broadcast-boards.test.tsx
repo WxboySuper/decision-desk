@@ -114,17 +114,13 @@ for (const board of overflowingBoards) {
   }
 }
 const flagged = renders({ kind: 'watchlist', data: { rows: [
-  { ...race, flaggedBy: ['you', 'desk'], deskMark: 'Projected flip', deskStatus: { key: 'deskCalled', label: 'Desk called · not aired', detail: 'The desk projects Rivera to win.', tone: '#ffd664' } },
-  { ...race, contestId: 'sen-called', flaggedBy: ['you'], called: true, deskStatus: { key: 'called', label: 'Called · Rivera', detail: 'The projection has aired.', tone: '#62cd91' } },
-  { ...race, contestId: 'sen-pending', flaggedBy: ['desk'], leader: { ...race.leader, votes: 0 }, pctIn: 0, deskStatus: { key: 'awaiting', label: 'Awaiting first votes', detail: 'Polls closed.', tone: '#aab5c4' } },
+  { ...race, status: 'TOO EARLY TO CALL' },
+  { ...race, contestId: 'sen-called', called: true, status: 'CALLED' },
 ] } });
-includes(flagged, 'FLAGGED BY YOU AND THE DESK', 'the watchlist names both sources');
-includes(flagged, '<span class="bb-watch-tag">YOU</span><span class="bb-watch-tag">DESK</span>', 'a row can show both watch tags');
-includes(flagged, '>Projected flip</span>', 'a desk mark appears as a chip');
-includes(flagged, '>Desk called · not aired</span>', 'the status column shows a held desk call');
-includes(flagged, 'title="The desk projects Rivera to win."', 'a held call carries the desk reason');
-includes(flagged, '>Called · Rivera</span>', 'an aired call names the winner');
-includes(flagged, '>Awaiting first votes</span>', 'a race without votes still shows a desk status');
+includes(flagged, 'KEY RACES TONIGHT', 'the watchlist has a viewer-facing kicker');
+includes(flagged, '>TOO EARLY TO CALL</span>', 'an uncalled race shows the public status');
+includes(flagged, '>CALLED</span>', 'an aired call reads as called');
+assert.doesNotMatch(flagged, />YOU<|>DESK<|FLAGGED BY/, 'no control-room wording on the watchlist'); checks++;
 includes(renders({ kind: 'justClosed', data: null }), 'NO POLLS HAVE CLOSED YET', 'just-closed has a pre-show empty state');
 const closed = renders({ kind: 'justClosed', data: {
   closeT: 60, totalEv: 16, senateSeats: 1, governorRaces: 0, projectedAtClose: 1,

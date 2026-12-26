@@ -48,7 +48,7 @@ const makePrimary = (seed: string) => new Game(generateScenario({
   const game = makePrimary('PRIMARY-DESK-LABELS-3');
   const star = game.contests.find(c => c.primary)!;
   const rows = watchlist(game, game, [star.id]).rows;
-  ok(rows.some(row => row.contestId === star.id && row.flaggedBy?.includes('you')), 'a starred primary race appears on the watchlist board');
+  ok(rows.some(row => row.contestId === star.id && row.status), 'a starred primary race appears on the watchlist board');
 }
 
 // 4. A primary whose leader is not the pre-night favourite is labelled surprise, with both names in the reason.

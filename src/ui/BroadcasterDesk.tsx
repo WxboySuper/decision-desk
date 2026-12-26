@@ -402,7 +402,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
     const aired = shot?.kind === 'board' ? airableShot(shot, picture) : null;
     if (aired?.kind !== 'board') return null;
     return boardData(aired.board, picture, picture, {
-      watchlist: [...picture.starred], deskWatch: snapshot?.deskWatch ?? deskWatch, deskMarks: snapshot?.deskMarks ?? deskMarks,
+      watchlist: [...picture.starred], deskWatch: snapshot?.deskWatch ?? deskWatch,
       contestId: aired.contestId, state: aired.state, closeT: aired.closeT, office: aired.office, airedTimes: snapshot?.airedTimes ?? airedTimes,
     });
   };
@@ -679,7 +679,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       airNomination(overlay.party, overlay.index, item?.status === 'new' ? item.id : undefined, override || defaultOverlayTx(overlay));
     } else if (overlay.kind === 'event') {
       const event = nightEvents.find(entry => entry.id === overlay.eventId) ?? overlay.event;
-      if (event) enqueue([{ id: event.id, kind: 'event', event }], override || defaultOverlayTx(overlay));
+      // Desk flags are control-room notes; they never go to air.
+      if (event && event.kind !== 'deskFlag') enqueue([{ id: event.id, kind: 'event', event }], override || defaultOverlayTx(overlay));
     } else {
       const item = feedRef.current.items.find(entry => entry.id === overlay.feedId);
       if (item?.kind === 'rival' || item?.kind === 'tooClose') airAlert(item);

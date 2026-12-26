@@ -130,7 +130,7 @@ export function crawlItems(game: Game, _station: string, limit = 12): TickerItem
   }
 
   const closeRaces = game.contests
-    .filter(contest => !game.calls.has(contest.id) && !game.deskCallFor(contest.id) && !contest.rivalCalls.some(Boolean))
+    .filter(contest => !game.calls.has(contest.id) && !contest.rivalCalls.some(Boolean))
     .map(contest => closeRaceItem(contest, game.t))
     .filter((item): item is TickerItem => item !== null)
     .sort((a, b) => {
