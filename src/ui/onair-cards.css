@@ -218,7 +218,7 @@
    three banners never draw over the last rows and no extra empty band waits for them. */
 #root .bcr-frame .bcr-stage:has(> .observer-chyron) .bb-frame.bb-bars-on .bb-layout { grid-template-rows: 13cqh minmax(0, 1fr) 8.8cqh; }
 #root .bcr-frame .bcr-stage:has(> .observer-chyron .observer-chyron-banner:nth-child(2)) .bb-frame.bb-bars-on .bb-layout { grid-template-rows: 13cqh minmax(0, 1fr) 14cqh; }
-#root .bcr-frame .bcr-stage:has(> .observer-chyron .observer-chyron-banner:nth-child(3)) .bb-frame.bb-bars-on .bb-layout { grid-template-rows: 13cqh minmax(0, 1fr) 20.5cqh; }
+#root .bcr-frame .bcr-stage:has(> .observer-chyron .observer-chyron-banner:nth-child(3)) .bb-frame.bb-bars-on .bb-layout { grid-template-rows: 13cqh minmax(0, 1fr) 22cqh; }
 #root .bcr-frame .bcr-stage:has(> .observer-chyron) .bb-frame.bb-bars-on .bb-page-floating { top: auto; bottom: 1.6cqh; }
 
 /* Every other board (maps, chambers, House, primary) has no band of its own: the whole board squeezes back above the stack, so footers,

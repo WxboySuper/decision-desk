@@ -920,7 +920,6 @@
 #root .bb-frame.bb-bars-on .bb-page-floating { top: auto; bottom: 1.6cqh; right: 1.6cqw; }
 #root .bb-closing-states { display: flex; flex-direction: column; min-height: 0; }
 #root .bb-closing-states > .bb-closing-list { flex: 1 1 auto; min-height: 0; grid-auto-rows: 1fr; align-content: stretch; }
-#root .bb-restyled .bb-pn-rows > .bb-pn-row { flex: 1 1 0; min-height: 0; }
 #root .primary-broadcast .primary-bc-candidate .bc-portrait { height: 100%; min-height: 0; overflow: hidden; }
 #root .bb-closing-list article { align-content: center; }
 #root .bb-closing-list article > strong { font-size: calc(3.1 * var(--graphic-unit)); font-family: var(--sc-font-display); font-weight: 700; }

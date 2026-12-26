@@ -39,6 +39,13 @@ const rowsOnPage = <T,>(rows: readonly T[], page: number) => paginate(rows, BOAR
 
 const racesOnPage = (rows: readonly RaceRow[], page: number) => paginate(rows, RACE_PAGE_SIZE)[page] ?? [];
 
+/** Offices sharing a status read as one line ("President + Senate · Too early"), so a state never stacks repeats. */
+function racesByStatus(races: readonly { kind: RaceRow['kind']; status: string }[]) {
+  const kinds = new Map<string, Set<string>>();
+  for (const race of races) kinds.set(race.status, (kinds.get(race.status) ?? new Set()).add(kindLabel(race.kind)));
+  return [...kinds].map(([status, names]) => [status, [...names].join(' + ')] as const);
+}
+
 function RaceTable({ rows, empty }: { rows: RaceRow[]; empty: string }) {
   if (!rows.length) return <div className="bb-empty">{empty}</div>;
   return <div className="bb-race-list bb-list" data-count={rows.length}>
@@ -147,10 +154,13 @@ function PrimaryNightBody({ data }: { data: PrimaryNightData }) {
   const stateStatus = (state: PrimaryNightState) => state.status === 'called' ? `CALLED · ${state.leader}`
     : state.status === 'leading' && state.leader ? `${state.leader} LEADS`
       : state.status === 'toClose' ? 'TO CLOSE' : 'COUNTING';
+  // A count of zero next to a called state needs saying why.
+  const awarded = data.parties.some(party => party.allocated > 0);
   return <main className="bb-content bb-primary-night">
+    {!awarded && <p className="bb-dc-banner"><b>NO DELEGATES AWARDED YET</b><span>Delegates are awarded when a state's count is complete.</span></p>}
     <div className="bb-pn-parties">{data.parties.map(party => <section className="bb-pn-party" data-party={party.party} key={party.party}>
       <header className="bb-pn-head"><h2>{party.party === 'D' ? 'DEMOCRATIC' : 'REPUBLICAN'} DELEGATES</h2>{party.hidden > 0 && <small className="bb-pn-more">+{party.hidden} MORE</small>}<b>{party.needed.toLocaleString()}<small> TO WIN</small></b></header>
-      <div className="bb-pn-rows">{party.rows.map(row => {
+      <div className="bb-pn-rows" style={{ '--rows': party.rows.length } as CSSProperties}>{party.rows.map(row => {
         const won = Math.min(100, row.delegates / Math.max(1, party.needed) * 100);
         return <div className="bb-pn-row" key={row.index}>
           <span className="bb-pn-name" title={row.name}>{row.last}</span>
@@ -177,7 +187,7 @@ function DelegateCountBody({ data }: { data: DelegateCountData }) {
     {!awarded && <p className="bb-dc-banner"><b>NO DELEGATES AWARDED YET</b><span>Delegates are awarded when a state's count is complete.</span></p>}
     <div className="bb-pn-parties">{data.parties.map(party => <section className="bb-pn-party" data-party={party.party} key={party.party}>
       <header className="bb-pn-head"><h2>{party.party === 'D' ? 'DEMOCRATIC' : 'REPUBLICAN'} DELEGATES</h2>{party.hidden > 0 && <small className="bb-pn-more">+{party.hidden} MORE</small>}<b>{party.needed.toLocaleString()}<small> TO WIN</small></b></header>
-      <div className="bb-pn-rows">{party.rows.map(row => {
+      <div className="bb-pn-rows" style={{ '--rows': party.rows.length } as CSSProperties}>{party.rows.map(row => {
         const won = Math.min(100, row.delegates / Math.max(1, party.needed) * 100);
         const est = Math.min(100 - won, row.estimated / Math.max(1, party.needed) * 100);
         return <div className="bb-pn-row bb-dc-row" key={row.index}>
@@ -274,7 +284,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
           {rowsOnPage(data.states, page).map(state => <article key={state.state}>
             <strong title={state.stateName}>{state.stateName}</strong>{state.ev > 0 && <b>{state.ev} EV</b>}
             <div className="bb-closing-races">
-              {state.races.map(race => <small key={race.contestId} title={race.status}>{kindLabel(race.kind)} · {race.status}</small>)}
+              {racesByStatus(state.races).map(([status, kinds]) => <small key={status} title={status}>{kinds} · {status}</small>)}
               {state.houseSeats > 0 && <small>{state.houseSeats} House {state.houseSeats === 1 ? 'race' : 'races'}</small>}
             </div>
           </article>)}

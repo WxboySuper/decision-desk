@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'Readable full screen graphics', items: ['Names and delegate counts no longer overlap, and Primary night shows the two parties side by side.'] },
   { title: 'Clearer winner cards', items: ['The primary delegate count shows again, and small labels on winner and nomination cards are easier to read.'] },
   { title: 'Vote type split', items: ['Race details compare reported vote types with expectations and explain the current margin shift without revealing uncounted results.'] },
   { title: 'Paths to control', items: ['Presidential and House boards show what each party needs from undecided races, including vote leaders and races with no returns.'] },
