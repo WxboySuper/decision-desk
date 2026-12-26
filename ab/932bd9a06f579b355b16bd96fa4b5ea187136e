@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_14fb3a47694579 13
+src/ui/ObserverBatchCard.tsx
+  s_55a6ce4d6e8c2d::t_a2901e5eaa3f4c 13-14,19
+src/ui/ObserverDesk.tsx
+  s_55a6ce4d6e8c2d::t_3fc46a1d9d79cf 214
+src/ui/ObserverPrimaryDesk.tsx
+  s_55a6ce4d6e8c2d::t_61f67c75ea5b7e 212
+src/ui/ObserverShell.tsx
+  s_55a6ce4d6e8c2d::t_22fca5eb6b8db1 1,18-19,61,96-108,154-156
+src/ui/observer.css
+  s_55a6ce4d6e8c2d::t_61907c7d2c8b2c 209-216
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_22caee22a331dd 3
+tests/onair-cards.test.tsx
+  s_55a6ce4d6e8c2d::t_b66d8efdf9f176 46-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ab932bd9a06f579b355b16bd96fa4b5ea187136e",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
