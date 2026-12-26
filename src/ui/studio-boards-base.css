@@ -821,6 +821,28 @@
 #root .bb-standing-counts > div[data-party="R"] b { color: var(--sc-red-text); }
 #root .bb-standing-counts > div[data-party="I"] b { color: var(--sc-gold-text); }
 #root .bb-balance { background: var(--sc-glass); border: 1px solid var(--sc-line); border-radius: 4px; overflow: hidden; }
+#root .bb-path { display:flex; flex-direction:column; justify-content:center; gap:1.2cqw; text-align:center; padding:1.4cqw 5cqw; min-height:0; overflow:hidden; }
+#root .bb-path h2 { flex:none; margin:0; font-size:3.4cqw; line-height:1.1; }
+#root .bb-path-sides { display:grid; grid-template-columns:1fr .55fr 1fr; align-items:stretch; gap:2cqw; flex:1 1 0; min-height:0; }
+#root .bb-path-sides section,#root .bb-path-remaining { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.6cqw; padding:.6cqw 1cqw; min-height:0; border:1px solid var(--sc-line); background:var(--sc-glass); }
+#root .bb-path-sides section[data-party="D"] { --party:var(--sc-blue,#3478d4); }
+#root .bb-path-sides section[data-party="R"] { --party:var(--sc-red,#d44b4b); }
+#root .bb-path-sides section>b { font-size:2.3cqw; letter-spacing:.1em; line-height:1.1; }
+#root .bb-path-sides strong { color:var(--party); font-size:10cqw; line-height:1; }
+#root .bb-path-sides section>span { font-size:1.9cqw; font-weight:800; letter-spacing:.04em; line-height:1.15; }
+#root .bb-path-remaining b { font-size:6cqw; line-height:1; }
+#root .bb-path-remaining span { font-size:1.4cqw; }
+#root .bb-path-state-list,#root .bb-path-house-detail { flex:none; width:100%; display:flex; justify-content:center; align-items:stretch; gap:1cqw; flex-wrap:wrap; }
+#root .bb-path-state,#root .bb-path-more,#root .bb-path-none,#root .bb-path-house-detail>b { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.3em; min-width:8cqw; padding:.8cqw 1cqw; border:1px solid var(--sc-line); border-top:.4cqw solid var(--sc-gold); border-radius:4px; background:var(--sc-glass); }
+#root .bb-path-state[data-party="D"] { border-top-color:var(--sc-blue,#3478d4); }
+#root .bb-path-state[data-party="R"] { border-top-color:var(--sc-red,#d44b4b); }
+#root .bb-path-state>b { font-size:2.8cqw; line-height:1; }
+#root .bb-path-state>small { font-size:1.5cqw; font-weight:800; }
+#root .bb-path-more,#root .bb-path-none { font-size:2cqw; font-weight:900; }
+#root .bb-path-house-detail>b { min-width:20cqw; font-size:2.4cqw; }
+#root .bb-path-house-detail>b[data-party="D"] { color:var(--sc-blue-text); }
+#root .bb-path-house-detail>b[data-party="R"] { color:var(--sc-red-text); }
+#root .bb-path>p { flex:none; margin:0; font-size:1.3cqw; letter-spacing:.12em; }
 #root .bb-balance > i { background: var(--party); }
 #root .bb-majority-marker { background: var(--sc-gold); box-shadow: 0 0 0 1px var(--sc-canvas); }
 #root .bb-standing-foot { color: var(--sc-text-secondary); }

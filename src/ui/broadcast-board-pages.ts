@@ -41,6 +41,7 @@ export function boardPageCount(board: BoardData): number {
   let rows: number;
   switch (board.kind) {
     case 'asWeStand':
+    case 'presPath': case 'housePath':
     case 'primaryNight':
     case 'delegateCount': return 1;
     case 'comingUp':

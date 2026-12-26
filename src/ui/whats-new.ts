@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'Paths to control', items: ['Presidential and House boards show what each party needs from undecided races, including vote leaders and races with no returns.'] },
   {
     title: 'Full screen graphics fill the picture',
     items: ['With only a few races or states to show, full screen graphics now use the whole picture with large type.'],
