@@ -1,0 +1,78 @@
+src/ui/whats-new.ts
+  s_bc662db72a3115::t_0eaef55b5cba22 7
+  s_edfae1eaec7f4b::t_376e5dd749f8d5 8-10
+CHANGELOG.md
+  s_c3f173b8d178b7::t_72268613c871a4 12-14
+docs/studio-command.md
+  s_c3f173b8d178b7::t_1bbce76702123b 35-38,350
+src/ui/Broadcast.tsx
+  s_78b16e01b0cfeb::t_3dc2f32025e803 12,40,42,56,78,102,111-114
+src/ui/BroadcasterDesk.tsx
+  s_c3f173b8d178b7::t_4ccc18cf5203ca 80,410-411,1437,1710
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_c3f173b8d178b7::t_004757c46ff79e 149-151,228
+src/ui/CallGraphic.tsx
+  s_c3f173b8d178b7::t_bf2f5370eca6a8 156
+src/ui/HouseDistrictMap.tsx
+  s_c3f173b8d178b7::t_2f62de23c92c9f 54-58,84,139,143,201,308,313-315,345
+src/ui/HouseGraphic.tsx
+  s_78b16e01b0cfeb::t_65edcc5d55827e 1,8-10,37-38,73-112
+src/ui/PrimaryBroadcast.tsx
+  s_78b16e01b0cfeb::t_d2be1fe6b5b750 2,8,45,84,111
+src/ui/StateCallProjection.tsx
+  s_c3f173b8d178b7::t_33613f4adb061b 4,88-90
+src/ui/broadcaster-program.tsx
+  s_c3f173b8d178b7::t_10b82e1144dc9b 13,44
+src/ui/house-county-results.css
+  s_c3f173b8d178b7::t_948ae5b523d038 46,52-55
+src/ui/house-graphic.css
+  s_c3f173b8d178b7::t_2cc558be62c48a 4-30
+tests/call-graphic-timing.test.tsx
+  s_c3f173b8d178b7::t_e38c18169c0dde 37
+tests/house-call-results.test.tsx
+  s_c3f173b8d178b7::t_a2ab372794cb27 43,47
+tests/house-graphic-views.test.tsx
+  s_c3f173b8d178b7::t_76166c12d3630d 1-2,6,23,31-47
+tests/map-results-layout.test.tsx
+  s_c3f173b8d178b7::t_8407dfd55527ef 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "80645c4652a6aa230f75b240d00082a01e2daaad",
+  "prompts": {},
+  "sessions": {
+    "s_78b16e01b0cfeb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-81e2-7120-8944-45e064a04787",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_bc662db72a3115": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2afa1-8231-7ff2-aad4-b124ac7176da",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_c3f173b8d178b7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2afa2-65bc-7563-8ec7-359607f7092a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_edfae1eaec7f4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af85-7d36-7523-b6cc-18781c65da29",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
