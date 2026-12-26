@@ -1,0 +1,55 @@
+CHANGELOG.md
+  s_90fd520d333d33::t_bcdc7385d92059 13
+src/ui/BroadcastOutput.tsx
+  s_90fd520d333d33::t_9c34485803d8ce 17,62
+src/ui/BroadcasterDesk.tsx
+  s_90fd520d333d33::t_aa1181767d1b8f 1693
+src/ui/BroadcasterParts.tsx
+  s_90fd520d333d33::t_b615fe3dcd2278 16,28
+src/ui/broadcast.css
+  s_90fd520d333d33::t_75aa1eb42b25fd 35
+src/ui/broadcaster.css
+  s_90fd520d333d33::t_8011bc259bb27a 380-386
+src/ui/call-graphic.css
+  s_90fd520d333d33::t_0917d18a27fa6c 13,21,43
+src/ui/chamber.css
+  s_90fd520d333d33::t_b03cd65d327a1e 6,13
+src/ui/election-bulletins.css
+  s_90fd520d333d33::t_07909e5804211e 13
+src/ui/fit-frame.ts
+  s_90fd520d333d33::t_bc262c8d7d4e2f 4-6
+src/ui/maps.css
+  s_90fd520d333d33::t_6075fe8a0c99e6 4
+src/ui/presidential-projection.css
+  s_90fd520d333d33::t_4cfd44e865bd94 49
+src/ui/presidential-totals.css
+  s_90fd520d333d33::t_5dad98d5ec49f1 11
+src/ui/primary-projection.css
+  s_90fd520d333d33::t_d3a41a05e6148f 40
+src/ui/primary.css
+  s_90fd520d333d33::t_9da54208152f9c 1-2,76
+src/ui/state-call-projection.css
+  s_90fd520d333d33::t_c1119c3da93ce4 32
+src/ui/studio.css
+  s_90fd520d333d33::t_cdb3391199429a 2,13
+src/ui/styles.css
+  s_90fd520d333d33::t_42fb19cf834474 44
+tests/animation-takeover.test.ts
+  s_90fd520d333d33::t_02ebfb3c60303e 14-17,19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb3e8e843b6f927ea219b13dd2c17fe5f943ecb7",
+  "prompts": {},
+  "sessions": {
+    "s_90fd520d333d33": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b3ed-861f-75f1-927d-30fcc908a3eb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
