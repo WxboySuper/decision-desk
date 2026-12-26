@@ -136,11 +136,11 @@ export function HouseDistrictMap({ game, state, stateName, races, selectedDistri
     observer.observe(wrap.current); return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    if (!districts || zoomDistrictId) return;
+    if (clean && zoomSelected || !districts || zoomDistrictId) return;
     const selected = selectedDistrictId ? races.find(race => race.id === selectedDistrictId) : undefined;
     const target = selected ? wrap.current?.querySelector<SVGElement>(`[data-house-district="${selected.label}"]`) : wrap.current;
     (target ?? wrap.current)?.focus({ preventScroll: true });
-  }, [districts, selectedDistrictId, zoomDistrictId]);
+  }, [clean, zoomSelected, districts, selectedDistrictId, zoomDistrictId]);
   const zoomToDistrict = (district: HouseDistrict) => {
     const race = index.get(district.id);
     if (!race) return;
@@ -342,6 +342,6 @@ function DistrictCountyDetail({ district, race, stateName, clean, showPanel, ver
         {loaded && coverage.unmatchedUnits.length > 0 && <section className="house-county-unmapped" aria-label="Other reporting areas"><h5>OTHER REPORTING AREAS</h5><p>These reporting areas cannot be placed on this county map. Their votes remain in the district totals.</p><table><caption>{fmtVotes(coverage.unmatchedTotal)} votes reported</caption><tbody>{coverage.unmatchedUnits.map(unit => <tr key={unit.index}><th scope="row">{unit.name}</th><td>{fmtVotes(unit.total)}</td></tr>)}</tbody></table></section>}
       </div>
     </aside>}
-    <footer className="house-county-source">119th Congress · {countyStatus}{!clean && <span>Esc: back to districts</span>}</footer>
+    {!clean && <footer className="house-county-source">119th Congress · {countyStatus}<span>Esc: back to districts</span></footer>}
   </section>;
 }
