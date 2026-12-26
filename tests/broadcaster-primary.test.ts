@@ -1,3 +1,4 @@
+import { boardData, hasBoardContent, closestRaces, stillCounting, comingUp, justClosed, stateRoundup, watchlist, primaryNightData, delegateCountData, topOfHour } from '../src/ui/broadcast-graphics';
 import { CycleGame } from '../src/sim/cycle-game';
 import { cyclePartyStandings } from '../src/sim/primary';
 import { emptyFeed } from '../src/ui/broadcaster-feed';
@@ -119,11 +120,14 @@ ok(primaryFeedItems(finishedFeed, game).items.filter(item => item.kind === 'nomi
   ok(step === 'ran' && held.playing && held.t > stop, 'Play at a primary night hold leaves the clock held');
 }
 
-console.log(`broadcaster primary tests passed (${checks} checks)`);
-import { closestRaces, stillCounting, comingUp, justClosed, stateRoundup, watchlist, primaryNightData, delegateCountData, topOfHour } from '../src/ui/broadcast-graphics';
-
 const live = makeGame();
 const nh = live.contests.find(c => c.state === 'NH' && c.kind === 'PRES')!;
+// Pin the reported closing groups independently of the generated calendar.
+const sc = live.contests.find(c => c.state === 'SC' && c.kind === 'PRES')!;
+live.contests.splice(0, live.contests.length, nh, sc);
+nh.primary!.date = '2028-01-17';
+sc.primary!.date = '2028-01-26';
+sc.closeT = nh.closeT + 9 * 1440;
 live.t = nh.closeT + 45;
 nh.total = 100;
 nh.pctIn = 0.23;
@@ -132,9 +136,22 @@ ok(nh.total > 0, 'NH fixture has returns');
 ok(closestRaces(live, live, 100).rows.some(r => r.contestId === nh.id), 'Closest shows NH');
 ok(stillCounting(live, live, 100).rows.some(r => r.contestId === nh.id), 'Still Counting shows NH');
 const next = comingUp(live);
-ok(next?.states.some(s => s.state === 'SC'), 'Coming Up shows SC');
+ok(next?.day === 'Jan 26' && next.primaries === 1 && next.states.some(s => s.state === 'SC'), 'Coming Up shows SC');
 ok(justClosed(live, live)?.states.some(s => s.state === 'NH'), 'Just Closed shows NH');
 const roundup = stateRoundup(live, live, 'NH');
-ok(roundup.pctIn > 0 && roundup.rows.some(r => r.contestId === nh.id), 'NH roundup has live totals');
+ok(roundup.pctIn === 0.23 && roundup.rows.some(r => r.contestId === nh.id), 'NH roundup has live totals');
 ok(watchlist(live, live, [nh.id]).rows[0]?.leader.votes, 'watchlist has votes');
 ok(topOfHour(live, live, live.t - 60).next?.states.length, 'hour recap has next closing');
+
+ok(primaryNightData(live).states.some(row => row.contestId === nh.id), 'primary overview follows NH');
+ok(delegateCountData(live).parties.length === 2, 'both delegate fields appear');
+for (const kind of ['closest', 'stillCounting', 'stateRoundup', 'comingUp', 'justClosed', 'primaryNight', 'delegateCount'] as const) {
+  ok(hasBoardContent(boardData(kind, live, live)), kind + ' ready for auto feed');
+}
+for (const kind of ['watchlist', 'pickups', 'topOfHour'] as const) {
+  ok(!hasBoardContent(boardData(kind, live, live)), kind + ' skipped when empty');
+}
+ok(!hasBoardContent(boardData('stateRoundup', live, live, { state: 'SC' })), 'upcoming roundup skipped');
+live.t = sc.closeT;
+ok(!hasBoardContent(boardData('comingUp', live, live)), 'skip after final closing');
+console.log(`broadcaster primary tests passed (${checks} checks)`);
