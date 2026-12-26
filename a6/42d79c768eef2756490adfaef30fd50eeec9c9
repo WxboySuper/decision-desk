@@ -1,0 +1,19 @@
+src/ui/CallEntrance.tsx
+  s_4e449e2993a612::t_aa670db33034c8 8-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a642d79c768eef2756490adfaef30fd50eeec9c9",
+  "prompts": {},
+  "sessions": {
+    "s_4e449e2993a612": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2af9d-5f1a-72a0-8644-a04a88c0ce9b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
