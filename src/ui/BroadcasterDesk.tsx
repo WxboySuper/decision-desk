@@ -7,7 +7,7 @@ import { AccessibleDialog } from './AccessibleDialog';
 import { Broadcast } from './Broadcast';
 import { boardPageCount, FIRST_BOARD_PAGE, type BoardPage } from './broadcast-board-pages';
 import { useBoardPageClock } from './use-board-page-clock';
-import { boardData, deskFlagEvents, deskWatchIds, preShowWatch, preShowSummaryEvent, emptyTracker, eventChannel, scanEvents, airableShot, boardOffered } from './broadcast-graphics';
+import { hasBoardContent, boardData, deskFlagEvents, deskWatchIds, preShowWatch, preShowSummaryEvent, emptyTracker, eventChannel, scanEvents, airableShot, boardOffered } from './broadcast-graphics';
 import type { EventTracker, NightEvent } from './broadcast-graphics-types';
 import { CallGraphic } from './CallGraphic';
 import { PrimaryBroadcast, primaryClock } from './PrimaryBroadcast';
@@ -752,8 +752,8 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const randomRun = useRef<RandomRun | null>(null);
   /** The producer's note on a random races item: why its last pick widened past the filters, or that nothing was ready. */
   const [randomNote, setRandomNote] = useState<{ itemId: string; text: string } | null>(null);
-  /** Random periods in a row that found nothing to show. The feed skips them at once until it has been round once. */
-  const emptyRandomRuns = useRef(0);
+  /** Feed items in a row that found nothing to show. The feed skips them at once until it has been round once. */
+  const emptyFeedRuns = useRef(0);
   const gameOffices = useMemo(() => new Set(game.contests.map(contest => officeOf(contest.kind))), [game]);
   /** Cut to the next random pick (a race or a state) for the running period, or null while none is eligible. */
   const nextRandomShot = (kind: RandomKind, item: AutoFeedItem): Shot | null => {
@@ -772,16 +772,18 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       randomRun.current = startRandomRun(randomRun.current, playing.id, air.t);
       shot = nextRandomShot(kind, playing);
     } else shot = resolveSource(air, playing.source, feedShotRef.current);
+    if (shot?.kind === 'board' && !hasBoardContent(dataForShot(shot))) shot = null;
     setFeedSince(Date.now());
     if (shot) setFeedShot(shot);
-    // A random period with nothing to show moves on at once, with a note. After one full loop of them the feed waits
+    // Skip empty items immediately. After one full loop of them the feed waits
     // a beat per period instead, so a playlist with nothing ready does not spin.
-    if (shot) emptyRandomRuns.current = 0;
-    else if (kind) {
-      emptyRandomRuns.current++;
+    if (shot) emptyFeedRuns.current = 0;
+    else {
+      emptyFeedRuns.current++;
+      if (kind)
       setRandomNote({ itemId: playing.id, text: 'Nothing to show yet: no closed race is ready for this period, so the feed moved on.' });
     }
-    const moveOn = !!kind && !shot && emptyRandomRuns.current <= autoFeedRef.current.items.length;
+    const moveOn = !shot && emptyFeedRuns.current <= autoFeedRef.current.items.length;
     const timer = window.setTimeout(() => {
       setAutoFeed(stepFeed);
       setFeedCycle(cycle => cycle + 1);

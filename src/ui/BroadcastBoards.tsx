@@ -217,7 +217,7 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       return <main className="bb-content"><RaceTable rows={racesOnPage(board.data.rows, page)} empty="NO RACES ON THE WATCHLIST" /></main>;
     case 'stillCounting':
       return <main className="bb-content bb-counting">
-        <Panel className="bb-national-meter"><span>NATIONAL VOTE COUNTED</span><b>{pct(board.data.nationalPctIn)}</b><Bar value={board.data.nationalPctIn} label="National vote counted" /></Panel>
+        <Panel className="bb-national-meter"><span>{board.data.primary ? 'VOTE COUNTED IN CLOSED PRIMARIES' : 'NATIONAL VOTE COUNTED'}</span><b>{pct(board.data.nationalPctIn)}</b><Bar value={board.data.nationalPctIn} label="National vote counted" /></Panel>
         {board.data.rows.length ? <div className="bb-counting-grid bb-list">{rowsOnPage(board.data.rows, page).map(row => <Panel className="bb-counting-row" key={row.contestId}>
           <h2 title={row.title}>{row.title}</h2><b>{pct(row.pctIn)} IN · {largeVotes(row.remainingVotes)} EST. LEFT</b>
           <span className="bb-counting-leader" title={row.leader.name}>{row.marginPct === 0 ? 'TIED' : `${row.leader.name.split(' ').pop()} +${marginText(row.marginPct)}`}</span>
@@ -227,8 +227,8 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
     case 'comingUp':
       if (!board.data) return <main className="bb-content bb-closed"><b>ALL POLLS HAVE CLOSED</b></main>;
       return <main className="bb-content bb-coming">
-        <Panel className="bb-next-close"><span>NEXT POLLS CLOSE</span><b>{time(board.data.closeT, year)}</b></Panel>
-        <div className="bb-at-stake">{[['ELECTORAL VOTES', board.data.totalEv], ['SENATE SEATS', board.data.senateSeats], ['GOVERNOR RACES', board.data.governorRaces], ['HOUSE SEATS', board.data.houseSeats]].map(([label, value]) => <Panel key={label}><b>{value}</b><span>{label}</span></Panel>)}</div>
+        <Panel className="bb-next-close"><span>NEXT POLLS CLOSE</span><b>{board.data.day ?? time(board.data.closeT, year)}</b></Panel>
+        <div className="bb-at-stake">{[board.data.day ? ['PRIMARIES', board.data.primaries] : ['ELECTORAL VOTES', board.data.totalEv], [board.data.day ? 'SENATE RACES' : 'SENATE SEATS', board.data.senateSeats], ['GOVERNOR RACES', board.data.governorRaces], [board.data.day ? 'HOUSE RACES' : 'HOUSE SEATS', board.data.houseSeats]].map(([label, value]) => <Panel key={label}><b>{value}</b><span>{label}</span></Panel>)}</div>
         <Panel className="bb-closing-states"><h2>STATES CLOSING</h2>{board.data.states.length ? <div className="bb-closing-list bb-list" data-count={rowsOnPage(board.data.states, page).length}>{rowsOnPage(board.data.states, page).map(state => {
           const offices = [...new Set(state.races.map(race => kindLabel(race.kind)))].join(' · ');
           return <article key={state.state}><strong title={state.stateName}>{state.stateName}</strong>{state.ev > 0 && <b>{state.ev} EV</b>}<small title={offices}>{offices}</small></article>;
@@ -238,8 +238,8 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
       const data = board.data;
       if (!data) return <main className="bb-content bb-closed"><b>NO POLLS HAVE CLOSED YET</b></main>;
       return <main className="bb-content bb-coming">
-        <Panel className="bb-next-close"><span>POLLS CLOSED AT</span><b>{time(data.closeT, year)}</b></Panel>
-        <div className="bb-at-stake">{[['ELECTORAL VOTES', data.totalEv], ['SENATE SEATS', data.senateSeats], ['GOVERNOR RACES', data.governorRaces], ['PROJECTED AT CLOSE', data.projectedAtClose]].map(([label, value]) =>
+        <Panel className="bb-next-close"><span>POLLS CLOSED AT</span><b>{data.day ?? time(data.closeT, year)}</b></Panel>
+        <div className="bb-at-stake">{[data.day ? ['PRIMARIES', data.primaries] : ['ELECTORAL VOTES', data.totalEv], [data.day ? 'SENATE RACES' : 'SENATE SEATS', data.senateSeats], ['GOVERNOR RACES', data.governorRaces], ['PROJECTED AT CLOSE', data.projectedAtClose]].map(([label, value]) =>
           <Panel key={label}><b>{value}</b><span>{label}</span></Panel>)}</div>
         <Panel className="bb-closing-states"><h2>STATES CLOSED</h2><div className="bb-closing-list bb-just-closed bb-list" data-count={rowsOnPage(data.states, page).length}>
           {rowsOnPage(data.states, page).map(state => <article key={state.state}>
@@ -263,8 +263,8 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
           </div>
           <span><strong title={call.title}>{call.title}</strong><small title={call.winner}>{call.winner}</small></span><time>{time(call.t, year)}</time>
         </article>)}</div> : <div className="bb-empty">NO CALLS IN THIS HOUR</div>}</Panel>
-        <Panel className="bb-hour-balance"><h2>CHAMBERS NOW</h2>{data.chambers.length ? data.chambers.map(c => <div key={c.chamber}><span>{c.label}</span><b style={partyStyle('D')}>D {c.d}</b><b style={partyStyle('R')}>R {c.r}</b>{c.clinched && <strong className="bb-clinched">{c.clinched} CLINCHED</strong>}</div>) : <div className="bb-empty">NO CHAMBER CALLS YET</div>}</Panel>
-        <Panel className="bb-hour-next"><span>NEXT CLOSING</span><b>{data.next ? time(data.next.closeT, year) : 'ALL POLLS CLOSED'}</b></Panel>
+        <Panel className="bb-hour-balance">{data.primary ? <><h2>PRIMARY CALLS THIS HOUR</h2><b>{data.calls.length}</b></> : <><h2>CHAMBERS NOW</h2>{data.chambers.length ? data.chambers.map(c => <div key={c.chamber}><span>{c.label}</span><b style={partyStyle('D')}>D {c.d}</b><b style={partyStyle('R')}>R {c.r}</b>{c.clinched && <strong className="bb-clinched">{c.clinched} CLINCHED</strong>}</div>) : <div className="bb-empty">NO CHAMBER CALLS YET</div>}</>}</Panel>
+        <Panel className="bb-hour-next"><span>NEXT CLOSING</span><b>{data.next ? data.next.day ?? time(data.next.closeT, year) : 'ALL POLLS CLOSED'}</b></Panel>
       </main>;
     }
     case 'countyVote':
@@ -301,7 +301,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'watchlist': kicker = 'FLAGGED BY YOU AND THE DESK'; break;
     case 'stillCounting': kicker = 'WHERE THE VOTES REMAIN'; break;
     case 'justClosed': kicker = board.data ? `${time(board.data.closeT, year)} ET` : ''; break;
-    case 'comingUp': kicker = 'POLL CLOSINGS'; break;
+    case 'comingUp': kicker = board.data?.day ? time(board.data.closeT, year) + ' ET' : 'POLL CLOSINGS'; break;
     case 'topOfHour': kicker = `${time(board.data.fromT, year)} TO ${time(board.data.toT, year)}`; break;
     case 'countyVote': kicker = board.data.title + ' | Mix and margin of votes left'; break;
     case 'stateRoundup': kicker = ''; break;

@@ -24,6 +24,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 - The still-counting broadcast graphic shows the trailing candidate's estimated share of remaining votes needed to take the lead, or says when it cannot be estimated (#20)
 
 ### Fixed
+- Primary broadcasts show live races, state totals and closing dates. Auto feed skips empty boards (#145)
 - The primary night board's header and poll-closing label now stay inside the frame at 720p and 1080p (#129)
 
 ### Added
