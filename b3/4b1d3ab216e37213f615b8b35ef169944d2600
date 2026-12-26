@@ -1,0 +1,59 @@
+tests/broadcaster-primary.test.ts
+  s_a365c128455155::t_f28d7217fc7649 9-12,182-233
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_cf1da6c5bc2bdd 20
+src/shared/primary-schedule.ts
+  s_55a6ce4d6e8c2d::t_74c5f80ce8534b 49-50,52-58
+src/ui/BroadcastBoards.tsx
+  s_55a6ce4d6e8c2d::t_c588142d7eba89 292
+src/ui/BroadcastRail.tsx
+  s_55a6ce4d6e8c2d::t_084388a92aae65 5,207-212
+src/ui/BroadcasterDesk.tsx
+  s_55a6ce4d6e8c2d::t_94a2aeb491bb9c 13,58,407,777,780-781,793-794,809,820
+src/ui/ObserverPrimaryRundown.tsx
+  s_55a6ce4d6e8c2d::t_2b7daaedb5e5b0 1,28-31,35,39,44
+src/ui/PrimaryBroadcast.tsx
+  s_55a6ce4d6e8c2d::t_ef090d2cb53611 47,111
+src/ui/broadcast-graphics-types.ts
+  s_55a6ce4d6e8c2d::t_8389d39407ce03 119
+src/ui/broadcast-graphics.ts
+  s_55a6ce4d6e8c2d::t_6b449310128733 13,395-396,399,404,424,558,560-563,571-572,574-579,581
+src/ui/broadcaster-autofeed.ts
+  s_55a6ce4d6e8c2d::t_4f6f55831e5d9a 5,107-110,114,125,129,135,137,140,143-160,182,184,231,235,237,330
+src/ui/broadcaster-program.tsx
+  s_55a6ce4d6e8c2d::t_b2a0dbdd53488b 54
+src/ui/broadcaster-types.ts
+  s_55a6ce4d6e8c2d::t_5ee7b642e4a227 47-49,53-55
+src/ui/observer-ticker.ts
+  s_55a6ce4d6e8c2d::t_f0ddb883a1918b 7,133-136,148,150
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_4dda21046379ac 3
+src/worker/broadcast-validation.ts
+  s_55a6ce4d6e8c2d::t_38a7cf256c8fc4 54,57-58
+tests/broadcaster-autofeed.test.ts
+  s_55a6ce4d6e8c2d::t_8e481534a9fa84 1,165,167-169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b34b1d3ab216e37213f615b8b35ef169944d2600",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    },
+    "s_a365c128455155": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b408-0b1e-7e11-9dd3-8b92e62b81ed",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
