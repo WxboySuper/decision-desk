@@ -43,13 +43,16 @@
 .house-county-sort{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:6px 8px;background:#203c55;color:#e1edf7;font:400 10px/1.2 Arial,sans-serif}
 .house-county-sort select{width:auto;min-width:76px;height:auto;border:1px solid #7c98b0;border-radius:0;padding:4px 5px;background:#122d43;color:#fff;font:400 10px/1.2 Arial,sans-serif;cursor:pointer}
 .house-county-sort select:focus-visible{outline:2px solid #efdf17;outline-offset:1px}
-.house-county-table{width:100%;border-collapse:collapse;font:400 10px/1.25 Arial,sans-serif;color:#edf4fa}
+.house-county-table{table-layout:fixed;width:100%;border-collapse:collapse;font:400 10px/1.25 Arial,sans-serif;color:#edf4fa}
 .house-county-table caption{padding:9px 8px 5px;text-align:left;font-size:9px;letter-spacing:.06em;font-weight:700;color:#c4d9eb}
 .house-county-table thead th{padding:5px 2px;color:#adbed0;font-size:9px;text-align:right;font-weight:400;border-bottom:1px solid #49647e}
 .house-county-table thead th:first-child{text-align:left}
 .house-county-table tbody th{font-weight:400;text-align:left}
 .house-county-table tbody td{padding:5px 3px 5px 0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.house-county-table tbody td:last-child{padding-right:1px}
+.house-county-table thead th:nth-child(2){width:6em}
+.house-county-table thead th:last-child{width:4.5em}
+.house-county-table tbody td:last-child,.house-county-table thead th:last-child{padding-right:6px}
+.house-county-table tbody th>button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .house-county-table tbody tr{border-bottom:1px solid #314d67}
 .house-county-table tbody tr.is-active{background:#2e4d68}
 .house-county-table tbody tr.is-active button{color:#ffed25}

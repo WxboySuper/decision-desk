@@ -1,3 +1,30 @@
 .house-graphic{display:flex;flex-direction:column;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;background:#111a2b;color:#f5f7fa}.house-graphic-views{display:flex;align-items:center;gap:5px;flex:0 0 auto;padding:8px 12px;background:#14263b;border-bottom:1px solid #7890a5}.house-graphic-views button,.house-state-pagination button,.house-district-view>header button{border:1px solid #afbdc8;border-radius:0;padding:7px 10px;background:#f6f7f8;color:#172b3a;font:700 12px/1.1 Arial,sans-serif;cursor:pointer}.house-graphic-views button[aria-pressed=true]{background:#efdf17;border-color:#efdf17;color:#15191d}.house-graphic-views button:disabled,.house-state-pagination button:disabled,.house-district-view>header button:disabled{opacity:.55;cursor:default}.house-graphic-style{display:flex;gap:4px;margin-left:auto}.house-graphic-body{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden}.house-graphic-body>.house-seats-map,.house-graphic-body>.housegrid,.house-graphic-body>.chamber-graphic{height:100%;min-height:0}.house-state-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,27%);grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0;background:#16334a}.house-state-view>header{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;padding:8px 14px;background:#07579c;color:#fff}.house-state-view>header span{font:700 10px/1 Arial,sans-serif;letter-spacing:.12em}.house-state-view>header h2{margin:0;font:400 25px/1 ElectionReference,'Arial Narrow',sans-serif}.house-state-view>header>b{margin-left:auto;font:700 11px/1 Arial,sans-serif}.house-state-view>.house-district-map{min-height:0}.house-state-list{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#f1f3f5;color:#172c3c;border-left:2px solid #fff}.house-state-page{display:flex;justify-content:space-between;padding:9px 10px;background:#dfe5ea;font:700 11px/1.2 Arial,sans-serif}.house-state-races{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px;overflow:auto;align-content:start}.house-state-races>button{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:left;border:1px solid #b7c3cc;border-left:4px solid #607d91;padding:7px;background:white;color:#1a2d3b;cursor:pointer}.house-state-races>button[aria-current=true]{background:#fff2a6;border-color:#cdb800}.house-state-races>button>b{font:400 16px/1 ElectionReference,'Arial Narrow',sans-serif}.house-state-races>button>span{font:400 10px/1.2 Arial,sans-serif;color:#536473}.house-state-pagination{display:flex;justify-content:space-between;padding:8px;border-top:1px solid #aebbc5}.house-district-view{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;background:#172f45}.house-district-view>header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#07579c;color:#fff}.house-district-view>header h2{margin:0;font:400 21px/1 ElectionReference,'Arial Narrow',sans-serif}.house-district-view>header button:last-child{margin-left:auto;background:#efdf17;border-color:#efdf17}.house-district-view>.house-district-map{flex:1;min-height:0}.house-graphic-clean>.house-graphic-body>.house-district-view>header button:first-child{display:none}@media(max-width:720px){.house-state-view{grid-template-columns:minmax(0,1fr) 34%}.house-state-races{grid-template-columns:1fr}.house-graphic-views{gap:3px;padding:5px}.house-graphic-views button{padding:6px;font-size:10px}.house-state-view>header{gap:6px;padding:6px}.house-state-view>header h2{font-size:19px}.house-district-view>header h2{font-size:15px}}
 
 .house-graphic-clean .house-state-pagination{display:none}
+
+.bc-stage.bc-delegation {
+  width:100%; height:100%; max-width:none; max-height:none; aspect-ratio:auto;
+  grid-template-columns:100%; grid-template-rows:14% minmax(0,1fr);
+  background:linear-gradient(120deg,#122940,#07579c);
+}
+.bc-delegation .bc-header h1 {font-size:4cqw;text-transform:uppercase}
+.bc-delegation .bc-kicker {white-space:pre;font-size:2.3cqw}
+.delegation-list {
+  display:grid; grid-auto-rows:1fr; padding:1.4cqw 2cqw; gap:.65cqw;
+  font:400 2.55cqw/1 ElectionReference,'Arial Narrow',sans-serif;
+}
+.delegation-list article {
+  display:grid; grid-template-columns:20% 40% 40%; align-items:stretch;
+  background:linear-gradient(white,#e2e7eb); color:#132942;
+}
+.delegation-list article>div {
+  display:grid; align-content:center; padding:0 1.4cqw; gap:.25em; min-width:0;
+}
+.delegation-list article>div:first-child {background:#143559;color:white}
+.delegation-list strong {font-weight:400;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.delegation-list small {font:700 .53em/1 Arial,sans-serif}
+.delegation-candidate {border-left:1cqw solid;grid-template-columns:minmax(0,1fr) auto}
+.delegation-candidate b {grid-area:1/2/3/3;align-self:center;font-weight:400;font-size:1.2em}
+.delegation-list:is([data-size="1"],[data-size="2"]) {font-size:3.4cqw}
+.delegation-list:is([data-size="1"],[data-size="2"]) .delegation-candidate {grid-template-columns:100%;text-align:center}
+.delegation-list:is([data-size="1"],[data-size="2"]) .delegation-candidate b {grid-area:auto;font-size:1.7em}

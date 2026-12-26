@@ -146,7 +146,9 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
     ...(game.scenario.cycleSeason?.parties ?? []).map(party => ({ kind: 'primary', view: 'delegates', party }) as const),
   ] : [];
   const delegateGraphics: Graphic[] = delegateShots.map(shot => shotGraphic(delegateCountLabel(shot.kind === 'primary' ? shot.party : undefined), shot));
-  const houseStateGraphic = selectedState ? shotGraphic(`${roundUpName(selectedState)} House districts`, { kind: 'house-state', state: selectedState }) : null;
+  const houseStates = states.filter(([code]) => game.contests.some(contest => contest.kind === 'HOU' && contest.state === code));
+  const houseState = houseStates.find(([code]) => code === selectedState)?.[0] ?? houseStates[0]?.[0];
+  const houseStateGraphic = houseState ? shotGraphic(`${roundUpName(houseState)} House districts`, { kind: 'house-state', state: houseState }) : null;
   const fullScreen = [
     ...(isPrimary ? delegateGraphics : chambers.map(({ view, label }) => shotGraphic(label, { kind: 'chamber', view }) as Graphic)),
     ...(game.scenario.modes.hou && houseStateGraphic ? [houseStateGraphic] : []),
@@ -223,7 +225,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
           {fullScreen.map(item => {
             const shot = item.entry.kind === 'shot' ? item.entry.shot : null;
             if (shot?.kind === 'house-state') return tile(item, 'house-state', <select aria-label="House state graphic" value={shot.state} onChange={event => setSelectedState(event.target.value)}>
-              {states.filter(([code]) => game.contests.some(contest => contest.kind === 'HOU' && contest.state === code)).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+              {houseStates.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
             </select>);
             if (shot?.kind !== 'board') return tile(item);
             const { board } = shot;
