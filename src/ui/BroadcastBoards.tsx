@@ -332,29 +332,10 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
         <Panel className="bb-hour-next"><span>NEXT CLOSING</span><b>{data.next ? data.next.day ?? time(data.next.closeT, year) : 'ALL POLLS CLOSED'}</b></Panel>
       </main>;
     }
-    case 'rivalCalls': {
-      const { networks, rows } = board.data;
-      return <main className="bb-content bb-rivals">
-        <div className="bb-rival-tally">{networks.map(network => <Panel key={network.name}>
-          <h2 title={network.name}>{network.name}</h2><b>{network.calls} {network.calls === 1 ? 'CALL' : 'CALLS'}</b>
-          <span>WE WERE FIRST {network.ahead} · THEY WERE FIRST {network.behind}</span>
-        </Panel>)}</div>
-        <Panel className="bb-rival-list">{!rows.length ? <div className="bb-empty">NO RIVAL CALLS YET</div> :
-          <table><thead><tr><th>Race</th><th>Winner</th><th>Our desk</th>{networks.map(network => <th key={network.name}>{network.name}</th>)}</tr></thead>
-            <tbody>{rowsOnPage(rows, page).map(row => <tr key={row.contestId}>
-              <th scope="row" title={row.title}>{row.title}</th>
-              <td><b className="bb-party-chip" data-party={row.party} style={partyStyle(row.party)}>{row.party}</b> {row.pick}</td>
-              <td>{row.ours === null ? '—' : time(row.ours, year)}</td>
-              {row.theirs.map((call, i) => <td key={i}>{call ? <>{time(call.t, year)}{call.other && <small> {call.other}</small>}</> : '—'}</td>)}
-            </tr>)}</tbody>
-          </table>}
-        </Panel>
-      </main>;
-    }
     case 'turnout': {
       const { rows } = board.data;
-      return <main className="bb-content bb-rivals bb-turnout">
-        <Panel className="bb-rival-list">{!rows.length ? <div className="bb-empty">NO POLLS HAVE CLOSED YET</div> :
+      return <main className="bb-content bb-turnout">
+        <Panel className="bb-turnout-list">{!rows.length ? <div className="bb-empty">NO POLLS HAVE CLOSED YET</div> :
           <table><thead><tr><th>State</th><th>Reported</th><th>Votes in</th><th>Expected</th><th>Finished areas</th></tr></thead>
             <tbody>{rowsOnPage(rows, page).map(row => <tr key={row.state}>
               <th scope="row">{row.stateName}</th><td>{pct(row.pctIn)}</td>
@@ -403,7 +384,6 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'justClosed': kicker = board.data ? `${time(board.data.closeT, year)} ET` : ''; break;
     case 'comingUp': kicker = board.data ? `${time(board.data.closeT, year)} ET` : ''; break;
     case 'topOfHour': kicker = `${time(board.data.fromT, year)} TO ${time(board.data.toT, year)}`; break;
-    case 'rivalCalls': kicker = 'WHO CALLED IT, AND WHEN'; break;
     case 'turnout': kicker = 'VOTES IN AGAINST WHAT WAS EXPECTED'; break;
     case 'countyVote': kicker = board.data.title + ' | Mix and margin of votes left'; break;
     case 'stateRoundup': kicker = ''; break;

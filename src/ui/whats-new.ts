@@ -2,7 +2,6 @@
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   { title: 'No two counts alike', items: ['States now count fast or slow on different nights, and the early vote can mislead before election-day ballots arrive.'] },
   { title: 'Turnout tracker', items: ['A full screen graphic of votes in against expected turnout, state by state.'] },
-  { title: 'Rival calls graphic', items: ['Put the other networks\u2019 calls on air, with their times next to yours.'] },
   { title: 'Delegate graphics stay current', items: ['The full-screen delegate count now matches the bottom bar and ticker all season.'] },
   { title: 'Viewer mode stays 16:9', items: ['The broadcast you watch now keeps its shape in any window, and empty projection cards no longer air.'] },
   { title: 'Primary auto feed sticks to tonight', items: ['The auto feed, lower third and ticker show only tonight\'s races, with no previews of later nights. Delegate counts still cover the whole season.'] },

@@ -454,17 +454,11 @@
 .bb-counties thead { background: #172436; color: white; }
 .bb-counties tbody tr:nth-child(even) { background: rgba(130, 150, 175, .18); }
 
-/* Rival calls: a tally per network over the list of calls. */
-.bb-rivals { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-.bb-rival-tally { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(1.1 * var(--graphic-unit)); }
-.bb-rival-tally > * { display: grid; gap: calc(.3 * var(--graphic-unit)); }
-.bb-rival-tally h2 { font-size: calc(1.8 * var(--graphic-unit)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bb-rival-tally b { font-size: calc(3 * var(--graphic-unit)); line-height: 1; }
-.bb-rival-tally span { font-size: calc(1.25 * var(--graphic-unit)); }
-.bb-rival-list table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: calc(1.55 * var(--graphic-unit)); font-variant-numeric: tabular-nums; }
-.bb-rival-list :is(th, td) { text-align: left; padding: calc(.42 * var(--graphic-unit)); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bb-rival-list thead th:first-child { width: 30%; }
-.bb-rival-list thead { border-bottom: calc(.12 * var(--graphic-unit)) solid currentColor; }
-.bb-rival-list tbody tr:nth-child(even) { background: rgba(130, 150, 175, .18); }
-.bb-rival-list .bb-party-chip { display: inline-block; min-width: calc(2.1 * var(--graphic-unit)); margin-right: calc(.3 * var(--graphic-unit)); text-align: center; }
+/* Turnout tracker: one table of states. */
+.bb-turnout { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.bb-turnout-list table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: calc(1.55 * var(--graphic-unit)); font-variant-numeric: tabular-nums; }
+.bb-turnout-list :is(th, td) { text-align: left; padding: calc(.42 * var(--graphic-unit)); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-turnout-list thead th:first-child { width: 30%; }
+.bb-turnout-list thead { border-bottom: calc(.12 * var(--graphic-unit)) solid currentColor; }
+.bb-turnout-list tbody tr:nth-child(even) { background: rgba(130, 150, 175, .18); }
 .bb-turnout { grid-template-rows: minmax(0, 1fr); }

@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Removed
+- The Rival calls full screen graphic. Rival calls still show on the desk, the ticker and the call list. (#161)
+
 ### Sim
 - New nights count differently each time: each state runs fast, steady or slow, counties report in a different order, and the early vote can lean well toward either side before election-day ballots arrive. Totals are unchanged, and saved games and older rooms replay as before. (#160)
 

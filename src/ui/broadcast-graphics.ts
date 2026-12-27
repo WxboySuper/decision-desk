@@ -3,7 +3,8 @@ import { outstanding, type Game } from '../sim/engine';
 import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
 import { partyOf } from '../shared/primary-schedule';
-import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, RivalCallsData, StateRoundupData, TopOfHourData, TurnoutData, WatchlistData } from './broadcast-graphics-types';
+import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, TurnoutData, WatchlistData } from './broadcast-graphics-types';
+import { BOARD_LABEL } from './broadcast-graphics-types';
 import type { Shot } from './broadcaster-types';
 import { deskMarkReason, type DeskMarks } from './desk-marks';
 import { MARKS } from './race-notes';
@@ -311,6 +312,8 @@ export function isPrimaryNight(game: Game): boolean {
 }
 /** Pickers offer As we stand on election nights and the primary night board during a primary season. */
 export function boardOffered(kind: BoardKind, game: Game): boolean {
+  // Saved pins, playlists and sessions can still name a graphic that has since been removed.
+  if (!(kind in BOARD_LABEL)) return false;
   if (kind === 'pickups') return !isPrimaryNight(game);
   if (kind === 'countyVote') return !isPrimaryNight(game) && game.contests.length > 0;
   if (kind === 'delegateCount') return isPrimaryNight(game);
@@ -322,6 +325,7 @@ export function boardOffered(kind: BoardKind, game: Game): boolean {
  *  so saved playlists, pins and cues keep working. The primary board never airs on an election night. */
 export function airableShot(shot: Shot, game: Game): Shot | null {
   if (shot.kind !== 'board') return shot;
+  if (!(shot.board in BOARD_LABEL)) return null;
   if (shot.board === 'pickups' && isPrimaryNight(game)) return null;
   if (shot.board === 'presPath' || shot.board === 'housePath') return boardOffered(shot.board, game) ? shot : null;
   if (shot.board === 'countyVote') return boardOffered(shot.board, game) && game.contests.some(c => c.id === shot.contestId) ? shot : null;
@@ -555,33 +559,6 @@ export function countyVote(c?: Contest) {
   return { title: title(c).replace(/\s*\u2014\s*/g, ' '), rows: rows.sort((a, b) => b.remaining - a.remaining).slice(0, 10) };
 }
 
-/** What the other networks have called so far, beside when the desk's own call aired. Latest rival call first. */
-export function rivalCallsData(onAir: GameView, airedTimes?: ReadonlyMap<string, number>): RivalCallsData {
-  const networks = onAir.scenario.rivals.map(rival => ({ name: rival.name, calls: 0, ahead: 0, behind: 0 }));
-  const rows: (RivalCallsData['rows'][number] & { latest: number })[] = [];
-  for (const contest of onAir.contests) {
-    const made = networks.map((_, i) => { const call = contest.rivalCalls[i]; return call && call.t <= onAir.t ? call : null; });
-    if (!made.some(Boolean)) continue;
-    const call = callFor(onAir, contest);
-    const ours = call ? airedTimes?.get(contest.id) ?? call.t : null;
-    const first = made.filter(entry => !!entry).sort((a, b) => a.t - b.t)[0]!;
-    const picked = call?.cand ?? first.cand;
-    const theirs = made.map((entry, i) => {
-      if (!entry) return null;
-      const network = networks[i]!;
-      network.calls++;
-      if (entry.cand !== picked) return { t: entry.t, other: contest.cands[entry.cand]?.last ?? '' };
-      if (ours !== null && ours < entry.t) network.ahead++;
-      if (ours !== null && ours > entry.t) network.behind++;
-      return { t: entry.t };
-    });
-    rows.push({ contestId: contest.id, title: contest.kind === 'HOU' || contest.kind === 'PRES_CD' ? contest.label : `${contest.stateName} ${kindLabel(contest.kind)}`, pick: contest.cands[picked]?.last ?? '', party: party(contest.cands[picked]?.party),
-      ours, theirs, latest: Math.max(...made.map(entry => entry?.t ?? -Infinity)) });
-  }
-  rows.sort((a, b) => b.latest - a.latest || a.contestId.localeCompare(b.contestId));
-  return { networks, rows: rows.map(({ latest: _latest, ...row }) => row) };
-}
-
 /** Turnout and reporting by state, for states whose polls have closed. Largest expected turnout first. */
 export function turnoutData(onAir: GameView): TurnoutData {
   const states = new Map<string, Contest[]>();
@@ -634,7 +611,6 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
       return { kind, data: only ? { ...data, next: null } : data };
     }
     case 'watchlist': return { kind, office, data: watchlist(game, onAir, onlyIds(opts.watchlist ?? []), onlyIds(opts.deskWatch ?? []), office) };
-    case 'rivalCalls': return { kind, data: rivalCallsData(onAir, opts.airedTimes) };
     case 'turnout': return { kind, data: turnoutData(scoped(onAir)) };
     case 'countyVote': return { kind, data: countyVote(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'stateRoundup': return { kind, data: stateRoundup(scoped(game), onAir, opts.state ?? closestRaces(game, onAir, 1, undefined, only).rows[0]?.state ?? '') };
