@@ -19,4 +19,8 @@ assert.ok(sticky, 'the recap footer is sticky to the bottom of the scrolling car
 const opaque = footerRules.some((r) => /position\s*:\s*sticky/.test(r.body) && /background(-color)?\s*:/.test(r.body));
 assert.ok(opaque, 'the sticky recap footer has its own background, so scrolled text does not show through the button');
 
-console.log('turn recap footer: 3 checks passed');
+// A sticky footer stops at the card's 24px bottom padding, so the scrolled table showed through under it.
+const covers = footerRules.some((r) => /box-shadow\s*:\s*0 24px 0 var\(--sc-surface\)/.test(r.body));
+assert.ok(covers, 'the recap footer also covers the card padding below it');
+
+console.log('turn recap footer: 4 checks passed');
