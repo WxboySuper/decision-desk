@@ -1,0 +1,21 @@
+tests/suites.json
+  s_aae800327ff6a8::t_c8c02e5db95ff4 36
+tests/counted-share.test.ts
+  s_aae800327ff6a8::t_0539a27a5427fa 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e434b37ed75869961609ee4994f06a74e511f0fe",
+  "prompts": {},
+  "sessions": {
+    "s_aae800327ff6a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93f97ee3-e815-4aa3-9e38-1afbebb2f161",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
