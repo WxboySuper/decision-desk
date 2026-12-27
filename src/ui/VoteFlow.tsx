@@ -1,6 +1,6 @@
 import type { Game } from '../sim/engine';
 import type { Contest, Drop } from '../sim/types';
-import { fmtClock, fmtCompact, fmtPct, fmtSwing, fmtVotes, marginColor, marginParty, partyColor, ranked } from './format';
+import { fmtClock, fmtCompact, fmtPct, fmtSwing, fmtVotes, marginColor, marginParty, candColor, candParty, ranked } from './format';
 
 export const TYPE_LABEL = ['Early / mail', 'Election Day', 'Late / provisional'] as const;
 /** Expected mix of a unit's vote. Older saves can hold a negative Election Day share. */
@@ -70,7 +70,7 @@ export function VoteTypes({ c }: { c: Contest }) {
             <th className="r">Share</th>
             <th className="r">Expected</th>
             {order.map((i) => (
-              <th key={i} className="r" data-party={c.cands[i].party} style={{ color: partyColor(c.cands[i].party) }}>
+              <th key={i} className="r" data-party={candParty(c, i)} style={{ color: candColor(c, i) }}>
                 {c.cands[i].last}
               </th>
             ))}
@@ -117,7 +117,7 @@ export function LatestDrops({ game, c, limit = 12 }: { game: Game; c: Contest; l
               <th>Type</th>
               <th className="r">Votes</th>
               <th>Split</th>
-              <th className="r" title="How the batch's margin compares with how that same place voted last time">vs 2024</th>
+              {!c.primary && <th className="r" title="How the batch's margin compares with how that same place voted last time">vs 2024</th>}
             </tr>
           </thead>
           <tbody>
@@ -135,23 +135,23 @@ export function LatestDrops({ game, c, limit = 12 }: { game: Game; c: Contest; l
                   <td className="r">{fmtVotes(L.total)}</td>
                   <td>
                     {L.total > 0 ? (
-                      <span data-party={c.cands[L.top].party} style={{ color: partyColor(c.cands[L.top].party) }}>
+                      <span data-party={candParty(c, L.top)} style={{ color: candColor(c, L.top) }}>
                         {c.cands[L.top].last} +{(L.lead * 100).toFixed(0)}
                       </span>
                     ) : (
                       '—'
                     )}
                   </td>
-                  <td className="r" data-party={marginParty(sw)} style={{ color: marginColor(sw) }}>
+                  {!c.primary && <td className="r" data-party={marginParty(sw)} style={{ color: marginColor(sw) }}>
                     {fmtSwing(sw)}
-                  </td>
+                  </td>}
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="muted small">Each row is one batch. "vs 2024" is how its margin differs from how that same place voted last time (D = toward the Democrat, R = toward the Republican).</p>
+      <p className="muted small">Each row is one batch.{!c.primary && ' "vs 2024" is how its margin differs from how that same place voted last time (D = toward the Democrat, R = toward the Republican).'}</p>
     </div>
   );
 }

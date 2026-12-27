@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 import type { Game } from '../sim/engine';
 import type { Call, Contest } from '../sim/types';
-import { fmtPct, fmtVotes, leaderIdx, leadMargin, partyColor, priorWinnerParty, ranked } from './format';
+import { fmtPct, fmtVotes, leaderIdx, leadMargin, partyColor, candColor, candParty, priorWinnerParty, ranked } from './format';
 import { closeProjectionNetworks } from './election-bulletins';
 
 export const TOO_CLOSE_COLOR = '#f4e315';
@@ -60,7 +60,7 @@ export function CandRows({ c, limit = 4, compact = false }: { c: Contest; limit?
   const rest = order.slice(limit);
   const restVotes = rest.reduce((a, i) => a + c.votes[i], 0);
   const max = Math.max(1, ...c.votes);
-  const priorWinner = priorWinnerParty(c);
+  const priorWinner = c.primary ? null : priorWinnerParty(c);
   const downBallotIncumbent = c.kind === 'SEN' || c.kind === 'GOV' || c.kind === 'HOU' ? c.incumbentParty : null;
   const lastWinner = downBallotIncumbent && downBallotIncumbent !== priorWinner ? null : priorWinner;
   return (
@@ -70,19 +70,19 @@ export function CandRows({ c, limit = 4, compact = false }: { c: Contest; limit?
         const share = c.total > 0 ? c.votes[i] / c.total : 0;
         return (
           <div className="cand" key={i}>
-            <span className="swatch" style={{ background: partyColor(cd.party) }} />
+            <span className="swatch" style={{ background: candColor(c, i) }} />
             <span className="cname" title={cd.name}>
               {cd.name}
               {cd.incumbent ? <em className="inc">inc.</em> : null}
               {lastWinner && cd.party === lastWinner ? <em className="inc held" title="This party won the race last cycle">2024 win</em> : null}
-              <span className="pty" data-party={cd.party} style={{ color: partyColor(cd.party) }}>
+              {!c.primary && <span className="pty" data-party={cd.party} style={{ color: partyColor(cd.party) }}>
                 {cd.party}
-              </span>
+              </span>}
             </span>
             <span className="cvotes">{fmtVotes(c.votes[i])}</span>
             <span className="cpct">{c.total > 0 ? fmtPct(share) : '—'}</span>
             <span className="cbar">
-              <i style={{ width: `${(c.votes[i] / max) * 100}%`, background: partyColor(cd.party) }} />
+              <i style={{ width: `${(c.votes[i] / max) * 100}%`, background: candColor(c, i) }} />
             </span>
           </div>
         );

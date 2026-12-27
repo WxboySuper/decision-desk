@@ -403,7 +403,7 @@ button.alert:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 .t-early { background: #1c2f4a; color: #7fb4ff; }
 .t-eday { background: #3a2a10; color: #ffc46b; }
 .t-late { background: #2d1f45; color: #c3a3ff; }
-.drops tr.fresh td { background: #1a2640; }
+.drops tr.fresh td { background: rgba(56, 140, 220, .16); }
 .trdrops { margin-top: 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
 .trdrops h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
 

@@ -1,3 +1,4 @@
+import { PRIMARY_COLORS } from '../sim/primary-colors';
 import type { Contest, Party } from '../sim/types';
 
 export const PARTY_COLOR: Record<Party, string> = {
@@ -97,6 +98,13 @@ export function leadMargin(c: Contest): number {
   const r = ranked(c);
   return (c.votes[r[0]] - c.votes[r[1]]) / c.total;
 }
+
+/** A candidate's colour on a results surface. A primary field shares one party, so each candidate has their own. */
+export function candColor(c: Contest, index: number): string {
+  return c.primary ? c.cands[index].color || PRIMARY_COLORS[index % PRIMARY_COLORS.length] : partyColor(c.cands[index].party);
+}
+/** The party hook for theme colour rules. Primaries leave it off so candidate colours are not repainted. */
+export const candParty = (c: Contest, index: number) => c.primary ? undefined : c.cands[index].party;
 
 export function ratingLabel(c: Contest): string {
   if (c.rating === 'Toss-up') return 'Toss-up';

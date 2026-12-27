@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: primary nights open the same Race analysis panel as election night, with labels and notes, a call button for every candidate, county returns, trends, vote types and polls. Delegate estimates and what is still out are inside it. (#177)
+- Fixed: new rows in Latest vote drops are readable in light mode. (#177)
 - Added: call, hold, retract or project too close for the race on the live board from a dock under the graphic. (#176)
 - Fixed: race labels can be added and removed straight from the race list (the Label button on each race) and from primary race analysis, and in multiplayer. Saved labels are unchanged. (#175)
 - Added: click a county on a broadcast state map for a results card, with a comparison to past elections. (#174)
