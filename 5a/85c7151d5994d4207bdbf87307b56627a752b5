@@ -1,0 +1,21 @@
+src/ui/App.tsx
+  s_8df25f95ba361d::t_bd969b0d9c39e2 284
+CHANGELOG.md
+  s_8df25f95ba361d::t_7b8d04b5399f80 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5a85c7151d5994d4207bdbf87307b56627a752b5",
+  "prompts": {},
+  "sessions": {
+    "s_8df25f95ba361d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee114c35-29ec-4bac-9fee-3a180e81a4ea",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
