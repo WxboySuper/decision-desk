@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_6a607015da2ff9 12-13
+src/sim/cycle-news.ts
+  s_55a6ce4d6e8c2d::t_471cf02f48e359 1-17
+src/ui/PrimaryDesk.tsx
+  s_55a6ce4d6e8c2d::t_f290fe5eb16ba0 6,171,180,183
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_96c5f1c6598a74 3
+tests/cycle-news-reveal.test.ts
+  s_55a6ce4d6e8c2d::t_12a1123c562b9f 1-33
+tests/suites.json
+  s_55a6ce4d6e8c2d::t_c9d3e561e25692 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5cea6e44e739c008f9318ef8f0f4558c36b7880",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
