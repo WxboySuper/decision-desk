@@ -1,0 +1,37 @@
+.github/workflows/ci.yml
+  s_48329d2dda3cd5::t_9aa4eaaaa66287 11-13,25-27,77,112,114-122,135-136,138,477
+AGENTS.md
+  s_48329d2dda3cd5::t_3567d26ed57129 11-12,15
+CHANGELOG.md
+  s_a8df8914a2d6f8::t_d737310d80b8ec 13
+README.md
+  s_48329d2dda3cd5::t_51c66330c0c5b3 53,58-59
+docs/releases.md
+  s_48329d2dda3cd5::t_ee02081b873810 18,23-24,36-38
+tests/ci-workflows.test.mjs
+  s_48329d2dda3cd5::t_f33b9b6564e7cf 29,55-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3fb770938c038ea7029be41cd19a1ded90441c51",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_a8df8914a2d6f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9ccaf03-84ee-4508-a2c1-90ac0fec69ff",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
