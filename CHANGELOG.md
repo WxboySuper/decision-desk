@@ -9,6 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Added: call, hold, retract or project too close for the race on the live board from a dock under the graphic. (#176)
 - Fixed: race labels can be added and removed straight from the race list (the Label button on each race) and from primary race analysis, and in multiplayer. Saved labels are unchanged. (#175)
 - Added: click a county on a broadcast state map for a results card, with a comparison to past elections. (#174)
 - Fixed: the control room's race lists show each race's status and marks again, beside the plain-fact reads. (#173)

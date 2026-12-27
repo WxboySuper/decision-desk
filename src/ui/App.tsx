@@ -13,7 +13,8 @@ import { activeCall } from './common';
 import { HousePanel } from './HousePanel';
 import { Overview } from './Overview';
 import { RaceBoard } from './RaceBoard';
-import { RaceDetail } from './RaceDetail';
+import { CallPanel, RaceDetail } from './RaceDetail';
+import { fmtPct } from './format';
 import { presidentialStatus } from './contingent';
 import { Scoreboard } from './Scoreboard';
 import { Setup } from './Setup';
@@ -251,6 +252,7 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
   ];
   const raceDesk = view !== 'broadcast' && view !== 'scoreboard';
   const selectedContest = selected ? game.byId.get(selected) : null;
+  const dockStatus = (c: NonNullable<typeof selectedContest>) => activeCall(game, c) ? 'Called' : mp?.staged.has(c.id) ? 'Staged' : game.t < c.closeT ? 'Polls open' : c.total ? `${fmtPct(c.pctIn, 0)} counted` : 'Awaiting returns';
   const readyCount = sc.assist === 'veteran' ? 0 : game.contests.filter(c => game.t >= c.closeT && c.total > 0 && c.model && c.model.p >= .97 && !activeCall(game, c)).length;
 
   return (
@@ -283,10 +285,11 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
           </section>}
         </main>
         {view === 'broadcast' && !clean && <footer className="studio-dock">
-          <div className="desk-onboard"><small>ON THE BOARD</small><b>{selectedContest?.title ?? 'National overview'}</b></div>
+          <div className="desk-onboard"><small>ON THE BOARD</small><b>{selectedContest?.title ?? 'National overview'}</b>{selectedContest && <span className="dock-status">{dockStatus(selectedContest)}</span>}</div>
+          {selectedContest && <div className="dock-calls"><CallPanel key={selectedContest.id} game={game} c={selectedContest} /></div>}
           <div className="desk-board-actions">{selected && <button className="btn ghost" onClick={() => select(null)}>← National</button>}<button className="btn" onClick={() => setView('board')}>Find a race</button></div>
-          <span className="desk-map-help">{selected ? 'Double-click a state for counties' : 'Select a state or chamber seat to begin'}</span>
-          <button className="btn primary" onClick={selected ? showRace : () => setView('overview')}>{selected ? 'Analyze & call →' : 'Review races →'}</button>
+          {!selectedContest && <span className="desk-map-help">Select a state or chamber seat to begin</span>}
+          <button className="btn primary" onClick={selected ? showRace : () => setView('overview')}>{selected ? 'Analyze →' : 'Review races →'}</button>
         </footer>}
         {analysisOpen && !projection.current && !pendingAnnouncements && !clean && !report && !saves && !showTurnReport && <div className="studio-analysis-shade" onClick={() => setAnalysisOpen(false)}><aside className="studio-analysis" role="dialog" aria-modal="true" aria-label={drawer === 'race' ? 'Race analysis and calls' : 'Election updates'} ref={analysisRef} tabIndex={-1} onClick={e => e.stopPropagation()} onKeyDown={e => {
           if (e.key === 'Escape') { setAnalysisOpen(false); e.preventDefault(); e.stopPropagation(); }
