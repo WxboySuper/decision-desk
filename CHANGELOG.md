@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Changed
+- Race call animations take 12 seconds, with the called race held for several seconds after the reveal. The built-in projection cue plays at a quieter level.
+
 ### Added
 - A save manager: each save shows its kind, races, settings, score and dates, with search, sort and kind filters, duplicate, delete with undo, and export or import of several saves at once. When signed in, saves are marked as on this device, in your account or both, and differing copies are flagged. (#106)
 - The Windows desktop app can sign in with your GitHub or Google account and sync saves and portraits. Sign-in happens in your own browser, then returns to the app. (#105)

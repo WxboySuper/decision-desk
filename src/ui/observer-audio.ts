@@ -26,7 +26,7 @@ const BED_TRACKS = { news: '/audio/music/news-theme.mp3', dangerous: '/audio/mus
 type BedId = keyof typeof BED_TRACKS;
 /** The broadcast's projection cue: a finished recording that slams about two seconds in. */
 const PROJECTION_TRACK = '/audio/projection.mp3';
-const PROJECTION_LEVEL = 0.7;
+const PROJECTION_LEVEL = 0.2;
 /** The tracks are mastered at different loudness. "News Theme" is the louder file, so it is turned down to sit under the
  *  early night, and "Dangerous" is lifted so the tense stretch is the loudest music of the night. */
 const BED_LEVEL: Record<BedId, number> = { news: 0.38, dangerous: 1.1 };
