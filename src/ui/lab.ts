@@ -17,4 +17,4 @@ export function telemetryFileName(seed: string, complete: boolean, at: Date): st
 }
 
 /** Generation version for new solo general-election nights. */
-export const SOLO_GENERATION_VERSION = 6;
+export const SOLO_GENERATION_VERSION = 7;

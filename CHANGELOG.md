@@ -9,6 +9,9 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+### Sim
+- New nights count differently each time: each state runs fast, steady or slow, counties report in a different order, and the early vote can lean well toward either side before election-day ballots arrive. Totals are unchanged, and saved games and older rooms replay as before. (#160)
+
 ### Fixed
 - The on-air delegate count and primary night graphics now follow the count instead of keeping the first totals they showed. (#157)
 - Viewer mode (general and primary) is locked to a letterboxed 16:9 picture, like the control room; an empty "0 races called" card no longer airs. (#156)

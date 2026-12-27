@@ -24,9 +24,9 @@ function metrics(contest: Contest): Metrics {
 
 const avg = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
 const sd = (values: number[]) => Math.sqrt(avg(values.map(value => (value - avg(values)) ** 2)));
-export function measure(generationVersion: 5 | 6) {
+export function measure(generationVersion: 5 | 6 | 7, seeds: readonly string[] = SEEDS) {
   const samples = Object.fromEntries(OPENING_STATES.map(state => [state, [] as Metrics[]])) as Record<(typeof OPENING_STATES)[number], Metrics[]>;
-  for (const seed of SEEDS) {
+  for (const seed of seeds) {
     const options: SetupOptions = { seed, generationVersion, modes: { pres: true, sen: false, hou: false, gov: false }, network: 'Measurement', assist: 'analyst' };
     const scenario = generateScenario(options);
     for (const state of OPENING_STATES) {
@@ -55,7 +55,7 @@ function range(values: number[], digits = 0) {
   return [Math.min(...values), Math.max(...values)].map(value => value.toFixed(digits)).join(' to ');
 }
 
-export function measurementTable(before = measure(5), after = measure(6)) {
+export function measurementTable(before = measure(5), after = measure(6), latest = measure(7)) {
   const rows = [
     'Ranges cover all consecutive runs in 30 fixed nights. Stories group times to 50% by the nearest half hour.',
     '',
@@ -64,7 +64,7 @@ export function measurementTable(before = measure(5), after = measure(6)) {
   ];
   for (const state of OPENING_STATES) {
     for (const size of [2, 5, 10] as const) {
-      for (const [version, sample] of [['v5', before], ['v6', after]] as const) {
+      for (const [version, sample] of [['v5', before], ['v6', after], ['v7', latest]] as const) {
         const runs = rollingMetrics(sample[state], size);
         const passes = (count: number) => count + '/' + runs.length;
         const cells = [

@@ -35,12 +35,11 @@ for (const state of OPENING_STATES) {
   assert.ok(before[state].length === 30 && after[state].length === 30, `${state} measurement uses 30 fixed seeds`);
 }
 
-assert.equal(measurementTable(before, after).split('\n').slice(4).length, 30);
+assert.equal(measurementTable(before, after).split('\n').slice(4).length, 45);
 
-const options = { ...DEFAULT_ROOM_OPTIONS('COUNTING6'), modes: { pres: true, sen: false, hou: false } };
-assert.equal(options.generationVersion, 6, 'new general rooms use generation 6');
+const options = { ...DEFAULT_ROOM_OPTIONS('COUNTING6'), generationVersion: 6 as const, modes: { pres: true, sen: false, hou: false } };
 assert.equal(canJoinRoom(options, MP_PROTOCOL_VERSION), true, 'current protocol can join a v6 room');
-assert.equal(canJoinRoom(options, MP_PROTOCOL_VERSION - 1), false, 'v6 schedule requires the bumped protocol');
+assert.equal(canJoinRoom(options, 20), false, 'v6 schedule requires the bumped protocol');
 
 const setup = { seed: 'COUNTING6-REPLAY', generationVersion: 6 as const, modes: { pres: true, sen: false, hou: false }, network: 'Replay', assist: 'analyst' as const };
 const first = generateScenario(setup), replay = generateScenario(setup);

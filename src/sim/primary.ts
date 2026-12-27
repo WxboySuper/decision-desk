@@ -277,7 +277,7 @@ export function generatePrimaryScenario(opts: SetupOptions): Scenario {
   if ((opts.generationVersion ?? 3) >= 4) {
     const legacy = generatePrimaryScenario({ ...opts, generationVersion: 3, primary: { ...config, version: 1 } });
     const generated = generatePrimaryV4(legacy, config, opts.labTruthSalt);
-    if (opts.generationVersion === 6) generated.generationVersion = 6;
+    if (opts.generationVersion === 6 || opts.generationVersion === 7) generated.generationVersion = opts.generationVersion;
     return generated;
   }
   if (config.version >= 2) {

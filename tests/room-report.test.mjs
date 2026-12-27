@@ -70,7 +70,7 @@ async function fixture({ reports = true, timer = 30, legacy = false, start = tru
   assert.equal(created.status, 201);
   if (legacy) { delete state.value.options.collectiveReports; delete state.value.options.difficulty; }
   const tokens = new Map();
-  const join = async (name, id, version = generationVersion === 6 ? 21 : houseGeographyVersion === 3 ? 18 : houseGeographyVersion === 2 ? 14 : generationVersion === 4 ? primary ? 12 : 11 : tooCloseProjections && !primary ? 10 : primary ? primary.version + 5 : 5) => {
+  const join = async (name, id, version = generationVersion === 7 ? 22 : generationVersion === 6 ? 21 : houseGeographyVersion === 3 ? 18 : houseGeographyVersion === 2 ? 14 : generationVersion === 4 ? primary ? 12 : 11 : tooCloseProjections && !primary ? 10 : primary ? primary.version + 5 : 5) => {
     const socket = new Socket(state); state.sockets.push(socket);
     const resumeToken = id ? tokens.get(id) : undefined;
     await room.webSocketMessage(socket, JSON.stringify({ type: 'join', name, playerId: id, ...(resumeToken ? { resumeToken } : {}), protocolVersion: version }));
@@ -107,17 +107,17 @@ try {
     }), env);
     return { response, states };
   }
-  for (const options of [undefined, { seed: 'PARTIAL' }, { generationVersion: 6 }, { generationVersion: 5 }, { generationVersion: 4 }, { generationVersion: 3 }, { generationVersion: 2, collectiveReports: false }, { generationVersion: 1, collectiveReports: false }]) {
+  for (const options of [undefined, { seed: 'PARTIAL' }, { generationVersion: 7 }, { generationVersion: 6 }, { generationVersion: 5 }, { generationVersion: 4 }, { generationVersion: 3 }, { generationVersion: 2, collectiveReports: false }, { generationVersion: 1, collectiveReports: false }]) {
     const { response, states } = await createViaApi(options);
     assert.equal(response.status, 201, `public API accepts ${JSON.stringify(options) ?? 'default'} options`);
     assert.equal(states.length, 1);
-    assert.equal(states[0].value.options.generationVersion, options?.generationVersion ?? 6);
+    assert.equal(states[0].value.options.generationVersion, options?.generationVersion ?? 7);
     // Generation 4 and newer rooms use district presidential counties; older generations keep version 2.
-    assert.equal(states[0].value.options.houseGeographyVersion, (options?.generationVersion ?? 6) >= 4 ? 3 : 2);
+    assert.equal(states[0].value.options.houseGeographyVersion, (options?.generationVersion ?? 7) >= 4 ? 3 : 2);
     assert.equal(states[0].value.options.collectiveReports, options?.collectiveReports ?? true);
     assert.equal(states[0].value.options.difficulty, 'normal', 'missing room difficulty defaults to normal');
   }
-  for (const generationVersion of [0, 7, '4', null, {}]) {
+  for (const generationVersion of [0, 8, '4', null, {}]) {
     const { response, states } = await createViaApi({ generationVersion });
     assert.equal(response.status, 400, `public API rejects unsupported generation ${generationVersion}`);
     assert.equal(states.length, 0, 'invalid options never allocate a room');
@@ -126,15 +126,15 @@ try {
   assert.equal(invalidDifficulty.response.status, 400, 'v4 room creation rejects unknown difficulty');
   const currentDefaults = protocol.DEFAULT_ROOM_OPTIONS('COMPAT');
   assert.equal(currentDefaults.houseGeographyVersion, 3);
-  assert.equal(protocol.canJoinRoom(currentDefaults, 21), true);
+  assert.equal(protocol.canJoinRoom(currentDefaults, 22), true);
   assert.equal(protocol.canJoinRoom(currentDefaults, 17), false, 'protocol 17 clients cannot join geography 3 rooms');
   assert.equal(protocol.canJoinRoom({ ...currentDefaults, houseGeographyVersion: 2 }, 20), false);
   assert.equal(protocol.canJoinRoom(currentDefaults, 14), false);
   const { houseGeographyVersion: _geography, ...currentDefaultsNoGeography } = currentDefaults;
   assert.equal(currentDefaultsNoGeography.collectiveReports, true);
-  assert.equal(currentDefaultsNoGeography.generationVersion, 6, 'new general rooms default to generation 6');
+  assert.equal(currentDefaultsNoGeography.generationVersion, 7, 'new general rooms default to generation 7');
   const defaults = { ...currentDefaultsNoGeography, generationVersion: 4 };
-  assert.equal(protocol.MP_PROTOCOL_VERSION, 21);
+  assert.equal(protocol.MP_PROTOCOL_VERSION, 22);
   assert.equal(defaults.tooCloseProjections, true);
   assert.equal(protocol.canJoinRoom(defaults, 11), true);
   assert.equal(protocol.canJoinRoom(defaults, 12), true);
