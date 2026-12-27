@@ -3,11 +3,17 @@ import type { Contest, Drop } from '../sim/types';
 import { fmtClock, fmtCompact, fmtPct, fmtSwing, fmtVotes, marginColor, marginParty, partyColor, ranked } from './format';
 
 export const TYPE_LABEL = ['Early / mail', 'Election Day', 'Late / provisional'] as const;
+/** Expected mix of a unit's vote. Older saves can hold a negative Election Day share. */
+export function typeShares(u: Contest['units'][number]): number[] {
+  const shares = u.expShare.map((share) => Math.max(0, share));
+  const total = sum(shares);
+  return total > 0 ? shares.map((share) => share / total) : shares;
+}
 export function voteTypeSummary(c: Contest) {
   return [0, 1, 2].map((k) => {
     const votes = c.cands.map((_, i) => c.units.reduce((n, u) => n + (u.repT[k]?.[i] ?? 0), 0));
     const expected = c.units.reduce((n, u) => n + u.expected, 0);
-    const planned = c.units.reduce((n, u) => n + u.expected * u.expShare[k], 0);
+    const planned = c.units.reduce((n, u) => n + u.expected * typeShares(u)[k], 0);
     return { k, votes, total: sum(votes), expectedShare: expected > 0 ? planned / expected : null };
   });
 }

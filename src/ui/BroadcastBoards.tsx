@@ -359,6 +359,23 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
             </tr>)}</tbody>
           </table>}
       </Panel></main>;
+    case 'voteType': {
+      const { rows, names, note } = board.data;
+      const share = (value: number | null) => value === null ? '—' : `${Math.round(value * 100)}%`;
+      return <main className="bb-content"><Panel className="bb-counties bb-types">
+        {!rows.length ? <div className="bb-empty">Select a race</div> :
+          <table><thead><tr><th>How they voted</th><th>Counted</th><th>Share of count</th><th>Expected share</th>
+            {names.map((c, i) => <th key={i}>{c.name}</th>)}<th>Est. left</th></tr></thead>
+            <tbody>{rows.map(row => <tr key={row.type}>
+              <th scope="row">{row.type}</th><td>{row.counted.toLocaleString('en-US')}</td>
+              <td>{share(row.share)}</td><td>{share(row.expected)}</td>
+              {names.map((_, i) => <td key={i}><strong>{share(row.splits[i] ?? null)}</strong></td>)}
+              <td>{row.left.toLocaleString('en-US')}</td>
+            </tr>)}</tbody>
+          </table>}
+        {note && <p>{note}</p>}
+      </Panel></main>;
+    }
     case 'stateRoundup':
       return <main className="bb-content bb-roundup"><Panel className="bb-state-total"><span title={board.data.stateName}>{board.data.stateName || 'STATE RESULTS'}</span><b>{pct(board.data.pctIn)}</b><small>VOTE COUNTED</small><Bar value={board.data.pctIn} label={`${board.data.stateName} vote counted`} /><small>{board.data.turnout == null || board.data.expectedTurnout == null ? 'TURNOUT ESTIMATE UNAVAILABLE' : `${fmtCompact(board.data.turnout)} REPORTED / ${fmtCompact(board.data.expectedTurnout)} EXPECTED`}</small></Panel><RaceTable rows={racesOnPage(board.data.rows, page).map(row => ({ ...row, title: row.title.replace(`${board.data.stateName} — `, '') }))} empty="NO RACES REPORTED FOR THIS STATE" /></main>;
   }
@@ -386,6 +403,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'topOfHour': kicker = `${time(board.data.fromT, year)} TO ${time(board.data.toT, year)}`; break;
     case 'turnout': kicker = 'VOTES IN AGAINST WHAT WAS EXPECTED'; break;
     case 'countyVote': kicker = board.data.title + ' | Mix and margin of votes left'; break;
+    case 'voteType': kicker = board.data.title; break;
     case 'stateRoundup': kicker = ''; break;
   }
   const office = 'office' in board ? board.office : undefined;

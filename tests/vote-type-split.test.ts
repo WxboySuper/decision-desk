@@ -9,3 +9,6 @@ const race = { cands: [{ last: 'Able' }, { last: 'Baker' }], priorState: [.55, .
 assert.match(baselineNote(race)!, /Baker is doing 30\.0 points better against Able/);
 assert.equal(baselineNote({ ...race, total: 0 } as Contest), null);
 assert.equal(baselineNote({ ...race, primary: {} } as Contest), null);
+// Older saves can carry an early plus late share above 100%.
+const over = voteTypeSummary({ cands: [{}, {}], units: [{ repT: [[0, 0], [0, 0], [0, 0]], expected: 100, expShare: [.85, -.15, .3] }] } as unknown as Contest);
+assert.deepEqual(over.map(row => row.expectedShare!.toFixed(2)), ['0.74', '0.00', '0.26']);

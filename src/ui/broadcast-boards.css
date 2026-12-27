@@ -462,3 +462,6 @@
 .bb-turnout-list thead { border-bottom: calc(.12 * var(--graphic-unit)) solid currentColor; }
 .bb-turnout-list tbody tr:nth-child(even) { background: rgba(130, 150, 175, .18); }
 .bb-turnout { grid-template-rows: minmax(0, 1fr); }
+.bb-types table { font-size: calc(2.1 * var(--graphic-unit)); }
+.bb-types :is(th, td) { padding: calc(1.3 * var(--graphic-unit)) calc(.7 * var(--graphic-unit)); }
+.bb-types p { margin: 0; padding: calc(1.3 * var(--graphic-unit)) calc(.7 * var(--graphic-unit)); font-size: calc(2.1 * var(--graphic-unit)); font-weight: 700; }
