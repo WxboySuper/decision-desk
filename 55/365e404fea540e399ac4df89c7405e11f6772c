@@ -1,0 +1,47 @@
+CHANGELOG.md
+  s_37800a54a9410e::t_63f3b94bdd8015 12-13
+src/ui/BroadcastBoards.tsx
+  s_37800a54a9410e::t_d1dd11df1563ae 379-393,422-423
+src/ui/BroadcasterGraphicsLibrary.tsx
+  s_37800a54a9410e::t_a41b6db57d44dc 7-8,157-159,234,236
+src/ui/BroadcasterPrep.tsx
+  s_37800a54a9410e::t_22d9fe29e845b7 1,94
+src/ui/broadcast-boards.css
+  s_37800a54a9410e::t_b7c84ee4d00a81 468-469
+src/ui/broadcast-graphics-types.ts
+  s_37800a54a9410e::t_69bee8ce2eb5fd 1,77,162-163,174-176,179
+src/ui/broadcast-graphics.ts
+  s_37800a54a9410e::t_b5d0d3a512113d 7,9,321-322,335-336,649-650
+src/ui/broadcaster-autofeed.ts
+  s_37800a54a9410e::t_e174f09839a1c7 1,159
+src/ui/swing-data.ts
+  s_37800a54a9410e::t_153330a8091e51 1-64
+src/ui/whats-new.ts
+  s_37800a54a9410e::t_5249749370682d 3
+src/worker/broadcast-validation.ts
+  s_37800a54a9410e::t_4d29509852c4ae 56
+tests/broadcast-graphics-preview.tsx
+  s_37800a54a9410e::t_d423205c1a3de8 175
+tests/on-air-internal-wording.test.tsx
+  s_37800a54a9410e::t_e3d8d3eb8e59c2 30
+tests/suites.json
+  s_37800a54a9410e::t_93df159980f179 146
+tests/swing-data.test.ts
+  s_37800a54a9410e::t_99a7eb234a8817 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "55365e404fea540e399ac4df89c7405e11f6772c",
+  "prompts": {},
+  "sessions": {
+    "s_37800a54a9410e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8e4daa92-5871-4ce7-befe-f76731e3f7ae",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
