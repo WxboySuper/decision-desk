@@ -74,7 +74,7 @@ export function MapResults({ contest, kind, year, time, simT = 0, candidates, co
           const color = result.color ? [result.color, result.color] : COLORS[candidate.party] ?? COLORS.O;
           const first = candidate.name.toLowerCase().endsWith(candidate.last.toLowerCase()) ? candidate.name.slice(0, -candidate.last.length).trim() : candidate.name;
           const wins = national ? Number(result.value) >= needed : result.called;
-          const nameSize = fitNameCqw(candidate.last, national ? 2.7 : 2.4, national ? 8.4 : 20.5);
+          const nameSize = fitNameCqw(candidate.last, national ? 2.7 : 2.4, national ? 7.6 : 20.5);
           return <article key={`${candidate.party}:${candidate.name}`} className={`mr-candidate mr-party-${candidate.party} ${wins ? 'mr-winner' : ''}`} style={{ '--mr-party': color[0], '--mr-dark': color[1], '--mr-name-size': `${nameSize}cqw` } as CSSProperties} aria-label={`${candidate.name}, ${result.value}${national ? ' electoral votes' : `% · ${fmtVotes(result.votes ?? 0)} votes`}`}>
             <div className="mr-portrait">{result.portrait}</div>
             <div className="mr-person">

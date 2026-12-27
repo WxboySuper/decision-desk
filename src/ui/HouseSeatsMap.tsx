@@ -46,6 +46,8 @@ export function HouseSeatsMap({ game, clean = false, onOpenState }: { game: Game
   }, [game, version]);
   const anchors = useMemo(() => new Map(Object.entries(geo?.states ?? {}).map(([state, shape]) => [state, stateLabelAnchor(shape.d)])), [geo]);
   const selected = selectedState ? delegations.get(selectedState) : undefined;
+  const national = { D: 0, R: 0, O: 0, U: 0 };
+  for (const { counts } of delegations.values()) for (const group of ['D', 'R', 'O', 'U'] as const) national[group] += counts[group];
   const selectState = (state: string) => {
     if (clean) return;
     setSelectedState(state);
@@ -73,6 +75,8 @@ export function HouseSeatsMap({ game, clean = false, onOpenState }: { game: Game
       {selected ? <><header><h3>{selected.name}</h3><span>{selected.races.length} HOUSE {selected.races.length === 1 ? 'SEAT' : 'SEATS'}</span></header>
         <div className="house-delegation-counts"><span className="house-count-dem"><b>{selected.counts.D}</b>DEM</span><span className="house-count-rep"><b>{selected.counts.R}</b>REP</span>{selected.counts.O > 0 && <span><b>{selected.counts.O}</b>OTHER</span>}<span><b>{selected.counts.U}</b>UNCALLED</span></div>
         {onOpenState && !clean && <button type="button" className="house-map-zoom" onClick={() => onOpenState(selected.state)}>View {selected.name} districts →</button>}
+      </> : clean ? <><header><h3>House</h3><span>218 FOR CONTROL</span></header>
+        <div className="house-delegation-counts"><span className="house-count-dem"><b>{national.D}</b>DEM</span><span className="house-count-rep"><b>{national.R}</b>REP</span>{national.O > 0 && <span><b>{national.O}</b>OTHER</span>}<span><b>{national.U}</b>UNCALLED</span></div>
       </> : <div className="house-map-prompt"><b>SELECT A STATE</b><p>Open a state to review its districts and returns.</p></div>}
     </aside>
   </div>;

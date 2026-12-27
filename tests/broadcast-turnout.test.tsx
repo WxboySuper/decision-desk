@@ -26,6 +26,10 @@ same([data.rows[0]!.expected, data.rows[0]!.reported], [2000, 1100], 'races shar
 same(Math.round(data.rows[0]!.pace! * 100), 10, 'finished areas compare with their own expectation');
 same([data.rows[1]!.reported, data.rows[1]!.pace], [0, null], 'no votes is zero; no finished area is unavailable');
 
+// One statewide race can report before another with the same voters: the one furthest along speaks for them.
+const uneven = turnoutData(view([contest('KY', 'SEN', [unit(1000, 0, false)], { pctIn: 0 }), contest('KY', 'PRES', [unit(900, 90, false)], { pctIn: 0.1 })]));
+same([uneven.rows[0]!.reported, uneven.rows[0]!.pctIn], [90, 0.1], 'an unreported Senate race does not zero the state');
+
 const primary = (party: string) => contest('NH', 'PRES', [unit(100, 50, false)], { id: party, primary: {}, cands: [{ party }] });
 same(turnoutData(view([primary('D'), primary('R')])).rows[0]!.expected, 200, 'each party primary has its own voters');
 
