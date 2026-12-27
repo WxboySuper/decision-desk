@@ -30,7 +30,7 @@ import { BroadcasterFinale } from './BroadcasterFinale';
 import { readableInk } from './station-color';
 
 export type LowerThird = { kind: 'auto' } | { kind: 'off' } | { kind: 'balance'; chamber: 'PRES' | 'SEN' | 'HOU' | 'GOV' } | { kind: 'race'; contestId: string };
-export type AlertItem = Extract<FeedItem, { kind: 'rival' | 'tooClose' }>;
+export type AlertItem = Extract<FeedItem, { kind: 'tooClose' }>;
 export type AirGraphic = DirectorItem | { id: string; kind: 'night'; date: string } | { id: string; kind: 'nomination'; party: 'D' | 'R'; index: number } | { id: string; kind: 'event'; event: NightEvent } | { id: string; kind: 'alert'; item: AlertItem } | { id: string; kind: 'closingCue'; closeT: number; states: PollClosing[]; mode: 'preview' | 'replay' };
 export type ProgramStage = { phase: TransitionPhase; kind: TransitionKind };
 

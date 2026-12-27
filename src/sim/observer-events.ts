@@ -41,6 +41,12 @@ export class ObserverEventLog {
     return { events: this.events.slice(start), next: this.events.length };
   }
 
+  /** Drop event kinds an older save logged that are no longer shown. */
+  without(kinds: string[]): this {
+    this.events = this.events.filter(event => !kinds.includes(event.kind));
+    return this;
+  }
+
   /** Return the earliest event timestamp strictly after `after`. */
   nextEventTime(after: number): number | undefined {
     for (const event of this.events) if (event.t > after) return event.t;

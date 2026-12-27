@@ -211,7 +211,6 @@ export function RecapDialog({ game, report, station, finished, onClose, onNew }:
       <h2>{finished ? 'That’s a wrap.' : 'Your show so far'}</h2>
       <div className="bcr-recap-grid">
         <div><b>{report.callsAired}</b><span>calls aired</span></div>
-        <div><b>{report.firstOnAir}</b><span>first on any network</span></div>
         <div><b>{report.medianDelayMin == null ? '—' : `${Math.round(report.medianDelayMin)}m`}</b><span>typical desk-to-air time</span></div>
         <div><b>{report.countdownsRun}</b><span>countdowns run</span></div>
         <div><b>{report.bannersWritten}</b><span>banners you wrote</span></div>

@@ -64,12 +64,12 @@ export function MapPanel({ game, kind }: { game: Game; kind: 'PRES' | 'SEN' | 'G
           ))}
         </div>
       )}
-      <Legend />
+      <Legend game={game} />
     </div>
   );
 }
 
-function Legend() {
+function Legend({ game }: { game: Game }) {
   return (
     <div className="legend">
       <span>
@@ -81,9 +81,9 @@ function Legend() {
       <span>
         <i className="lg solid" /> called by your desk
       </span>
-      <span>
+      {!game.scenario.observer && <span>
         <i className="lg ring" /> a rival network has called it
-      </span>
+      </span>}
     </div>
   );
 }

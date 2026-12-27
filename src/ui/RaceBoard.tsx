@@ -81,9 +81,9 @@ export function RaceBoard({ game, fullFilters, marks, markReason, labels, persis
       <div className="desk-filter-row">
         <label>Show <select aria-label="Race status" value={status} onChange={e => setStatus(e.target.value as FullRaceListStatus)}>
           {fullFilters ? <>
-            <option value="live">Polls closed, uncalled</option>{game.scenario.playMode === 'turn' && <option value="new">New votes this turn</option>}<option value="open">Uncalled</option><option value="all">All races</option><option value="closed">Polls closed</option><option value="called">{labels?.called ?? 'Your calls'}</option><option value="rival">Rivals ahead</option><option value="star">Watching</option><option value="marked">Anything marked</option>{MARKS.map(mark => <option key={mark.kind} value={mark.kind}>{labels?.marksGroup ? `${labels.marksGroup}: ${mark.label}` : mark.label}</option>)}
+            <option value="live">Polls closed, uncalled</option>{game.scenario.playMode === 'turn' && <option value="new">New votes this turn</option>}<option value="open">Uncalled</option><option value="all">All races</option><option value="closed">Polls closed</option><option value="called">{labels?.called ?? 'Your calls'}</option>{!game.scenario.observer && <option value="rival">Rivals ahead</option>}<option value="star">Watching</option><option value="marked">Anything marked</option>{MARKS.map(mark => <option key={mark.kind} value={mark.kind}>{labels?.marksGroup ? `${labels.marksGroup}: ${mark.label}` : mark.label}</option>)}
           </> : <>
-            <option value="open">Uncalled races</option><option value="all">All races</option><option value="closed">Polls closed</option><option value="called">{labels?.called ?? 'Your calls'}</option><option value="rival">Rivals ahead</option><option value="star">Watching</option>
+            <option value="open">Uncalled races</option><option value="all">All races</option><option value="closed">Polls closed</option><option value="called">{labels?.called ?? 'Your calls'}</option>{!game.scenario.observer && <option value="rival">Rivals ahead</option>}<option value="star">Watching</option>
           </>}
           {statusFor && <option value="deskCalled">Desk called, not aired</option>}
         </select></label>

@@ -153,15 +153,12 @@ ok(renderToStaticMarkup(<ObserverPrimaryDesk game={primaryCycle.primary} onNew={
 const sampleEvents: ObserverEvent[] = [
   { id: 'e-first', t: 10, kind: 'deskCall', contestId: sen.id, cand: 0, tier: 'SEN', first: true, confidence: 0.99 },
   { id: 'e-second', t: 12, kind: 'deskCall', contestId: sen.id, cand: 0, tier: 'SEN', first: false, confidence: 0.99 },
-  { id: 'e-rival', t: 14, kind: 'rivalCall', contestId: sen.id, cand: 1, network: 'Rival News', tier: 'SEN' },
-  { id: 'e-close', t: 16, kind: 'raceTooClose', contestId: sen.id, tier: 'SEN' },
+  { id: 'e-close', t: 16, kind: 'deskTooClose', contestId: sen.id },
 ];
 const mapped = mapObserverFeedEvents(game, sampleEvents, 'Harbor Eleven', 1_000);
-ok(mapped.items.length === 4, 'every ticker-producing observer event maps to a ticker item');
-ok(mapped.banners.length === 3, 'only first deskCall, rivalCall, and raceTooClose produce chyron banners');
-ok(mapped.banners[0].tag === 'FIRST TO CALL' && mapped.banners[0].tone === 'first' && mapped.banners[0].id === 'e-first', 'first deskCall maps to FIRST TO CALL banner');
-ok(mapped.banners[1].tag === 'RIVAL CALL' && mapped.banners[1].tone === 'rival' && mapped.banners[1].id === 'e-rival', 'rivalCall maps to RIVAL CALL banner');
-ok(mapped.banners[2].tag === 'TOO CLOSE' && mapped.banners[2].tone === 'close' && mapped.banners[2].id === 'e-close', 'raceTooClose maps to TOO CLOSE banner');
+ok(mapped.items.length === 3, 'every ticker-producing observer event maps to a ticker item');
+ok(mapped.banners.length === 1, 'only a first deskCall produces a chyron banner');
+ok(mapped.banners[0].tag === 'PROJECTION' && mapped.banners[0].tone === 'first' && mapped.banners[0].id === 'e-first', 'first deskCall maps to a PROJECTION banner');
 function FeedProbe() {
   const feed = useObserverFeed(game, 'Harbor Eleven');
   return <span>{feed.recent.length}:{feed.banners.length}:{typeof feed.pushEvents}</span>;

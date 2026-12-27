@@ -62,13 +62,13 @@ for (const d of decisions) { runTo(replay, d.t); ok(replay.applyStationDecision(
 runTo(replay, human.t);
 ok(hashOf(replay.observerEvents(0).events) === hashOf(human.observerEvents(0).events), 'a replay logs exactly the same events');
 
-// The rest of the night: no AI calls; same vote batches and rival calls as the AI night; it ends uncalled.
+// The rest of the night: no AI calls; same vote batches as the AI night; it ends uncalled.
 human.finishAll();
 const humanEvents = human.observerEvents(0).events;
 ok(!humanEvents.some(e => e.kind === 'deskCall' && !['one', 'two'].includes(human.deskCallFor(e.contestId)?.callId ?? 'two')), 'no AI desk calls');
 ok(humanEvents.filter(e => e.kind === 'deskCall').every(e => e.contestId === first.id), 'only the desk\'s own calls');
-const rivals = (events: typeof aiEvents) => JSON.stringify(events.filter(e => e.kind === 'rivalCall' || e.kind === 'raceTooClose' || e.kind === 'pollsClosing'));
-ok(rivals(humanEvents) === rivals(aiEvents), 'rival networks and closings are the same night');
+const closings = (events: typeof aiEvents) => JSON.stringify(events.filter(e => e.kind === 'pollsClosing'));
+ok(closings(humanEvents) === closings(aiEvents), 'closings are the same night');
 ok(human.isFinished(), 'the night ends with races uncalled');
 
 console.log(`human broadcaster desk tests passed (${checks} checks)`);

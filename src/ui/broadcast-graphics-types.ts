@@ -25,7 +25,7 @@ export type ContestKind = Contest['kind'];
  *  `detail` carries the desk's reason, `flag` the mark. */
 export type NightEventKind = 'flip' | 'control' | 'leadChange' | 'upset' | 'splitTicket' | 'voteDrop' | 'milestone' | 'deskFlag';
 /** The inbox's channels, so the producer can watch one stream at a time. */
-export type FeedChannel = 'desk' | 'events' | 'votes' | 'rivals' | 'polls';
+export type FeedChannel = 'desk' | 'events' | 'votes' | 'polls';
 
 export type NightEvent = {
   /** Stable for the same happening, so it is reported once (`flip:<contestId>`, `lead:<contestId>:<n>` …). */

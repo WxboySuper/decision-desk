@@ -26,18 +26,16 @@ for (const event of events) {
   if (event.kind === 'deskCall') {
     assert.match(item.text, /Northstar PROJECTS:/);
     assert.match(item.text, /wins/);
-    if (event.first) assert.match(item.text, /first to call/);
+    assert.doesNotMatch(item.text, /first to call/);
   } else if (event.kind === 'deskRetraction') {
     assert.match(item.text, /Northstar RETRACTS/);
   } else if (event.kind === 'pollsClosing') {
     assert.match(item.text, /POLLS CLOSED:.* at /);
-  } else if (event.kind === 'rivalCall') {
-    assert.match(item.text, /also projects/);
   } else {
     assert.match(item.text, /TOO CLOSE TO CALL/);
   }
 }
-assert.equal(tickerForEvent(game, { id: 'missing', t: 1, kind: 'raceTooClose', contestId: 'missing', tier: 'PRES' }, 'Northstar'), null);
+assert.equal(tickerForEvent(game, { id: 'missing', t: 1, kind: 'deskTooClose', contestId: 'missing' }, 'Northstar'), null);
 
 const beforeClose = makeGame('OBSERVER-TICKER-CRAWL');
 const earlyCrawl = crawlItems(beforeClose, 'Northstar');
