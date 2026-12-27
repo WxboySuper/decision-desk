@@ -127,3 +127,5 @@ html[data-theme=dark] .primary-delegate-board h2{color:#17222b}
 @keyframes pno-row{from{opacity:0;transform:translateX(-1.5cqw)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.primary-night-open-layer,.pno-party li{animation:none;opacity:1}}
 .primary-retraction{background:#101b2b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:clamp(1rem,3vw,3rem);text-align:center}.primary-retraction-banner{background:#fff;color:#8b1d1d;padding:.6rem 1rem;font-weight:900;letter-spacing:.08em}.primary-retraction>p{max-width:48rem;font-size:clamp(1rem,2vw,1.5rem);color:#fff}
+.primary-call-controls .primary-call-confirm{flex-basis:100%;font-size:13px;font-weight:700;color:var(--fg)}
+.primary-call-buttons .bks-badge{margin-right:6px}
