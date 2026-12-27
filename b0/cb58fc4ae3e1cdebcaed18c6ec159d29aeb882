@@ -1,0 +1,19 @@
+scripts/mp-smoke.mjs
+  s_55a6ce4d6e8c2d::t_f2d8471b373f39 126,212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b0cb58fc4ae3e1cdebcaed18c6ec159d29aeb882",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
