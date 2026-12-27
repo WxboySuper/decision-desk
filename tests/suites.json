@@ -170,7 +170,9 @@
     "tsx tests/onair-primary-style.test.ts",
     "tsx tests/onair-css-order.test.ts",
     "tsx tests/onair-polish.test.tsx",
-    "tsx tests/onair-rail-scale.test.ts"
+    "tsx tests/onair-rail-scale.test.ts",
+    "tsx tests/call-graphic-fit-style.test.ts",
+    "tsx tests/observer-closing-fit-style.test.ts"
   ],
   "engine": [
     "tsx tests/generator-v4.test.ts",
@@ -215,4 +217,4 @@
       "cmd": "tsx tests/rejoin.test.tsx"
     }
   ]
-}
+}\n
