@@ -16,6 +16,7 @@ import {
   fmtClock,
   fmtCloseHour,
   fmtCompact,
+  fmtCounted,
   fmtPct,
   fmtMargin,
   fmtSwing,
@@ -227,7 +228,7 @@ export function CallPanel({ game, c }: { game: Game; c: Contest }) {
                 {c.cands[call.cand].name}{!c.primary && ` (${c.cands[call.cand].party})`}
               </span>{' '}
               <span className="muted small">
-                at {fmtClock(call.t, game.scenario.env.year)}, {fmtPct(call.pctIn, 0)} in
+                at {fmtClock(call.t, game.scenario.env.year)}, {fmtCounted(call.pctIn)} in
               </span>
             </p>
             {settled ? (

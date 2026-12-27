@@ -26,6 +26,10 @@ ok(render(race, { spectating: true, staged: new Map() } as unknown as MpCtx) ===
 ok(game.call(race.id, 0).ok, 'the call is accepted');
 ok(render(race).includes('Your call:') && render(race).includes('Retract call'), 'a called race shows the call and retract');
 
+// A call made when the counted share was above zero but under half a percent must not read "0% in".
+game.calls.get(race.id)!.pctIn = 0.002;
+ok(render(race).includes('&lt;1% in') && !/[ ,]0% in/.test(render(race)), 'a call made under 1% counted reads <1% in, not 0% in');
+
 game.scenario.observer = {} as never;
 ok(render(race) === '', 'observer nights get no call controls');
 
