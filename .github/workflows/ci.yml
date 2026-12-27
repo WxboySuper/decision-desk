@@ -8,8 +8,9 @@ name: CI
 #   4 Package   build and sign the Windows installer; nothing is published yet
 #   5 Release   the website and the Windows app together, or neither
 #
-#   pull request                    stages 1-3
-#   push to main, or manual run     stages 1-5, website + DEV pre-release
+#   pull request, or push to main   stages 1-3, nothing is released
+#   timer (every 6 hours)           stages 1-5, website + DEV pre-release, only if main moved since the last one
+#   manual run on main              stages 1-5, website + DEV pre-release, at once (for urgent fixes)
 #   v* tag, or manual with version  stages 1-5, STABLE desktop release (the website already has that commit)
 #
 # Runs on main do not wait for each other: checks and the installer build start at once, and only the release job
@@ -21,6 +22,9 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  schedule:
+    # UTC, off the hour because GitHub starts busy slots late: 9:53 and 3:53, am and pm, US Central Standard.
+    - cron: "53 3,9,15,21 * * *"
   workflow_dispatch:
     inputs:
       version:
@@ -70,7 +74,7 @@ jobs:
         run: |
           engine=false
           desktop=false
-          if [ "$EVENT" = "workflow_dispatch" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$EVENT" = "schedule" ]; then
             engine=true
           else
             if [ "$EVENT" = "pull_request" ]; then range="origin/$BASE...HEAD"; else range="$BEFORE HEAD"; fi
@@ -105,8 +109,17 @@ jobs:
           tag=
           build_number="$RUN_NUMBER"
           if [ "$PUBLIC" = "true" ]; then
-            if { [ "$EVENT" = "push" ] || { [ "$EVENT" = "workflow_dispatch" ] && [ -z "$REQUESTED_VERSION" ]; }; } && [ "$REF" = "refs/heads/main" ]; then
+            if { [ "$EVENT" = "schedule" ] || { [ "$EVENT" = "workflow_dispatch" ] && [ -z "$REQUESTED_VERSION" ]; }; } && [ "$REF" = "refs/heads/main" ]; then
               channel=dev
+              # The timer releases nothing when the newest Dev release is already this commit.
+              if [ "$EVENT" = "schedule" ]; then
+                last=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" \
+                  --jq '[.[] | select(.tag_name | startswith("dev-"))] | sort_by(.published_at) | last | .target_commitish // empty')
+                if [ "$last" = "$HEAD_SHA" ]; then
+                  channel=none
+                  echo "::notice title=Nothing new::The newest Dev release is already this commit."
+                fi
+              fi
             elif [ "$EVENT" = "push" ] && [[ "$REF" == refs/tags/v* ]]; then
               channel=stable
             elif [ "$EVENT" = "workflow_dispatch" ] && [ -n "$REQUESTED_VERSION" ]; then
@@ -119,10 +132,10 @@ jobs:
             if [ "$EVENT" = "workflow_dispatch" ]; then raw="$REQUESTED_VERSION"; else raw="$REF_NAME"; fi
             version=$(node scripts/release-meta.mjs stable-version "$raw")
             # Reuse the number the deployed web build of this commit has.
-            build_number=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$HEAD_SHA&status=success&per_page=30" \
-              --jq '[.workflow_runs[] | select(.event == "push" and .head_branch == "main" and .conclusion == "success")][0].run_number // empty')
+            build_number=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+              --jq "[.[] | select((.tag_name | startswith(\"dev-\")) and .target_commitish == \"$HEAD_SHA\")] | sort_by(.published_at) | last | .tag_name // empty | split(\".\") | last")
             if [ -z "$build_number" ]; then
-              echo "::error title=No successful main CI run::Commit $HEAD_SHA has no successful CI run on main. Merge it and let CI pass before publishing a stable release."
+              echo "::error title=No Dev release for this commit::Commit $HEAD_SHA has not been released to Dev. Run 'gh workflow run ci.yml --ref main' and let it pass first."
               exit 1
             fi
           fi
@@ -461,8 +474,7 @@ jobs:
     if: >-
       !cancelled() && needs.summary.result == 'success' && needs.build.result == 'success' &&
       github.event_name != 'pull_request' &&
-      (github.ref == 'refs/heads/main' || needs.plan.outputs.channel == 'stable') &&
-      (needs.package.result == 'success' || needs.plan.outputs.channel == 'none')
+      needs.plan.outputs.channel != 'none' && needs.package.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

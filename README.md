@@ -50,13 +50,13 @@ multiplayer enabled. The Windows desktop shell has its own build notes in [deskt
 
 ## CI/CD
 
-**All deployments go through CI.** Nobody deploys from a laptop: `npm run deploy` refuses to run outside GitHub Actions. To ship a change, merge a pull request to `main`; to redeploy `main` as-is, run `gh workflow run ci.yml --ref main`. See [AGENTS.md](AGENTS.md).
+**All deployments go through CI.** Nobody deploys from a laptop: `npm run deploy` refuses to run outside GitHub Actions. To ship a change, merge a pull request to `main`; it goes out with the next timed release. To release at once, run `gh workflow run ci.yml --ref main`. See [AGENTS.md](AGENTS.md).
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on every push and pull request on
 GitHub-hosted runners: type-check (app and Worker), production build, and the test suite
 (`npm test`), split into parallel shards from `tests/suites.json`. All jobs use GitHub-hosted runners. `CI summary` is
-the single required check that passes only when every job passed or was legitimately skipped. A push to `main` that
-passes releases the website and the Windows app together: the installer is built first, then one job deploys to Cloudflare,
+the single required check that passes only when every job passed or was legitimately skipped. Every 6 hours, if `main` has moved, a timed
+run releases the website and the Windows app together: the installer is built first, then one job deploys to Cloudflare,
 checks the live site and publishes the installer. If any step fails, nothing stays released.
 
 Releases and the self-updating desktop app are documented in [docs/releases.md](docs/releases.md).

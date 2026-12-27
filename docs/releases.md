@@ -15,13 +15,13 @@ If the public repository uses a different owner or name, update that check in
 
 | Channel | Trigger | Version | GitHub release |
 | --- | --- | --- | --- |
-| Dev | Every push to `main` whose CI run passes (released together with the website) | `<base>-dev.<ci run number>` | Pre-release, tag `dev-<version>` |
+| Dev | A timer every 6 hours (`53 3,9,15,21` UTC) when `main` has moved since the last Dev release, or a manual run (released together with the website) | `<base>-dev.<ci run number>` | Pre-release, tag `dev-<version>` |
 | Stable | Manual `workflow_dispatch` with a `version` input, or pushing a tag that starts with `v` | Full semver without a leading `v` | Full release, tag `v<version>` |
 
 Both channels are built by the package stage of `.github/workflows/ci.yml` on `windows-latest` and published by the release stage. The build uses the web bundle with the
 same `BUILD_NUMBER` and `BUILD_SHA` that CI used for the deployed web build, so the website and the
-desktop app show the same build number. For a stable release the job looks up the successful CI push
-run for the commit and reuses its run number; it fails when no such run exists. Versions are passed to
+desktop app show the same build number. For a stable release the job reuses the build number of the
+commit's Dev release; it fails when that commit has no Dev release. Versions are passed to
 Tauri with `--config` at build time. No version file is bumped or committed.
 
 Each release contains:
@@ -32,6 +32,9 @@ Each release contains:
 
 The manifest points at the installer asset in the same GitHub release. Dev pre-releases are marked
 `prerelease`; stable releases are marked latest.
+
+Merging to `main` runs the checks only. To release without waiting for the timer (an urgent fix):
+`gh workflow run ci.yml --ref main`. GitHub can start a scheduled run late.
 
 ## One-time setup before the first public release
 
