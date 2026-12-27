@@ -18,6 +18,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ### Fixed
 - The full screen House map on a broadcast shows the national seat count instead of a "Select a state" instruction, and the Turnout tracker and State roundup no longer show 0 votes when one statewide race reports before another. (#163)
+- As we stand, President first: the "to win" line under each presidential total is no longer hidden behind the chamber cards, and one aired call reads "1 call". (#163)
 - Full-screen boards and event cards no longer overlap or cut off when the bottom bars are on. (#162)
 - The on-air delegate count and primary night graphics now follow the count instead of keeping the first totals they showed. (#157)
 - Viewer mode (general and primary) is locked to a letterboxed 16:9 picture, like the control room; an empty "0 races called" card no longer airs. (#156)
