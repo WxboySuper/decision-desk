@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Internal: desk calibration is now measured and tested by race type on current nights (#30).
+
 ### Removed
 - Rival networks no longer appear anywhere on a broadcast: no calls or too-close notices on graphics, banners, the ticker or the control room. Rival networks games are unchanged. (#162)
 - The Rival calls full screen graphic. Rival calls still show on the desk, the ticker and the call list. (#161)

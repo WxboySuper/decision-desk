@@ -193,6 +193,7 @@
     "tsx tests/generator-v4.test.ts",
     "tsx tests/difficulty-v4.test.ts",
     "tsx tests/difficulty-calibration-v4.test.ts",
+    "tsx tests/model-calibration-v7.test.ts",
     "tsx tests/telemetry.test.ts",
     "tsx tests/model-v4.test.ts",
     "tsx tests/shakeup-v5.test.ts",
