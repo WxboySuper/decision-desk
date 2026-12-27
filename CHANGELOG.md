@@ -9,6 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: the turn recap keeps its Continue button in view on a 1440x900 screen when the vote drops table is long. (#180)
 - Fixed: the desk dock and the turn recap show a counted share above zero but under 1% as "<1%" instead of "0%". (#181)
 - Fixed: the election desk footer shows "Double-click a state for counties" again while a race is selected on the live board. (#178)
 - Changed: Dev builds are released on a timer, every 6 hours when something has changed, instead of after every merge. (#179)
