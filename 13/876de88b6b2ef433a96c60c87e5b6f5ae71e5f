@@ -1,0 +1,23 @@
+src/ui/format.ts
+  s_aae800327ff6a8::t_1c6e5c5a7b2d55 68-73
+src/ui/App.tsx
+  s_aae800327ff6a8::t_a3f9e26cf987ea 17,248
+src/ui/TurnReport.tsx
+  s_aae800327ff6a8::t_94034f02c8bb59 4,252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "13876de88b6b2ef433a96c60c87e5b6f5ae71e5f",
+  "prompts": {},
+  "sessions": {
+    "s_aae800327ff6a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93f97ee3-e815-4aa3-9e38-1afbebb2f161",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
