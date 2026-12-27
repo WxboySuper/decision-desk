@@ -1,0 +1,27 @@
+src/ui/GeoMap.tsx
+  s_55a6ce4d6e8c2d::t_8b3554ee879ebf 356-357
+src/ui/ObserverPrimaryExplore.tsx
+  s_55a6ce4d6e8c2d::t_0167086c91b61e 66
+src/ui/PrimaryBroadcast.tsx
+  s_55a6ce4d6e8c2d::t_0d9caf74b71d37 47,60-61,113
+src/ui/PrimaryProjection.tsx
+  s_55a6ce4d6e8c2d::t_f7bec6ba681a77 31,106
+tests/primary-ui.test.tsx
+  s_55a6ce4d6e8c2d::t_23a8c23d135f2a 5,27-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5e26513b2111736020dd462c0141b6903ca212a",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
