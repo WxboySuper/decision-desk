@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: the control room's race lists show each race's status and marks again, beside the plain-fact reads.
+
 - Fixed: Campaign news no longer reveals how a primary went before the votes are counted.
 
 - Fixed: a primary race graphic now fills its map with that state and its counties, instead of showing it small among its neighbours.
