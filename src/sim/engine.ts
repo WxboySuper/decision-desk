@@ -350,7 +350,7 @@ export class Game {
       .filter(call => this.byId.has(call.contestId) && Array.isArray(call.votes))
       .map(call => [call.contestId, { ...call, votes: [...call.votes] }]));
     this.tooCloseCalls = restoreStatuses(s.tooCloseCalls);
-    this.rivalTooCloseCalls = scenario.rivals.map((_, index) => restoreStatuses(s.rivalTooCloseCalls?.[index]));
+    this.rivalTooCloseCalls = scenario.rivals.map((_, index) => restoreStatuses(scenario.observer ? [] : s.rivalTooCloseCalls?.[index]));
     this.retractedCalls = s.retracted.map((c: Call) => ({ ...c }));
     this.alerts = s.alerts.map((a: Alert) => ({ ...a })); this.alertSeq = s.alertSeq;
     this.starred = new Set(s.starred); this.autoPause = { ready: s.autoPause[0], rival: s.autoPause[1], close: s.autoPause[2] };
@@ -374,7 +374,7 @@ export class Game {
     this.cycleNomineesAnnounced = s.cycleNomineesAnnounced && typeof s.cycleNomineesAnnounced === 'object' ? { ...s.cycleNomineesAnnounced } : {};
     if (scenario.observer && s.observer) {
       const obs = s.observer as { events?: unknown; cursor?: number; calls?: [string, any][]; pending?: [string, any][]; rngDraws?: number };
-      if (obs.events) this.observerLog = ObserverEventLog.fromJSON(obs.events as any);
+      if (obs.events) this.observerLog = ObserverEventLog.fromJSON(obs.events as any).without(['rivalCall', 'raceTooClose']);
       this.observerCursor = obs.cursor ?? 0;
       this.deskCalls = new Map(obs.calls ?? []);
       this.deskPending = new Map(obs.pending ?? []);
@@ -391,8 +391,8 @@ export class Game {
       }
       [c.votes, c.total, c.unitsStarted, c.unitsDone, c.pctIn, c.model, c.hist, c.dirty, c.started] = x.slice(0, 9);
       c.hist = x[6].map((h: number[]) => ({ t: h[0], m: h[1], pct: h[2] }));
-      c.rivalCalls = x[9].map((v: number[] | null) => v && ({ t: v[0], cand: v[1], ...(typeof v[2] === 'number' ? { confidence: v[2] } : {}), ...(typeof v[3] === 'number' ? { confidenceModel: v[3] } : {}), ...(typeof v[4] === 'number' ? { confidencePrior: v[4] } : {}) }));
-      c.rivalPending = x[10].map((v: number[] | null) => v && ({ t: v[0], cand: v[1], ...(typeof v[2] === 'number' ? { confidence: v[2] } : {}), ...(typeof v[3] === 'number' ? { confidenceModel: v[3] } : {}), ...(typeof v[4] === 'number' ? { confidencePrior: v[4] } : {}) }));
+      c.rivalCalls = (scenario.observer ? x[9].map(() => null) : x[9]).map((v: number[] | null) => v && ({ t: v[0], cand: v[1], ...(typeof v[2] === 'number' ? { confidence: v[2] } : {}), ...(typeof v[3] === 'number' ? { confidenceModel: v[3] } : {}), ...(typeof v[4] === 'number' ? { confidencePrior: v[4] } : {}) }));
+      c.rivalPending = (scenario.observer ? x[10].map(() => null) : x[10]).map((v: number[] | null) => v && ({ t: v[0], cand: v[1], ...(typeof v[2] === 'number' ? { confidence: v[2] } : {}), ...(typeof v[3] === 'number' ? { confidenceModel: v[3] } : {}), ...(typeof v[4] === 'number' ? { confidencePrior: v[4] } : {}) }));
       c.readyAlerted = x[11]; c.firstAlerted = x[12];
       for (const row of x[13]) { const u = c.units[row[0]]; u.rep = row[1]; u.repT = row[2]; u.done = row[3]; u.total = row[4]; }
       c.drops = ((x[14] ?? []) as any[][]).map(d => ({ t: d[0], unit: d[1], type: d[2], votes: d[3] }));
@@ -520,7 +520,6 @@ export class Game {
             c.rivalCalls[ri] = { t: p.t, cand: p.cand, confidence: p.confidence ?? captured.confidence, confidenceModel: p.confidenceModel ?? captured.confidenceModel, confidencePrior: p.confidencePrior ?? captured.confidencePrior }; c.rivalPending[ri] = null; this.pendingRivals--; touched.add(c);
             rivalCalled = true;
             const rival = this.scenario.rivals[ri];
-            if (this.observerLog && !rival?.human) this.observerLog.push({ t: p.t, kind: 'rivalCall', contestId: c.id, cand: p.cand, network: rival?.name ?? 'A network', tier: deskTier(c.kind) });
             this.alert('rival', `${rival?.name ?? 'A network'} calls ${c.label} for ${c.cands[p.cand]?.name ?? 'a candidate'}`, c.kind === 'PRES' || c.kind === 'SEN' || c.kind === 'GOV', c.id);
           }
         }
@@ -692,7 +691,8 @@ export class Game {
   }
   private scheduleRivals(c: Contest) {
     const m = c.model!;
-    if (!rivalsMayCall(c, this.t)) return;
+    // Rival networks are a Decision Desk mechanic: a broadcast has none.
+    if (this.observerLog || !rivalsMayCall(c, this.t)) return;
     for (let i = 0; i < this.scenario.rivals.length; i++) {
       if (!this.scenario.rivals[i].human && !c.rivalCalls[i] && !c.rivalPending[i] && canModelProjectTooClose(c, this.t)) this.recordRivalTooClose(c, i);
       const confidence = m.pLeader ?? m.p;
@@ -924,7 +924,6 @@ export class Game {
   private recordRivalTooClose(c: Contest, rivalIdx: number): boolean {
     if (this.tooCloseRejection(c) || c.rivalCalls[rivalIdx] || this.rivalTooCloseCalls[rivalIdx].has(c.id)) return false;
     this.rivalTooCloseCalls[rivalIdx].set(c.id, this.captureTooClose(c));
-    if (this.observerLog && !this.observerLog.from(0).events.some(e => e.kind === 'raceTooClose' && e.contestId === c.id)) this.observerLog.push({ t: this.t, kind: 'raceTooClose', contestId: c.id, tier: deskTier(c.kind) });
     this.alert('rival', `${this.scenario.rivals[rivalIdx].name} projects ${c.label} too close to call`, false, c.id);
     return true;
   }

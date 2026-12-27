@@ -26,10 +26,10 @@ const options = (markup: string) => {
 const sidebarBase = render(<LiveSidebar game={game} side="right" onSide={noop} />);
 const boardBase = render(<RaceBoard game={game} />);
 ok(JSON.stringify(options(sidebarBase)) === JSON.stringify([
-  ['live', 'Polls closed, uncalled'], ['open', 'Uncalled'], ['all', 'All races'], ['closed', 'Polls closed'], ['called', 'Your calls'], ['rival', 'Rivals ahead'], ['star', 'Watching'], ['marked', 'Anything marked'], ...MARKS.map(mark => [mark.kind, mark.label]),
+  ['live', 'Polls closed, uncalled'], ['open', 'Uncalled'], ['all', 'All races'], ['closed', 'Polls closed'], ['called', 'Your calls'], ['star', 'Watching'], ['marked', 'Anything marked'], ...MARKS.map(mark => [mark.kind, mark.label]),
 ]), `LiveSidebar keeps the existing status option order and labels: ${JSON.stringify(options(sidebarBase))}`);
 ok(JSON.stringify(options(boardBase)) === JSON.stringify([
-  ['open', 'Uncalled races'], ['all', 'All races'], ['closed', 'Polls closed'], ['called', 'Your calls'], ['rival', 'Rivals ahead'], ['star', 'Watching'],
+  ['open', 'Uncalled races'], ['all', 'All races'], ['closed', 'Polls closed'], ['called', 'Your calls'], ['star', 'Watching'],
 ]), 'RaceBoard keeps its existing status option order and labels when fullFilters is omitted');
 
 const fullBoard = render(<RaceBoard game={game} fullFilters />);

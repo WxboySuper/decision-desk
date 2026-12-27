@@ -49,7 +49,7 @@ function CallPreview({ game, air, items, overlay, station }: {
   if (!item || !contest) return null;
   if (alert) return <ObserverLeadIn game={air} item={item} station={station.name} onDone={finishAlert} />;
   if (overlay.method === 'batch') return <ObserverBatchCard game={preview.view} contestIds={items.map(call => call.contestId)} station={station.name} />;
-  if (overlay.method === 'banner') return <ObserverChyron stillAt={0} banners={[bannerFor(item.id, item.first ? 'FIRST TO CALL' : 'PROJECTION',
+  if (overlay.method === 'banner') return <ObserverChyron stillAt={0} banners={[bannerFor(item.id, 'PROJECTION',
     `${station.name} PROJECTS: ${contest.cands[item.cand]?.name ?? ''} wins ${contest.title}`, 'first')]} />;
   if (overlay.method === 'graphic') return <CallGraphic embedded game={air} contestId={item.contestId}
     displayCall={{ candidateIndex: item.cand, network: station.name }} onContinue={idle} />;
@@ -84,11 +84,9 @@ export function BroadcasterOverlayPreview({ game, air, overlay, feed, events, st
     }
     case 'alert': {
       const item = feed.find(item => item.id === overlay.feedId);
-      if (item?.kind !== 'rival' && item?.kind !== 'tooClose') break;
+      if (item?.kind !== 'tooClose') break;
       const contest = air.byId.get(item.contestId);
-      if (contest) graphic = <ObserverChyron stillAt={0} banners={[item.kind === 'rival'
-        ? bannerFor(item.id, 'RIVAL CALL', `${item.network} projects ${contest.cands[item.cand]?.name ?? ''} in ${contest.title}`, 'rival')
-        : bannerFor(item.id, 'TOO CLOSE', `${contest.title} is too close to call`, 'close')]} />;
+      if (contest) graphic = <ObserverChyron stillAt={0} banners={[bannerFor(item.id, 'TOO CLOSE', `${contest.title} is too close to call`, 'close')]} />;
       break;
     }
   }

@@ -258,3 +258,15 @@ body:has(.studio-app.observer-app) .du-root { top: 6px; bottom: auto; flex-direc
 #root .bcr-frame .bcr-stage .bb-hour-call-list.bb-list[data-count] article small { white-space: normal; line-height: 1.05; }
 #root .bcr-frame .bcr-stage .bb-counting-grid.bb-list[data-count] .bb-counting-row > h2 { white-space: normal; overflow: visible; line-height: 1.05; }
 #root .bcr-frame .bcr-stage .bb-pickup-result > strong { white-space: normal; line-height: 1.05; }
+
+/* #58: a long header line must not widen the board past the picture. */
+#root .bb-layout { grid-template-columns: minmax(0, 1fr); }
+#root .bb-layout .bb-header > h1 { flex: 0 0 auto; }
+#root .bb-layout .bb-header > .bb-kicker { flex: 0 1 auto; min-width: 0; max-width: none; }
+#root .bb-layout .bb-header > .bb-kicker { overflow: hidden; line-height: 1.15; white-space: normal; }
+/* #58: "GOVERNORS" with its two figures has to fit one tile. */
+#root .bcr-frame .bcr-stage .bb-pickups:not(.bb-pickups-quiet) .bb-net h2 { font-size: calc(2.6 * var(--graphic-unit)); }
+#root .bcr-frame .bcr-stage .bb-pickups:not(.bb-pickups-quiet) .bb-net b { font-size: calc(4.2 * var(--graphic-unit)); }
+/* #58: every figure on air uses the heavy condensed face. */
+#root .bcr-frame .bcr-stage :is(.bb-path-sides strong, .bb-path-remaining b, .bb-path-state > b, .bb-path-state > small, .bb-path-house-detail > b, .bb-panel table td) { font-family: var(--sc-font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+#root .bcr-frame .bcr-stage .bb-panel table td { font-size: calc(1.9 * var(--graphic-unit)); }

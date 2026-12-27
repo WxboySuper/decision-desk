@@ -22,7 +22,8 @@ for (const seed of ['BCR-FEED-1', 'BCR-FEED-2', 'BCR-FEED-3', 'BCR-FEED-4']) {
     if (seed !== 'BCR-FEED-1') observed = markAired(observed, events.filter(event => event.kind === 'deskCall').map(event => event.id), 'auto', game.t);
   }
 }
-for (const kind of ['deskCall', 'deskRetraction', 'pollsCountdown', 'pollsClosing', 'rivalCall', 'raceTooClose']) ok(discovered.has(kind), `seed run finds ${kind}`);
+for (const kind of ['deskCall', 'deskRetraction', 'pollsCountdown', 'pollsClosing']) ok(discovered.has(kind), `seed run finds ${kind}`);
+ok(!discovered.has('rivalCall') && !discovered.has('raceTooClose'), 'a broadcast never has rival networks');
 ok(observed.items.some(item => item.kind === 'retraction' && item.pulled), 'reckless desk can retract an aired call');
 const game = makeGame('BCR-FEED-1');
 const sourceCall = observed.items.find((item): item is Extract<FeedItem, { kind: 'call' }> => item.kind === 'call')!;
@@ -80,6 +81,6 @@ const shotLog = [contest.id, contest.id, game.contests[1]!.id, game.contests[2]!
 const summary = recap(report, game, shotLog, 4);
 ok(summary.callsAired === 2 && summary.callsByMethod.graphic === 1 && summary.callsByMethod.banner === 1 && summary.callsByMethod.auto === 0, 'recap counts aired calls by method with zero defaults');
 ok(summary.medianDelayMin === 4 && summary.correctionsAired === 1 && summary.savedByWaiting === 1 && summary.countdownsRun === 1, 'recap reports delay, corrections, saved calls and countdowns');
-ok(summary.firstOnAir === 1 && summary.topRaces.length === 5 && summary.topRaces[0]?.contestId === game.contests[3]!.id && summary.bannersWritten === 4, 'recap finds first-on-air calls and ranks the five most shown races');
+ok(summary.topRaces.length === 5 && summary.topRaces[0]?.contestId === game.contests[3]!.id && summary.bannersWritten === 4, 'recap findss and ranks the five most shown races');
 
 console.log(`broadcaster feed tests passed (${checks} checks)`);

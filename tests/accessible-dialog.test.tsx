@@ -103,7 +103,6 @@ const recapHtml = renderToStaticMarkup(
     onNew={noop}
     report={{
       callsAired: 3,
-      firstOnAir: 1,
       medianDelayMin: 2,
       countdownsRun: 1,
       bannersWritten: 0,

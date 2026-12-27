@@ -5,21 +5,21 @@
 /* ── Event cards ─────────────────────────────────────────────────────────────────────────── */
 #root .bcr-frame .ec-card { --sc-font-mono: var(--sc-font-display); }
 #root .bcr-frame .ec-content {
-  margin: 1.4cqw 2.2cqw;
-  padding: 2cqw 2.4cqw;
-  gap: 1.1cqw;
+  margin: calc(1.4 * var(--graphic-unit)) calc(2.2 * var(--graphic-unit));
+  padding: calc(2 * var(--graphic-unit)) calc(2.4 * var(--graphic-unit));
+  gap: calc(1.1 * var(--graphic-unit));
   justify-content: center;
 }
-#root .bcr-frame .ec-kicker { font-size: 5.2cqw; line-height: 0.98; }
-#root .bcr-frame .ec-kicker.ec-alert { font-size: 2.6cqw; padding: 0.5cqw 1.1cqw; }
-#root .bcr-frame .ec-race { font-size: 2.7cqw; padding-bottom: 0.7cqw; }
+#root .bcr-frame .ec-kicker { font-size: calc(5.2 * var(--graphic-unit)); line-height: 0.98; }
+#root .bcr-frame .ec-kicker.ec-alert { font-size: calc(2.6 * var(--graphic-unit)); padding: calc(0.5 * var(--graphic-unit)) calc(1.1 * var(--graphic-unit)); }
+#root .bcr-frame .ec-race { font-size: calc(2.7 * var(--graphic-unit)); padding-bottom: calc(0.7 * var(--graphic-unit)); }
 #root .bcr-frame .ec-candidate-copy > small,
-#root .bcr-frame .ec-split-halves small { font-size: 1.75cqw; letter-spacing: 0.04em; }
-#root .bcr-frame .ec-candidate-copy > b { font-size: 4.3cqw; }
-#root .bcr-frame .ec-candidate-copy > span { display: flex; align-items: baseline; gap: 0.7cqw; font-size: 1.7cqw; }
+#root .bcr-frame .ec-split-halves small { font-size: calc(1.75 * var(--graphic-unit)); letter-spacing: 0.04em; }
+#root .bcr-frame .ec-candidate-copy > b { font-size: calc(4.3 * var(--graphic-unit)); }
+#root .bcr-frame .ec-candidate-copy > span { display: flex; align-items: baseline; gap: calc(0.7 * var(--graphic-unit)); font-size: calc(1.7 * var(--graphic-unit)); }
 #root .bcr-frame .ec-candidate-copy > span em { font-style: normal; }
 #root .bcr-frame .ec-pct {
-  font: 700 3.9cqw/1 var(--sc-font-display);
+  font: 700 calc(3.9 * var(--graphic-unit))/1 var(--sc-font-display);
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
   color: currentColor;
@@ -32,10 +32,10 @@
 #root .bcr-frame .ec-control .ec-content > .ec-candidate {
   background: linear-gradient(105deg, var(--ec-party, var(--station)), color-mix(in srgb, var(--ec-party, var(--station)) 76%, var(--sc-canvas)));
   border: 0;
-  border-left: 0.35cqw solid color-mix(in srgb, var(--ec-party, var(--station)) 62%, #fff);
+  border-left: calc(0.35 * var(--graphic-unit)) solid color-mix(in srgb, var(--ec-party, var(--station)) 62%, #fff);
   border-radius: var(--sc-radius-control);
   color: #fff;
-  box-shadow: 0 1cqw 2.4cqw color-mix(in srgb, var(--sc-canvas) 55%, transparent);
+  box-shadow: 0 calc(1 * var(--graphic-unit)) calc(2.4 * var(--graphic-unit)) color-mix(in srgb, var(--sc-canvas) 55%, transparent);
 }
 #root .bcr-frame .ec-versus .ec-candidate :is(b, em, span, small),
 #root .bcr-frame .ec-split-halves section :is(b, em, span, small),
@@ -49,8 +49,8 @@
 #root .bcr-frame .ec-versus .ec-portrait,
 #root .bcr-frame .ec-flip .ec-content > .ec-candidate .ec-portrait,
 #root .bcr-frame .ec-control .ec-content > .ec-candidate .ec-portrait {
-  width: 10.5cqw;
-  height: 10.5cqw;
+  width: calc(10.5 * var(--graphic-unit));
+  height: calc(10.5 * var(--graphic-unit));
   border-bottom: 0;
   border-radius: 6px;
   background: color-mix(in srgb, #fff 24%, var(--ec-party, var(--station)));
@@ -61,53 +61,53 @@
 
 /* The candidate row takes the height it is given, so the panel is used end to end. */
 #root .bcr-frame .ec-versus { flex: 1 1 auto; min-height: 0; align-items: stretch; }
-#root .bcr-frame .ec-versus .ec-candidate { gap: 1.8cqw; padding: 1.6cqw; }
-#root .bcr-frame .ec-versus > i { align-self: center; color: var(--sc-text-secondary); font: 700 2.4cqw/1 var(--sc-font-display); }
+#root .bcr-frame .ec-versus .ec-candidate { gap: calc(1.8 * var(--graphic-unit)); padding: calc(1.6 * var(--graphic-unit)); }
+#root .bcr-frame .ec-versus > i { align-self: center; color: var(--sc-text-secondary); font: 700 calc(2.4 * var(--graphic-unit))/1 var(--sc-font-display); }
 #root .bcr-frame .ec-flip .ec-content > .ec-candidate,
 #root .bcr-frame .ec-control .ec-content > .ec-candidate {
   flex: 1 1 auto;
   min-height: 0;
-  gap: 2.4cqw;
-  padding: 2.4cqw;
+  gap: calc(2.4 * var(--graphic-unit));
+  padding: calc(2.4 * var(--graphic-unit));
 }
 #root .bcr-frame .ec-flip .ec-content > .ec-candidate .ec-candidate-copy > b,
-#root .bcr-frame .ec-control .ec-content > .ec-candidate .ec-candidate-copy > b { font-size: 6.4cqw; }
+#root .bcr-frame .ec-control .ec-content > .ec-candidate .ec-candidate-copy > b { font-size: calc(6.4 * var(--graphic-unit)); }
 #root .bcr-frame .ec-flip .ec-content > .ec-candidate .ec-pct,
-#root .bcr-frame .ec-control .ec-content > .ec-candidate .ec-pct { font-size: 5.6cqw; }
+#root .bcr-frame .ec-control .ec-content > .ec-candidate .ec-pct { font-size: calc(5.6 * var(--graphic-unit)); }
 #root .bcr-frame .ec-flip .ec-content > .ec-candidate .ec-portrait,
-#root .bcr-frame .ec-control .ec-content > .ec-candidate .ec-portrait { width: 16cqw; height: 16cqw; }
-#root .bcr-frame .ec-from { font-size: 2cqw; padding: 0.7cqw 1.2cqw; }
+#root .bcr-frame .ec-control .ec-content > .ec-candidate .ec-portrait { width: calc(16 * var(--graphic-unit)); height: calc(16 * var(--graphic-unit)); }
+#root .bcr-frame .ec-from { font-size: calc(2 * var(--graphic-unit)); padding: calc(0.7 * var(--graphic-unit)) calc(1.2 * var(--graphic-unit)); }
 
 /* Split ticket: the two results are the graphic, so they fill the panel. */
-#root .bcr-frame .ec-split-halves { flex: 1 1 auto; min-height: 0; align-items: stretch; gap: 1.6cqw; }
-#root .bcr-frame .ec-split-halves section { min-height: 0; padding: 2cqw; gap: 0.9cqw; }
-#root .bcr-frame .ec-split-halves b { font-size: 4.4cqw; white-space: normal; }
-#root .bcr-frame .ec-split-halves small { font-size: 1.9cqw; }
+#root .bcr-frame .ec-split-halves { flex: 1 1 auto; min-height: 0; align-items: stretch; gap: calc(1.6 * var(--graphic-unit)); }
+#root .bcr-frame .ec-split-halves section { min-height: 0; padding: calc(2 * var(--graphic-unit)); gap: calc(0.9 * var(--graphic-unit)); }
+#root .bcr-frame .ec-split-halves b { font-size: calc(4.4 * var(--graphic-unit)); white-space: normal; }
+#root .bcr-frame .ec-split-halves small { font-size: calc(1.9 * var(--graphic-unit)); }
 
 #root .bcr-frame .ec-statline,
 #root .bcr-frame .ec-vote-leader {
-  padding-top: 1cqw;
-  font: 700 2.5cqw/1 var(--sc-font-display);
+  padding-top: calc(1 * var(--graphic-unit));
+  font: 700 calc(2.5 * var(--graphic-unit))/1 var(--sc-font-display);
   color: var(--sc-text);
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 #root .bcr-frame .ec-statline > b,
 #root .bcr-frame .ec-vote-leader > b { color: var(--sc-text); font-family: var(--sc-font-display); }
-#root .bcr-frame .ec-vote-leader > span { color: var(--sc-text-secondary); font-size: 1.9cqw; }
+#root .bcr-frame .ec-vote-leader > span { color: var(--sc-text-secondary); font-size: calc(1.9 * var(--graphic-unit)); }
 
 /* Vote drop: the two counted shares are the one big thing. */
 #root .bcr-frame .ec-count-transition {
   flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  gap: 2cqw;
-  font: 700 10cqw/1 var(--sc-font-display);
+  gap: calc(2 * var(--graphic-unit));
+  font: 700 calc(10 * var(--graphic-unit))/1 var(--sc-font-display);
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
-#root .bcr-frame .ec-count-transition > span { font: 700 5cqw/1 var(--sc-font-display); }
-#root .bcr-frame .ec-count-transition small { font: 700 2.2cqw/1.1 var(--sc-font-display); letter-spacing: 0.04em; }
+#root .bcr-frame .ec-count-transition > span { font: 700 calc(5 * var(--graphic-unit))/1 var(--sc-font-display); }
+#root .bcr-frame .ec-count-transition small { font: 700 calc(2.2 * var(--graphic-unit))/1.1 var(--sc-font-display); letter-spacing: 0.04em; }
 
 /* Milestone and fallback: one centred headline that fills the panel. */
 #root .bcr-frame .ec-milestone-body,
@@ -120,12 +120,17 @@
 #root .bcr-frame .ec-milestone-body h2,
 #root .bcr-frame .ec-fallback h2,
 #root .bcr-frame .ec-control-title {
-  font-size: 8.4cqw;
+  font-size: calc(8.4 * var(--graphic-unit));
   line-height: 0.96;
   letter-spacing: -0.01em;
 }
-#root .bcr-frame .ec-control-title { font-size: 7cqw; }
-#root .bcr-frame .ec-copy { font-size: 1.75cqw; }
+#root .bcr-frame .ec-control-title { font-size: calc(7 * var(--graphic-unit)); }
+#root .bcr-frame .ec-copy { font-size: calc(1.75 * var(--graphic-unit)); }
+
+/* A long name shrinks to stay whole instead of ending in an ellipsis. */
+#root .bcr-frame .ec-versus .ec-candidate-copy > b { font-size: calc(3.4 * var(--graphic-unit)); -webkit-line-clamp: 3; }
+/* With the bottom bars on air the card is shorter: portraits give way before the words do. */
+#root .bcr-frame .ec-content > .ec-candidate, #root .bcr-frame .ec-versus { overflow: hidden; }
 
 /* ── Races-called batch card ───────────────────────────────────────────────────────────── */
 #root .bcr-frame .observer-batch { background: var(--sc-canvas); }

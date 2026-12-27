@@ -28,11 +28,9 @@ export function applyEvents(state: FeedState, events: ObserverEvent[], game: Gam
       const text = tickerForEvent(game, e, station)?.text;
       if (text) closedHeadlines = [...closedHeadlines, { id: e.id, t: e.t, text }].slice(-8);
       for (let i = 0; i < items.length; i++) { const item = items[i]; if (item.kind === 'closing' && item.status === 'new' && item.closeT <= e.t) items[i] = { ...item, status: 'missed' }; }
-    } else if (e.kind === 'rivalCall') {
-      items.push({ id: e.id, t: e.t, kind: 'rival', contestId: e.contestId, cand: e.cand, network: e.network, tier: e.tier, status: 'new' });
     } else {
       const contest = game.contests.find(c => c.id === e.contestId);
-      if (contest) items.push({ id: e.id, t: e.t, kind: 'tooClose', contestId: e.contestId, tier: e.kind === 'deskTooClose' ? (contest.kind === 'PRES' || contest.kind === 'SEN' || contest.kind === 'GOV' ? contest.kind : 'HOU') : e.tier, status: 'new' });
+      if (contest) items.push({ id: e.id, t: e.t, kind: 'tooClose', contestId: e.contestId, tier: (contest.kind === 'PRES' || contest.kind === 'SEN' || contest.kind === 'GOV' ? contest.kind : 'HOU'), status: 'new' });
     }
   }
   return { items, closedHeadlines };
@@ -81,15 +79,11 @@ export function recap(state: FeedState, game: Game, shots: ShotLogEntry[], banne
   for (const call of airedCalls) if (call.method) callsByMethod[call.method]++;
   const delays = airedCalls.map(call => (call.airedT ?? call.t) - call.t).sort((a, b) => a - b);
   const medianDelayMin = delays.length ? delays.length % 2 ? delays[Math.floor(delays.length / 2)] : (delays[delays.length / 2 - 1] + delays[delays.length / 2]) / 2 : null;
-  const firstOnAir = airedCalls.filter(call => {
-    const contest = game.byId.get(call.contestId);
-    return call.first && call.airedT !== undefined && !!contest && contest.rivalCalls.every(rival => rival == null || call.airedT! < rival.t);
-  }).length;
   const counts = new Map<string, number>();
   for (const entry of shots) if (entry.shot.kind === 'race') counts.set(entry.shot.contestId, (counts.get(entry.shot.contestId) ?? 0) + 1);
   const topRaces = [...counts].map(([contestId, count]) => ({ contestId, shots: count })).sort((a, b) => b.shots - a.shots || a.contestId.localeCompare(b.contestId)).slice(0, 5);
   return {
-    callsAired: airedCalls.length, callsByMethod, firstOnAir, medianDelayMin,
+    callsAired: airedCalls.length, callsByMethod, medianDelayMin,
     correctionsAired: state.items.filter(item => item.kind === 'retraction' && item.status === 'aired').length,
     savedByWaiting: state.items.filter(item => item.kind === 'call' && item.status === 'withdrawn').length,
     countdownsRun: state.items.filter(item => item.kind === 'closing' && item.status === 'aired').length,

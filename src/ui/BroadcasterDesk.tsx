@@ -88,7 +88,7 @@ type Chamber = 'PRES' | 'SEN' | 'HOU' | 'GOV';
 type CallItem = Extract<FeedItem, { kind: 'call' }>;
 type RetractionItem = Extract<FeedItem, { kind: 'retraction' }>;
 type ClosingItem = Extract<FeedItem, { kind: 'closing' }>;
-type AlertItem = Extract<FeedItem, { kind: 'rival' | 'tooClose' }>;
+type AlertItem = Extract<FeedItem, { kind: 'tooClose' }>;
 const VIEW_KEY = 'decision-desk:broadcaster:view';
 const VIEWS: { id: JobView; label: string; hint: string; shortcut: ShortcutAction }[] = [
   { id: 'prep', shortcut: 'viewPrep', label: 'Prep', hint: 'Set up your watchlist, pinned graphics and auto feed' },
@@ -307,9 +307,6 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const cueRef = useRef(cue); cueRef.current = cue;
   const [readEntries, setReadEntries] = useState<Record<string, boolean>>(() => init?.readEntries ?? {});
   const [houseVolume, setHouseVolume] = useState<'watched' | 'all' | 'off'>('all');
-  /** Rival networks' calls and too-close notices are noise while producing: hidden unless turned on. */
-  const [showRivals, setShowRivals] = useState(() => { try { return localStorage.getItem('decision-desk:broadcaster:rivals') === 'on'; } catch { return false; } });
-  const toggleRivals = (on: boolean) => { setShowRivals(on); try { localStorage.setItem('decision-desk:broadcaster:rivals', on ? 'on' : 'off'); } catch { /* session only */ } };
   const [tracker, setTracker] = useState<EventTracker>(() => init?.tracker ?? emptyTracker());
   const preShow = useMemo(() => preShowWatch(game).map(race => race.contestId), [game]);
   const [nightEvents, setNightEvents] = useState<NightEvent[]>(() => init?.nightEvents ?? [preShowSummaryEvent(game, deskWatchIds({}, game, { preShow, game }))]);
@@ -563,7 +560,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       presentations.entries = [];
       const text = callText(i.contestId, i.cand);
       headline(i.id, text);
-      if (method === 'banner') pushBanner(bannerFor(i.id, i.first ? 'FIRST TO CALL' : 'PROJECTION', text, 'first'));
+      if (method === 'banner') pushBanner(bannerFor(i.id, 'PROJECTION', text, 'first'));
     }
     // A projection on air: the picture it covers goes to Up next when that is empty, and once it settles the race it
     // called stays on air. A take that already set a picture to land (its own shot) keeps it.
@@ -599,11 +596,11 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const alertText = (item: AlertItem) => {
     const c = game.byId.get(item.contestId);
     if (!c) return '';
-    return item.kind === 'rival' ? `${item.network} projects ${c.cands[item.cand]?.name ?? ''} in ${c.title}` : `${c.title} is too close to call`;
+    return `${c.title} is too close to call`;
   };
   const airAlert = (item: AlertItem) => {
     setFeed(f => markAired(f, [item.id], 'banner', game.t));
-    pushBanner(bannerFor(item.id, item.kind === 'rival' ? 'RIVAL CALL' : 'TOO CLOSE', alertText(item), item.kind === 'rival' ? 'rival' : 'close'));
+    pushBanner(bannerFor(item.id, 'TOO CLOSE', alertText(item), 'close'));
   };
   const skip = (ids: string[]) => {
     const l = linkRef.current;
@@ -684,7 +681,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
       if (event && event.kind !== 'deskFlag') enqueue([{ id: event.id, kind: 'event', event }], override || defaultOverlayTx(overlay));
     } else {
       const item = feedRef.current.items.find(entry => entry.id === overlay.feedId);
-      if (item?.kind === 'rival' || item?.kind === 'tooClose') airAlert(item);
+      if (item?.kind === 'tooClose') airAlert(item);
     }
   }
   const takeCue = (mode: 'all' | 'gfx') => {
@@ -1453,11 +1450,10 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   };
 
   const notificationEntries = useMemo<InboxEntry[]>(() => [
-    ...feed.items.map(item => ({ id: item.id, t: item.t, channel: (item.kind === 'closing' ? 'polls' : item.kind === 'rival' || item.kind === 'tooClose' ? 'rivals' : 'desk') as InboxEntry['channel'], read: !!readEntries[item.id], done: item.status !== 'new', feed: item })),
+    ...feed.items.map(item => ({ id: item.id, t: item.t, channel: (item.kind === 'closing' ? 'polls' : 'desk') as InboxEntry['channel'], read: !!readEntries[item.id], done: item.status !== 'new', feed: item })),
     ...nightEvents.map(event => ({ id: event.id, t: event.t, channel: eventChannel(event.kind), read: !!readEntries[event.id], done: false, event })),
   ], [feed.items, nightEvents, readEntries]);
   const visibleNotifications = notificationEntries.filter(({ feed, event }) => {
-    if (feed && (feed.kind === 'rival' || feed.kind === 'tooClose') && !showRivals) return false;
     const id = feed && 'contestId' in feed ? feed.contestId : event?.contestId;
     return !id || game.byId.get(id)?.kind !== 'HOU' || houseVolume === 'all' ||
       (houseVolume === 'watched' && (game.starred.has(id) || deskWatchSet.has(id)));
@@ -1784,7 +1780,6 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   const fullFeed = (close?: () => void) => <section className="bcr-area bcr-feed" id={happeningsId} tabIndex={-1} style={{ gridArea: 'feed' }} aria-label="What's happening">
     {inbox(<>
       <label className="bcr-inline">House events<select value={houseVolume} onChange={e => setHouseVolume(e.target.value as typeof houseVolume)}><option value="watched">Watched only</option><option value="all">All</option><option value="off">Off</option></select></label>
-      <label className="bcr-inline"><input type="checkbox" checked={showRivals} onChange={e => toggleRivals(e.target.checked)} />Rival networks</label>
       {close && <button type="button" aria-label="Close what's happening" onClick={close}>×</button>}
     </>)}
   </section>;

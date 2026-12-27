@@ -476,6 +476,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
         <PollBlock game={game} c={c} />
       </RaceSection>
 
+      {!game.scenario.observer && (
       <RaceSection key={`networks-${c.id}`} label="Other networks" hint={`${c.rivalCalls.filter(Boolean).length} of ${rivals.length} have called`}>
         {rivals.map((rival, index) => {
           const record = game.rivalTooCloseCalls[index]?.get(c.id);
@@ -496,6 +497,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
         </div>
       )}
       </RaceSection>
+      )}
     </div>
   );
 }

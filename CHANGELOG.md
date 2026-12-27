@@ -10,12 +10,14 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 ### Removed
+- Rival networks no longer appear anywhere on a broadcast: no calls or too-close notices on graphics, banners, the ticker or the control room. Rival networks games are unchanged. (#162)
 - The Rival calls full screen graphic. Rival calls still show on the desk, the ticker and the call list. (#161)
 
 ### Sim
 - New nights count differently each time: each state runs fast, steady or slow, counties report in a different order, and the early vote can lean well toward either side before election-day ballots arrive. Totals are unchanged, and saved games and older rooms replay as before. (#160)
 
 ### Fixed
+- Full-screen boards and event cards no longer overlap or cut off when the bottom bars are on. (#162)
 - The on-air delegate count and primary night graphics now follow the count instead of keeping the first totals they showed. (#157)
 - Viewer mode (general and primary) is locked to a letterboxed 16:9 picture, like the control room; an empty "0 races called" card no longer airs. (#156)
 - Broadcast pictures (On air, Up next, full screen, output window) stay 16:9 and scale as one piece, with black bars instead of stretching during transitions and graphics. (#153)

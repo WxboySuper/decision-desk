@@ -24,7 +24,6 @@ export type FeedItem =
   /** `pulled` = the retracted call had already aired, so the correction should go on air. */
   | FeedBase & { kind: 'retraction'; contestId: string; cand: number; tier: ObserverTier; pulled: boolean }
   | FeedBase & { kind: 'closing'; closeT: number; states: PollClosing[] }
-  | FeedBase & { kind: 'rival'; contestId: string; cand: number; network: string; tier: ObserverTier }
   | FeedBase & { kind: 'tooClose'; contestId: string; tier: ObserverTier }
   /** A primary night is about to open: the card of tonight's states (`openT` is when the clock holds, `closeT` the first close). */
   | FeedBase & { kind: 'night'; date: string; openT: number; closeT: number }
@@ -59,8 +58,6 @@ export type Shot =
 export type BroadcastRecap = {
   callsAired: number;
   callsByMethod: Record<AirMethod, number>;
-  /** Calls that were the first projection on any network AND aired before any rival had called the race. */
-  firstOnAir: number;
   /** Median sim minutes between the desk's call and the player airing it; null if nothing aired. */
   medianDelayMin: number | null;
   correctionsAired: number;

@@ -7,5 +7,5 @@ export type SpotlightReason = 'close' | 'uncalled' | 'bellwether' | 'reporting' 
 export type Spotlight = { contestId: string; reason: SpotlightReason; score: number };
 
 /** One line of ticker or crawl text. `id` is stable for the same input so lists can be keyed. */
-export type TickerKind = 'call' | 'retraction' | 'closing' | 'rival' | 'close-race' | 'status' | 'balance';
+export type TickerKind = 'call' | 'retraction' | 'closing' | 'close-race' | 'status' | 'balance';
 export type TickerItem = { id: string; t: number; kind: TickerKind; text: string; tier?: ObserverTier; contestId?: string };

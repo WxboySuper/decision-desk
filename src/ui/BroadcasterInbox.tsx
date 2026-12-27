@@ -163,7 +163,7 @@ export function inboxActions(e: InboxEntry, props: Pick<InboxProps, 'game' | 'on
   } else if (f?.kind === 'nomination') {
     actions.push({ label: 'Ready nomination graphic', primary: true, run: () => cue(nominationCue(f.party, f.index, f.id)) });
     actions.push({ label: 'Skip', run: () => props.onSkip([f.id]) });
-  } else if (f?.kind === 'rival' || f?.kind === 'tooClose') {
+  } else if (f?.kind === 'tooClose') {
     actions.push({ label: 'Ready banner', primary: true, run: () => overlay(`RACE ALERT · ${raceName(f.contestId)}`, { kind: 'alert', feedId: f.id }) });
     if (!compact) {
       actions.push({ label: 'Ready race', run: () => cue({ kind: 'shot', shot: { kind: 'race', contestId: f.contestId } }) });
@@ -221,12 +221,11 @@ export function BroadcasterInbox(props: InboxProps): ReactElement {
     if (e.event) return e.event.detail;
     const f = e.feed;
     if (!f) return '';
-    if (f.kind === 'call') return `Desk projects ${props.game.byId.get(f.contestId)?.cands[f.cand]?.name ?? 'a winner'}${f.first ? ' · FIRST' : ''}`;
+    if (f.kind === 'call') return `Desk projects ${props.game.byId.get(f.contestId)?.cands[f.cand]?.name ?? 'a winner'}`;
     if (f.kind === 'retraction') return f.pulled ? 'The desk pulled a call you already aired.' : 'The desk pulled a call before it reached air. Nothing to correct.';
     if (f.kind === 'closing') return f.states.map(s => s.stateName).slice(0, 6).join(', ') + (f.states.length > 6 ? ` +${f.states.length - 6} more` : '');
     if (f.kind === 'night') return primaryNights(props.game).find(night => night.date === f.date)?.states.join(', ') ?? '';
     if (f.kind === 'nomination') return `The ${primaryPartyName(f.party)} nomination is decided.`;
-    if (f.kind === 'rival') return `${f.network} called ${raceName(f.contestId)} for ${props.game.byId.get(f.contestId)?.cands[f.cand]?.name ?? 'a candidate'}.`;
     if (f.kind === 'tooClose') return `The desk says ${raceName(f.contestId)} is too close to call.`;
     return '';
   };
@@ -254,7 +253,7 @@ export function BroadcasterInbox(props: InboxProps): ReactElement {
       </span>}
     </div>;
   };
-  const channels: (FeedChannel | 'all')[] = ['all', 'desk', 'events', 'votes', 'rivals', 'polls'];
+  const channels: (FeedChannel | 'all')[] = ['all', 'desk', 'events', 'votes', 'polls'];
   const label = (c: FeedChannel | 'all') => c === 'all' ? 'All' : c[0].toUpperCase() + c.slice(1);
   return <section className={'bix-inbox' + (props.compact ? ' bix-compact' : '')} aria-label="What's happening">
     {!props.compact && <header className="bix-header"><h2>What's happening</h2>{props.headerControls}<button type="button" onClick={() => props.onRead(ordered.map(entryId), true)}>Mark all read</button></header>}
@@ -287,5 +286,5 @@ function channelOf(entry: InboxEntry): FeedChannel {
   if (!entry.feed) return entry.channel;
   if (entry.feed.kind === 'call' || entry.feed.kind === 'retraction' || entry.feed.kind === 'nomination') return 'desk';
   if (entry.feed.kind === 'closing' || entry.feed.kind === 'night') return 'polls';
-  return 'rivals';
+  return 'desk';
 }

@@ -14,7 +14,6 @@ const house = game.contests.find(c => c.kind === 'HOU')!;
 const call: FeedItem = { id: 'feed:call', t: 120, status: 'new', kind: 'call', contestId: house.id, cand: 0, tier: 'HOU', first: true, confidence: .95 };
 const retraction: FeedItem = { id: 'feed:retraction', t: 110, status: 'new', kind: 'retraction', contestId: contest.id, cand: 0, tier: 'SEN', pulled: true };
 const closing: FeedItem = { id: 'feed:closing', t: 100, status: 'new', kind: 'closing', closeT: 180, states: [] };
-const rival: FeedItem = { id: 'feed:rival', t: 90, status: 'new', kind: 'rival', contestId: contest.id, cand: 0, network: 'North News', tier: 'SEN' };
 const tooClose: FeedItem = { id: 'feed:close', t: 80, status: 'new', kind: 'tooClose', contestId: contest.id, tier: 'SEN' };
 const event: NightEvent = { id: 'event:flip', t: 70, kind: 'flip', headline: 'REPUBLICAN PICKUP', detail: 'A seat changes hands.', contestId: contest.id, state: contest.state };
 const vote: NightEvent = { id: 'event:vote', t: 60, kind: 'voteDrop', headline: 'VOTE DROP', detail: 'A large batch of votes arrived.', contestId: contest.id };
@@ -23,8 +22,7 @@ const entries: InboxEntry[] = [
   { id: call.id, t: call.t, channel: 'desk', read: false, done: false, feed: call },
   { id: retraction.id, t: retraction.t, channel: 'desk', read: false, done: false, feed: retraction },
   { id: closing.id, t: closing.t, channel: 'polls', read: true, done: false, feed: closing },
-  { id: rival.id, t: rival.t, channel: 'rivals', read: false, done: false, feed: rival },
-  { id: tooClose.id, t: tooClose.t, channel: 'rivals', read: false, done: false, feed: tooClose },
+  { id: tooClose.id, t: tooClose.t, channel: 'desk', read: false, done: false, feed: tooClose },
   { id: event.id, t: event.t, channel: 'events', read: true, done: false, event },
   { id: vote.id, t: vote.t, channel: 'votes', read: true, done: false, event: vote },
   { id: deskFlag.id, t: deskFlag.t, channel: 'desk', read: false, done: false, event: deskFlag },
@@ -34,15 +32,15 @@ const noop = () => {};
 const render = (props: Partial<React.ComponentProps<typeof BroadcasterInbox>> = {}) => renderToStaticMarkup(<BroadcasterInbox game={game} year={2024} station="Harbor Eleven" entries={entries} onRead={noop} onCue={noop} onSkip={noop} onPin={noop} onCutRace={noop} {...props} />);
 
 const markup = render({ heldCloseT: closing.closeT });
-ok(['All', 'Desk', 'Events', 'Votes', 'Rivals', 'Polls'].every(label => markup.includes(`>${label} <span`)), 'all channel tabs render with unread counts');
-ok(markup.includes('All <span>5</span>') && markup.includes('Desk <span>3</span>') && markup.includes('Rivals <span>2</span>'), 'tabs show the unread count for each stream');
+ok(['All', 'Desk', 'Events', 'Votes', 'Polls'].every(label => markup.includes(`>${label} <span`)), 'all channel tabs render with unread counts');
+ok(markup.includes('All <span>4</span>') && markup.includes('Desk <span>4</span>') && !markup.includes('Rival'), 'tabs show the unread count for each stream');
 ok(markup.includes('Mark all read') && markup.includes('Unread only'), 'read controls render');
 ok(markup.includes('Ready projection') && markup.includes('Ready crawl line') && markup.includes('Ready lower third') && markup.includes('Ready race') && markup.includes('Pin race') && markup.includes('Skip'), 'new calls offer their fitting graphics and controls');
 ok(!markup.includes('Ready projection (alert card first)'), 'House calls offer the projection without a separate alert card option');
 ok(markup.includes('Ready correction') && markup.includes('crawl only'), 'pulled calls offer correction and crawl');
 ok(markup.includes('Ready countdown (polls close at :00)') && markup.includes('Ready Just closed board'), 'held closings offer a live countdown and the closing board');
 ok(render().includes('Ready preview'), 'an upcoming closing offers a clock-neutral preview');
-ok(markup.includes('Ready banner') && markup.includes('Dismiss'), 'rival and too-close items offer alert actions');
+ok(markup.includes('Ready banner') && markup.includes('Dismiss'), 'too-close items offer alert actions');
 ok(markup.includes('Ready card') && markup.includes('Ready state roundup') && markup.includes('REPUBLICAN PICKUP'), 'night events offer event graphics and state boards');
 ok(markup.includes('BATCH') || markup.includes('Ready N as one card'), 'House calls offer batch cueing');
 const doneRow = markup.match(/<li class="bix-entry[^\"]*is-done[^\"]*"[\s\S]*?<\/li>/)?.[0] ?? '';

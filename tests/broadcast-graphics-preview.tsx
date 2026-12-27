@@ -10,14 +10,70 @@ import { Ticker } from '../src/ui/BroadcasterParts';
 import { nextClosing } from '../src/ui/observer-rundown-slides';
 import { boardData, boardOffered } from '../src/ui/broadcast-graphics';
 import { BOARD_LABEL, type BoardKind, type NightEvent } from '../src/ui/broadcast-graphics-types';
+// The same stylesheets, in the same order, as the app (src/main.tsx then App.tsx), or the pictures lie.
+import '../src/ui/election-bulletins.css';
 import '../src/ui/styles.css';
 import '../src/ui/desk-theme.css';
 import '../src/ui/dark-mode.css';
+import '../src/ui/maps.css';
+import '../src/ui/lab.css';
+import '../src/ui/contingent.css';
+import '../src/ui/tutorial.css';
 import '../src/ui/broadcast.css';
+import '../src/ui/chamber.css';
+import '../src/ui/house-graphic.css';
+import '../src/ui/presidential-totals.css';
+import '../src/ui/call-graphic.css';
+import '../src/ui/state-call-projection.css';
+import '../src/ui/presidential-projection.css';
+import '../src/ui/local-music.css';
+import '../src/ui/desktop-updates.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-700.css';
+import '../src/ui/studio-command.css';
+import '../src/ui/bcr-studio-chrome.css';
+import '../src/ui/bcr-studio-maps.css';
+import '../src/ui/bcr-studio-chyrons.css';
+import '../src/ui/bcr-studio-projections.css';
+import '../src/ui/bcr-studio-delegates.css';
+import '../src/ui/studio-boards-base.css';
+import '../src/ui/studio-boards-primary.css';
+import '../src/ui/studio-boards-calls.css';
+import '../src/ui/studio-boards-projections.css';
+import '../src/ui/onair-race.css';
+import '../src/ui/onair-primary.css';
+import '../src/ui/onair-cards.css';
+import '../src/ui/onair-polish.css';
+import '../src/ui/sc-menus-common.css';
+import '../src/ui/sc-setup.css';
+import '../src/ui/sc-lobby.css';
+import '../src/ui/sc-rooms.css';
+import '../src/ui/sc-settings.css';
+import '../src/ui/sc-tutorial.css';
+import '../src/ui/sc-dialogs.css';
+import '../src/ui/bcr-shortcuts.css';
+import '../src/ui/studio.css';
+import '../src/ui/primary.css';
+import '../src/ui/cycle.css';
+import '../src/ui/primary-projection.css';
 import '../src/ui/observer.css';
+import '../src/ui/observer-opening.css';
+import '../src/ui/house-call-projection.css';
 import '../src/ui/broadcaster.css';
 import '../src/ui/broadcast-boards.css';
 import '../src/ui/event-cards.css';
+import '../src/ui/bcr-graphics-library.css';
+import '../src/ui/bcr-inbox.css';
+import '../src/ui/bcr-prep-view.css';
+import '../src/ui/bcr-poll-closings-panel.css';
+import '../src/ui/broadcaster-finale.css';
+import '../src/ui/broadcast-output.css';
 
 const options = {
   seed: 'BCR-GRAPHICS-PREVIEW', network: 'Prairie Signal',
@@ -95,10 +151,10 @@ function FixtureLowerThird() {
   </>;
 }
 
-function Pair({ name, children }: { name: string; children: ReactNode }) {
+function Pair({ name, children }: { name: string; children: ReactNode | ((bars: boolean) => ReactNode) }) {
   return <section>
     <h2>{name}</h2>
-    <div className="fixture-pair">{[900, 690].map(height => <Stage key={height} height={height}>{children}</Stage>)}</div>
+    <div className="fixture-pair">{[900, 690].map(height => <Stage key={height} height={height}>{typeof children === 'function' ? children(height === 690) : children}</Stage>)}</div>
   </section>;
 }
 
@@ -111,7 +167,7 @@ function Preview() {
       const source = empty ? opening : game;
       const board = boardData(kind, source, source, { contestId: source.contests.find(c => c.state === 'CA' && c.kind === 'PRES')?.id, state: 'CA', watchlist: empty ? [] : watched });
       return <Pair key={`${kind}:${empty}`} name={`${BOARD_LABEL[kind]}${empty ? ' before the first call' : ''}`}>
-        <BoardGraphic board={board} station={station} year={year} />
+        {bars => <BoardGraphic board={board} station={station} year={year} bars={bars} />}
       </Pair>;
     })}
     {events.map(event => <Pair key={event.kind} name={event.headline}>

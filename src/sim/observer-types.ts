@@ -22,8 +22,6 @@ export type ObserverEvent =
   | { id: string; t: number; kind: 'pollsClosing'; units: string[]; weight: number }
   | { id: string; t: number; kind: 'deskCall'; contestId: string; cand: number; tier: ObserverTier; first: boolean; confidence: number }
   | { id: string; t: number; kind: 'deskRetraction'; contestId: string; cand: number; tier: ObserverTier }
-  | { id: string; t: number; kind: 'rivalCall'; contestId: string; cand: number; network: string; tier: ObserverTier }
-  | { id: string; t: number; kind: 'raceTooClose'; contestId: string; tier: ObserverTier }
   | { id: string; t: number; kind: 'deskTooClose'; contestId: string };
 
 /** What the desk knows about one contest at one moment. Must contain nothing derived from final votes. */

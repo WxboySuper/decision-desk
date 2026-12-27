@@ -11,8 +11,6 @@ const kindForEvent: Record<ObserverEvent['kind'], TickerItem['kind']> = {
   deskRetraction: 'retraction',
   pollsCountdown: 'closing',
   pollsClosing: 'closing',
-  rivalCall: 'rival',
-  raceTooClose: 'close-race',
   deskTooClose: 'close-race',
 };
 
@@ -38,13 +36,9 @@ export function tickerForEvent(game: Game, event: ObserverEvent, station: string
     if (event.kind === 'deskCall') {
       const winner = contest.cands[event.cand];
       if (!winner) return null;
-      text = `${station} PROJECTS: ${winner.name} wins ${contest.title}${event.first ? ' - first to call' : ''}`;
+      text = `${station} PROJECTS: ${winner.name} wins ${contest.title}`;
     } else if (event.kind === 'deskRetraction') {
       text = `${station} RETRACTS its projection in ${contest.title}`;
-    } else if (event.kind === 'rivalCall') {
-      const winner = contest.cands[event.cand];
-      if (!winner) return null;
-      text = `${event.network} also projects ${winner.name} in ${contest.title}`;
     } else {
       text = `TOO CLOSE TO CALL: ${contest.title}`;
     }

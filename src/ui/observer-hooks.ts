@@ -24,9 +24,7 @@ export function mapObserverFeedEvents(
     if (!item) continue;
     items.push(item);
     if (!item.text) continue;
-    if (e.kind === 'deskCall' && e.first) banners.push(bannerFor(e.id, 'FIRST TO CALL', item.text, 'first', now));
-    else if (e.kind === 'rivalCall') banners.push(bannerFor(e.id, 'RIVAL CALL', item.text, 'rival', now));
-    else if (e.kind === 'raceTooClose') banners.push(bannerFor(e.id, 'TOO CLOSE', item.text, 'close', now));
+    if (e.kind === 'deskCall' && e.first) banners.push(bannerFor(e.id, 'PROJECTION', item.text, 'first', now));
   }
   return { items, banners };
 }
