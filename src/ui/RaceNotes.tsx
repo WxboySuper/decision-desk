@@ -7,7 +7,16 @@ import { addNote, deleteNote, hasMark, MARKS, toggleMark, useRaceNotes } from '.
 import { markSeen } from './race-seen';
 import { useGameVersion } from './store';
 
-/** Lab prototype: marks and timestamped notes for one race, shown in the race analysis drawer. */
+/** One toggle per label. The race list and the race panels share these, so they always agree. */
+export function MarkChips({ game, c }: { game: Game; c: Contest }) {
+  const notes = useRaceNotes(game);
+  return <>{MARKS.map(mark => {
+    const on = hasMark(notes, c.id, mark.kind);
+    return <button key={mark.kind} type="button" className={`mark-chip ${mark.kind}` + (on ? ' on' : '')} aria-pressed={on} title={mark.hint} onClick={() => toggleMark(game, c, mark.kind)}>{mark.label}</button>;
+  })}</>;
+}
+
+/** Labels and timestamped notes for one race, shown in the race analysis panels. */
 export function RaceNotes({ game, c }: { game: Game; c: Contest }) {
   const version = useGameVersion(game);
   // The race analysis drawer is open on this race, so it counts as looked at.
@@ -22,10 +31,7 @@ export function RaceNotes({ game, c }: { game: Game; c: Contest }) {
     <section className="race-notes" aria-label="My marks and notes">
       <div className="race-notes-marks" role="group" aria-label="Mark this race">
         <button type="button" className={'mark-chip watch' + (starred ? ' on' : '')} aria-pressed={starred} title="Watching" onClick={() => game.toggleStar(c.id)}>★ Watching</button>
-        {MARKS.map(mark => {
-          const on = hasMark(notes, c.id, mark.kind);
-          return <button key={mark.kind} type="button" className={`mark-chip ${mark.kind}` + (on ? ' on' : '')} aria-pressed={on} title={mark.hint} onClick={() => toggleMark(game, c, mark.kind)}>{mark.label}</button>;
-        })}
+        <MarkChips game={game} c={c} />
       </div>
       <div className="race-notes-add">
         <textarea aria-label="Add a note" rows={2} maxLength={600} placeholder={`Note at ${fmtClock(game.t, year)} · ${fmtPct(c.pctIn, 0)} in…`} value={draft}

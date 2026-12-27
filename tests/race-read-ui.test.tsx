@@ -38,6 +38,8 @@ const withMarks = render(<LiveSidebar game={game} side="right" reads marks={{ [m
 ok(withMarks.includes('class="mark-dot almost'), 'the reads list still shows each race\'s marks');
 ok((withReads.match(/badge race-desk-status|badge called/g) ?? []).length === rowCount(withReads), 'every row keeps its desk status beside the reads');
 ok(!withReads.includes('badge rival'), 'the broadcast list names no rival calls');
+ok((plain.match(/class="live-row-label"/g) ?? []).length === rowCount(plain), 'every row in a normal game can be labelled from the list');
+ok(!withMarks.includes('live-row-label'), 'the broadcast list with desk labels offers no label editing');
 const custom = render(<LiveSidebar game={game} side="right" reads statusFor={() => ({ label: 'Desk called · not aired', detail: 'd', tone: '#ffd664' })} />);
 ok(custom.includes('Desk called · not aired'), 'a supplied status shows beside the reads');
 ok(/class="race-read-chip tone-[a-z]+" title="[^"]+"/.test(withReads), 'each chip has its reason on hover');

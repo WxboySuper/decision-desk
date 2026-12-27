@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'Label races from the list', items: ['Press Label on any race to add or remove Close race, Long haul and the other labels, including on primary nights.'] },
   { title: 'County results cards', items: ['Click a county on a broadcast state map to see its vote, what is still out and how it compares with 2024.'] },
   { title: 'Race list status is back', items: ['The control room race list shows Too early to call, Ready and your marks again, along with the race facts.'] },
   { title: 'Run primary night from the keyboard', items: ['Press ? on the primary desk to see the keys. A number picks a candidate and Enter confirms the call.'] },

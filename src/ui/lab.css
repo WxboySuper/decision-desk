@@ -50,9 +50,9 @@
 .live-sidebar-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .live-sidebar select, .live-sidebar input { width: 100%; min-width: 0; box-sizing: border-box; padding: 5px 7px; border: 1px solid #3a4757; border-radius: 4px; background: #182130; color: inherit; font: inherit; }
 .live-sidebar-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1 1 auto; min-height: 0; }
-.live-row { display: flex; align-items: stretch; border-bottom: 1px solid #1d2733; }
+.live-row { display: flex; flex-wrap: wrap; align-items: stretch; border-bottom: 1px solid #1d2733; }
 .live-row.sel { background: #17324a; box-shadow: inset 3px 0 0 #4b9fd0; }
-.live-row-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; padding: 8px 4px 8px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.live-row-main { flex: 1 1 0; min-width: 0; display: grid; gap: 3px; padding: 8px 4px 8px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .live-row-main:hover { background: #162231; }
 .live-row.sel .live-row-main:hover { background: transparent; }
 .live-row-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -64,13 +64,16 @@
 .live-row-model { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
 .live-row .star { flex: 0 0 32px; border: 0; background: none; color: #5b6674; font-size: 15px; cursor: pointer; }
 .live-row .star.on { color: #f1d552; }
+.live-row .live-row-label { align-self: center; margin-right: 8px; padding: 3px 7px; border: 1px solid #4b5766; border-radius: 5px; background: none; color: inherit; font: inherit; font-size: 11px; cursor: pointer; }
+.live-row .live-row-label:hover, .live-row .live-row-label.on { border-color: #4b9fd0; background: rgba(75, 159, 208, 0.22); }
+.live-row-labels { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 12px 10px; }
 .live-empty { padding: 14px 12px; }
 .live-more { margin: 8px 12px; }
 #root button.live-more { background: transparent; color: inherit; border: 1px solid currentColor; }
 @media (max-width: 1000px) { .live-sidebar { flex-basis: 280px; width: 280px; } }
 
 /* Lab prototype: race marks and timestamped notes. */
-.race-notes { margin: 8px 0 12px; padding: 10px 12px; border: 1px solid #2a3544; border-radius: 6px; background: rgba(20, 28, 40, 0.6); display: grid; gap: 8px; }
+.race-notes { margin: 8px 0 12px; padding: 10px 12px; border: 1px solid rgba(127, 127, 127, 0.35); border-radius: 6px; background: rgba(127, 127, 127, 0.07); display: grid; gap: 8px; }
 .race-notes-marks { display: flex; flex-wrap: wrap; gap: 6px; }
 .mark-chip { padding: 3px 10px; border: 1px solid #4b5766; border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
 .mark-chip:hover { background: rgba(255, 255, 255, 0.07); }
@@ -82,7 +85,7 @@
 .mark-chip.waiting.on, .mark-dot.waiting { background: #ffb36b; border-color: #ffb36b; }
 .mark-chip.doubt.on, .mark-dot.doubt { background: #ff8a8a; border-color: #ff8a8a; }
 .race-notes-add { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: end; }
-.race-notes-add textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 6px 8px; border: 1px solid #3a4757; border-radius: 4px; background: #182130; color: inherit; font: inherit; font-size: 13px; }
+.race-notes-add textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 6px 8px; border: 1px solid #3a4757; border-radius: 4px; background: transparent; color: inherit; font: inherit; font-size: 13px; }
 .race-notes-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 220px; overflow-y: auto; }
 .race-notes-list li { padding: 6px 8px; border-left: 3px solid #4b9fd0; background: rgba(255, 255, 255, 0.04); border-radius: 0 4px 4px 0; }
 .race-notes-meta { display: flex; align-items: baseline; gap: 8px; font-size: 11px; color: #9fb0c2; }
@@ -97,6 +100,7 @@
 .live-new.unread { font-weight: 800; background: #ffd24a; color: #1b1500; }
 .live-new.read { font-weight: 400; background: transparent; color: #d9c06a; border-color: #6b5d2a; }
 
+.mark-chip.surprise.on, .mark-dot.surprise { background: #ffe066; border-color: #ffe066; }
 .mark-chip.flip.on, .mark-dot.flip { background: #ff8f8f; border-color: #ff8f8f; }
 .mark-chip.eday.on, .mark-dot.eday { background: #8fc8ff; border-color: #8fc8ff; }
 .mark-chip.counties.on, .mark-dot.counties { background: #c9b6ff; border-color: #c9b6ff; }
