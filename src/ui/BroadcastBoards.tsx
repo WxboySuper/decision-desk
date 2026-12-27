@@ -115,7 +115,7 @@ function PickupList({ rows, year }: { rows: PickupRow[]; year: number }) {
 }
 
 function BalanceFooter({ callsAired, pickups }: { callsAired: number; pickups: { D: number; R: number } }) {
-  return <div className="bb-summary-footer"><span>{callsAired} CALLS AIRED</span><b style={partyStyle('D')}>D PICKUPS <strong>+{pickups.D}</strong></b><b style={partyStyle('R')}>R PICKUPS <strong>+{pickups.R}</strong></b></div>;
+  return <div className="bb-summary-footer"><span>{callsAired} {callsAired === 1 ? 'CALL' : 'CALLS'} AIRED</span><b style={partyStyle('D')}>D PICKUPS <strong>+{pickups.D}</strong></b><b style={partyStyle('R')}>R PICKUPS <strong>+{pickups.R}</strong></b></div>;
 }
 
 /** The seat majority line. The Senate line sits at 51: 50 seats with the tiebreaker is 51 to be sure of control. */

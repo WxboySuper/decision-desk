@@ -379,7 +379,7 @@
 #root .bb-restyled .bb-stand-side { display: flex; flex-direction: column; gap: calc(.4 * var(--graphic-unit)); min-width: 0; }
 #root .bb-restyled .bb-stand-side > span { font-size: calc(2.4 * var(--graphic-unit)); color: var(--bb-blue-text); }
 #root .bb-restyled .bb-stand-side[data-party="R"] > span { color: var(--bb-red-text); }
-#root .bb-restyled .bb-stand-side > b { font-size: calc(13 * var(--graphic-unit)); line-height: .92; color: var(--bb-ink); }
+#root .bb-restyled .bb-stand-side > b { font-size: calc(10 * var(--graphic-unit)); line-height: .9; color: var(--bb-ink); }
 #root .bb-restyled .bb-stand-side > em { font-style: normal; font-size: calc(2.2 * var(--graphic-unit)); color: var(--bb-soft); }
 #root .bb-restyled .bb-stand-side-r { text-align: right; align-items: flex-end; }
 #root .bb-restyled .bb-stand-centre { display: flex; flex-direction: column; align-items: center; gap: calc(1.6 * var(--graphic-unit)); text-align: center; }
