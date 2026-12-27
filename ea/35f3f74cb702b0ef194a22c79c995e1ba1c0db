@@ -1,0 +1,21 @@
+src/ui/BroadcastBoards.tsx
+  s_55a6ce4d6e8c2d::t_83a60caaf9d272 118
+src/ui/broadcast-boards.css
+  s_55a6ce4d6e8c2d::t_f7472c2f78d0c9 382
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ea35f3f74cb702b0ef194a22c79c995e1ba1c0db",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
