@@ -3,7 +3,7 @@ import { outstanding, type Game } from '../sim/engine';
 import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
 import { partyOf } from '../shared/primary-schedule';
-import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
+import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, RivalCallsData, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
 import type { Shot } from './broadcaster-types';
 import { deskMarkReason, type DeskMarks } from './desk-marks';
 import { MARKS } from './race-notes';
@@ -555,6 +555,33 @@ export function countyVote(c?: Contest) {
   return { title: title(c).replace(/\s*\u2014\s*/g, ' '), rows: rows.sort((a, b) => b.remaining - a.remaining).slice(0, 10) };
 }
 
+/** What the other networks have called so far, beside when the desk's own call aired. Latest rival call first. */
+export function rivalCallsData(onAir: GameView, airedTimes?: ReadonlyMap<string, number>): RivalCallsData {
+  const networks = onAir.scenario.rivals.map(rival => ({ name: rival.name, calls: 0, ahead: 0, behind: 0 }));
+  const rows: (RivalCallsData['rows'][number] & { latest: number })[] = [];
+  for (const contest of onAir.contests) {
+    const made = networks.map((_, i) => { const call = contest.rivalCalls[i]; return call && call.t <= onAir.t ? call : null; });
+    if (!made.some(Boolean)) continue;
+    const call = callFor(onAir, contest);
+    const ours = call ? airedTimes?.get(contest.id) ?? call.t : null;
+    const first = made.filter(entry => !!entry).sort((a, b) => a.t - b.t)[0]!;
+    const picked = call?.cand ?? first.cand;
+    const theirs = made.map((entry, i) => {
+      if (!entry) return null;
+      const network = networks[i]!;
+      network.calls++;
+      if (entry.cand !== picked) return { t: entry.t, other: contest.cands[entry.cand]?.last ?? '' };
+      if (ours !== null && ours < entry.t) network.ahead++;
+      if (ours !== null && ours > entry.t) network.behind++;
+      return { t: entry.t };
+    });
+    rows.push({ contestId: contest.id, title: contest.kind === 'HOU' || contest.kind === 'PRES_CD' ? contest.label : `${contest.stateName} ${kindLabel(contest.kind)}`, pick: contest.cands[picked]?.last ?? '', party: party(contest.cands[picked]?.party),
+      ours, theirs, latest: Math.max(...made.map(entry => entry?.t ?? -Infinity)) });
+  }
+  rows.sort((a, b) => b.latest - a.latest || a.contestId.localeCompare(b.contestId));
+  return { networks, rows: rows.map(({ latest: _latest, ...row }) => row) };
+}
+
 export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { contestId?: string; watchlist?: string[]; deskWatch?: string[]; state?: string; fromT?: number; closeT?: number; office?: Chamber; tonight?: boolean; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {
   const { office } = opts;
   // The auto feed on a primary night: race rows come from tonight's primaries, and no later night is previewed.
@@ -577,6 +604,7 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
       return { kind, data: only ? { ...data, next: null } : data };
     }
     case 'watchlist': return { kind, office, data: watchlist(game, onAir, onlyIds(opts.watchlist ?? []), onlyIds(opts.deskWatch ?? []), office) };
+    case 'rivalCalls': return { kind, data: rivalCallsData(onAir, opts.airedTimes) };
     case 'countyVote': return { kind, data: countyVote(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'stateRoundup': return { kind, data: stateRoundup(scoped(game), onAir, opts.state ?? closestRaces(game, onAir, 1, undefined, only).rows[0]?.state ?? '') };
   }
