@@ -14,7 +14,7 @@ import { HousePanel } from './HousePanel';
 import { Overview } from './Overview';
 import { RaceBoard } from './RaceBoard';
 import { CallPanel, RaceDetail } from './RaceDetail';
-import { fmtPct } from './format';
+import { fmtCounted } from './format';
 import { presidentialStatus } from './contingent';
 import { Scoreboard } from './Scoreboard';
 import { Setup } from './Setup';
@@ -245,7 +245,7 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
   ];
   const raceDesk = view !== 'broadcast' && view !== 'scoreboard';
   const selectedContest = selected ? game.byId.get(selected) : null;
-  const dockStatus = (c: NonNullable<typeof selectedContest>) => activeCall(game, c) ? 'Called' : mp?.staged.has(c.id) ? 'Staged' : game.t < c.closeT ? 'Polls open' : c.total ? `${fmtPct(c.pctIn, 0)} counted` : 'Awaiting returns';
+  const dockStatus = (c: NonNullable<typeof selectedContest>) => activeCall(game, c) ? 'Called' : mp?.staged.has(c.id) ? 'Staged' : game.t < c.closeT ? 'Polls open' : c.total ? `${fmtCounted(c.pctIn)} counted` : 'Awaiting returns';
   const readyCount = sc.assist === 'veteran' ? 0 : game.contests.filter(c => game.t >= c.closeT && c.total > 0 && c.model && c.model.p >= .97 && !activeCall(game, c)).length;
 
   return (

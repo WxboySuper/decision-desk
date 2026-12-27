@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { Game } from '../sim/engine';
 import { AccessibleDialog } from './AccessibleDialog';
-import { fmtClock, fmtPct, partyColor } from './format';
+import { fmtClock, fmtCounted, partyColor } from './format';
 import { useUi } from './store';
 import { biggestDrops, TypeBadge } from './VoteFlow';
 import { buildElectionBulletin, type ElectionBulletin } from './election-bulletins';
@@ -249,7 +249,7 @@ export function TurnReportModal({ game, watermark, onContinue, onViewClosings }:
 
         <div className="mfoot">
           <span className="muted small" style={{ marginRight: 'auto' }}>
-            {mp ? 'The next turn timer is already running. ' : ''}Press Enter to continue · {fmtPct(counted, 0)} of all expected votes counted
+            {mp ? 'The next turn timer is already running. ' : ''}Press Enter to continue · {fmtCounted(counted)} of all expected votes counted
           </span>
           <button type="button" className="btn primary" ref={continueButton} onClick={onContinue}>
             Continue to turn {r.turn + 1} ▶
