@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_bb1ea22e8eac86 12
+src/ui/Broadcast.tsx
+  s_55a6ce4d6e8c2d::t_451edb27c43c5b 113
+src/ui/CountyCard.tsx
+  s_55a6ce4d6e8c2d::t_824dfa7c8ac440 1-37
+src/ui/GeoMap.tsx
+  s_55a6ce4d6e8c2d::t_c1e1aab53478f8 9-10,134,137,142,180-181,289,442,526
+src/ui/broadcast.css
+  s_55a6ce4d6e8c2d::t_c62c82210b8da8 61-75
+src/ui/county-card.ts
+  s_55a6ce4d6e8c2d::t_9fd951495dc434 1-39
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_e40cf9399f31f7 3
+tests/county-card.test.ts
+  s_55a6ce4d6e8c2d::t_a35344bf81b813 1-27
+tests/suites.json
+  s_55a6ce4d6e8c2d::t_8535479dc0b17f 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7e847347e3939d11177314d9e9f0ea0b4d81e8e2",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
