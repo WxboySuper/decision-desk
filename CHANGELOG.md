@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: the turn recap keeps its Continue button in view on a 1440x900 screen when the vote drops table is long. (#180)
+
 ### Changed
 - Dev builds are released on a timer, every 6 hours when something has changed, instead of after every merge.
 
