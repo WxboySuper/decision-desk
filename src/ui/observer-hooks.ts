@@ -54,6 +54,7 @@ export function useObserverAudio({
 }) {
   const musicMuted = useSyncExternalStore(observerScore.subscribe, observerScore.isMusicMuted, observerScore.isMusicMuted);
   const sfxMuted = useSyncExternalStore(observerScore.subscribe, observerScore.isSfxMuted, observerScore.isSfxMuted);
+  const sfxVolume = useSyncExternalStore(observerScore.subscribe, observerScore.getSfxVolume, observerScore.getSfxVolume);
 
   useEffect(() => {
     const go = () => { void observerScore.start(); };
@@ -86,7 +87,8 @@ export function useObserverAudio({
 
   const toggleMusic = useCallback(() => observerScore.setMusicMuted(!observerScore.isMusicMuted()), []);
   const toggleSfx = useCallback(() => observerScore.setSfxMuted(!observerScore.isSfxMuted()), []);
-  return { musicMuted, sfxMuted, toggleMusic, toggleSfx };
+  const setSfxVolume = useCallback((volume: number) => observerScore.setSfxVolume(volume), []);
+  return { musicMuted, sfxMuted, sfxVolume, setSfxVolume, toggleMusic, toggleSfx };
 }
 
 /** Handles Space (play/pause) and 1-9 (playback speed) shortcuts when not typing or disabled. */

@@ -1211,6 +1211,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
   // ── Score, keys ────────────────────────────────────────────────────────────────────────────────────────────
   const [musicOn, setMusicOn] = useState(false);
   const [soundsOn, setSoundsOn] = useState(() => !observerScore.isSfxMuted());
+  const [sfxVolume, setSfxVolume] = useState(() => observerScore.getSfxVolume());
   const [chimeOn, setChimeOn] = useState(() => {
     try { return localStorage.getItem('decision-desk:broadcaster:notification-chime') !== 'false'; }
     catch { return true; }
@@ -2002,6 +2003,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
               <details><summary>Sound</summary>
                 <label className="bcr-sound"><input type="checkbox" checked={musicOn} onChange={e => { setMusicOn(e.target.checked); observerScore.setMusicMuted(!e.target.checked); }} /> Built-in music</label>
                 <label className="bcr-sound"><input type="checkbox" checked={soundsOn} onChange={e => { setSoundsOn(e.target.checked); observerScore.setSfxMuted(!e.target.checked); }} /> Sound effects</label>
+                <label className="bcr-sound">Sound effects volume <input aria-label="Sound effects volume" type="range" min="0" max="1" step="0.01" value={sfxVolume} onChange={e => { const volume = Number(e.target.value); setSfxVolume(volume); observerScore.setSfxVolume(volume); }} /></label>
                 <label className="bcr-sound"><input type="checkbox" checked={chimeOn} onChange={e => setChimeOn(e.target.checked)} /> Notification chime</label>
               </details>
               {!link && !noCrew && <button type="button" className="btn" title="Start this night as a shared broadcast: invite a crew (graphics, producer, anchor, desk) and viewers" onClick={() => {

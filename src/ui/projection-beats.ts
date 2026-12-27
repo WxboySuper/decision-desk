@@ -10,12 +10,12 @@ export const PROJECTION_BEATS = {
   /** Winner reveal: a hard cut onto the party colour, name and mark. Matches the recording's slam. */
   slamMs: 1970,
   /** First and second supporting facts (vote share, then margin). */
-  factOneMs: 2830,
-  factTwoMs: 3270,
+  factOneMs: 5660,
+  factTwoMs: 6540,
   /** Chord: the picture hands off to the results layout. */
-  resultsMs: 3700,
+  resultsMs: 7400,
   /** Results have settled; the projection ends and the race results picture stays on air. */
-  settledMs: 6600,
+  settledMs: 12000,
   /** House districts: the camera moves to the seat while the map is still neutral. */
   zoomMs: 1000,
   zoomDurationMs: 650,

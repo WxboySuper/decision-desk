@@ -22,6 +22,8 @@ export interface ObserverShellProps {
   wipePhase: WipePhase;
   musicMuted: boolean;
   sfxMuted: boolean;
+  sfxVolume: number;
+  onSfxVolume: (volume: number) => void;
   onToggleMusic: () => void;
   onToggleSfx: () => void;
   banners: ChyronBanner[];
@@ -49,6 +51,8 @@ export function ObserverShell({
   wipePhase,
   musicMuted,
   sfxMuted,
+  sfxVolume,
+  onSfxVolume,
   onToggleMusic,
   onToggleSfx,
   banners,
@@ -106,6 +110,7 @@ export function ObserverShell({
             {headerControls}
             <button type="button" className="btn ghost" aria-pressed={!musicMuted} onClick={onToggleMusic} aria-label={musicMuted ? 'Turn music on' : 'Mute music'} title={musicMuted ? 'Music off' : 'Music on'}>{musicMuted ? '♪̸' : '♪'}</button>
             <button type="button" className="btn ghost" aria-pressed={!sfxMuted} onClick={onToggleSfx} aria-label={sfxMuted ? 'Turn sound effects on' : 'Mute sound effects'} title={sfxMuted ? 'Sound effects off' : 'Sound effects on (calls, projections, poll closings)'}>{sfxMuted ? '🔕' : '🔔'}</button>
+            <input aria-label="Sound effects volume" title={`Sound effects volume: ${Math.round(sfxVolume * 100)}%`} type="range" min="0" max="1" step="0.01" value={sfxVolume} onChange={event => onSfxVolume(Number(event.target.value))} />
             {headerActions}
             <button type="button" className="btn ghost" onClick={fullscreen} aria-label="Full screen">⛶</button>
             <button type="button" className="btn ghost" onClick={() => { if (confirm('Leave this broadcast?')) onNew(); }}>Leave</button>

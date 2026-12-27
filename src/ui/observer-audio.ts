@@ -15,6 +15,8 @@ type StingerKind = 'call' | 'president' | 'retraction' | 'closing' | 'notificati
 const LEGACY_KEY = 'decision-desk:audio:observer-muted';
 const MUSIC_KEY = 'decision-desk:audio:observer-music-muted';
 const SFX_KEY = 'decision-desk:audio:observer-sfx-muted';
+const SFX_VOLUME_KEY = 'decision-desk:audio:observer-sfx-volume';
+const DEFAULT_SFX_VOLUME = 0.2;
 const readFlag = (key: string, fallback: boolean) => { try { const v = localStorage.getItem(key); return v === null ? fallback : v === 'true'; } catch { return fallback; } };
 const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -25,8 +27,10 @@ export const SCORE_BPM = 104;
 const BED_TRACKS = { news: '/audio/music/news-theme.mp3', dangerous: '/audio/music/dangerous.mp3' } as const;
 type BedId = keyof typeof BED_TRACKS;
 /** The broadcast's projection cue: a finished recording that slams about two seconds in. */
-const PROJECTION_TRACK = '/audio/projection.mp3';
-const PROJECTION_LEVEL = 0.7;
+/** Named cue slots let later recordings replace individual cues without changing event playback. */
+export const CUE_TRACKS = { projection: '/audio/projection.mp3', call: '', president: '', retraction: '', closing: '', notification: '' } as const;
+const PROJECTION_TRACK = CUE_TRACKS.projection;
+const PROJECTION_LEVEL = 1;
 /** The tracks are mastered at different loudness. "News Theme" is the louder file, so it is turned down to sit under the
  *  early night, and "Dangerous" is lifted so the tense stretch is the loudest music of the night. */
 const BED_LEVEL: Record<BedId, number> = { news: 0.38, dangerous: 1.1 };
@@ -99,6 +103,8 @@ export class ObserverScore {
   private ctx: BaseAudioContext | null = null;
   private master: GainNode | null = null;
   private bed: GainNode | null = null;
+  private effects: GainNode | null = null;
+  private activeCue: GainNode | null = null;
   private noiseBuffer: AudioBuffer | null = null;
   private brassWave: PeriodicWave | null = null;
   private reedWave: PeriodicWave | null = null;
@@ -111,6 +117,7 @@ export class ObserverScore {
   private projectionVoice: AudioBufferSourceNode | null = null;
   private musicMuted: boolean;
   private sfxMuted: boolean;
+  private sfxVolume: number;
   private ducks = 0;
   private externalMusic = false;
   private intensity = 0.6;
@@ -121,6 +128,10 @@ export class ObserverScore {
     const legacy = readFlag(LEGACY_KEY, false);
     this.musicMuted = readFlag(MUSIC_KEY, legacy);
     this.sfxMuted = readFlag(SFX_KEY, legacy);
+    try {
+      const stored = Number(localStorage.getItem(SFX_VOLUME_KEY));
+      this.sfxVolume = localStorage.getItem(SFX_VOLUME_KEY) === null ? DEFAULT_SFX_VOLUME : Math.max(0, Math.min(1, stored));
+    } catch { this.sfxVolume = DEFAULT_SFX_VOLUME; }
   }
 
   subscribe = (fn: () => void) => { this.listeners.add(fn); return () => { this.listeners.delete(fn); }; };
@@ -131,6 +142,7 @@ export class ObserverScore {
   setExternalMusic(active: boolean) { this.externalMusic = active; if (!active && this.ctx && !this.musicMuted) void this.loadBed(); this.syncBed(); this.applyGain(); }
   /** Stingers and cues for calls, 270, retractions and poll closings. */
   isSfxMuted = () => this.sfxMuted;
+  getSfxVolume = () => this.sfxVolume;
   private emit() { this.listeners.forEach(fn => fn()); }
 
   setMusicMuted(muted: boolean) {
@@ -148,6 +160,13 @@ export class ObserverScore {
     try { localStorage.setItem(SFX_KEY, String(muted)); } catch { /* the session still works */ }
     this.applyGain();
     if (!muted) void this.start();
+    this.emit();
+  }
+
+  setSfxVolume(value: number) {
+    this.sfxVolume = Math.max(0, Math.min(1, Number.isFinite(value) ? value : DEFAULT_SFX_VOLUME));
+    try { localStorage.setItem(SFX_VOLUME_KEY, String(this.sfxVolume)); } catch { /* the session still works */ }
+    this.applyGain();
     this.emit();
   }
 
@@ -197,7 +216,7 @@ export class ObserverScore {
     source.buffer = this.projection;
     const gain = ctx.createGain();
     gain.gain.value = PROJECTION_LEVEL;
-    source.connect(gain); gain.connect(ctx.destination);
+    source.connect(gain); gain.connect(this.effects ?? ctx.destination);
     source.start(t);
     this.projectionVoice = source;
     return true;
@@ -206,6 +225,18 @@ export class ObserverScore {
   private stopProjection() {
     try { this.projectionVoice?.stop(); } catch { /* already stopped */ }
     this.projectionVoice = null;
+  }
+
+  /** Stop the current event cue when its graphic leaves the screen. */
+  stopStinger() {
+    const cue = this.activeCue;
+    if (!cue || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    cue.gain.cancelScheduledValues(now);
+    cue.gain.setTargetAtTime(0.0001, now, 0.025);
+    window.setTimeout(() => { try { cue.disconnect(); } catch { /* already disconnected */ } }, 160);
+    this.activeCue = null;
+    this.stopProjection();
   }
 
   /** Make the right track play (looping) and the other fade away; silence it all while the music is off. */
@@ -239,6 +270,7 @@ export class ObserverScore {
     this.ctx = ctx;
     this.master = ctx.createGain();
     this.bed = ctx.createGain();
+    this.effects = ctx.createGain();
     const compressor = ctx.createDynamicsCompressor();
     const tone = ctx.createBiquadFilter();
     tone.type = 'lowpass'; tone.frequency.value = 9500;
@@ -253,6 +285,7 @@ export class ObserverScore {
     }
     hall.buffer = impulse;
     this.bed.connect(this.master);
+    this.effects.connect(this.master);
     this.master.connect(dry); dry.connect(tone);
     this.master.connect(hall); hall.connect(wet); wet.connect(tone);
     // A gentle compressor (the default squashes a full orchestra flat) with make-up gain, so soft and full arrangements differ.
@@ -325,7 +358,7 @@ export class ObserverScore {
     for (const voice of this.bedVoices.values()) { try { voice.source.stop(); } catch { /* already stopped */ } }
     this.bedVoices.clear(); this.bedBuffers.clear(); this.bedLoading = false;
     void (this.ctx as AudioContext | null)?.close?.();
-    this.ctx = null; this.master = null; this.bed = null; this.noiseBuffer = null; this.brassWave = null; this.reedWave = null;
+    this.ctx = null; this.master = null; this.bed = null; this.effects = null; this.activeCue = null; this.noiseBuffer = null; this.brassWave = null; this.reedWave = null;
     this.samplesState = 'idle'; this.banks.clear();
     this.projectionVoice = null; this.projection = null;
   }
@@ -339,7 +372,8 @@ export class ObserverScore {
   private applyGain() {
     if (!this.ctx || !this.master || !this.bed) return;
     const now = this.ctx.currentTime;
-    this.master.gain.setTargetAtTime(this.musicMuted && this.sfxMuted ? 0 : 0.9, now, 0.05);
+    this.master.gain.setTargetAtTime(this.musicMuted ? 0 : 0.9, now, 0.05);
+    this.effects!.gain.setTargetAtTime(this.sfxMuted ? 0 : this.sfxVolume, now, 0.05);
     this.bed.gain.setTargetAtTime(this.musicMuted || this.externalMusic ? 0 : this.ducks > 0 ? 0.14 : 0.5, now, 0.3);
   }
 
@@ -536,11 +570,15 @@ export class ObserverScore {
   stinger(kind: StingerKind, at?: number) {
     const ctx = this.ctx;
     if (!ctx || !this.master || this.sfxMuted) return;
-    this.playStinger(kind, (at ?? ctx.currentTime) + 0.03);
+    this.stopStinger();
+    const cue = ctx.createGain();
+    cue.gain.value = 1;
+    cue.connect(this.effects ?? this.master);
+    this.activeCue = cue;
+    this.playStinger(kind, (at ?? ctx.currentTime) + 0.03, cue);
   }
 
-  private playStinger(kind: StingerKind, t: number) {
-    const out = this.master!;
+  private playStinger(kind: StingerKind, t: number, out: AudioNode) {
     const q = 60 / SCORE_BPM; // a quarter note
     if (kind === 'projection') { if (this.playProjection(t)) return; kind = 'call'; }
     if (kind === 'notification') {

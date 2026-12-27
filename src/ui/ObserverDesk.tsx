@@ -189,6 +189,8 @@ export function ObserverDesk({ game, onNew, onLoadSave, party }: { game: Game; o
       wipePhase={stage.phase}
       musicMuted={audio.musicMuted}
       sfxMuted={audio.sfxMuted}
+      sfxVolume={audio.sfxVolume}
+      onSfxVolume={audio.setSfxVolume}
       onToggleMusic={audio.toggleMusic}
       onToggleSfx={audio.toggleSfx}
       banners={banners}
