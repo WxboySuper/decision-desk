@@ -70,6 +70,7 @@
     "tsx tests/setup-ui.test.tsx",
     "tsx tests/multiplayer-v4.test.ts",
     "tsx tests/primary-ui.test.tsx",
+    "tsx tests/primary-keys.test.ts",
     "tsx tests/primary-guidance.test.tsx",
     "tsx tests/primary-projection.test.tsx",
     "tsx tests/portrait-matte.test.ts",

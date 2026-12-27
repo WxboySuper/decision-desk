@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Added: keyboard shortcuts on the primary decision desk for returns, calls (number then Enter), races, tabs, map and race list. Press ? to see them.
+
 - Fixed: Campaign news no longer reveals how a primary went before the votes are counted.
 
 - Fixed: a primary race graphic now fills its map with that state and its counties, instead of showing it small among its neighbours.

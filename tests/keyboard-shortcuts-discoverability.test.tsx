@@ -8,7 +8,6 @@ const keys = (mode: Parameters<typeof modeShortcuts>[0], room = false) => modeSh
 assert.deepEqual(keys('live'), ['Space', '→', '1–9', 'N', 'V', 'Ctrl/⌘ + S', 'Esc', '?']);
 assert.deepEqual(keys('turn', true), ['Space / Enter', 'V', 'Esc', '?']);
 assert.deepEqual(keys('viewer'), ['Space', '1–9', 'V', 'Ctrl/⌘ + S', 'Esc', '?']);
-assert.deepEqual(keys('primary'), ['V', 'Ctrl/⌘ + S', 'Esc', '?']);
 const html = renderToStaticMarkup(createElement(ShortcutCheatSheet, { open: true, onClose: () => {}, rows: modeShortcuts('viewer') }));
 assert.match(html, /Keyboard shortcuts/);
 assert.match(html, /Playback speed/);

@@ -19,16 +19,23 @@ export function PrimaryToolbar({ game, selected, select, mp, party, raceList, sh
   </div>;
 }
 
-export function PrimaryDecisionDock({ game, contest, mp, paused, call, analyze }: { game:Game; contest?:Contest; mp:MpCtx|null; paused:boolean; call:(index:number)=>void; analyze:()=>void }) {
+/** Whether a call (or a staged room call) can be made on this race right now. */
+export function primaryCanCall(game: Game, contest: Contest | undefined, mp: MpCtx | null, paused: boolean): boolean {
+  if (!contest || paused || game.calls.has(contest.id) || game.t < contest.closeT || contest.total === 0) return false;
+  const order = ranked(contest);
+  if (contest.pctIn === 1 && contest.votes[order[0]] === contest.votes[order[1]]) return false;
+  return !mp || !(mp.spectating || mp.locked || !mp.connected || game.isFinished());
+}
+
+export function PrimaryDecisionDock({ game, contest, mp, paused, call, analyze, armed, cancelArmed }: { game:Game; contest?:Contest; mp:MpCtx|null; paused:boolean; call:(index:number)=>void; analyze:()=>void; armed?: number; cancelArmed?: ()=>void }) {
   const guidance=primaryGuidance(game,contest), recorded=contest&&game.calls.get(contest.id), staged=contest?mp?.staged.get(contest.id):undefined;
   const blocked=paused||!!mp&&(mp.spectating||mp.locked||!mp.connected||game.isFinished());
-  const order=contest?ranked(contest):[];
-  const tiedFinal=!!contest&&contest.pctIn===1&&contest.votes[order[0]]===contest.votes[order[1]];
+  const canCall=primaryCanCall(game,contest,mp,paused);
   if (mp && game.isFinished() && !recorded) { guidance.label='Season complete'; guidance.detail='Review the final delegate standings and your network’s score.'; }
   return <section className="primary-call-controls" aria-label="Make a primary call">
     <div className="primary-decision-state"><small>{recorded?'YOUR CALL':'YOUR DECISION'}</small><b>{contest?.stateName??'National overview'}</b><span>{contest?`${fmtPct(contest.pctIn)} counted`:'Choose a state on the map'}</span></div>
     <div className="primary-decision-guidance"><strong data-tone={guidance.tone}>{guidance.label}</strong><p>{guidance.detail}</p>{contest&&<button className="primary-analysis-link" onClick={analyze}>Analyze returns & delegates →</button>}</div>
-    {contest&&<div className="primary-call-buttons">{recorded?<><strong>{contest.cands[recorded.cand].name} · {recorded.verdict}</strong>{recorded.verdict==='pending'&&!mp&&<button className="btn" onClick={()=>game.retract(contest.id)}>Retract call (penalty)</button>}</>:ranked(contest).map(index=><button className={`btn${staged===index?' primary':''}`} key={index} style={{borderBottom:`4px solid ${primaryColor(contest.cands[index].color, index)}`}} disabled={game.t<contest.closeT||contest.total===0||tiedFinal||blocked} onClick={()=>call(index)}>{staged===index?'✓ Staged: ':mp?'Stage ':'Call '}{contest.cands[index].last}</button>)}{staged!==undefined&&!recorded&&<button className="btn ghost" disabled={blocked} onClick={()=>mp!.unstage(contest.id)}>Clear staged call</button>}</div>}
+    {contest&&<div className="primary-call-buttons">{recorded?<><strong>{contest.cands[recorded.cand].name} · {recorded.verdict}</strong>{recorded.verdict==='pending'&&!mp&&<button className="btn" onClick={()=>game.retract(contest.id)}>Retract call (penalty)</button>}</>:ranked(contest).map((index,place)=><button className={`btn${staged===index||armed===index?' primary':''}`} key={index} style={{borderBottom:`4px solid ${primaryColor(contest.cands[index].color, index)}`}} disabled={!canCall} aria-keyshortcuts={place<9?String(place+1):undefined} onClick={()=>{cancelArmed?.();call(index);}}>{place<9&&<kbd className="bks-badge">{place+1}</kbd>}{' '}{staged===index?'✓ Staged: ':mp?'Stage ':'Call '}{contest.cands[index].last}</button>)}{staged!==undefined&&!recorded&&<button className="btn ghost" disabled={blocked} onClick={()=>mp!.unstage(contest.id)}>Clear staged call</button>}{armed!==undefined&&<span className="primary-call-confirm" role="status">{mp?'Stage':'Call'} {contest.cands[armed].last}? <kbd className="bks-badge">Enter</kbd> confirms, <kbd className="bks-badge">Esc</kbd> cancels</span>}</div>}
   </section>;
 }
 

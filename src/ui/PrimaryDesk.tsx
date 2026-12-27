@@ -8,7 +8,9 @@ import { PrimaryPartyContext, inParty, partyLabel, partyOf, type PrimaryParty } 
 import { Ctx, useGameLoop, useGameVersion, type MpCtx, type UiCtx } from './store';
 import { PrimaryBroadcast, PrimaryDelegates, primaryClock, primaryColor, primaryDate, primaryRule } from './PrimaryBroadcast';
 import { ThemeToggle } from './ThemeToggle';
-import { modeShortcuts, ShortcutHelp, useReviewKey } from './ShortcutHelp';
+import { ShortcutHelp, useReviewKey } from './ShortcutHelp';
+import { primaryKeyAction, primaryKeyRows } from './primary-keys';
+import { isTypingTarget } from './broadcaster-keys';
 import { TurnStatusBar } from './mp/TurnStatus';
 import type { SharedTurnReport } from './mp/shared-report';
 import { SavesDialog } from './SavesDialog';
@@ -16,7 +18,8 @@ import { LiveSidebar, readSidebarSide, saveSidebarSide, type SidebarSide } from 
 import { makeRecord, putSave, type SaveRecord } from './saves';
 import { fmtPct } from './format';
 import { PrimaryStateProjection, PrimaryNominationProjection } from './PrimaryProjection';
-import { PrimaryToolbar, PrimaryDecisionDock, PrimaryRaceAnalysis } from './PrimaryControls';
+import { PrimaryToolbar, PrimaryDecisionDock, PrimaryRaceAnalysis, primaryCanCall } from './PrimaryControls';
+import { ranked } from './format';
 import { delegateRaceSummary, nextPrimaryToWatch } from './primary-guidance';
 
 type PrimaryView = 'live' | 'delegates' | 'calendar' | 'news' | 'calls';
@@ -159,13 +162,83 @@ export function PrimaryDesk({ game, onNew, mp = null, onLoadSave, cycle, onSeaso
   };
   const score = game.score();
   const disabled = finished || paused || spectating || !!mp && (mp.locked || !mp.connected);
+  const chooseParty = (choice: PrimaryParty | 'both') => {
+    setPartyView(choice);
+    if (choice !== 'both' && selectedContest && !inParty(selectedContest, choice)) { const next = nextPrimaryToWatch(game, undefined, choice); if (next) setSelected(next.id); }
+  };
+  // A number key only picks a candidate. The call is made by Enter, so a stray press cannot lock it in.
+  const [armed, setArmed] = useState<{ id: string; index: number } | null>(null);
+  const armedIndex = armed && view === 'live' && armed.id === contest?.id && !watching && primaryCanCall(game, contest, mp, paused) ? armed.index : undefined;
+  useEffect(() => { if (armed && armedIndex === undefined) setArmed(null); }, [armed, armedIndex]);
+  const lastRace = useRef(selected);
+  if (selected) lastRace.current = selected;
+  const stepRace = (by: number) => {
+    const races = game.contests.filter(c => inParty(c, filterParty)).sort((x, y) => x.primary!.date.localeCompare(y.primary!.date) || x.closeT - y.closeT || Number(!!x.primary!.downBallot) - Number(!!y.primary!.downBallot) || x.title.localeCompare(y.title));
+    if (!races.length) return;
+    const at = races.findIndex(c => c.id === selected);
+    select(races[at < 0 ? 0 : (at + by + races.length) % races.length].id);
+  };
+  const focusSearch = () => document.querySelector<HTMLInputElement>('.live-sidebar input[aria-label="Search races"]')?.focus();
+  const onKey = useRef<(event: KeyboardEvent) => void>(() => {});
+  onKey.current = event => {
+    if (event.defaultPrevented) return;
+    if (isTypingTarget(event.target)) { if (event.key === 'Escape') (event.target as HTMLElement).blur(); return; }
+    if (paused || saves || document.querySelector('[aria-modal="true"]')) return;
+    if (armedIndex !== undefined && (event.key === 'Enter' || event.key === 'Escape')) {
+      event.preventDefault();
+      if (event.repeat) return;
+      setArmed(null);
+      if (event.key === 'Enter') call(armedIndex);
+      return;
+    }
+    // Space on a focused button or link still presses it.
+    if (event.key === ' ' && event.target instanceof Element && event.target.closest('button, a[href], summary, [role="button"], [tabindex]:not([tabindex="-1"])')) return;
+    const hit = primaryKeyAction(event);
+    if (!hit) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    setArmed(null);
+    switch (hit.action) {
+      case 'candidate': {
+        if (view !== 'live' || watching || !contest || !primaryCanCall(game, contest, mp, paused)) return;
+        const index = ranked(contest)[hit.index!];
+        if (index !== undefined) setArmed({ id: contest.id, index });
+        return;
+      }
+      case 'next': if (!watching && !disabled) advance(); return;
+      case 'play':
+        if (game.scenario.playMode !== 'live') { if (!watching && !disabled) advance(); }
+        else if (!mp && !finished) game.setPlaying(!game.playing);
+        return;
+      case 'closing': if (!mp && !finished && !watching) game.skipToNextClose(); return;
+      case 'previousRace': stepRace(-1); return;
+      case 'nextRace': stepRace(1); return;
+      case 'party': if (partyChoices.length > 1) { const order = ['both', ...partyChoices] as const; chooseParty(order[(order.indexOf(partyView) + 1) % order.length]); } return;
+      case 'live': setView('live'); return;
+      case 'delegates': setView('delegates'); return;
+      case 'calendar': setView('calendar'); return;
+      case 'news': if (cycle) setView('news'); return;
+      case 'score': setView('calls'); return;
+      case 'national': select(null); return;
+      case 'counties': select(selected && view === 'live' ? null : lastRace.current); return;
+      case 'follow': { const next = nextPrimaryToWatch(game, mp?.staged, filterParty); if (next) select(next.id); return; }
+      case 'sidebar': if (!mp) { setSidebarSide(liveSidebar ? 'off' : 'right'); setView('live'); } return;
+      case 'search': if (!mp) { setSidebarSide(liveSidebar ?? 'right'); setView('live'); setTimeout(focusSearch); } return;
+      case 'star': if (contest) game.toggleStar(contest.id); return;
+    }
+  };
+  useEffect(() => {
+    const listener = (event: KeyboardEvent) => onKey.current(event);
+    window.addEventListener('keydown', listener);
+    return () => window.removeEventListener('keydown', listener);
+  }, []);
   return <PrimaryPartyContext.Provider value={activeParty}><Ctx.Provider value={context}><div className="app studio-app primary-app">
-    <header className="top desk-top primary-top"><div className="brand"><span className="desk-star" aria-hidden="true"/><div><b>DECISION DESK</b><small>{game.scenario.network} · {cycle ? 'Election cycle · Primaries' : 'Primary season'}</small></div></div><div className="clock"><b>{date.time}</b><small>{date.day} · ET · Turn {game.turn}</small></div><div className="controls">{!watching && <button className="btn primary" disabled={disabled} onClick={advance}>{mp?.locked ? 'Waiting for the room…' : finished ? 'Season complete' : mp ? mp.staged.size ? `Lock ${mp.staged.size} call${mp.staged.size === 1 ? '' : 's'} & next returns →` : 'Wait for more returns →' : 'Next returns →'}</button>}{!mp && game.scenario.playMode === 'live' && <button className="btn" disabled={finished || paused} onClick={() => game.setPlaying(!game.playing)}>{game.playing ? 'Pause' : 'Play live'}</button>}{!mp && game.scenario.playMode === 'live' && <select aria-label="Simulation speed" value={game.speedIdx} onChange={event => game.setSpeed(Number(event.target.value))}>{SPEEDS.map((speed, index) => <option key={index} value={index}>{speed}× speed</option>)}</select>}</div><div className="desk-utilities"><ThemeToggle/><ShortcutHelp rows={modeShortcuts('primary', !!mp)}/>{!mp && onLoadSave && <button className="btn" onClick={() => setSaves(true)}>Save / load</button>}<button className="btn" onClick={() => setHelp(true)}>How to play</button><button className="btn ghost" onClick={onNew}>{mp ? 'Leave room' : 'New game'}</button></div></header>
+    <header className="top desk-top primary-top"><div className="brand"><span className="desk-star" aria-hidden="true"/><div><b>DECISION DESK</b><small>{game.scenario.network} · {cycle ? 'Election cycle · Primaries' : 'Primary season'}</small></div></div><div className="clock"><b>{date.time}</b><small>{date.day} · ET · Turn {game.turn}</small></div><div className="controls">{!watching && <button className="btn primary" disabled={disabled} onClick={advance}>{mp?.locked ? 'Waiting for the room…' : finished ? 'Season complete' : mp ? mp.staged.size ? `Lock ${mp.staged.size} call${mp.staged.size === 1 ? '' : 's'} & next returns →` : 'Wait for more returns →' : 'Next returns →'}</button>}{!mp && game.scenario.playMode === 'live' && <button className="btn" disabled={finished || paused} onClick={() => game.setPlaying(!game.playing)}>{game.playing ? 'Pause' : 'Play live'}</button>}{!mp && game.scenario.playMode === 'live' && <select aria-label="Simulation speed" value={game.speedIdx} onChange={event => game.setSpeed(Number(event.target.value))}>{SPEEDS.map((speed, index) => <option key={index} value={index}>{speed}× speed</option>)}</select>}</div><div className="desk-utilities"><ThemeToggle/><ShortcutHelp rows={primaryKeyRows({ live: game.scenario.playMode === 'live', cycle: partyChoices.length > 1, solo: !mp })}/>{!mp && onLoadSave && <button className="btn" onClick={() => setSaves(true)}>Save / load</button>}<button className="btn" onClick={() => setHelp(true)}>How to play</button><button className="btn ghost" onClick={onNew}>{mp ? 'Leave room' : 'New game'}</button></div></header>
     {mp && <TurnStatusBar/>}
-    <nav className="studio-tabs" aria-label="Primary views">{([['live', 'Live results'], ['delegates', 'Delegates'], ['calendar', 'Calendar'], ...(cycle ? [['news', 'Campaign news'] as const] : []), ['calls', 'Calls & score']] as const).map(([key, label]) => <button key={key} className={`tab${view === key ? ' on' : ''}`} aria-current={view === key ? 'page' : undefined} onClick={() => setView(key)}>{label}</button>)}{cycle && partyChoices.length > 1 && <div className="cycle-party-switch" role="group" aria-label="Party">{(['both', ...partyChoices] as const).map(choice => <button key={choice} type="button" data-party={choice} aria-pressed={partyView === choice} onClick={() => { setPartyView(choice); if (choice !== 'both' && selectedContest && !inParty(selectedContest, choice)) { const next = nextPrimaryToWatch(game, undefined, choice); if (next) setSelected(next.id); } }}>{choice === 'both' ? 'Both parties' : choice === 'D' ? 'Democrats' : 'Republicans'}</button>)}</div>}<button className="primary-season-status" onClick={() => setView('delegates')} title={delegateSummary.detail}>{totals.allocated ? delegateSummary.headline : `${totals.needed.toLocaleString()} delegates to win`} <span>View standings →</span></button></nav>
+    <nav className="studio-tabs" aria-label="Primary views">{([['live', 'Live results'], ['delegates', 'Delegates'], ['calendar', 'Calendar'], ...(cycle ? [['news', 'Campaign news'] as const] : []), ['calls', 'Calls & score']] as const).map(([key, label]) => <button key={key} className={`tab${view === key ? ' on' : ''}`} aria-current={view === key ? 'page' : undefined} onClick={() => setView(key)}>{label}</button>)}{cycle && partyChoices.length > 1 && <div className="cycle-party-switch" role="group" aria-label="Party">{(['both', ...partyChoices] as const).map(choice => <button key={choice} type="button" data-party={choice} aria-pressed={partyView === choice} onClick={() => chooseParty(choice)}>{choice === 'both' ? 'Both parties' : choice === 'D' ? 'Democrats' : 'Republicans'}</button>)}</div>}<button className="primary-season-status" onClick={() => setView('delegates')} title={delegateSummary.detail}>{totals.allocated ? delegateSummary.headline : `${totals.needed.toLocaleString()} delegates to win`} <span>View standings →</span></button></nav>
     {cycle && finished && onSeasonDone && <div className="primary-notice" role="status">The primary season is over. <button className="btn primary" onClick={onSeasonDone}>Continue to the conventions →</button></div>}
     {error && <div className="primary-notice" role="status">{error}<button className="btn ghost" onClick={() => setError('')} aria-label="Dismiss notice">×</button></div>}
-    {view === 'live' && <><PrimaryToolbar game={game} selected={selected} select={select} mp={mp} party={filterParty} raceList={!!liveSidebar} showRaceList={() => setSidebarSide('right')}/><main className="primary-live">{liveSidebar ? <div className={'live-split side-' + liveSidebar}><div className="live-stage"><PrimaryBroadcast game={game} contest={contest}/></div><LiveSidebar game={game} side={liveSidebar} onSide={setSidebarSide}/></div> : <PrimaryBroadcast game={game} contest={contest}/>}</main>{!watching && <PrimaryDecisionDock game={game} contest={contest} mp={mp} paused={paused} call={call} analyze={() => setAnalysis(true)}/>}</>}
+    {view === 'live' && <><PrimaryToolbar game={game} selected={selected} select={select} mp={mp} party={filterParty} raceList={!!liveSidebar} showRaceList={() => setSidebarSide('right')}/><main className="primary-live">{liveSidebar ? <div className={'live-split side-' + liveSidebar}><div className="live-stage"><PrimaryBroadcast game={game} contest={contest}/></div><LiveSidebar game={game} side={liveSidebar} onSide={setSidebarSide}/></div> : <PrimaryBroadcast game={game} contest={contest}/>}</main>{!watching && <PrimaryDecisionDock game={game} contest={contest} mp={mp} paused={paused} call={call} analyze={() => setAnalysis(true)} armed={armedIndex} cancelArmed={() => setArmed(null)}/>}</>}
     {analysis && contest && <PrimaryDialog label={`${contest.stateName} race analysis`} onClose={() => setAnalysis(false)}><PrimaryRaceAnalysis game={game} contest={contest} onClose={() => setAnalysis(false)}/></PrimaryDialog>}
     {view === 'delegates' && <main className="primary-workspace">{cycle && partyView === 'both' ? partyChoices.map(party => <PrimaryDelegates key={party} game={game} party={party}/>) : <PrimaryDelegates game={game} party={activeParty}/>}</main>}
     {view === 'news' && cycle && <main className="primary-workspace"><header><small>THE CAMPAIGN TRAIL</small><h1>Campaign news</h1><p>Dropouts, endorsements and shifts that have happened so far. News is background: it never changes a result.</p></header><ul className="cycle-news">{cycleNews(cycle, game, filterParty).map((event, index) => <li key={index} data-kind={event.kind}><time>{primaryDate(event.date)}</time><span>{partyLabel(event.party)}: {event.text}</span></li>)}{!cycleNews(cycle, game, filterParty).length && <li><time>—</time><span>Nothing yet. News appears once the first contests are counted.</span></li>}</ul></main>}
