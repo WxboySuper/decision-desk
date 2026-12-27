@@ -16,6 +16,8 @@ export interface PollSummary {
   low: number;
   high: number;
   points: PollPoint[];
+  /** Weighted average share by candidate. */
+  shares: number[];
 }
 
 function marginAndError(poll: Poll, leader: number, runnerUp: number): { margin: number; error: number } {
@@ -52,6 +54,7 @@ export function summarizePolls(polls: Poll[], candidates: Candidate[]): PollSumm
     low: margin - error,
     high: margin + error,
     points,
+    shares: means,
   };
 }
 

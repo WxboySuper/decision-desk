@@ -53,7 +53,7 @@ function shot(value: unknown): boolean {
   if (fields(value, 'kind view') && value.kind === 'chamber') return oneOf(value.view, ['president', 'senate', 'governors', 'house']);
   if (fields(value, 'kind contestId tonight') && value.kind === 'race') return id(value.contestId) && (value.tonight === undefined || value.tonight === true);
   if (fields(value, 'kind view party') && value.kind === 'primary') return value.view === 'delegates' && (value.party === undefined || oneOf(value.party, ['D', 'R']));
-  if (fields(value, 'kind board contestId') && value.kind === 'board' && (value.board === 'countyVote' || value.board === 'voteType' || value.board === 'swingCounties')) return id(value.contestId);
+  if (fields(value, 'kind board contestId') && value.kind === 'board' && (value.board === 'countyVote' || value.board === 'voteType' || value.board === 'swingCounties' || value.board === 'polls')) return id(value.contestId);
   return fields(value, 'kind board state closeT office tonight') && value.kind === 'board'
     && (value.tonight === undefined || value.tonight === true)
     // 'rivalCalls' was removed; it stays accepted so a room restored from older state is not refused. It never airs.

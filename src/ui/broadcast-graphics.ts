@@ -7,6 +7,7 @@ import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData,
 import { BOARD_LABEL, RACE_BOARDS } from './broadcast-graphics-types';
 import { TYPE_LABEL, typeShares, voteTypeSummary } from './VoteFlow';
 import { countySwing, stateSwing, statewide } from './swing-data';
+import { pollsVsResults } from './polls-board';
 import type { Shot } from './broadcaster-types';
 import { deskMarkReason, type DeskMarks } from './desk-marks';
 import { MARKS } from './race-notes';
@@ -317,7 +318,7 @@ export function boardOffered(kind: BoardKind, game: Game): boolean {
   // Saved pins, playlists and sessions can still name a graphic that has since been removed.
   if (!(kind in BOARD_LABEL)) return false;
   if (kind === 'pickups') return !isPrimaryNight(game);
-  if (kind === 'countyVote' || kind === 'voteType') return !isPrimaryNight(game) && game.contests.length > 0;
+  if (kind === 'countyVote' || kind === 'voteType' || kind === 'polls') return !isPrimaryNight(game) && game.contests.length > 0;
   if (kind === 'swingCounties') return !isPrimaryNight(game) && game.contests.some(statewide);
   if (kind === 'swingStates') return !isPrimaryNight(game) && Boolean(game.scenario.modes.pres);
   if (kind === 'delegateCount') return isPrimaryNight(game);
@@ -448,7 +449,8 @@ export function hasBoardContent(board: BoardData | null): boolean {
     case 'topOfHour': return board.data.calls.length + board.data.pickups.length > 0;
     case 'asWeStand': return board.data.chambers.length > 0;
     case 'presPath': case 'housePath': return true;
-    case 'voteType': return board.data.rows.length > 0;
+    case 'voteType':
+    case 'polls': return board.data.rows.length > 0;
     case 'delegateCount':
     case 'primaryNight': return board.data.parties.some(p => p.rows.length > 0);
     default: return board.data.rows.length > 0;
@@ -648,6 +650,7 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
     case 'voteType': return { kind, data: voteType(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'swingCounties': return { kind, data: countySwing(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'swingStates': return { kind, data: stateSwing(scoped(onAir).contests) };
+    case 'polls': return { kind, data: pollsVsResults(onAir.contests.find(c => c.id === opts.contestId), onAir.t) };
     case 'stateRoundup': return { kind, data: stateRoundup(scoped(game), onAir, opts.state ?? closestRaces(game, onAir, 1, undefined, only).rows[0]?.state ?? '') };
   }
 }
