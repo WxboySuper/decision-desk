@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_cfb5b862e9281b 20
+src/ui/HouseSeatsMap.tsx
+  s_55a6ce4d6e8c2d::t_9d4d7417120265 49-50,78-79
+src/ui/MapResults.tsx
+  s_55a6ce4d6e8c2d::t_a196e49cf4b2ea 77
+src/ui/broadcast-graphics.ts
+  s_55a6ce4d6e8c2d::t_79cdc1efae5605 534-535,539,570,578
+tests/broadcast-turnout.test.tsx
+  s_55a6ce4d6e8c2d::t_f9cfa4193e72c8 29-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "73abf558be85d19bb53cb0eb8f2fb88baacce7e0",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
