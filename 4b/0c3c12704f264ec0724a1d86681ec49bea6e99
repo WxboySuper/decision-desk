@@ -1,0 +1,21 @@
+tests/suites.json
+  s_aae800327ff6a8::t_0845c66641523a 36
+tests/turn-recap-footer.test.ts
+  s_aae800327ff6a8::t_22044a6fd9ce54 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4b0c3c12704f264ec0724a1d86681ec49bea6e99",
+  "prompts": {},
+  "sessions": {
+    "s_aae800327ff6a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93f97ee3-e815-4aa3-9e38-1afbebb2f161",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

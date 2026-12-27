@@ -1,0 +1,19 @@
+src/ui/sc-dialogs.css
+  s_aae800327ff6a8::t_60debccd25a69f 629-630
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b43da6363240b7757fab4d9f1375a59bb6d2881a",
+  "prompts": {},
+  "sessions": {
+    "s_aae800327ff6a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93f97ee3-e815-4aa3-9e38-1afbebb2f161",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
