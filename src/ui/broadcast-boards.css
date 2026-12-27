@@ -467,3 +467,4 @@
 .bb-rival-list thead { border-bottom: calc(.12 * var(--graphic-unit)) solid currentColor; }
 .bb-rival-list tbody tr:nth-child(even) { background: rgba(130, 150, 175, .18); }
 .bb-rival-list .bb-party-chip { display: inline-block; min-width: calc(2.1 * var(--graphic-unit)); margin-right: calc(.3 * var(--graphic-unit)); text-align: center; }
+.bb-turnout { grid-template-rows: minmax(0, 1fr); }

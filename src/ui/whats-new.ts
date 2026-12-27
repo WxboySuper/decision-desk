@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'Turnout tracker', items: ['A full screen graphic of votes in against expected turnout, state by state.'] },
   { title: 'Rival calls graphic', items: ['Put the other networks\u2019 calls on air, with their times next to yours.'] },
   { title: 'Delegate graphics stay current', items: ['The full-screen delegate count now matches the bottom bar and ticker all season.'] },
   { title: 'Viewer mode stays 16:9', items: ['The broadcast you watch now keeps its shape in any window, and empty projection cards no longer air.'] },

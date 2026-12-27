@@ -351,6 +351,20 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
         </Panel>
       </main>;
     }
+    case 'turnout': {
+      const { rows } = board.data;
+      return <main className="bb-content bb-rivals bb-turnout">
+        <Panel className="bb-rival-list">{!rows.length ? <div className="bb-empty">NO POLLS HAVE CLOSED YET</div> :
+          <table><thead><tr><th>State</th><th>Reported</th><th>Votes in</th><th>Expected</th><th>Finished areas</th></tr></thead>
+            <tbody>{rowsOnPage(rows, page).map(row => <tr key={row.state}>
+              <th scope="row">{row.stateName}</th><td>{pct(row.pctIn)}</td>
+              <td>{row.reported.toLocaleString('en-US')}</td><td>{Math.round(row.expected).toLocaleString('en-US')}</td>
+              <td>{row.pace === null ? '—' : Math.abs(row.pace) < .005 ? 'AS EXPECTED' : `${Math.round(Math.abs(row.pace) * 100)}% ${row.pace > 0 ? 'ABOVE' : 'BELOW'}`}</td>
+            </tr>)}</tbody>
+          </table>}
+        </Panel>
+      </main>;
+    }
     case 'countyVote':
       return <main className="bb-content"><Panel className="bb-counties">
         {!board.data.rows.length ? <div className="bb-empty">No votes estimated left</div> :
@@ -390,6 +404,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'comingUp': kicker = board.data ? `${time(board.data.closeT, year)} ET` : ''; break;
     case 'topOfHour': kicker = `${time(board.data.fromT, year)} TO ${time(board.data.toT, year)}`; break;
     case 'rivalCalls': kicker = 'WHO CALLED IT, AND WHEN'; break;
+    case 'turnout': kicker = 'VOTES IN AGAINST WHAT WAS EXPECTED'; break;
     case 'countyVote': kicker = board.data.title + ' | Mix and margin of votes left'; break;
     case 'stateRoundup': kicker = ''; break;
   }

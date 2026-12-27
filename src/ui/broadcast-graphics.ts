@@ -3,7 +3,7 @@ import { outstanding, type Game } from '../sim/engine';
 import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
 import { partyOf } from '../shared/primary-schedule';
-import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, RivalCallsData, StateRoundupData, TopOfHourData, WatchlistData } from './broadcast-graphics-types';
+import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, RivalCallsData, StateRoundupData, TopOfHourData, TurnoutData, WatchlistData } from './broadcast-graphics-types';
 import type { Shot } from './broadcaster-types';
 import { deskMarkReason, type DeskMarks } from './desk-marks';
 import { MARKS } from './race-notes';
@@ -582,6 +582,36 @@ export function rivalCallsData(onAir: GameView, airedTimes?: ReadonlyMap<string,
   return { networks, rows: rows.map(({ latest: _latest, ...row }) => row) };
 }
 
+/** Turnout and reporting by state, for states whose polls have closed. Largest expected turnout first. */
+export function turnoutData(onAir: GameView): TurnoutData {
+  const states = new Map<string, Contest[]>();
+  for (const c of onAir.contests) if (c.closeT <= onAir.t) states.set(c.state, [...states.get(c.state) ?? [], c]);
+  const expectedOf = (c: Contest) => c.units.reduce((n, unit) => n + unit.expected, 0);
+  const rows: TurnoutData['rows'] = [];
+  for (const [state, contests] of states) {
+    // Races share voters, so count each electorate once: its biggest statewide race, else its districts.
+    // Each party's primary has its own voters.
+    const electorates = new Map<string, Contest[]>();
+    for (const c of contests) {
+      const key = c.primary && c.cands.every(cand => cand.party === c.cands[0]?.party) ? c.cands[0]?.party ?? '' : '';
+      electorates.set(key, [...electorates.get(key) ?? [], c]);
+    }
+    const basis = [...electorates.values()].flatMap(cs => {
+      const statewide = cs.filter(c => c.kind === 'PRES' || c.kind === 'SEN' || c.kind === 'GOV').sort((a, b) => expectedOf(b) - expectedOf(a));
+      return statewide.length ? statewide.slice(0, 1) : cs.filter(c => c.kind === 'HOU');
+    });
+    const expected = basis.reduce((n, c) => n + expectedOf(c), 0);
+    if (!expected) continue;
+    const done = basis.flatMap(c => c.units).filter(unit => unit.done === unit.batches.length);
+    const doneExpected = done.reduce((n, unit) => n + unit.expected, 0);
+    rows.push({ state, stateName: contests[0]!.stateName, expected,
+      pctIn: basis.reduce((n, c) => n + c.pctIn * expectedOf(c), 0) / expected,
+      reported: basis.reduce((n, c) => n + c.total, 0),
+      pace: doneExpected ? done.reduce((n, unit) => n + unit.total, 0) / doneExpected - 1 : null });
+  }
+  return { rows: rows.sort((a, b) => b.expected - a.expected || a.state.localeCompare(b.state)) };
+}
+
 export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts: { contestId?: string; watchlist?: string[]; deskWatch?: string[]; state?: string; fromT?: number; closeT?: number; office?: Chamber; tonight?: boolean; airedTimes?: ReadonlyMap<string, number> } = {}): BoardData {
   const { office } = opts;
   // The auto feed on a primary night: race rows come from tonight's primaries, and no later night is previewed.
@@ -605,6 +635,7 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
     }
     case 'watchlist': return { kind, office, data: watchlist(game, onAir, onlyIds(opts.watchlist ?? []), onlyIds(opts.deskWatch ?? []), office) };
     case 'rivalCalls': return { kind, data: rivalCallsData(onAir, opts.airedTimes) };
+    case 'turnout': return { kind, data: turnoutData(scoped(onAir)) };
     case 'countyVote': return { kind, data: countyVote(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'stateRoundup': return { kind, data: stateRoundup(scoped(game), onAir, opts.state ?? closestRaces(game, onAir, 1, undefined, only).rows[0]?.state ?? '') };
   }
