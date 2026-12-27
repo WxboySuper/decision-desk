@@ -28,7 +28,7 @@ export function PrimaryRetractionGraphic({ game, call, next }: StateProps) {
   const scoped = useMemo(() => ({ ...ctx, selected: call.id, select: () => {}, setView: () => {} }), [ctx, call.id]);
   return <div className="call-graphic primary-retraction" role="dialog" aria-modal="true" aria-label={`Correction: ${call.network} retracts its projection for the ${contest.stateName} ${sideWord ? `${sideWord} ` : ''}primary`}>
     <div className="primary-retraction-banner">CORRECTION · PROJECTION RETRACTED</div>
-    <Ctx.Provider value={scoped}><PrimaryBroadcast game={game} contest={contest} projection={{ index: call.index, network: call.network }} zoom/></Ctx.Provider>
+    <Ctx.Provider value={scoped}><PrimaryBroadcast game={game} contest={contest} projection={{ index: call.index, network: call.network }}/></Ctx.Provider>
     <p>{call.network} retracts its projection of {candidate.name} to win the {contest.stateName} {sideWord ? `${sideWord} ` : ''}primary. The count continues.</p>
     <button type="button" className="btn primary" onClick={next}>Return to desk →</button>
   </div>;
@@ -103,7 +103,7 @@ function PrimaryStateProjectionDialog({ game, call, next, auto = false, embedded
   return <div className={`call-graphic state-call-dialog primary-state-projection${embedded ? ' is-embedded' : ''}`} ref={dialog} role="dialog" aria-modal={!embedded} aria-labelledby={titleId}>
     <h2 className="call-graphic-sr" id={titleId}>{call.network} projects {candidate.name} to win the {contest.stateName} {sideWord ? `${sideWord} ` : ''}primary</h2>
     <div className="call-graphic-screen" style={projectionBeatStyle()}>
-      <div className="primary-state-results" aria-hidden={!landed} inert={!landed}><Ctx.Provider value={ctx}><PrimaryBroadcast game={game} contest={contest} projection={{ index: call.index, network: call.network }} zoom/></Ctx.Provider></div>
+      <div className="primary-state-results" aria-hidden={!landed} inert={!landed}><Ctx.Provider value={ctx}><PrimaryBroadcast game={game} contest={contest} projection={{ index: call.index, network: call.network }}/></Ctx.Provider></div>
       <div ref={reel} className="state-call-animation-layer" data-ready={ready ? 'true' : 'false'} data-landed={landed ? 'true' : 'false'} aria-hidden={landed}><StateCallProjection contest={contest} candidate={candidate} network={call.network} year={game.scenario.env.year} onReady={onReady} artRef={art}/></div>
     </div>
     <footer className="call-graphic-controls state-call-controls"><div><b>✓ {sideWord ? `${sideWord.toUpperCase()} ` : ''}PRIMARY PROJECTION</b><span>{contest.stateName} · {candidate.name}</span></div><div className="state-call-actions"><CueMuteButton/>

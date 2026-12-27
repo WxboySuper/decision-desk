@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
 import { defaultPrimaryOptions, primaryStandings } from '../src/sim/primary';
+import { preloadGeo } from '../src/ui/GeoMap';
 import { PrimaryBroadcast, PrimaryDelegates, primaryClock } from '../src/ui/PrimaryBroadcast';
 import { PrimaryDesk, PrimarySharedReport } from '../src/ui/PrimaryDesk';
 import { Ctx, type MpCtx, type UiCtx } from '../src/ui/store';
@@ -23,6 +24,9 @@ ok((national.match(/class="primary-bc-candidate"/g) ?? []).length === 6, 'the br
 ok(national.includes('1,201 delegates needed'), 'the primary board uses the party delegate majority rather than270');
 ok(!national.includes('ELECTORAL VOTES'), 'the primary board does not label delegates as electoral votes');
 for (const candidate of contest.cands) ok(national.includes(candidate.last) && national.includes(candidate.color!), `broadcast preserves ${candidate.name}'s identity and color`);
+await preloadGeo();
+ok(renderBoard(true).includes('geomap-isolated-state'), 'a state race graphic frames its own state, without the neighbours');
+ok(!renderBoard().includes('geomap-isolated-state'), 'the board with no race chosen keeps the wider map');
 game.t = contest.closeT;
 ok(renderBoard(true).includes('TOO EARLY TO CALL'), 'an uncalled primary uses the same too-early broadcast designation');
 game.t = 0;

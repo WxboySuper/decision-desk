@@ -1,6 +1,7 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
   { title: 'No spoilers in Campaign news', items: ['Momentum, polling and dropout news now waits until that night\'s primaries are counted.'] },
+  { title: 'State maps fill the frame', items: ['A primary race now shows its own state and counties, large, not a small outline among its neighbours.'] },
   { title: 'What voters care about', items: ['A new full screen graphic shows the president\'s approval and the top issues.'] },
   { title: 'Polls against results', items: ['A new full screen graphic puts a race\'s poll average and exit poll beside the votes counted.'] },
   { title: 'Swing since 2024', items: ['New full screen graphics compare tonight\'s counted states and counties with 2024 and 2020, and mark bellwether counties.'] },
