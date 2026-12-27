@@ -1,0 +1,30 @@
+CHANGELOG.md
+  h_47d0a2826d5f8b 13
+src/ui/PrimaryControls.tsx
+  h_47d0a2826d5f8b 22-30,33,38
+src/ui/PrimaryDesk.tsx
+  h_47d0a2826d5f8b 11-13,21-22,165-234,236,238,241
+src/ui/ShortcutHelp.tsx
+  h_47d0a2826d5f8b 27,30
+src/ui/primary-keys.ts
+  h_47d0a2826d5f8b 1-60
+src/ui/primary.css
+  h_47d0a2826d5f8b 130-131
+src/ui/whats-new.ts
+  h_47d0a2826d5f8b 4
+tests/primary-keys.test.ts
+  h_47d0a2826d5f8b 1-25
+tests/suites.json
+  h_47d0a2826d5f8b 73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "46adf442047545cd1fb88e6fddd839acc2afcddc",
+  "prompts": {},
+  "humans": {
+    "h_47d0a2826d5f8b": {
+      "author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
