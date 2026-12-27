@@ -9,7 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
-- Fixed: the control room's race lists show each race's status and marks again, beside the plain-fact reads.
+- Fixed: the control room's race lists show each race's status and marks again, beside the plain-fact reads. (#173)
 - Added: keyboard shortcuts on the primary decision desk for returns, calls (number then Enter), races, tabs, map and race list. Press ? to see them.
 
 - Fixed: Campaign news no longer reveals how a primary went before the votes are counted.
