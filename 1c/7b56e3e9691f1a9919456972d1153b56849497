@@ -1,0 +1,20 @@
+src/ui/RaceDetail.tsx
+  s_2317004059992b::t_759a24569c822f 19
+  s_2317004059992b::t_9eac7e70848c0f 231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1c7b56e3e9691f1a9919456972d1153b56849497",
+  "prompts": {},
+  "sessions": {
+    "s_2317004059992b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ec67f83-0885-41af-b841-1250dfe832c2",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
