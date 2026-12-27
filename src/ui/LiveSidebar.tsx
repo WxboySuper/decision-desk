@@ -10,6 +10,7 @@ import { useGameVersion, useUi } from './store';
 import { requestBoardKind, requestHouseDistrictZoom, requestMapZoom } from './live-zoom';
 import { hasNewVotes, isUnread, markSeen, useReadTurns } from './race-seen';
 import { MARKS, useRaceNotes, type MarkKind } from './race-notes';
+import { MarkChips } from './RaceNotes';
 import { RaceStatusAction, RaceStatusBadge, type RaceStatusFor } from './RaceListStatus';
 import { raceReads, type RaceRead } from './race-read';
 import { RaceReadChips } from './RaceReadChips';
@@ -97,6 +98,7 @@ export function LiveSidebar({ game, side, onSide, marks, markReason, deskWatch, 
   const [sort, setSort] = usePersistedState<SortKey>(persistKey && `${persistKey}:sort`, 'p');
   const [q, setQ] = usePersistedState(persistKey && `${persistKey}:q`, '');
   const [limit, setLimit] = useState(STEP);
+  const [labelling, setLabelling] = useState<string | null>(null);
   const showModel = game.scenario.assist !== 'veteran';
   const primaries = game.contests.some(c => c.primary);
 
@@ -196,8 +198,11 @@ export function LiveSidebar({ game, side, onSide, marks, markReason, deskWatch, 
               </button>
               {supplied?.action && <RaceStatusAction action={supplied.action} />}
               <button type="button" className={'star' + (game.starred.has(c.id) ? ' on' : '')} aria-label={game.starred.has(c.id) ? `Stop watching ${c.title}` : `Watch ${c.title}`} onClick={() => game.toggleStar(c.id)}>★</button>
+              {/* A supplied `marks` map is the broadcast desk's automatic labels, which are not the player's to edit. */}
+              {!marks && <button type="button" className={'live-row-label' + (labelling === c.id ? ' on' : '')} aria-expanded={labelling === c.id} aria-label={`Labels for ${c.title}`} title="Add or remove labels" onClick={() => setLabelling(labelling === c.id ? null : c.id)}>Label</button>}
               {deskWatch?.has(c.id) && onHideDeskRace && <button type="button" className="bsb-pin" aria-label={`Hide ${c.title} from desk watchlist`} onClick={() => onHideDeskRace(c.id)}>×</button>}
               {renderRowAction?.(c)}
+              {!marks && labelling === c.id && <div className="live-row-labels" role="group" aria-label={`Labels for ${c.title}`} onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); setLabelling(null); } }}><MarkChips game={game} c={c} /></div>}
             </li>
           );
         })}

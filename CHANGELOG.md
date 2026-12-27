@@ -9,6 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: race labels can be added and removed straight from the race list (the Label button on each race) and from primary race analysis, and in multiplayer. Saved labels are unchanged. (#175)
 - Added: click a county on a broadcast state map for a results card, with a comparison to past elections. (#174)
 - Fixed: the control room's race lists show each race's status and marks again, beside the plain-fact reads. (#173)
 - Added: keyboard shortcuts on the primary decision desk for returns, calls (number then Enter), races, tabs, map and race list. Press ? to see them.

@@ -258,7 +258,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
         </button>
       </div>
 
-      {!mp && <RaceNotes game={game} c={c} />}
+      <RaceNotes game={game} c={c} />
 
       <CandRows c={c} />
 
