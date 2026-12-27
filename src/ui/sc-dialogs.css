@@ -618,3 +618,14 @@
 :root[data-theme] body .modal .trdrops .race-title-button {
   color: var(--sc-text);
 }
+
+/* The recap card scrolls when the vote drops table is long (1440x900). Keep the footer and its Continue button
+   pinned to the bottom of the card, so the primary action never sits below the fold. */
+:root[data-theme] body .modal.turnmodal .mfoot {
+  position: sticky;
+  bottom: 0;
+  background: var(--sc-surface);
+  border-top: 1px solid var(--sc-line);
+  margin: 16px -22px -22px;
+  padding: 12px 22px 22px;
+}
