@@ -1,0 +1,71 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_5065e5cc4225f0 13,20
+src/sim/engine.ts
+  s_55a6ce4d6e8c2d::t_b26e31d965b81f 353,377,394-395,694-695
+src/sim/observer-events.ts
+  s_55a6ce4d6e8c2d::t_707300d985f4d8 44-49
+src/ui/BroadcasterDesk.tsx
+  s_55a6ce4d6e8c2d::t_4fefa342ac42fc 91,563,599,603,684,1453
+src/ui/BroadcasterInbox.tsx
+  s_55a6ce4d6e8c2d::t_9284d3a38fed31 166,224,256,289
+src/ui/BroadcasterOverlayPreview.tsx
+  s_55a6ce4d6e8c2d::t_5b4ce9c636c49e 52,87,89
+src/ui/LiveSidebar.tsx
+  s_55a6ce4d6e8c2d::t_eb52bcf0114a5d 150
+src/ui/MapPanel.tsx
+  s_55a6ce4d6e8c2d::t_8b9f8e9d6a0634 67,72,84,86
+src/ui/RaceBoard.tsx
+  s_55a6ce4d6e8c2d::t_2479afbdea8d73 84,86
+src/ui/RaceDetail.tsx
+  s_55a6ce4d6e8c2d::t_d8db30e8c0b84f 479,500
+src/ui/broadcast-graphics-types.ts
+  s_55a6ce4d6e8c2d::t_277a949b5652cc 28
+src/ui/broadcaster-feed.ts
+  s_55a6ce4d6e8c2d::t_20bfc7af21ef5d 33,86
+src/ui/broadcaster-program.tsx
+  s_55a6ce4d6e8c2d::t_81e5cc4d5f2121 33
+src/ui/observer-broadcast-types.ts
+  s_55a6ce4d6e8c2d::t_d55cadcfe383d3 10
+src/ui/observer-hooks.ts
+  s_55a6ce4d6e8c2d::t_01596230669cf4 27
+src/ui/observer-ticker.ts
+  s_55a6ce4d6e8c2d::t_a657dc9e6ad12e 39
+src/ui/onair-cards.css
+  s_55a6ce4d6e8c2d::t_7b1803f3fa6a06 8-10,13-15,17-19,22,35,38,52-53,64-65,70-71,74,76,78-79,82-85,89-90,97,104-105,109-110,123,127-133
+src/ui/onair-polish.css
+  s_55a6ce4d6e8c2d::t_7399389ecbc0c5 261-272
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_b80b81f3fe9c58 3
+tests/broadcast-graphics-preview.tsx
+  s_55a6ce4d6e8c2d::t_8058b0e68c50fc 13-14,18-21,23-64,66-67,71-76,154,157,170
+tests/broadcast-human-desk.test.ts
+  s_55a6ce4d6e8c2d::t_92f98f3897b554 65,70-71
+tests/broadcaster-feed.test.ts
+  s_55a6ce4d6e8c2d::t_4cda14730bda2f 25-26,84
+tests/broadcaster-inbox.test.tsx
+  s_55a6ce4d6e8c2d::t_50b17a9c60ad12 25,35-36,43
+tests/observer-events.test.ts
+  s_55a6ce4d6e8c2d::t_44f8d7c8858427 5-6,8-9,18
+tests/observer-ticker.test.ts
+  s_55a6ce4d6e8c2d::t_7d5b0acc5ecac2 29,38
+tests/observer-ui.test.tsx
+  s_55a6ce4d6e8c2d::t_b280aef81d24a4 156,159-161
+tests/race-lists-marks.test.tsx
+  s_55a6ce4d6e8c2d::t_17d42957ae4183 29,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "726d7bc508061ca3bbdc8252f332f989ff5a8db2",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
