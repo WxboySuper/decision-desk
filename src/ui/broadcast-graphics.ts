@@ -531,11 +531,12 @@ export function stateRoundup(game:GameView,onAir:GameView,state:string):StateRou
  // Every race in a state shares the same voters, so never add races together.
  // Use the biggest statewide race; a state with only House races adds its districts.
  const expectedOf = (c: (typeof cs)[number]) => c.units.reduce((n, unit) => n + unit.expected, 0);
- const statewide = cs.filter(c => c.kind === 'PRES' || c.kind === 'SEN' || c.kind === 'GOV').sort((a, b) => expectedOf(b) - expectedOf(a)).slice(0, 1);
+ // The one furthest along: another may not have reported yet while this one has.
+ const statewide = cs.filter(c => c.kind === 'PRES' || c.kind === 'SEN' || c.kind === 'GOV').sort((a, b) => b.total - a.total || expectedOf(b) - expectedOf(a)).slice(0, 1);
  const basis = statewide.length ? statewide : cs.filter(c => c.kind === 'HOU');
  const expectedTurnout = basis.reduce((sum, c) => sum + expectedOf(c), 0);
  const turnout = basis.reduce((sum, c) => sum + c.total, 0);
- return {state,stateName:cs[0]?.stateName??state,pctIn:cs.length?cs.reduce((a,c)=>a+c.pctIn,0)/cs.length:0,turnout:expectedTurnout > 0 ? turnout : null,expectedTurnout:expectedTurnout > 0 ? expectedTurnout : null,rows:cs.map(c=>raceRow(c,Boolean(callFor(onAir,c))))};
+ return {state,stateName:cs[0]?.stateName??state,pctIn:expectedTurnout > 0 ? basis.reduce((a,c)=>a+c.pctIn*expectedOf(c),0)/expectedTurnout : 0,turnout:expectedTurnout > 0 ? turnout : null,expectedTurnout:expectedTurnout > 0 ? expectedTurnout : null,rows:cs.map(c=>raceRow(c,Boolean(callFor(onAir,c))))};
 }
 // Estimate the D minus R margin of the unreported vote using the desk's
 // county prior and type shifts. No future batch contents enter the board.
@@ -566,7 +567,7 @@ export function turnoutData(onAir: GameView): TurnoutData {
   const expectedOf = (c: Contest) => c.units.reduce((n, unit) => n + unit.expected, 0);
   const rows: TurnoutData['rows'] = [];
   for (const [state, contests] of states) {
-    // Races share voters, so count each electorate once: its biggest statewide race, else its districts.
+    // Races share voters, so count each electorate once: its statewide race furthest along, else its districts.
     // Each party's primary has its own voters.
     const electorates = new Map<string, Contest[]>();
     for (const c of contests) {
@@ -574,7 +575,7 @@ export function turnoutData(onAir: GameView): TurnoutData {
       electorates.set(key, [...electorates.get(key) ?? [], c]);
     }
     const basis = [...electorates.values()].flatMap(cs => {
-      const statewide = cs.filter(c => c.kind === 'PRES' || c.kind === 'SEN' || c.kind === 'GOV').sort((a, b) => expectedOf(b) - expectedOf(a));
+      const statewide = cs.filter(c => c.kind === 'PRES' || c.kind === 'SEN' || c.kind === 'GOV').sort((a, b) => b.total - a.total || expectedOf(b) - expectedOf(a));
       return statewide.length ? statewide.slice(0, 1) : cs.filter(c => c.kind === 'HOU');
     });
     const expected = basis.reduce((n, c) => n + expectedOf(c), 0);
