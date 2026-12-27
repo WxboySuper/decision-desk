@@ -1,0 +1,21 @@
+tests/desk-map-hint.test.ts
+  s_8df25f95ba361d::t_f21d315be992e8 1-14
+tests/suites.json
+  s_8df25f95ba361d::t_2bfa60604b2110 117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fd30ae6ab0a2d90941be6de204447ae15a8d0f71",
+  "prompts": {},
+  "sessions": {
+    "s_8df25f95ba361d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee114c35-29ec-4bac-9fee-3a180e81a4ea",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
