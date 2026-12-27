@@ -153,7 +153,7 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
     ...(isPrimary ? delegateGraphics : chambers.map(({ view, label }) => shotGraphic(label, { kind: 'chamber', view }) as Graphic)),
     ...(game.scenario.modes.hou && houseStateGraphic ? [houseStateGraphic] : []),
     ...BOARDS.filter(board => boardOffered(board, game)).map(board => {
-      if (board === 'countyVote' && countyRace) return shotGraphic(
+      if ((board === 'countyVote' || board === 'voteType') && countyRace) return shotGraphic(
         BOARD_LABEL[board], { kind: 'board', board, contestId: countyRace.id });
       const office = boardOffices[board] || undefined;
       return shotGraphic(boardLabel(board, office), {
@@ -229,8 +229,8 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
             </select>);
             if (shot?.kind !== 'board') return tile(item);
             const { board } = shot;
-            const picker = board === 'countyVote'
-              ? <select aria-label="County vote race" value={shot.contestId} onChange={event => setCountyId(event.target.value)}>
+            const picker = board === 'countyVote' || board === 'voteType'
+              ? <select aria-label={`${BOARD_LABEL[board]} race`} value={shot.contestId} onChange={event => setCountyId(event.target.value)}>
                 {game.contests.map(c => <option key={c.id} value={c.id}>{c.title || c.label}</option>)}
               </select>
               : board === 'stateRoundup'

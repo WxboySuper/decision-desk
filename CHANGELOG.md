@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Broadcasters can air a race's early, Election Day and late vote against what was expected (#14, #12).
+
 - The confidence explanation now gives the likely final margin range (#23).
 
 - Internal: desk calibration is now measured and tested by race type on current nights (#30).

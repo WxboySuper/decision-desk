@@ -3,8 +3,9 @@ import { outstanding, type Game } from '../sim/engine';
 import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
 import { partyOf } from '../shared/primary-schedule';
-import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, TurnoutData, WatchlistData } from './broadcast-graphics-types';
+import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, TurnoutData, VoteTypeData, WatchlistData } from './broadcast-graphics-types';
 import { BOARD_LABEL } from './broadcast-graphics-types';
+import { TYPE_LABEL, typeShares, voteTypeSummary } from './VoteFlow';
 import type { Shot } from './broadcaster-types';
 import { deskMarkReason, type DeskMarks } from './desk-marks';
 import { MARKS } from './race-notes';
@@ -315,7 +316,7 @@ export function boardOffered(kind: BoardKind, game: Game): boolean {
   // Saved pins, playlists and sessions can still name a graphic that has since been removed.
   if (!(kind in BOARD_LABEL)) return false;
   if (kind === 'pickups') return !isPrimaryNight(game);
-  if (kind === 'countyVote') return !isPrimaryNight(game) && game.contests.length > 0;
+  if (kind === 'countyVote' || kind === 'voteType') return !isPrimaryNight(game) && game.contests.length > 0;
   if (kind === 'delegateCount') return isPrimaryNight(game);
   if (kind === 'presPath') return !isPrimaryNight(game) && Boolean(game.scenario.modes.pres);
   if (kind === 'housePath') return !isPrimaryNight(game) && Boolean(game.scenario.modes.hou);
@@ -328,7 +329,7 @@ export function airableShot(shot: Shot, game: Game): Shot | null {
   if (!(shot.board in BOARD_LABEL)) return null;
   if (shot.board === 'pickups' && isPrimaryNight(game)) return null;
   if (shot.board === 'presPath' || shot.board === 'housePath') return boardOffered(shot.board, game) ? shot : null;
-  if (shot.board === 'countyVote') return boardOffered(shot.board, game) && game.contests.some(c => c.id === shot.contestId) ? shot : null;
+  if (shot.board === 'countyVote' || shot.board === 'voteType') return boardOffered(shot.board, game) && game.contests.some(c => c.id === shot.contestId) ? shot : null;
   if (isPrimaryNight(game)) return shot.board === 'asWeStand' ? { ...shot, board: 'primaryNight' } : shot;
   return shot.board === 'primaryNight' ? null : shot;
 }
@@ -443,6 +444,7 @@ export function hasBoardContent(board: BoardData | null): boolean {
     case 'topOfHour': return board.data.calls.length + board.data.pickups.length > 0;
     case 'asWeStand': return board.data.chambers.length > 0;
     case 'presPath': case 'housePath': return true;
+    case 'voteType': return board.data.rows.length > 0;
     case 'delegateCount':
     case 'primaryNight': return board.data.parties.some(p => p.rows.length > 0);
     default: return board.data.rows.length > 0;
@@ -549,15 +551,40 @@ export function countyVote(c?: Contest) {
     // District pieces can share a name. Keep the estimate paired with its unit.
     const estimate = outstanding({ ...c, units: [unit] })[0];
     if (!estimate || estimate.remaining < 1) continue;
-    const left = unit.expShare.map((share, i) =>
+    const left = typeShares(unit).map((share, i) =>
       Math.max(0, unit.expected * share - unit.repT[i].reduce((a, b) => a + b, 0)));
     const total = left.reduce((a, b) => a + b, 0);
-    const mix = total ? left.map(n => n / total) : unit.expShare;
+    const mix = total ? left.map(n => n / total) : typeShares(unit);
     const tilt = mix.reduce((sum, share, i) => sum + share * (c.shiftHat[i] ?? 0), 0);
     const margin = Math.max(-1, Math.min(1, (unit.prior[d] ?? 0) - (unit.prior[r] ?? 0) + tilt));
     rows.push({ name: unit.name, reported: unit.total, remaining: Math.round(estimate.remaining), mix, margin });
   }
   return { title: title(c).replace(/\s*\u2014\s*/g, ' '), rows: rows.sort((a, b) => b.remaining - a.remaining).slice(0, 10) };
+}
+
+/** Early, Election Day and late vote for one race, from reported votes and the pre-count expectation only. */
+export function voteType(c?: Contest): VoteTypeData {
+  if (!c) return { title: 'Select a race', names: [], rows: [], note: null };
+  const top = ranked(c).slice(0, 2);
+  const open = c.units.filter(unit => (outstanding({ ...c, units: [unit] })[0]?.remaining ?? 0) >= 1);
+  const byType = voteTypeSummary(c);
+  const reported = byType.reduce((n, row) => n + row.total, 0);
+  const rows = byType.map(({ k, votes, total, expectedShare }) => ({
+    type: TYPE_LABEL[k],
+    counted: total,
+    share: reported > 0 ? total / reported : null,
+    expected: expectedShare,
+    left: Math.round(open.reduce((n, unit) => n + Math.max(0, unit.expected * typeShares(unit)[k] - unit.repT[k].reduce((a, b) => a + b, 0)), 0)),
+    splits: total > 0 ? top.map(i => votes[i] / total) : [],
+  }));
+  let note: string | null = null;
+  if (!c.primary && c.total > 0 && c.cands.length > 1) {
+    const [a, b] = c.priorState.map((_, i) => i).sort((x, y) => c.priorState[y] - c.priorState[x]);
+    const shift = ((c.votes[a] - c.votes[b]) / c.total - (c.priorState[a] - c.priorState[b])) * 100;
+    note = Math.abs(shift) < 0.1 ? 'The counted margin is in line with expectations.'
+      : `${c.cands[shift > 0 ? a : b].last} is running ${Math.abs(shift).toFixed(1)} points ahead of expectations in counted votes.`;
+  }
+  return { title: title(c).replace(/\s*\u2014\s*/g, ' '), names: top.map(i => ({ name: c.cands[i].last, party: c.cands[i].party as Party })), rows, note };
 }
 
 /** Turnout and reporting by state, for states whose polls have closed. Largest expected turnout first. */
@@ -614,6 +641,7 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
     case 'watchlist': return { kind, office, data: watchlist(game, onAir, onlyIds(opts.watchlist ?? []), onlyIds(opts.deskWatch ?? []), office) };
     case 'turnout': return { kind, data: turnoutData(scoped(onAir)) };
     case 'countyVote': return { kind, data: countyVote(onAir.contests.find(c => c.id === opts.contestId)) };
+    case 'voteType': return { kind, data: voteType(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'stateRoundup': return { kind, data: stateRoundup(scoped(game), onAir, opts.state ?? closestRaces(game, onAir, 1, undefined, only).rows[0]?.state ?? '') };
   }
 }
