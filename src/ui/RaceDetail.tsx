@@ -172,44 +172,32 @@ function RaceSection({ label, hint, children }: { label: string; hint: string; c
   </details>;
 }
 
-export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
+/** Call, retract, hold and too close for one race. Shared by the analysis panel and the live board dock. */
+export function CallPanel({ game, c }: { game: Game; c: Contest }) {
   const { mp, onCall } = useUi();
-  const c = id ? game.byId.get(id) : undefined;
   const [armed, setArmed] = useState<number | null>(null);
   const [msg, setMsg] = useState('');
   useEffect(() => {
     setArmed(null);
     setMsg('');
-  }, [id]);
+  }, [c.id]);
   useEffect(() => {
     if (armed == null) return;
     const h = setTimeout(() => setArmed(null), 4000);
     return () => clearTimeout(h);
   }, [armed]);
 
-  if (!c)
-    return (
-      <div className="detail race-detail empty">
-        <h3>Select a race</h3>
-        <p className="muted">Choose a state or district to see the results and make your call.</p>
-      </div>
-    );
+  if (game.scenario.observer || mp?.spectating) return null;
 
   const call = activeCall(game, c);
   const closed = game.t >= c.closeT;
   const assist = game.scenario.assist;
-  const m = c.model;
-  const li = leaderIdx(c);
   const order = c.cands.map((_, i) => i).sort((a, b) => (c.votes[b] || 0) - (c.votes[a] || 0) || (c.preExpect[b] ?? 0) - (c.preExpect[a] ?? 0));
   const callable = order.slice(0, 3);
   const settled = call && call.verdict !== 'pending';
-  const deskStatus = gameRaceDeskStatus(game, c, !!call);
   const closeProjection = game.tooCloseCalls.get(c.id);
   const canProjectClose = !c.primary && closed && c.total > 0 && c.unitsDone < c.units.length && !call && !closeProjection;
   const modelSuggestsClose = assist !== 'veteran' && canModelProjectTooClose(c, game.t);
-  const status = call?.verdict === 'miscall' ? 'Incorrect call' : call?.verdict === 'confirmed' ? 'Call confirmed' : call ? 'Your projection' : !closed ? 'Polls open' : c.total === 0 ? 'Awaiting first returns' : c.pctIn >= 1 ? 'All votes counted' : deskStatus.key === 'too-close' ? 'Too close to call' : 'Counting votes';
-  const incumbentParty = c.cands.find(candidate => candidate.incumbent)?.party ?? c.incumbentParty;
-
   const doCall = (i: number) => {
     if (mp) {
       mp.stage(c.id, i);
@@ -225,61 +213,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
     setArmed(null);
   };
 
-  const units = [...c.units].sort((a, b) => b.expected - a.expected);
-  // vote-weighted swing of everything reported so far vs the same places last time
-  let swNum = 0;
-  let swDen = 0;
-  for (const u of c.units) {
-    const sw = unitSwing(u);
-    if (sw != null) {
-      swNum += sw * u.total;
-      swDen += u.total;
-    }
-  }
-  const stateSwing = swDen > 0 ? swNum / swDen : null;
-  const priorMargin = (c.priorState[0] - c.priorState[1]) * 100;
-  const rivals = game.scenario.rivals;
-
   return (
-    <div className="detail race-detail">
-      <div className="dhead">
-        <div>
-          <span className="kindtag">{kindLabel(c.kind)}</span>
-          <h3>{c.title}</h3>
-          <p className={'race-status' + (call?.verdict === 'miscall' ? ' bad' : call?.verdict === 'confirmed' ? ' good' : '')}>{status}</p>
-          {!call && deskStatus.key === 'too-close' && <p className="muted small">{deskStatus.detail}</p>}
-          <p className="muted small">
-            {closed ? 'Polls closed' : 'Polls close'} {fmtCloseHour(c.closeT)} ET
-            {c.kind === 'PRES' || c.kind === 'PRES_CD' ? ` · ${c.ev} electoral vote${c.ev > 1 ? 's' : ''}` : ''}
-          </p>
-        </div>
-        <button className={'star big' + (game.starred.has(c.id) ? ' on' : '')} onClick={() => game.toggleStar(c.id)} title="Watch this race" aria-label={game.starred.has(c.id) ? 'Stop watching this race' : 'Watch this race'} aria-pressed={game.starred.has(c.id)}>
-          ★
-        </button>
-      </div>
-
-      <RaceNotes game={game} c={c} />
-
-      <CandRows c={c} />
-
-      <div className="stats race-summary">
-        <div>
-          <small className="stat-label" tabIndex={0} title="Share of expected votes reported so far. This appears after polls close.">Vote counted</small>
-          <b>{closed ? fmtPct(c.pctIn, 0) : '—'}</b>
-          <PctBar pct={c.pctIn} />
-        </div>
-        <div>
-          <small className="stat-label" tabIndex={0} title="Total votes counted so far across this race's reporting areas.">Votes reported</small>
-          <b>{fmtCompact(c.total)}</b>
-        </div>
-        <div>
-          <small className="stat-label" tabIndex={0} title="Current vote margin between the leader and the runner-up. It is not a projection.">Lead</small>
-          <b>{c.total > 0 && li >= 0 ? leadMargin(c) === 0 ? 'Tied' : `${c.cands[li].last} +${(leadMargin(c) * 100).toFixed(1)}` : '—'}</b>
-        </div>
-      </div>
-
-      {/* ---------- call panel ---------- */}
-      {!game.scenario.observer && !mp?.spectating && (
       <div className={'callbox' + (call ? ' done' : '')}>
         {call ? (
           <>
@@ -344,6 +278,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
                 className={'callbtn callbtn-close' + (armed === TOO_CLOSE_CALL || mp?.staged.get(c.id) === TOO_CLOSE_CALL ? ' armed' : '')}
                 onClick={() => doCall(TOO_CLOSE_CALL)}
               >{closeProjection ? 'Too close to call recorded' : armed === TOO_CLOSE_CALL && !mp ? 'Confirm: Too close to call' : mp?.staged.get(c.id) === TOO_CLOSE_CALL ? 'Staged: Too close to call' : 'Project too close to call'}</button>}
+              {armed !== null && !mp && <button type="button" className="btn ghost callhold" onClick={() => setArmed(null)}>Hold</button>}
             </div>
             {!c.primary && <p className="muted small">“Too close to call” records a status, not a winner. It awards no points or electoral votes and keeps the race open.{mp && !mp.tooCloseProjections ? ' Start a new room to use this option in multiplayer.' : ''}</p>}
             <p className="muted small">
@@ -353,7 +288,84 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
           </>
         )}
       </div>
-      )}
+  );
+}
+
+export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
+  const c = id ? game.byId.get(id) : undefined;
+  if (!c)
+    return (
+      <div className="detail race-detail empty">
+        <h3>Select a race</h3>
+        <p className="muted">Choose a state or district to see the results and make your call.</p>
+      </div>
+    );
+
+  const call = activeCall(game, c);
+  const closed = game.t >= c.closeT;
+  const assist = game.scenario.assist;
+  const modelSuggestsClose = assist !== 'veteran' && canModelProjectTooClose(c, game.t);
+  const m = c.model;
+  const li = leaderIdx(c);
+  const order = c.cands.map((_, i) => i).sort((a, b) => (c.votes[b] || 0) - (c.votes[a] || 0) || (c.preExpect[b] ?? 0) - (c.preExpect[a] ?? 0));
+  const deskStatus = gameRaceDeskStatus(game, c, !!call);
+  const status = call?.verdict === 'miscall' ? 'Incorrect call' : call?.verdict === 'confirmed' ? 'Call confirmed' : call ? 'Your projection' : !closed ? 'Polls open' : c.total === 0 ? 'Awaiting first returns' : c.pctIn >= 1 ? 'All votes counted' : deskStatus.key === 'too-close' ? 'Too close to call' : 'Counting votes';
+  const incumbentParty = c.cands.find(candidate => candidate.incumbent)?.party ?? c.incumbentParty;
+
+  const units = [...c.units].sort((a, b) => b.expected - a.expected);
+  // vote-weighted swing of everything reported so far vs the same places last time
+  let swNum = 0;
+  let swDen = 0;
+  for (const u of c.units) {
+    const sw = unitSwing(u);
+    if (sw != null) {
+      swNum += sw * u.total;
+      swDen += u.total;
+    }
+  }
+  const stateSwing = swDen > 0 ? swNum / swDen : null;
+  const priorMargin = (c.priorState[0] - c.priorState[1]) * 100;
+  const rivals = game.scenario.rivals;
+
+  return (
+    <div className="detail race-detail">
+      <div className="dhead">
+        <div>
+          <span className="kindtag">{kindLabel(c.kind)}</span>
+          <h3>{c.title}</h3>
+          <p className={'race-status' + (call?.verdict === 'miscall' ? ' bad' : call?.verdict === 'confirmed' ? ' good' : '')}>{status}</p>
+          {!call && deskStatus.key === 'too-close' && <p className="muted small">{deskStatus.detail}</p>}
+          <p className="muted small">
+            {closed ? 'Polls closed' : 'Polls close'} {fmtCloseHour(c.closeT)} ET
+            {c.kind === 'PRES' || c.kind === 'PRES_CD' ? ` · ${c.ev} electoral vote${c.ev > 1 ? 's' : ''}` : ''}
+          </p>
+        </div>
+        <button className={'star big' + (game.starred.has(c.id) ? ' on' : '')} onClick={() => game.toggleStar(c.id)} title="Watch this race" aria-label={game.starred.has(c.id) ? 'Stop watching this race' : 'Watch this race'} aria-pressed={game.starred.has(c.id)}>
+          ★
+        </button>
+      </div>
+
+      <RaceNotes game={game} c={c} />
+
+      <CandRows c={c} />
+
+      <div className="stats race-summary">
+        <div>
+          <small className="stat-label" tabIndex={0} title="Share of expected votes reported so far. This appears after polls close.">Vote counted</small>
+          <b>{closed ? fmtPct(c.pctIn, 0) : '—'}</b>
+          <PctBar pct={c.pctIn} />
+        </div>
+        <div>
+          <small className="stat-label" tabIndex={0} title="Total votes counted so far across this race's reporting areas.">Votes reported</small>
+          <b>{fmtCompact(c.total)}</b>
+        </div>
+        <div>
+          <small className="stat-label" tabIndex={0} title="Current vote margin between the leader and the runner-up. It is not a projection.">Lead</small>
+          <b>{c.total > 0 && li >= 0 ? leadMargin(c) === 0 ? 'Tied' : `${c.cands[li].last} +${(leadMargin(c) * 100).toFixed(1)}` : '—'}</b>
+        </div>
+      </div>
+
+      <CallPanel game={game} c={c} />
 
       <RaceSection key={`returns-${c.id}`} label={c.kind === 'HOU' || c.kind === 'PRES_CD' ? 'Reporting areas' : 'County returns'} hint={`${c.unitsStarted} of ${c.units.length} reporting`}>
       <div className="units">

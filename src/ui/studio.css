@@ -15,3 +15,13 @@
 /* A crowded desk header (rival rooms add a waiting line) wraps instead of pushing the Game menu off screen. */
 #root .desk-top{flex-wrap:wrap}
 #root .desk-top .desk-utilities{margin-left:auto}
+
+/* Compact decision dock: the same call panel as race analysis, without its explanations. */
+.dock-status{display:block;font-size:11px;opacity:.75}
+.dock-calls{flex:1;min-width:0}
+.dock-calls .callbox.callbox{margin:0;padding:0;border:0;background:none}
+.dock-calls .callbox p{margin:0;font-size:12px}
+.dock-calls .callbox p.muted,.dock-calls .calllabel,.dock-calls .race-close-guidance,.dock-calls .race-close-recorded span{display:none}
+.dock-calls .race-close-recorded{margin:0 0 4px}
+.dock-calls .callbtns{margin:0;align-items:center}
+.dock-calls .callbtn,.dock-calls .callbtn.callbtn-close{flex:0 1 auto;flex-basis:auto;min-width:0;padding:7px 14px}
