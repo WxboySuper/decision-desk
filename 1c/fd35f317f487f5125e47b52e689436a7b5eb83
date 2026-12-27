@@ -1,0 +1,39 @@
+CHANGELOG.md
+  s_a8df8914a2d6f8::t_f317df2d4814a9 14
+src/ui/county-card.ts
+  s_62541c3b084dca::t_e8120fd6543f03 36-38
+tests/county-card.test.ts
+  s_48329d2dda3cd5::t_95d9ba55d817fc 6,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1cfd35f317f487f5125e47b52e689436a7b5eb83",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_62541c3b084dca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "89160841-cfe7-4677-9c9b-65494118021b",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_a8df8914a2d6f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9ccaf03-84ee-4508-a2c1-90ac0fec69ff",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
