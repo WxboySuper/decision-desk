@@ -67,21 +67,13 @@ export type EventTracker = {
   seen: string[];
 };
 
-/** One network's call. `other` names its pick when it differs from the desk's aired call. */
-export type NetworkCall = { t: number; other?: string } | null;
-export type RivalCallsData = {
-  /** `ahead`/`behind`: races both called the same way, counted by who was on air first. Ties count in neither. */
-  networks: { name: string; calls: number; ahead: number; behind: number }[];
-  rows: { contestId: string; title: string; pick: string; party: Party; ours: number | null; theirs: NetworkCall[] }[];
-};
-
 /** `reported` can be a real zero. `pace` is null until some county (or part) has finished counting. */
 export type TurnoutData = { rows: { state: string; stateName: string; pctIn: number; reported: number; expected: number;
   /** Votes in finished areas against what was expected there: 0.05 is five percent above. */ pace: number | null }[] };
 
 // ── Boards ────────────────────────────────────────────────────────────────────────────────────────────────────
 
-export type BoardKind = 'asWeStand' | 'presPath' | 'housePath' | 'primaryNight' | 'delegateCount' | 'pickups' | 'closest' | 'stillCounting' | 'comingUp' | 'justClosed' | 'topOfHour' | 'watchlist' | 'stateRoundup' | 'countyVote' | 'rivalCalls' | 'turnout';
+export type BoardKind = 'asWeStand' | 'presPath' | 'housePath' | 'primaryNight' | 'delegateCount' | 'pickups' | 'closest' | 'stillCounting' | 'comingUp' | 'justClosed' | 'topOfHour' | 'watchlist' | 'stateRoundup' | 'countyVote' | 'turnout';
 
 export const BOARD_OFFICE_LABEL: Record<Chamber, string> = {
   PRES: 'President', SEN: 'Senate', GOV: 'Governor', HOU: 'House',
@@ -163,16 +155,16 @@ export type BoardData =
   | { kind: 'justClosed'; data: JustClosedData }
   | { kind: 'topOfHour'; data: TopOfHourData }
   | { kind: 'watchlist'; data: WatchlistData; office?: Chamber }
-  | { kind: 'rivalCalls'; data: RivalCallsData }
   | { kind: 'turnout'; data: TurnoutData }
   | { kind: 'countyVote'; data: { title: string; rows: { name: string; reported: number; remaining: number; mix: number[]; margin: number }[] } }
   | { kind: 'stateRoundup'; data: StateRoundupData };
 
 export const BOARD_LABEL: Record<BoardKind, string> = {
   asWeStand: 'As we stand', presPath: 'Presidential path to 270', housePath: 'House path to 218', primaryNight: 'Primary night', delegateCount: 'Delegate count', pickups: 'Pickups', closest: 'Closest races', stillCounting: 'Still counting', comingUp: 'Coming up', topOfHour: 'Top of the hour',
-  justClosed: 'Just closed', watchlist: 'Races to watch', stateRoundup: 'State roundup', countyVote: 'Votes left by county', rivalCalls: 'Rival calls', turnout: 'Turnout tracker',
+  justClosed: 'Just closed', watchlist: 'Races to watch', stateRoundup: 'State roundup', countyVote: 'Votes left by county', turnout: 'Turnout tracker',
 };
 
 export function boardLabel(kind: BoardKind, office?: Chamber): string {
-  return office ? `${BOARD_LABEL[kind]} · ${BOARD_OFFICE_LABEL[office]}` : BOARD_LABEL[kind];
+  const label = BOARD_LABEL[kind] ?? 'Removed graphic';
+  return office ? `${label} · ${BOARD_OFFICE_LABEL[office]}` : label;
 }

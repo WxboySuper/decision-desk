@@ -1,7 +1,8 @@
+import type { BoardKind } from '../src/ui/broadcast-graphics-types';
 import { Game } from '../src/sim/engine';
 import { generateScenario } from '../src/sim/generate';
 import { makeOnAir } from '../src/ui/broadcaster-onair';
-import { asWeStand, boardData, closestRaces, comingUp, justClosed, preShowWatch, preShowSummaryEvent, deskFlagEvents, deskWatchIds, emptyTracker, eventChannel, pickups, scanEvents, stateRoundup, stillCounting, topOfHour, watchlist } from '../src/ui/broadcast-graphics';
+import { airableShot, boardOffered, asWeStand, boardData, closestRaces, comingUp, justClosed, preShowWatch, preShowSummaryEvent, deskFlagEvents, deskWatchIds, emptyTracker, eventChannel, pickups, scanEvents, stateRoundup, stillCounting, topOfHour, watchlist } from '../src/ui/broadcast-graphics';
 import type { NightEventKind } from '../src/ui/broadcast-graphics-types';
 import { deskMarkReason, type DeskMarks } from '../src/ui/desk-marks';
 import { raceTag } from '../src/ui/observer-rundown-slides';
@@ -48,6 +49,8 @@ const discovered = new Map<NightEventKind, number>();
   const finished = read();
   ok(finished.kind === 'countyVote' && finished.data.rows[0].remaining < 5000000, 'Finished county leaves the table');
   Object.assign(unit, saved);
+const removed = { kind: 'board', board: 'rivalCalls' } as unknown as Parameters<typeof airableShot>[0];
+ok(airableShot(removed, game) === null && !boardOffered('rivalCalls' as BoardKind, game), 'a saved pin for a removed graphic never airs');
   const opened = asWeStand(onAir.game);
   const senate = opened.chambers.find(c => c.chamber === 'SEN')!;
   ok(opened.callsAired === 0 && senate.d + senate.r > 0, 'Senate holdovers appear before the first aired call');
