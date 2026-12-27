@@ -33,7 +33,8 @@ export function countyCard(contest: Contest, unit: Unit): CountyCardData {
     rows,
     margin: !total || contest.primary ? null : fmtMargin((unit.rep[0] - unit.rep[1]) / total * 100),
     swing: contest.primary || !total ? null : unitSwing(unit),
-    past: contest.primary ? [] : h ? [{ year: 2024, margin: fmtMargin(h[2]) }, { year: 2020, margin: fmtMargin(h[1]) }, { year: 2016, margin: fmtMargin(h[0]) }]
-      : [{ year: 2024, margin: fmtMargin((unit.prior[0] - unit.prior[1]) * 100) }],
+    // 2024 is the game's seeded baseline, the same one as the 2024 shares and the swing. Older years are stored history.
+    past: contest.primary ? [] : [{ year: 2024, margin: fmtMargin((unit.prior[0] - unit.prior[1]) * 100) },
+      ...(h ? [{ year: 2020, margin: fmtMargin(h[1]) }, { year: 2016, margin: fmtMargin(h[0]) }] : [])],
   };
 }

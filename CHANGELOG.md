@@ -9,6 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: the county results card's 2024 margin now matches its 2024 shares and swing. (#183)
 - Fixed: the turn recap keeps its Continue button in view on a 1440x900 screen when the vote drops table is long. (#180)
 - Fixed: the desk dock and the turn recap show a counted share above zero but under 1% as "<1%" instead of "0%". (#181)
 - Fixed: the election desk footer shows "Double-click a state for counties" again while a race is selected on the live board. (#178)
