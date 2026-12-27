@@ -353,7 +353,8 @@ export function GeoMap({ game, kind, layer = 'results', closedOnly = false, broa
     setZoomState(null); tipStore.setTip(null); setFocus(null); setError(''); onZoom.current?.(null);
   };
   const zoomTo = async (code: string) => {
-    if (!states.has(code)) return;
+    // Territories and Democrats Abroad have contests but no shape to frame.
+    if (!states.has(code) || geo && !geo.states[code]) return;
     const request = ++zoomRequest.current;
     pendingZoom.current = code;
     setError(''); tipStore.setTip(null);

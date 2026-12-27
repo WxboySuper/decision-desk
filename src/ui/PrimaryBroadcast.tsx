@@ -44,7 +44,7 @@ export function primaryRule(contest: Contest) {
 
 
 
-export function PrimaryBroadcast({ game, contest, projection, zoom = false, stateZoom, onAir = false, tonightOnly = false }: { game: Game; contest?: Contest; projection?: { index: number; network: string }; zoom?: boolean; /** Open the map on this state's counties, as the state view does. */ stateZoom?: string; /** On the program: fills the frame and shows no map controls. */ onAir?: boolean; /** The calendar line names tonight only. */ tonightOnly?: boolean }) {
+export function PrimaryBroadcast({ game, contest, projection, stateZoom, onAir = false, tonightOnly = false }: { game: Game; contest?: Contest; projection?: { index: number; network: string }; /** Open the map on this state's counties, as the state view does. */ stateZoom?: string; /** On the program: fills the frame and shows no map controls. */ onAir?: boolean; /** The calendar line names tonight only. */ tonightOnly?: boolean }) {
   const season = game.scenario.primary!;
   const contextParty = usePrimaryParty();
   const side = contestParty(contest) ?? contextParty ?? season.config.party;
@@ -57,6 +57,8 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
   const order = contest ? ranked(contest) : [...standing.rows].sort((a, b) => b.allocated - a.allocated || b.projected - a.projected || a.index - b.index).map(row => row.index);
   const cands = contest?.cands ?? standing.rows.map(row => row.candidate);
   const closed = contest ? game.t >= contest.closeT : true;
+  // A race graphic frames its own state: a state-wide outline with its neighbours left Nevada small in the middle.
+  const framed = stateZoom ?? contest?.state;
   const candidate = (index: number) => cands[index];
   const nights = primaryNights(game, partyOf(contest) ?? contextParty);
   const night = (contest && nights.find(item => item.contests.includes(contest))) ?? currentPrimaryNight(nights);
@@ -108,7 +110,7 @@ export function PrimaryBroadcast({ game, contest, projection, zoom = false, stat
       })}</div>
       <footer className="bc-footer"><span>{contest ? `${(contest.pctIn * 100).toFixed(1)}% OF EXPECTED VOTES COUNTED` : `${standing.allocated.toLocaleString()} OF ${standing.total.toLocaleString()} DELEGATES ALLOCATED`}</span><div className="bc-progress"><i style={{ width: `${100 * (contest ? contest.pctIn : standing.allocated / standing.total)}%` }}/></div><small>{contest ? `${fmtVotes(contest.total)} votes reported · ${contest.unitsDone}/${contest.units.length} counties complete` : `${standing.remaining.toLocaleString()} delegates remain · Completed counts determine allocations`}</small></footer>
     </section>
-    <section className="bc-map primary-bc-map" aria-label="Primary state and county map"><div className="primary-map-frame">{contest?.kind === 'HOU' ? <HouseRaceMap key={contest.id} game={game} contest={contest}/> : <GeoMap key={stateZoom ? `${stateZoom}:${contest?.id ?? ''}` : zoom ? contest?.id : 'primary-map'} game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls={onAir} initialZoomState={stateZoom ?? (zoom ? contest?.state : undefined)} focusStates={stateZoom || zoom ? undefined : contest ? [contest.state] : night?.states} isolatedState={!!(stateZoom || zoom)}/>}</div><BatchFreshness contest={contest} now={game.t}/><PrimarySchedule nights={tonightOnly && night ? [night] : nights} current={night}/><div className="primary-map-legend">{cands.map((candidate, index) => <span key={index}><i style={{ background: primaryColor(candidate.color, index) }}/>{candidate.last}</span>)}</div></section>
+    <section className="bc-map primary-bc-map" aria-label="Primary state and county map"><div className="primary-map-frame">{contest?.kind === 'HOU' ? <HouseRaceMap key={contest.id} game={game} contest={contest}/> : <GeoMap key={framed ? `${framed}:${contest?.id ?? ''}` : 'primary-map'} game={game} kind={mapKind(contest)} layer="results" broadcast fillContainer hideControls={onAir} initialZoomState={framed} focusStates={framed ? undefined : night?.states} isolatedState={!!framed}/>}</div><BatchFreshness contest={contest} now={game.t}/><PrimarySchedule nights={tonightOnly && night ? [night] : nights} current={night}/><div className="primary-map-legend">{cands.map((candidate, index) => <span key={index}><i style={{ background: primaryColor(candidate.color, index) }}/>{candidate.last}</span>)}</div></section>
   </section>;
 }
 
