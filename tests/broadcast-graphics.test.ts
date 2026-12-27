@@ -62,6 +62,10 @@ const discovered = new Map<NightEventKind, number>();
   ok(counted.kind === 'voteType' && counted.data.rows.every(row => row.expected !== null && row.left >= 0) && counted.data.note?.includes('expectations'), 'Expected mix and shift');
   Object.assign(unit, saved);
   Object.assign(race, kept);
+{
+  const mood = boardData('voterMood', game, onAir.game);
+  ok(mood.kind === 'voterMood' && mood.data.approval === game.scenario.env.approval && mood.data.issues.length === game.scenario.env.topIssues.length && mood.data.issues.every((row, i, rows) => !i || row.pct <= rows[i - 1].pct), 'Approval and issues from the scenario, biggest first');
+}
 const removed = { kind: 'board', board: 'rivalCalls' } as unknown as Parameters<typeof airableShot>[0];
 ok(airableShot(removed, game) === null && !boardOffered('rivalCalls' as BoardKind, game), 'a saved pin for a removed graphic never airs');
   const opened = asWeStand(onAir.game);

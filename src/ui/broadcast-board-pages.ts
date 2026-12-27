@@ -47,7 +47,8 @@ export function boardPageCount(board: BoardData): number {
     case 'primaryNight':
     case 'delegateCount':
     case 'voteType':
-    case 'polls': return 1;
+    case 'polls':
+    case 'voterMood': return 1;
     case 'comingUp': return Math.max(1, Math.ceil((board.data?.states.length ?? 0) / NEXT_PAGE_SIZE));
     case 'justClosed': rows = board.data?.states.length ?? 0; break;
     case 'topOfHour': rows = new Set([...board.data.calls, ...board.data.pickups].map(row => row.contestId)).size; break;
