@@ -49,6 +49,7 @@ import { PresidentialProjection } from './PresidentialProjection';
 import { useElectionBulletins } from './useElectionBulletins';
 import { ElectionBulletinGraphic } from './ElectionBulletinGraphic';
 import { PollClosingNotice } from './PollClosingNotice';
+import { AnalysisDrawer } from './AnalysisDrawer';
 import './studio.css';
 import './primary.css';
 import './cycle.css';
@@ -103,7 +104,6 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
     setInspectedRace(id); setDrawer('race'); setAnalysisOpen(true);
   }, []);
   const analysisRace = inspectedRace ?? selected;
-  const analysisRef = useRef<HTMLElement>(null);
   const [clean, setClean] = useState(false);
   const appRef = useRef<HTMLDivElement>(null);
   const [report, setReport] = useState(false);
@@ -235,13 +235,6 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game.isFinished(), projection.current, pendingAnnouncements]);
 
-  useEffect(() => {
-    if (!analysisOpen || projection.current || pendingAnnouncements) return;
-    const previous = document.activeElement as HTMLElement | null;
-    analysisRef.current?.focus();
-    return () => { if (previous?.isConnected) previous.focus(); };
-  }, [analysisOpen, projection.current, pendingAnnouncements]);
-
   const raceTabs: { id: View; label: string; show: boolean }[] = [
     { id: 'overview', label: 'Priorities', show: true },
     { id: 'board', label: 'All races', show: true },
@@ -291,15 +284,7 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
           {!selectedContest && <span className="desk-map-help">Select a state or chamber seat to begin</span>}
           <button className="btn primary" onClick={selected ? showRace : () => setView('overview')}>{selected ? 'Analyze →' : 'Review races →'}</button>
         </footer>}
-        {analysisOpen && !projection.current && !pendingAnnouncements && !clean && !report && !saves && !showTurnReport && <div className="studio-analysis-shade" onClick={() => setAnalysisOpen(false)}><aside className="studio-analysis" role="dialog" aria-modal="true" aria-label={drawer === 'race' ? 'Race analysis and calls' : 'Election updates'} ref={analysisRef} tabIndex={-1} onClick={e => e.stopPropagation()} onKeyDown={e => {
-          if (e.key === 'Escape') { setAnalysisOpen(false); e.preventDefault(); e.stopPropagation(); }
-          if (e.key === 'Tab') {
-            const els = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex="0"]')).filter(el => el.getClientRects().length);
-            const first = els[0], last = els[els.length - 1];
-            if (e.shiftKey && (document.activeElement === first || document.activeElement === e.currentTarget)) { e.preventDefault(); last?.focus(); }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
-          }
-        }}><div className="studio-analysis-head"><b>{drawer === 'race' ? 'Race analysis' : 'Election updates'}</b><div>{drawer === 'race' && analysisRace && <button className="btn" onClick={() => { if (!inspectedRace) setView('broadcast'); setAnalysisOpen(false); }}>{inspectedRace ? 'Back to map' : 'Show on board'}</button>}<button className="btn" onClick={() => setAnalysisOpen(false)} aria-label="Close panel">×</button></div></div>{drawer === 'race' ? <RaceDetail game={game} id={analysisRace} /> : <Wire game={game} />}</aside></div>}
+        {analysisOpen && !projection.current && !pendingAnnouncements && !clean && !report && !saves && !showTurnReport && <AnalysisDrawer label={drawer === 'race' ? 'Race analysis and calls' : 'Election updates'} title={drawer === 'race' ? 'Race analysis' : 'Election updates'} onClose={() => setAnalysisOpen(false)} actions={drawer === 'race' && analysisRace && <button className="btn" onClick={() => { if (!inspectedRace) setView('broadcast'); setAnalysisOpen(false); }}>{inspectedRace ? 'Back to map' : 'Show on board'}</button>}>{drawer === 'race' ? <RaceDetail game={game} id={analysisRace} /> : <Wire game={game} />}</AnalysisDrawer>}
         {clean && <button className="studio-exit" onClick={exitPresentation}>Back to controls · Esc</button>}
         {help && !projection.current && <LazyBoundary label="Loading how to play…"><LazyHowToPlay onClose={() => setHelp(false)} onPractice={onTutorial ? () => { setHelp(false); onTutorial(); } : undefined} /></LazyBoundary>}
         {saves && onLoadSave && (

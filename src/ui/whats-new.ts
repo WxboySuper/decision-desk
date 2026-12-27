@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'Full race analysis on primary nights', items: ['Primaries now open the same Race analysis panel as election night.'] },
   { title: 'Call from the live board', items: ['Call, hold, retract or project too close for the race on screen, right under the graphic.'] },
   { title: 'Label races from the list', items: ['Press Label on any race to add or remove Close race, Long haul and the other labels, including on primary nights.'] },
   { title: 'County results cards', items: ['Click a county on a broadcast state map to see its vote, what is still out and how it compares with 2024.'] },

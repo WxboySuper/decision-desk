@@ -18,7 +18,9 @@ import { LiveSidebar, readSidebarSide, saveSidebarSide, type SidebarSide } from 
 import { makeRecord, putSave, type SaveRecord } from './saves';
 import { fmtPct } from './format';
 import { PrimaryStateProjection, PrimaryNominationProjection } from './PrimaryProjection';
-import { PrimaryToolbar, PrimaryDecisionDock, PrimaryRaceAnalysis, primaryCanCall } from './PrimaryControls';
+import { AnalysisDrawer } from './AnalysisDrawer';
+import { RaceDetail } from './RaceDetail';
+import { PrimaryToolbar, PrimaryDecisionDock, primaryCanCall } from './PrimaryControls';
 import { ranked } from './format';
 import { delegateRaceSummary, nextPrimaryToWatch } from './primary-guidance';
 
@@ -97,7 +99,15 @@ export function PrimaryDesk({ game, onNew, mp = null, onLoadSave, cycle, onSeaso
   const [airing, setAiring] = useState<Projection[]>([]);
   const clearProjection = useCallback(() => setProjection(null), []);
   const clearNomination = useCallback(() => setNomination(null), []);
-  const context: UiCtx = { game, mp, selected, select, inspectRace: select, view: 'broadcast', setView: value => setView(value === 'scoreboard' ? 'calls' : 'live'), openReport: () => setView('calls'), openSaves: () => setSaves(true), openHelp: () => setHelp(true) };
+  // A call made in the analysis panel goes on air the same way a dock call does.
+  const announce = (id: string) => {
+    const made = game.calls.get(id);
+    if (!made) return;
+    setAnalysis(false);
+    game.setPlaying(false);
+    setProjection({ id, index: made.cand, network: game.scenario.network });
+  };
+  const context: UiCtx = { game, mp, selected, select, inspectRace: select, view: 'broadcast', setView: value => setView(value === 'scoreboard' ? 'calls' : 'live'), openReport: () => setView('calls'), openSaves: () => setSaves(true), openHelp: () => setHelp(true), onCall: id => announce(id) };
   const contest = selectedContest;
   const date = primaryClock(game);
   // Watching: the station's desk makes every call. Queue each one, air it as a projection, then carry on.
@@ -239,7 +249,7 @@ export function PrimaryDesk({ game, onNew, mp = null, onLoadSave, cycle, onSeaso
     {cycle && finished && onSeasonDone && <div className="primary-notice" role="status">The primary season is over. <button className="btn primary" onClick={onSeasonDone}>Continue to the conventions →</button></div>}
     {error && <div className="primary-notice" role="status">{error}<button className="btn ghost" onClick={() => setError('')} aria-label="Dismiss notice">×</button></div>}
     {view === 'live' && <><PrimaryToolbar game={game} selected={selected} select={select} mp={mp} party={filterParty} raceList={!!liveSidebar} showRaceList={() => setSidebarSide('right')}/><main className="primary-live">{liveSidebar ? <div className={'live-split side-' + liveSidebar}><div className="live-stage"><PrimaryBroadcast game={game} contest={contest}/></div><LiveSidebar game={game} side={liveSidebar} onSide={setSidebarSide}/></div> : <PrimaryBroadcast game={game} contest={contest}/>}</main>{!watching && <PrimaryDecisionDock game={game} contest={contest} mp={mp} paused={paused} call={call} analyze={() => setAnalysis(true)} armed={armedIndex} cancelArmed={() => setArmed(null)}/>}</>}
-    {analysis && contest && <PrimaryDialog label={`${contest.stateName} race analysis`} onClose={() => setAnalysis(false)}><PrimaryRaceAnalysis game={game} contest={contest} onClose={() => setAnalysis(false)}/></PrimaryDialog>}
+    {analysis && contest && <AnalysisDrawer label="Race analysis and calls" title="Race analysis" onClose={() => setAnalysis(false)} actions={<button className="btn" onClick={() => { setView('live'); setAnalysis(false); }}>Show on board</button>}><RaceDetail game={game} id={contest.id}/></AnalysisDrawer>}
     {view === 'delegates' && <main className="primary-workspace">{cycle && partyView === 'both' ? partyChoices.map(party => <PrimaryDelegates key={party} game={game} party={party}/>) : <PrimaryDelegates game={game} party={activeParty}/>}</main>}
     {view === 'news' && cycle && <main className="primary-workspace"><header><small>THE CAMPAIGN TRAIL</small><h1>Campaign news</h1><p>Dropouts, endorsements and shifts that have happened so far. News is background: it never changes a result.</p></header><ul className="cycle-news">{cycleNews(cycle, game, filterParty).map((event, index) => <li key={index} data-kind={event.kind}><time>{primaryDate(event.date)}</time><span>{partyLabel(event.party)}: {event.text}</span></li>)}{!cycleNews(cycle, game, filterParty).length && <li><time>—</time><span>Nothing yet. News appears once the first contests are counted.</span></li>}</ul></main>}
     {view === 'calendar' && <main className="primary-workspace primary-calendar"><header><small>{cycle ? 'THE NOMINATION CALENDAR' : 'JANUARY → JUNE'}</small><h1>The primary calendar</h1><p>Use Next returns to skip quiet days automatically. Choose a contest to inspect its map and returns.</p></header><div className="primary-calendar-list">{[...new Set(game.contests.filter(c => !c.primary!.downBallot && inParty(c, filterParty)).map(c => c.primary!.date))].sort().map(day => <section key={day}><h2>{primaryDate(day)}</h2><div>{game.contests.filter(c => c.primary!.date === day && !c.primary!.downBallot && inParty(c, filterParty)).map(c => <button key={c.id} onClick={() => select(c.id)}><b>{c.stateName}{c.primary!.cycle ? ` · ${c.primary!.cycle.party}${c.primary!.cycle.format === 'caucus' ? ' caucus' : ''}` : ''}</b><span>{c.primary!.delegates} delegates</span><small>{primaryRule(c)}</small><strong>{c.pctIn === 1 ? 'Count complete' : c.total ? `${fmtPct(c.pctIn)} counted` : game.t >= c.closeT ? 'Awaiting first returns' : 'Upcoming'}</strong>{game.calls.has(c.id) && <em>✓ You called {c.cands[game.calls.get(c.id)!.cand].last}</em>}</button>)}</div></section>)}</div></main>}

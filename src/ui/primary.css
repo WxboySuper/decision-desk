@@ -21,13 +21,6 @@
 .primary-analysis-link:focus-visible{outline:2px solid var(--desk-blue);outline-offset:3px}
 .primary-call-buttons{margin-left:auto;gap:8px;max-width:55%}
 .primary-call-buttons .btn{padding:12px 16px;min-height:44px;flex-grow:1}
-.primary-analysis{max-width:1060px!important}
-.primary-analysis .mhead h2{margin:8px 0}
-.primary-analysis .mhead small{font:700 10px Arial,sans-serif;letter-spacing:.15em;color:var(--primary-label,#247ba3)}
-.primary-analysis-summary{border-left:4px solid var(--desk-blue);padding:12px 18px;background:var(--panel2);margin:15px 0 22px}
-.primary-analysis-summary>strong{font:28px var(--desk-display);text-transform:uppercase}
-.primary-analysis-summary p{font-size:14px;line-height:1.5;margin:6px 0}
-.primary-analysis-summary>span{font-size:12px;color:var(--muted)}
 .primary-analysis h3{font:24px var(--desk-display);text-transform:uppercase;margin:20px 0 8px}
 .primary-analysis p.muted{font-size:13px;line-height:1.5}
 .primary-analysis-table{overflow-x:auto}
@@ -38,6 +31,7 @@
 .primary-analysis-columns{display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
 .primary-analysis-columns ul{list-style:none;margin:14px 0;padding:0}
 .primary-analysis-columns li{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.studio-analysis .primary-analysis-columns{grid-template-columns:1fr;gap:4px}.studio-analysis .primary-analysis .tbl th,.studio-analysis .primary-analysis .tbl td{padding:6px 4px;white-space:normal}.studio-analysis .primary-analysis h3{font-size:18px;margin:12px 0 6px}
 @media(max-width:1150px){.primary-call-controls{gap:14px}.primary-call-buttons{max-width:48%}.primary-call-buttons .btn{padding:10px}.primary-call-controls .primary-decision-state{min-width:120px;padding-right:14px}.primary-decision-guidance{min-width:180px}.primary-call-buttons{flex:1}}
 @media(max-width:900px){.primary-call-controls{align-items:flex-start}.primary-call-buttons{max-width:none;flex-basis:100%}.primary-analysis-columns{grid-template-columns:1fr;gap:0}}
 @media(max-width:600px){.primary-live-toolbar{padding:10px 14px;gap:10px}.primary-live-toolbar label>span{font-size:18px}.primary-call-controls{padding:15px 14px}.primary-call-controls .primary-decision-state{min-width:100px;flex-basis:28%}.primary-decision-state b{font-size:28px}.primary-decision-guidance{min-width:150px;max-width:none}.primary-call-buttons .btn{font-size:12px}.primary-analysis .mhead{align-items:flex-start}.primary-analysis .mhead h2{font-size:25px}}

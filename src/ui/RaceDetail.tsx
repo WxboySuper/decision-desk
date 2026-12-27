@@ -6,6 +6,8 @@ import { canModelProjectTooClose } from '../sim/desk-status';
 import { activeCall, CandRows, pLabel, PctBar } from './common';
 import { useUi } from './store';
 import { RaceNotes } from './RaceNotes';
+import { PrimaryRaceInfo } from './PrimaryRaceInfo';
+import { primaryGuidance } from './primary-guidance';
 import { gameRaceDeskStatus } from './election-bulletins';
 import { pollRecency, summarizePolls, type PollSummary } from './poll-presentation';
 import { confidenceExplanation } from './confidence-explanation';
@@ -24,7 +26,8 @@ import {
   unitSwing,
   leaderIdx,
   leadMargin,
-  partyColor,
+  candColor,
+  candParty,
   ratingLabel,
 } from './format';
 
@@ -51,13 +54,13 @@ function MarginChart({ c }: { c: Contest }) {
   const b = c.cands[1];
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Margin over time">
-      <rect x={pad} y={0} width={W - pad - 4} height={H / 2} fill={partyColor(a.party)} opacity={0.07} />
-      <rect x={pad} y={H / 2} width={W - pad - 4} height={H / 2} fill={partyColor(b.party)} opacity={0.07} />
+      <rect x={pad} y={0} width={W - pad - 4} height={H / 2} fill={candColor(c, 0)} opacity={0.07} />
+      <rect x={pad} y={H / 2} width={W - pad - 4} height={H / 2} fill={candColor(c, 1)} opacity={0.07} />
       <line x1={pad} x2={W - 4} y1={H / 2} y2={H / 2} stroke="var(--line2)" />
-      <text x={2} y={12} fontSize="9" fill={partyColor(a.party)}>
+      <text x={2} y={12} fontSize="9" fill={candColor(c, 0)}>
         +{fmtCompact(lim)}
       </text>
-      <text x={2} y={H - 4} fontSize="9" fill={partyColor(b.party)}>
+      <text x={2} y={H - 4} fontSize="9" fill={candColor(c, 1)}>
         −{fmtCompact(lim)}
       </text>
       <text x={W - 6} y={12} fontSize="9" textAnchor="end" fill="var(--muted)">
@@ -77,9 +80,9 @@ function PollBlock({ game, c }: { game: Game; c: Contest }) {
   const summary = summarizePolls(c.polls, c.cands);
   return (
     <div className="pollblock">
-      <h5>Pre-election polling · {ratingLabel(c)}</h5>
+      <h5>Pre-election polling{!c.primary && ` · ${ratingLabel(c)}`}</h5>
       {c.polls.length === 0 ? (
-        <p className="muted small">No public polling in this race. Ratings come from fundamentals only.</p>
+        <p className="muted small">No public polling in this race.{!c.primary && ' Ratings come from fundamentals only.'}</p>
       ) : (
         <>
           {summary && <PollSummaryLine summary={summary} />}
@@ -94,7 +97,7 @@ function PollBlock({ game, c }: { game: Game; c: Contest }) {
                   </td>
                   <td className="r">
                     {top.map((k) => (
-                      <span key={k} style={{ color: partyColor(c.cands[k].party), marginLeft: 6 }}>
+                      <span key={k} style={{ color: candColor(c, k), marginLeft: 6 }}>
                         {(p.shares[k] * 100).toFixed(0)}
                       </span>
                     ))}
@@ -193,7 +196,8 @@ export function CallPanel({ game, c }: { game: Game; c: Contest }) {
   const closed = game.t >= c.closeT;
   const assist = game.scenario.assist;
   const order = c.cands.map((_, i) => i).sort((a, b) => (c.votes[b] || 0) - (c.votes[a] || 0) || (c.preExpect[b] ?? 0) - (c.preExpect[a] ?? 0));
-  const callable = order.slice(0, 3);
+  // A primary field can be bigger than three, and any of them can be the winner.
+  const callable = c.primary ? order : order.slice(0, 3);
   const settled = call && call.verdict !== 'pending';
   const closeProjection = game.tooCloseCalls.get(c.id);
   const canProjectClose = !c.primary && closed && c.total > 0 && c.unitsDone < c.units.length && !call && !closeProjection;
@@ -219,8 +223,8 @@ export function CallPanel({ game, c }: { game: Game; c: Contest }) {
           <>
             <p>
               <b>Your call:</b>{' '}
-              <span data-party={c.cands[call.cand].party} style={{ color: partyColor(c.cands[call.cand].party) }}>
-                {c.cands[call.cand].name} ({c.cands[call.cand].party})
+              <span data-party={candParty(c, call.cand)} style={{ color: candColor(c, call.cand) }}>
+                {c.cands[call.cand].name}{!c.primary && ` (${c.cands[call.cand].party})`}
               </span>{' '}
               <span className="muted small">
                 at {fmtClock(call.t, game.scenario.env.year)}, {fmtPct(call.pctIn, 0)} in
@@ -248,7 +252,7 @@ export function CallPanel({ game, c }: { game: Game; c: Contest }) {
           <>
             {mp && mp.staged.has(c.id) && (
               <p className="staged">
-                ⏳ Queued: <b data-party={mp.staged.get(c.id) === TOO_CLOSE_CALL ? undefined : c.cands[mp.staged.get(c.id)!].party} style={{ color: mp.staged.get(c.id) === TOO_CLOSE_CALL ? 'var(--fg)' : partyColor(c.cands[mp.staged.get(c.id)!].party) }}>{mp.staged.get(c.id) === TOO_CLOSE_CALL ? 'Too close to call' : c.cands[mp.staged.get(c.id)!].name}</b> — revealed when everyone locks in.{' '}
+                ⏳ Queued: <b data-party={mp.staged.get(c.id) === TOO_CLOSE_CALL ? undefined : candParty(c, mp.staged.get(c.id)!)} style={{ color: mp.staged.get(c.id) === TOO_CLOSE_CALL ? 'var(--fg)' : candColor(c, mp.staged.get(c.id)!) }}>{mp.staged.get(c.id) === TOO_CLOSE_CALL ? 'Too close to call' : c.cands[mp.staged.get(c.id)!].name}</b> — revealed when everyone locks in.{' '}
                 {!mp.locked && (
                   <button className="btn ghost" onClick={() => mp.unstage(c.id)}>
                     Undo
@@ -263,13 +267,13 @@ export function CallPanel({ game, c }: { game: Game; c: Contest }) {
               {callable.map((i) => (
                 <button
                   key={i}
-                  data-party={c.cands[i].party}
+                  data-party={candParty(c, i)}
                   disabled={!!mp?.locked}
                   className={'callbtn' + (armed === i || mp?.staged.get(c.id) === i ? ' armed' : '')}
-                  style={{ borderColor: partyColor(c.cands[i].party), background: armed === i || mp?.staged.get(c.id) === i ? partyColor(c.cands[i].party) : 'transparent' }}
+                  style={{ borderColor: candColor(c, i), background: armed === i || mp?.staged.get(c.id) === i ? candColor(c, i) : 'transparent' }}
                   onClick={() => doCall(i)}
                 >
-                  {armed === i && !mp ? `Confirm: ${c.cands[i].last}` : `${c.cands[i].last} (${c.cands[i].party})`}
+                  {armed === i && !mp ? `Confirm: ${c.cands[i].last}` : c.primary ? c.cands[i].last : `${c.cands[i].last} (${c.cands[i].party})`}
                 </button>
               ))}
               {!c.primary && (!mp || mp.tooCloseProjections) && <button
@@ -335,9 +339,10 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
           <h3>{c.title}</h3>
           <p className={'race-status' + (call?.verdict === 'miscall' ? ' bad' : call?.verdict === 'confirmed' ? ' good' : '')}>{status}</p>
           {!call && deskStatus.key === 'too-close' && <p className="muted small">{deskStatus.detail}</p>}
+          {c.primary && <p className="muted small">{primaryGuidance(game, c).detail}</p>}
           <p className="muted small">
             {closed ? 'Polls closed' : 'Polls close'} {fmtCloseHour(c.closeT)} ET
-            {c.kind === 'PRES' || c.kind === 'PRES_CD' ? ` · ${c.ev} electoral vote${c.ev > 1 ? 's' : ''}` : ''}
+            {c.kind === 'PRES' || c.kind === 'PRES_CD' && !c.primary ? ` · ${c.ev} electoral vote${c.ev > 1 ? 's' : ''}` : ''}
           </p>
         </div>
         <button className={'star big' + (game.starred.has(c.id) ? ' on' : '')} onClick={() => game.toggleStar(c.id)} title="Watch this race" aria-label={game.starred.has(c.id) ? 'Stop watching this race' : 'Watch this race'} aria-pressed={game.starred.has(c.id)}>
@@ -347,7 +352,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
 
       <RaceNotes game={game} c={c} />
 
-      <CandRows c={c} />
+      <CandRows c={c} limit={c.primary ? c.cands.length : undefined} />
 
       <div className="stats race-summary">
         <div>
@@ -367,6 +372,8 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
 
       <CallPanel game={game} c={c} />
 
+      {c.primary && <RaceSection key={`delegates-${c.id}`} label={c.primary.downBallot ? 'Primary rule & what’s out' : 'Delegates & what’s out'} hint={c.primary.downBallot ? 'Winner takes the nomination' : `${c.primary.delegates} delegates`}><PrimaryRaceInfo game={game} contest={c} /></RaceSection>}
+
       <RaceSection key={`returns-${c.id}`} label={c.kind === 'HOU' || c.kind === 'PRES_CD' ? 'Reporting areas' : 'County returns'} hint={`${c.unitsStarted} of ${c.units.length} reporting`}>
       <div className="units">
           <div className="tablewrap small">
@@ -375,8 +382,8 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
                 <tr>
                   <th>{c.unitWord || 'Area'}</th>
                   <th>Leader</th>
-                  <th className="r" title="Previous election margin (2024)">2024</th>
-                  <th className="r" title="Swing of the reported vote vs the previous election">Swing</th>
+                  {!c.primary && <th className="r" title="Previous election margin (2024)">2024</th>}
+                  {!c.primary && <th className="r" title="Swing of the reported vote vs the previous election">Swing</th>}
                   <th className="r">Votes</th>
                   <th>In</th>
                   <th className="r">Out (est.)</th>
@@ -403,19 +410,19 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
                       <td>{u.name}</td>
                       <td>
                         {lead >= 0 ? (
-                          <span data-party={c.cands[lead].party} style={{ color: partyColor(c.cands[lead].party) }}>
+                          <span data-party={candParty(c, lead)} style={{ color: candColor(c, lead) }}>
                             {c.cands[lead].last} +{(margin * 100).toFixed(0)}
                           </span>
                         ) : (
                           <span className="muted">—</span>
                         )}
                       </td>
-                      <td className="r" data-party={marginParty(u.history ? u.history[2] : (u.prior[0] - u.prior[1]) * 100)} style={{ color: marginColor(u.history ? u.history[2] : (u.prior[0] - u.prior[1]) * 100) }} title={u.history ? `2020 ${fmtMargin(u.history[1])} · 2016 ${fmtMargin(u.history[0])}` : 'Modeled baseline'}>
+                      {!c.primary && <td className="r" data-party={marginParty(u.history ? u.history[2] : (u.prior[0] - u.prior[1]) * 100)} style={{ color: marginColor(u.history ? u.history[2] : (u.prior[0] - u.prior[1]) * 100) }} title={u.history ? `2020 ${fmtMargin(u.history[1])} · 2016 ${fmtMargin(u.history[0])}` : 'Modeled baseline'}>
                         {fmtMargin(u.history ? u.history[2] : (u.prior[0] - u.prior[1]) * 100)}
-                      </td>
-                      <td className="r" data-party={marginParty(unitSwing(u))} style={{ color: marginColor(unitSwing(u)) }}>
+                      </td>}
+                      {!c.primary && <td className="r" data-party={marginParty(unitSwing(u))} style={{ color: marginColor(unitSwing(u)) }}>
                         {fmtSwing(unitSwing(u))}
-                      </td>
+                      </td>}
                       <td className="r">{u.total > 0 ? fmtVotes(u.total) : '—'}</td>
                       <td>
                         <PctBar pct={u.total > 0 ? pct : 0} />
@@ -431,7 +438,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
       </div>
       </RaceSection>
 
-      <RaceSection key={`analysis-${c.id}`} label={assist === 'veteran' ? 'Vote trends' : 'Trends & desk analysis'} hint={assist === 'veteran' ? 'Margin and swing' : 'Estimates, margin and swing'}>
+      <RaceSection key={`analysis-${c.id}`} label={assist === 'veteran' ? 'Vote trends' : 'Trends & desk analysis'} hint={c.primary ? 'Estimates and margin' : assist === 'veteran' ? 'Margin and swing' : 'Estimates, margin and swing'}>
       {assist !== 'veteran' && m && closed && (
         <div className="model">
           <h5>Decision desk model{c.total === 0 ? ' · pre-vote estimate' : ''}</h5>
@@ -442,7 +449,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
           )}
           <div className="mrow">
             <span>Projects</span>
-            <b data-party={c.cands[m.winner].party} style={{ color: partyColor(c.cands[m.winner].party) }}>
+            <b data-party={candParty(c, m.winner)} style={{ color: candColor(c, m.winner) }}>
               {c.cands[m.winner].last} by {fmtCompact(Math.abs(m.projMargin))} votes ({fmtPct(Math.abs(m.projMargin) / Math.max(1, m.projTotal))})
             </b>
           </div>
@@ -470,11 +477,11 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
           )}
         </div>
       )}
-      <div className="prevbox">
+      {!c.primary && <div className="prevbox">
         <span>Last election here: <b data-party={marginParty(priorMargin)} style={{ color: marginColor(priorMargin) }}>{fmtMargin(priorMargin)}</b></span>
         <span>Swing so far: <b data-party={marginParty(stateSwing)} style={{ color: marginColor(stateSwing) }}>{fmtSwing(stateSwing)}</b></span>
         <span className="muted small">Compared with the same counties, weighted by votes reported. Early and mail votes can skew this.</span>
-      </div>
+      </div>}
       <div className="chartbox">
         <h5>Margin over time</h5>
         <MarginChart c={c} />
@@ -483,8 +490,8 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
 
       <RaceSection key={`flow-${c.id}`} label="Vote types & latest drops" hint="How the count is arriving"><VoteTypes c={c} /><LatestDrops game={game} c={c} /></RaceSection>
 
-      <RaceSection key={`polls-${c.id}`} label="Polls & background" hint={ratingLabel(c)}>
-        <p className="muted small">{incumbentParty ? `Seat held by ${incumbentParty}` : 'Open seat'} · {c.polls.length} public poll{c.polls.length === 1 ? '' : 's'}</p>
+      <RaceSection key={`polls-${c.id}`} label="Polls & background" hint={c.primary ? 'Primary' : ratingLabel(c)}>
+        <p className="muted small">{!c.primary && (incumbentParty ? `Seat held by ${incumbentParty} · ` : 'Open seat · ')}{c.polls.length} public poll{c.polls.length === 1 ? '' : 's'}</p>
         <PollBlock game={game} c={c} />
       </RaceSection>
 
@@ -501,7 +508,7 @@ export function RaceDetail({ game, id }: { game: Game; id: string | null }) {
           {c.rivalCalls.map((r, i) =>
             r ? (
               <p key={i} className="small">
-                <b>{rivals[i].name}</b> called for <span data-party={c.cands[r.cand].party} style={{ color: partyColor(c.cands[r.cand].party) }}>{c.cands[r.cand].last}</span> at{' '}
+                <b>{rivals[i].name}</b> called for <span data-party={candParty(c, r.cand)} style={{ color: candColor(c, r.cand) }}>{c.cands[r.cand].last}</span> at{' '}
                 {fmtClock(r.t, game.scenario.env.year)}
               </p>
             ) : null,
