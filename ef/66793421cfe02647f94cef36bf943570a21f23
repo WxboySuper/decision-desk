@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_f79bfe267653d8::t_c8c7df4db9931c 13-14
+src/ui/App.tsx
+  s_aae800327ff6a8::t_663177dc9f77ed 284
+tests/desk-map-hint.test.ts
+  s_aae800327ff6a8::t_11a7bdb54982bd 1-14
+tests/suites.json
+  s_aae800327ff6a8::t_1bbaa5b703c5df 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ef66793421cfe02647f94cef36bf943570a21f23",
+  "prompts": {},
+  "sessions": {
+    "s_aae800327ff6a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93f97ee3-e815-4aa3-9e38-1afbebb2f161",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_f79bfe267653d8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e93a4490-bcf3-4665-b2ab-2c88d1f2be34",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
