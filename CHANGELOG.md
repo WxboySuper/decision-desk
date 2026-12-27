@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: Campaign news no longer reveals how a primary went before the votes are counted.
+
 - Fixed: a primary race graphic now fills its map with that state and its counties, instead of showing it small among its neighbours.
 
 - Broadcasters can air the president's approval and voters' top issues (#16).
