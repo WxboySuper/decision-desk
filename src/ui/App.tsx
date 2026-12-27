@@ -281,7 +281,7 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
           <div className="desk-onboard"><small>ON THE BOARD</small><b>{selectedContest?.title ?? 'National overview'}</b>{selectedContest && <span className="dock-status">{dockStatus(selectedContest)}</span>}</div>
           {selectedContest && <div className="dock-calls"><CallPanel key={selectedContest.id} game={game} c={selectedContest} /></div>}
           <div className="desk-board-actions">{selected && <button className="btn ghost" onClick={() => select(null)}>← National</button>}<button className="btn" onClick={() => setView('board')}>Find a race</button></div>
-          {!selectedContest && <span className="desk-map-help">Select a state or chamber seat to begin</span>}
+          <span className="desk-map-help">{selectedContest ? 'Double-click a state for counties' : 'Select a state or chamber seat to begin'}</span>
           <button className="btn primary" onClick={selected ? showRace : () => setView('overview')}>{selected ? 'Analyze →' : 'Review races →'}</button>
         </footer>}
         {analysisOpen && !projection.current && !pendingAnnouncements && !clean && !report && !saves && !showTurnReport && <AnalysisDrawer label={drawer === 'race' ? 'Race analysis and calls' : 'Election updates'} title={drawer === 'race' ? 'Race analysis' : 'Election updates'} onClose={() => setAnalysisOpen(false)} actions={drawer === 'race' && analysisRace && <button className="btn" onClick={() => { if (!inspectedRace) setView('broadcast'); setAnalysisOpen(false); }}>{inspectedRace ? 'Back to map' : 'Show on board'}</button>}>{drawer === 'race' ? <RaceDetail game={game} id={analysisRace} /> : <Wire game={game} />}</AnalysisDrawer>}
