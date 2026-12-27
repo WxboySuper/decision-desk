@@ -26,7 +26,7 @@ assert.match(job('engine'), /npm run test:engine -- --shard \$\{\{ matrix\.shard
 
 // Stable runs reuse the deployed commit's build number, and only the public repository releases.
 assert.match(job('plan'), /github\.repository == 'WxboySuper\/decision-desk' && github\.event\.repository\.private == false/, 'releases are limited to the public repository');
-assert.match(job('plan'), /runs\?head_sha=.*status=success/, 'stable release reuses the commit CI build number');
+assert.match(job('plan'), /target_commitish == [\s\S]*split\(/, 'stable release reuses the build number of that commit\'s Dev release');
 
 // Builds are made once and reused.
 assert.match(job('build'), /name: dist/, 'web build is kept for the deploy');
@@ -52,6 +52,12 @@ const releaseIf = condition('release');
 assert.match(releaseIf, /!cancelled\(\) && needs\.summary\.result == 'success'/, 'release requires passing checks');
 assert.match(releaseIf, /github\.event_name != 'pull_request'/, 'pull requests never release');
 assert.match(releaseIf, /needs\.package\.result == 'success'/, 'nothing ships unless the installer was built');
+assert.match(releaseIf, /needs\.plan\.outputs\.channel != 'none'/, 'a merge to main releases nothing');
+
+// Dev releases are cut by a timer, not by each merge.
+assert.match(ci, /schedule:\s*\n(\s*#.*\r?\n)?\s*- cron: "53 3,9,15,21 \* \* \*"/, 'releases run every six hours');
+assert.doesNotMatch(job('plan'), /"\$EVENT" = "push" \] \|\|/, 'a push to main is not a Dev release');
+assert.match(job('plan'), /"\$EVENT" = "schedule"[\s\S]*"\$last" = "\$HEAD_SHA"[\s\S]*channel=none/, 'the timer skips a commit that is already released');
 const release = job('release');
 assert.match(release, /wrangler deploy[\s\S]*Verify the deployment is live[\s\S]*npm run mp:smoke[\s\S]*gh release create/, 'desktop publishes only after the website checks out');
 assert.match(release, /if: github\.ref == 'refs\/heads\/main' && !inputs\.version && steps\.guard\.outputs\.superseded != 'true'\s+run: npx wrangler deploy/, 'a stable release does not redeploy the site');
