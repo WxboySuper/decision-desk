@@ -1,3 +1,4 @@
+import type { SwingData } from './swing-data';
 import type { Contest } from '../sim/types';
 
 /** Shared contract for the night's information graphics (pure data; no React).
@@ -73,7 +74,7 @@ export type TurnoutData = { rows: { state: string; stateName: string; pctIn: num
 
 // ── Boards ────────────────────────────────────────────────────────────────────────────────────────────────────
 
-export type BoardKind = 'asWeStand' | 'presPath' | 'housePath' | 'primaryNight' | 'delegateCount' | 'pickups' | 'closest' | 'stillCounting' | 'comingUp' | 'justClosed' | 'topOfHour' | 'watchlist' | 'stateRoundup' | 'countyVote' | 'turnout' | 'voteType';
+export type BoardKind = 'asWeStand' | 'presPath' | 'housePath' | 'primaryNight' | 'delegateCount' | 'pickups' | 'closest' | 'stillCounting' | 'comingUp' | 'justClosed' | 'topOfHour' | 'watchlist' | 'stateRoundup' | 'countyVote' | 'turnout' | 'voteType' | 'swingCounties' | 'swingStates';
 
 export const BOARD_OFFICE_LABEL: Record<Chamber, string> = {
   PRES: 'President', SEN: 'Senate', GOV: 'Governor', HOU: 'House',
@@ -158,6 +159,8 @@ export type BoardData =
   | { kind: 'turnout'; data: TurnoutData }
   | { kind: 'countyVote'; data: { title: string; rows: { name: string; reported: number; remaining: number; mix: number[]; margin: number }[] } }
   | { kind: 'voteType'; data: VoteTypeData }
+  | { kind: 'swingCounties'; data: SwingData }
+  | { kind: 'swingStates'; data: SwingData }
   | { kind: 'stateRoundup'; data: StateRoundupData };
 
 /** Reported votes by how they were cast. `splits` follows `names`; `share` is null until something is counted. */
@@ -168,9 +171,12 @@ export interface VoteTypeData {
   note: string | null;
 }
 
+/** Graphics about one chosen race. */
+export const RACE_BOARDS: ReadonlySet<BoardKind> = new Set<BoardKind>(['countyVote', 'voteType', 'swingCounties']);
+
 export const BOARD_LABEL: Record<BoardKind, string> = {
   asWeStand: 'As we stand', presPath: 'Presidential path to 270', housePath: 'House path to 218', primaryNight: 'Primary night', delegateCount: 'Delegate count', pickups: 'Pickups', closest: 'Closest races', stillCounting: 'Still counting', comingUp: 'Coming up', topOfHour: 'Top of the hour',
-  justClosed: 'Just closed', watchlist: 'Races to watch', stateRoundup: 'State roundup', countyVote: 'Votes left by county', turnout: 'Turnout tracker', voteType: 'Early and Election Day vote',
+  justClosed: 'Just closed', watchlist: 'Races to watch', stateRoundup: 'State roundup', countyVote: 'Votes left by county', turnout: 'Turnout tracker', voteType: 'Early and Election Day vote', swingCounties: 'County swing since 2024', swingStates: 'State swing since 2024',
 };
 
 export function boardLabel(kind: BoardKind, office?: Chamber): string {

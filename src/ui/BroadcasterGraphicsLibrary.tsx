@@ -4,7 +4,8 @@ import { LiveSidebar } from './LiveSidebar';
 import type { RaceStatusFor } from './RaceListStatus';
 import { ShotContext } from './BroadcasterParts';
 import { PollClosingsPanel } from './PollClosingsPanel';
-import { BOARD_LABEL, BOARD_OFFICE_LABEL, boardLabel, type BoardKind, type Chamber } from './broadcast-graphics-types';
+import { BOARD_LABEL, RACE_BOARDS, BOARD_OFFICE_LABEL, boardLabel, type BoardKind, type Chamber } from './broadcast-graphics-types';
+import { statewide } from './swing-data';
 import { slotLabel } from './broadcaster-autofeed';
 import { airableShot, boardOffered } from './broadcast-graphics';
 import { delegateCountLabel, pollClosingCue, pollClosingReadyLabel } from './broadcaster-cue';
@@ -153,8 +154,9 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
     ...(isPrimary ? delegateGraphics : chambers.map(({ view, label }) => shotGraphic(label, { kind: 'chamber', view }) as Graphic)),
     ...(game.scenario.modes.hou && houseStateGraphic ? [houseStateGraphic] : []),
     ...BOARDS.filter(board => boardOffered(board, game)).map(board => {
-      if ((board === 'countyVote' || board === 'voteType') && countyRace) return shotGraphic(
-        BOARD_LABEL[board], { kind: 'board', board, contestId: countyRace.id });
+      const race = board === 'swingCounties' && countyRace && !statewide(countyRace) ? game.contests.find(statewide) : countyRace;
+      if (RACE_BOARDS.has(board) && race) return shotGraphic(
+        BOARD_LABEL[board], { kind: 'board', board, contestId: race.id });
       const office = boardOffices[board] || undefined;
       return shotGraphic(boardLabel(board, office), {
         kind: 'board', board,
@@ -229,9 +231,9 @@ export function BroadcasterGraphicsLibrary(props: LibraryProps) {
             </select>);
             if (shot?.kind !== 'board') return tile(item);
             const { board } = shot;
-            const picker = board === 'countyVote' || board === 'voteType'
+            const picker = RACE_BOARDS.has(board)
               ? <select aria-label={`${BOARD_LABEL[board]} race`} value={shot.contestId} onChange={event => setCountyId(event.target.value)}>
-                {game.contests.map(c => <option key={c.id} value={c.id}>{c.title || c.label}</option>)}
+                {game.contests.filter(c => board !== 'swingCounties' || statewide(c)).map(c => <option key={c.id} value={c.id}>{c.title || c.label}</option>)}
               </select>
               : board === 'stateRoundup'
               ? <select aria-label="State roundup state" value={state ?? ''} onChange={event => setSelectedState(event.target.value)}>

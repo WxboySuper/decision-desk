@@ -1,3 +1,4 @@
+import { RACE_BOARDS } from './broadcast-graphics-types';
 import { useMemo, useState, type ReactElement } from 'react';
 import type { Game } from '../sim/engine';
 import type { BroadcastRole } from '../shared/broadcast';
@@ -90,7 +91,7 @@ export function BroadcasterPrep(props: {
   const roundup = state || undefined;
   const shots = [
     ...chambers.map(c => ({ kind: 'chamber', view: c.view }) as const),
-    ...BOARD_KINDS.filter(board => board !== 'countyVote' && board !== 'voteType' && boardOffered(board, props.game)).map(board => ({ kind: 'board', board, ...(board === 'stateRoundup' && roundup ? { state: roundup } : {}) }) as const),
+    ...BOARD_KINDS.filter(board => !RACE_BOARDS.has(board) && boardOffered(board, props.game)).map(board => ({ kind: 'board', board, ...(board === 'stateRoundup' && roundup ? { state: roundup } : {}) }) as const),
   ];
   const pins: ShelfEntry[] = [
     ...shots.map(shot => ({ kind: 'shot', shot }) as const),

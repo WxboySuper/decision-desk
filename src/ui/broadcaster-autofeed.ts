@@ -1,3 +1,4 @@
+import { RACE_BOARDS } from './broadcast-graphics-types';
 import type { Game } from '../sim/engine';
 import type { Contest, Kind } from '../sim/types';
 import { pickSpotlight } from './observer-rundown';
@@ -155,7 +156,7 @@ export function autoShot(game: Game, requested: Shot): Shot | null {
   if (shot.kind === 'house-state') return states().has(shot.state) ? shot : null;
   if (shot.kind !== 'board') return shot;
   if (shot.board === 'comingUp') return null;
-  if (shot.board === 'countyVote' || shot.board === 'voteType') return shot.contestId && tonight.has(shot.contestId) ? shot : null;
+  if (RACE_BOARDS.has(shot.board)) return shot.contestId && tonight.has(shot.contestId) ? shot : null;
   if (shot.board === 'stateRoundup' && shot.state !== undefined && !states().has(shot.state)) return null;
   return { ...shot, tonight: true };
 }

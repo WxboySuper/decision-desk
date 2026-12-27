@@ -376,6 +376,21 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
         {note && <p>{note}</p>}
       </Panel></main>;
     }
+    case 'swingCounties':
+    case 'swingStates': {
+      const { total } = board.data;
+      const rows = [...(total ? [total] : []), ...rowsOnPage(board.data.rows, page)];
+      const margin = (value: number | null) => value === null ? '—' : Math.abs(value) < .05 ? 'Even' : (value > 0 ? 'D' : 'R') + ' +' + Math.abs(value).toFixed(1);
+      return <main className="bb-content"><Panel className="bb-counties bb-swing">
+        {!rows.length ? <div className="bb-empty">No counted results to compare yet</div> :
+          <table><thead><tr><th>{board.kind === 'swingStates' ? 'State' : 'County'}</th><th>Counted</th><th>2020</th><th>2024</th><th>Tonight</th><th>Swing</th></tr></thead>
+            <tbody>{rows.map((row, index) => <tr key={index} className={row === total ? 'bb-swing-total' : undefined}>
+              <th scope="row">{row.name}{row.bellwether && <small> Bellwether</small>}</th><td>{pct(row.pctIn)}</td>
+              <td>{margin(row.before)}</td><td>{margin(row.was)}</td><td><strong>{margin(row.now)}</strong></td><td><strong>{margin(row.swing)}</strong></td>
+            </tr>)}</tbody>
+          </table>}
+      </Panel></main>;
+    }
     case 'stateRoundup':
       return <main className="bb-content bb-roundup"><Panel className="bb-state-total"><span title={board.data.stateName}>{board.data.stateName || 'STATE RESULTS'}</span><b>{pct(board.data.pctIn)}</b><small>VOTE COUNTED</small><Bar value={board.data.pctIn} label={`${board.data.stateName} vote counted`} /><small>{board.data.turnout == null || board.data.expectedTurnout == null ? 'TURNOUT ESTIMATE UNAVAILABLE' : `${fmtCompact(board.data.turnout)} REPORTED / ${fmtCompact(board.data.expectedTurnout)} EXPECTED`}</small></Panel><RaceTable rows={racesOnPage(board.data.rows, page).map(row => ({ ...row, title: row.title.replace(`${board.data.stateName} — `, '') }))} empty="NO RACES REPORTED FOR THIS STATE" /></main>;
   }
@@ -404,6 +419,8 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'turnout': kicker = 'VOTES IN AGAINST WHAT WAS EXPECTED'; break;
     case 'countyVote': kicker = board.data.title + ' | Mix and margin of votes left'; break;
     case 'voteType': kicker = board.data.title; break;
+    case 'swingCounties': kicker = `${board.data.title} | Same places, counted votes`; break;
+    case 'swingStates': kicker = 'PRESIDENT | SAME PLACES, COUNTED VOTES'; break;
     case 'stateRoundup': kicker = ''; break;
   }
   const office = 'office' in board ? board.office : undefined;

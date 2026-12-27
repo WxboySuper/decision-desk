@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Broadcasters can air how states and counties have swung since 2024, with 2020 alongside and bellwether counties marked (#13).
+
 - Broadcasters can air a race's early, Election Day and late vote against what was expected (#14, #12).
 
 - The confidence explanation now gives the likely final margin range (#23).
