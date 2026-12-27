@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: the desk dock and the turn recap show a counted share above zero but under 1% as "<1%" instead of "0%". (#181)
+
 ### Changed
 - Dev builds are released on a timer, every 6 hours when something has changed, instead of after every merge.
 
