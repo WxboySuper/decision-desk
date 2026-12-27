@@ -1182,7 +1182,7 @@
 #root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) header strong { font-size: calc(3 * var(--graphic-unit)); }
 #root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) .bb-upnext-races article { display: flex; align-items: center; gap: calc(1 * var(--graphic-unit)); }
 #root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) .bb-upnext-races h3 { flex: 0 0 calc(9 * var(--graphic-unit)); margin: 0; }
-#root .bb-upnext-states:is([data-count='5'], [data-count='6']) .bb-upnext-races li { font-size: calc(1.9 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='5'], [data-count='6']) .bb-upnext-races li { font-size: calc(1.65 * var(--graphic-unit)); }
 #root .bb-upnext-states:is([data-count='5'], [data-count='6']) .bb-upnext-races ul { column-gap: calc(.8 * var(--graphic-unit)); }
 /* A lone state with one or two races: the names fill the card. */
 #root .bb-upnext-states > .bb-upnext-few .bb-upnext-races ul { flex-direction: column; gap: calc(.6 * var(--graphic-unit)); }
@@ -1192,5 +1192,5 @@
 #root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) .bb-upnext-races { gap: calc(.3 * var(--graphic-unit)); }
 #root .bb-upnext-states:is([data-count='4'], [data-count='5'], [data-count='6']) .bb-upnext-races ul { flex: 1; min-width: 0; flex-wrap: nowrap; overflow: hidden; }
 #root .bb-upnext-states:is([data-count='5'], [data-count='6']) header p { font-size: calc(1.5 * var(--graphic-unit)); }
-#root .bb-upnext-states:is([data-count='5'], [data-count='6']) .bb-upnext-races h3 { flex-basis: calc(7.6 * var(--graphic-unit)); font-size: calc(1.5 * var(--graphic-unit)); }
+#root .bb-upnext-states:is([data-count='5'], [data-count='6']) .bb-upnext-races h3 { flex-basis: calc(6.6 * var(--graphic-unit)); font-size: calc(1.4 * var(--graphic-unit)); }
 #root .bb-upnext-states:is([data-count='5'], [data-count='6']) header strong { font-size: calc(2.5 * var(--graphic-unit)); }
