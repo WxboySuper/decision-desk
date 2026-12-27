@@ -25,6 +25,7 @@
     "tsx tests/cycle-calendar.test.ts",
     "tsx tests/cycle-timeline.test.ts",
     "tsx tests/cycle-downballot.test.ts",
+    "tsx tests/cycle-news-reveal.test.ts",
     "tsx tests/cycle-rules.test.ts",
     "tsx tests/cycle-dynamics.test.ts",
     "tsx tests/cycle-convention.test.ts",

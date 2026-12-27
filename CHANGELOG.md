@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: Campaign news no longer reveals how a primary went before the votes are counted.
+
 - Broadcasters can air the president's approval and voters' top issues (#16).
 
 - Broadcasters can air a race's poll average and exit poll beside the counted votes (#15).
