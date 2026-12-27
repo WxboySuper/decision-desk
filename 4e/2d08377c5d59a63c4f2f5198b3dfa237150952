@@ -1,0 +1,37 @@
+CHANGELOG.md
+  s_fc67354ae66369::t_752b3ceee2ec31 13
+src/ui/App.tsx
+  s_fc67354ae66369::t_3dc3877e6ccd2e 17,248
+src/ui/TurnReport.tsx
+  s_fc67354ae66369::t_d3222be79769ed 4,252
+src/ui/format.ts
+  s_fc67354ae66369::t_1729cdcc6ef9d8 68-73
+tests/counted-share.test.ts
+  s_fc67354ae66369::t_64508c319ba268 1-14
+tests/suites.json
+  s_48329d2dda3cd5::t_74fa982389d283 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4e2d08377c5d59a63c4f2f5198b3dfa237150952",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_fc67354ae66369": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2adf61aa-ba70-4430-a72d-1bddfeb31ff5",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
