@@ -3,7 +3,7 @@ import type { Contest, Unit } from '../src/sim/types';
 import { countyCard } from '../src/ui/county-card';
 
 const contest = { state: 'OH', cands: [{ name: 'Dana Blue', party: 'D' }, { name: 'Rex Red', party: 'R' }] } as unknown as Contest;
-const unit = { name: 'Franklin', rep: [600, 400], total: 1000, expected: 4000, done: 1, batches: [{}, {}], prior: [.65, .35], history: [20, 31, 30], votes: [9999, 1] } as unknown as Unit;
+const unit = { name: 'Franklin', rep: [600, 400], total: 1000, expected: 4000, done: 1, batches: [{}, {}], prior: [.65, .35], history: [20, 31, 12], votes: [9999, 1] } as unknown as Unit;
 
 const partial = countyCard(contest, unit);
 assert.equal(partial.title, 'Franklin, OH');
