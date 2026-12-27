@@ -9,6 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: the desk dock and the turn recap show a counted share above zero but under 1% as "<1%" instead of "0%". (#181)
 - Fixed: the election desk footer shows "Double-click a state for counties" again while a race is selected on the live board. (#178)
 - Changed: Dev builds are released on a timer, every 6 hours when something has changed, instead of after every merge. (#179)
 - Fixed: primary nights open the same Race analysis panel as election night, with labels and notes, a call button for every candidate, county returns, trends, vote types and polls. Delegate estimates and what is still out are inside it. (#177)

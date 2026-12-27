@@ -33,6 +33,7 @@
     "tsx tests/tutorial.test.tsx",
     "tsx tests/flow.test.tsx",
     "tsx tests/turnstatus.test.tsx",
+    "tsx tests/counted-share.test.ts",
     "tsx tests/tutorial.test.ts",
     "tsx tests/presidential-projection.test.ts",
     "tsx tests/candidate-names.test.ts",
