@@ -405,6 +405,16 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
           </table>}
       </Panel></main>;
     }
+    case 'voterMood': {
+      const { party, approval, issues } = board.data;
+      return <main className="bb-content"><Panel className="bb-counties bb-types bb-mood">
+        <p>{party === 'D' ? 'Democratic' : 'Republican'} president&rsquo;s approval: {approval.toFixed(0)}%</p>
+        <table><thead><tr><th>Top issue</th><th>Voters naming it</th></tr></thead>
+          <tbody>{issues.map(issue => <tr key={issue.name}><th scope="row">{issue.name}</th><td><strong>{issue.pct.toFixed(0)}%</strong></td></tr>)}</tbody>
+        </table>
+        <small className="bb-source">National pre-election polling. No breakdown by age, race or education is available.</small>
+      </Panel></main>;
+    }
     case 'stateRoundup':
       return <main className="bb-content bb-roundup"><Panel className="bb-state-total"><span title={board.data.stateName}>{board.data.stateName || 'STATE RESULTS'}</span><b>{pct(board.data.pctIn)}</b><small>VOTE COUNTED</small><Bar value={board.data.pctIn} label={`${board.data.stateName} vote counted`} /><small>{board.data.turnout == null || board.data.expectedTurnout == null ? 'TURNOUT ESTIMATE UNAVAILABLE' : `${fmtCompact(board.data.turnout)} REPORTED / ${fmtCompact(board.data.expectedTurnout)} EXPECTED`}</small></Panel><RaceTable rows={racesOnPage(board.data.rows, page).map(row => ({ ...row, title: row.title.replace(`${board.data.stateName} — `, '') }))} empty="NO RACES REPORTED FOR THIS STATE" /></main>;
   }
@@ -436,6 +446,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'swingCounties': kicker = `${board.data.title} | Same places, counted votes`; break;
     case 'swingStates': kicker = 'PRESIDENT | SAME PLACES, COUNTED VOTES'; break;
     case 'polls': kicker = board.data.title; break;
+    case 'voterMood': kicker = 'THE NATIONAL MOOD GOING IN'; break;
     case 'stateRoundup': kicker = ''; break;
   }
   const office = 'office' in board ? board.office : undefined;

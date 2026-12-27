@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'What voters care about', items: ['A new full screen graphic shows the president\'s approval and the top issues.'] },
   { title: 'Polls against results', items: ['A new full screen graphic puts a race\'s poll average and exit poll beside the votes counted.'] },
   { title: 'Swing since 2024', items: ['New full screen graphics compare tonight\'s counted states and counties with 2024 and 2020, and mark bellwether counties.'] },
   { title: 'Early vote on air', items: ['A new full screen graphic shows a race\'s early, Election Day and late vote against what was expected.'] },

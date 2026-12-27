@@ -451,6 +451,7 @@ export function hasBoardContent(board: BoardData | null): boolean {
     case 'presPath': case 'housePath': return true;
     case 'voteType':
     case 'polls': return board.data.rows.length > 0;
+    case 'voterMood': return board.data.issues.length > 0;
     case 'delegateCount':
     case 'primaryNight': return board.data.parties.some(p => p.rows.length > 0);
     default: return board.data.rows.length > 0;
@@ -651,6 +652,10 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
     case 'swingCounties': return { kind, data: countySwing(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'swingStates': return { kind, data: stateSwing(scoped(onAir).contests) };
     case 'polls': return { kind, data: pollsVsResults(onAir.contests.find(c => c.id === opts.contestId), onAir.t) };
+    case 'voterMood': {
+      const { incumbentParty: party, approval, topIssues } = onAir.scenario.env;
+      return { kind, data: { party, approval, issues: [...topIssues].sort((a, b) => b.pct - a.pct) } };
+    }
     case 'stateRoundup': return { kind, data: stateRoundup(scoped(game), onAir, opts.state ?? closestRaces(game, onAir, 1, undefined, only).rows[0]?.state ?? '') };
   }
 }

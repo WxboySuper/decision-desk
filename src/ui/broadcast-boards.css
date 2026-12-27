@@ -468,3 +468,5 @@
 .bb-swing small { margin-left: calc(.6 * var(--graphic-unit)); font-size: .7em; opacity: .75; text-transform: uppercase; }
 .bb-swing .bb-swing-total { border-bottom: 2px solid currentColor; font-weight: 800; }
 .bb-source { display: block; font-size: .65em; font-weight: 400; opacity: .75; }
+.bb-mood :is(th, td), .bb-mood p { padding-block: calc(.55 * var(--graphic-unit)); }
+.bb-mood > .bb-source { padding: calc(.55 * var(--graphic-unit)) calc(.7 * var(--graphic-unit)); font-size: calc(1.4 * var(--graphic-unit)); }

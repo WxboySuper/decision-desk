@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Broadcasters can air the president's approval and voters' top issues (#16).
+
 - Broadcasters can air a race's poll average and exit poll beside the counted votes (#15).
 
 - Broadcasters can air how states and counties have swung since 2024, with 2020 alongside and bellwether counties marked (#13).
