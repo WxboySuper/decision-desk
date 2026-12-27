@@ -33,7 +33,13 @@ ok(withReads.includes('race-read-chip'), 'the reads list shows at least one plai
 const chipCount = (markup: string) => (markup.match(/class="race-read-chip /g) ?? []).length;
 const rowCount = (markup: string) => (markup.match(/class="live-row"/g) ?? []).length;
 ok(chipCount(withReads) <= 3 * rowCount(withReads), 'no row shows more than three chips');
-ok(!withReads.includes('class="mark-dot'), 'mark dots are replaced by reads in the reads list');
+const marked = game.contests.find(c => game.t >= c.closeT && !activeCall(game, c))!;
+const withMarks = render(<LiveSidebar game={game} side="right" reads marks={{ [marked.id]: { almost: 1 } }} />);
+ok(withMarks.includes('class="mark-dot almost'), 'the reads list still shows each race\'s marks');
+ok((withReads.match(/badge race-desk-status|badge called/g) ?? []).length === rowCount(withReads), 'every row keeps its desk status beside the reads');
+ok(!withReads.includes('badge rival'), 'the broadcast list names no rival calls');
+const custom = render(<LiveSidebar game={game} side="right" reads statusFor={() => ({ label: 'Desk called · not aired', detail: 'd', tone: '#ffd664' })} />);
+ok(custom.includes('Desk called · not aired'), 'a supplied status shows beside the reads');
 ok(/class="race-read-chip tone-[a-z]+" title="[^"]+"/.test(withReads), 'each chip has its reason on hover');
 
 const reads = raceReads(game.contests, game.t, { settled: c => !!activeCall(game, c) || !!game.deskCallFor(c.id) });

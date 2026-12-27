@@ -70,7 +70,7 @@ export interface LiveSidebarProps {
   search?: string;
   renderRowAction?: (contest: Contest) => React.ReactNode;
   statusFor?: RaceStatusFor;
-  /** Show each race's plain-fact reads (margin, pre-night expectation, pace, changes) instead of the mark dots. */
+  /** Also show each race's plain-fact reads (margin, pre-night expectation, pace, changes). */
   reads?: boolean;
 }
 
@@ -167,14 +167,12 @@ export function LiveSidebar({ game, side, onSide, marks, markReason, deskWatch, 
           const closed = game.t >= c.closeT;
           const supplied = statusFor?.(c);
           const read: RaceRead | undefined = readMap?.get(c.id);
-          // With reads on, the race's facts replace the desk status and mark dots. A call that is out keeps its badge.
-          const readsShown = !!read && !call && !(supplied && (supplied.key === 'called' || supplied.key === 'deskCalled'));
           return (
             <li key={c.id} className={'live-row' + (selected === c.id ? ' sel' : '')}>
               <button type="button" className="live-row-main" onClick={() => { select(c.id); if (c.kind !== 'HOU') requestMapZoom(c.state); }} onDoubleClick={() => { if (c.kind === 'HOU') { select(c.id); requestHouseDistrictZoom(c.state, c.id); } else inspectRace?.(c.id); }} onKeyDown={event => { if (c.kind === 'HOU' && event.key === 'Enter' && event.altKey) { event.preventDefault(); select(c.id); requestHouseDistrictZoom(c.state, c.id); } }} title={c.kind === 'HOU' ? 'Double-click or Alt+Enter to see counties within this district' : undefined} aria-current={selected === c.id ? 'true' : undefined}>
                 <span className="live-row-title">{c.title}{c.primary ? (c.primary.downBallot ? null : <small> {c.primary.delegates} del.</small>) : c.kind === 'PRES' || c.kind === 'PRES_CD' ? <small> {c.ev} EV</small> : null}</span>
                 {!call && hasNewVotes(game, c) && <span className={'live-new ' + (isUnread(game, c, readTurns) ? 'unread' : 'read')} title="This race got votes this turn">New Votes</span>}
-                {!readsShown && Object.keys(rowMarks[c.id] ?? {}).length > 0 && <span className="live-row-marks">{MARKS.filter(mark => rowMarks[c.id]?.[mark.kind] !== undefined).map(mark => <i key={mark.kind} className={`mark-dot ${mark.kind}`} title={markReason?.(c.id, mark.kind) ?? mark.label}>{mark.label}</i>)}</span>}
+                {Object.keys(rowMarks[c.id] ?? {}).length > 0 && <span className="live-row-marks">{MARKS.filter(mark => rowMarks[c.id]?.[mark.kind] !== undefined).map(mark => <i key={mark.kind} className={`mark-dot ${mark.kind}`} title={markReason?.(c.id, mark.kind) ?? mark.label}>{mark.label}</i>)}</span>}
                 {deskWatch && (deskWatch.has(c.id) || game.starred.has(c.id)) && <span className="live-row-marks">
                   {game.starred.has(c.id) && <i>You</i>}
                   {deskWatch.has(c.id) && <i>{c.total ? 'Desk' : `Desk · Pre-election: ${ratingLabel(c)}`}</i>}
@@ -188,13 +186,13 @@ export function LiveSidebar({ game, side, onSide, marks, markReason, deskWatch, 
                 <span className="live-row-line">
                   <PctBar pct={c.pctIn} />
                   <small>{c.total > 0 ? fmtPct(c.pctIn, 0) + ' in' : ''}</small>
-                  {!supplied && !readsShown && (call
+                  {!supplied && (call
                     ? <span className="badge called" style={{ background: partyColor(c.cands[call.cand].party) }} data-party={c.cands[call.cand].party}>CALLED {c.cands[call.cand].last}</span>
-                    : rival > 0 ? <span className="badge rival">{rival} rival call{rival > 1 ? 's' : ''}</span>
+                    : rival > 0 && !game.scenario.observer ? <span className="badge rival">{rival} rival call{rival > 1 ? 's' : ''}</span>
                     : <span className={`badge race-desk-status ${raw.key}`}>{label}</span>)}
                 </span>
-                {readsShown && read && <span className="live-row-line race-read-line"><RaceReadChips chips={read.chips} /></span>}
-                {supplied && !readsShown && <RaceStatusBadge status={supplied} />}
+                {read && !call && <span className="live-row-line race-read-line"><RaceReadChips chips={read.chips} /></span>}
+                {supplied && <RaceStatusBadge status={supplied} />}
               </button>
               {supplied?.action && <RaceStatusAction action={supplied.action} />}
               <button type="button" className={'star' + (game.starred.has(c.id) ? ' on' : '')} aria-label={game.starred.has(c.id) ? `Stop watching ${c.title}` : `Watch ${c.title}`} onClick={() => game.toggleStar(c.id)}>★</button>

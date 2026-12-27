@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'Race list status is back', items: ['The control room race list shows Too early to call, Ready and your marks again, along with the race facts.'] },
   { title: 'Run primary night from the keyboard', items: ['Press ? on the primary desk to see the keys. A number picks a candidate and Enter confirms the call.'] },
   { title: 'No spoilers in Campaign news', items: ['Momentum, polling and dropout news now waits until that night\'s primaries are counted.'] },
   { title: 'State maps fill the frame', items: ['A primary race now shows its own state and counties, large, not a small outline among its neighbours.'] },
