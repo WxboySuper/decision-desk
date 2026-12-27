@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_37800a54a9410e::t_b45395abb2190e 12-13
+src/ui/PrimaryControls.tsx
+  s_37800a54a9410e::t_b1a179795fb965 22-30,33,38
+src/ui/PrimaryDesk.tsx
+  s_37800a54a9410e::t_301c1ea942a161 11-13,21-22,165-234,236,238,241
+src/ui/ShortcutHelp.tsx
+  s_37800a54a9410e::t_eaff1f66d7118d 27,30
+src/ui/primary-keys.ts
+  s_37800a54a9410e::t_63c7d365c93f47 1-60
+src/ui/primary.css
+  s_37800a54a9410e::t_62bc6b4547d06b 130-131
+src/ui/whats-new.ts
+  s_37800a54a9410e::t_deeb06d910b9ca 3
+tests/primary-keys.test.ts
+  s_37800a54a9410e::t_0190b8b5508bd5 1-25
+tests/suites.json
+  s_37800a54a9410e::t_1e7dfb03a9a693 73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de3eb9a9d45996f702986f172dd450f2e28bfd8b",
+  "prompts": {},
+  "sessions": {
+    "s_37800a54a9410e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8e4daa92-5871-4ce7-befe-f76731e3f7ae",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
