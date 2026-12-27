@@ -1,0 +1,65 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_800c56cfbd5765 12-14
+docs/scenario-generation.md
+  s_55a6ce4d6e8c2d::t_b3bd8d34c46db7 26-27
+scripts/measure-counting-v6.ts
+  s_55a6ce4d6e8c2d::t_ef5a7a0bffbb15 27,29,58,67
+src/shared/protocol.ts
+  s_55a6ce4d6e8c2d::t_f0e65d7ec152f4 15,99-101,117,144
+src/sim/counting-v7.ts
+  s_55a6ce4d6e8c2d::t_cf9bd98871a05e 1-93
+src/sim/engine.ts
+  s_55a6ce4d6e8c2d::t_6db6be838b4bd5 311
+src/sim/generate.ts
+  s_55a6ce4d6e8c2d::t_1e0bc20efb574a 16,418
+src/sim/primary.ts
+  s_55a6ce4d6e8c2d::t_0612ec356b003b 280
+src/sim/types.ts
+  s_55a6ce4d6e8c2d::t_01c273fcffd301 227,276
+src/ui/BroadcastRoom.tsx
+  s_55a6ce4d6e8c2d::t_60fca7d78814c9 80
+src/ui/lab.ts
+  s_55a6ce4d6e8c2d::t_5b1b3f240d9f65 20
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_b0cf32c02cb78c 3
+src/worker/index.ts
+  s_55a6ce4d6e8c2d::t_80a7ff4524b9b4 63
+src/worker/room.ts
+  s_55a6ce4d6e8c2d::t_620dce1d8bce2a 1046,1062
+tests/broadcast-cycle-room.test.mjs
+  s_55a6ce4d6e8c2d::t_7b8c00a00e3f58 87
+tests/broadcast-room.test.mjs
+  s_55a6ce4d6e8c2d::t_f820b17b1b7556 77,98,132,182
+tests/counting-v6.test.ts
+  s_55a6ce4d6e8c2d::t_89ae8a0826513d 38,40,42
+tests/counting-v7.test.ts
+  s_55a6ce4d6e8c2d::t_0349dee5494f3a 1-42
+tests/multiplayer-v4.test.ts
+  s_55a6ce4d6e8c2d::t_7961258617cb7c 69,71,80,87
+tests/primary-multiplayer.test.ts
+  s_55a6ce4d6e8c2d::t_aa0622104702b8 141
+tests/random-night.test.ts
+  s_55a6ce4d6e8c2d::t_d7b0e1b0b7faab 68
+tests/room-report.test.mjs
+  s_55a6ce4d6e8c2d::t_d7e4c33995c2ff 73,110,114,116,120,129,135,137
+tests/sim.test.ts
+  s_55a6ce4d6e8c2d::t_de1a7caa42241e 15,31-32
+tests/suites.json
+  s_55a6ce4d6e8c2d::t_7b9b0bd7bda31b 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb416c2e8a84a845d3e6edeffb459fa351c8af76",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
