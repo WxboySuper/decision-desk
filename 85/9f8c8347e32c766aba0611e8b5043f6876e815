@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_12a8861fa2e09a::t_7e9cb0bc9d771d 12
+src/ui/LiveSidebar.tsx
+  s_12a8861fa2e09a::t_713086d08446bc 13,101,201-202,205
+src/ui/PrimaryControls.tsx
+  s_12a8861fa2e09a::t_476b638af1424c 2,53
+src/ui/RaceDetail.tsx
+  s_12a8861fa2e09a::t_3118dc1b3552db 261
+src/ui/RaceNotes.tsx
+  s_12a8861fa2e09a::t_709321f3d8f9f7 10-19,34
+src/ui/lab.css
+  s_12a8861fa2e09a::t_8a8d8e81141d66 53,55,67-69,76,88,103
+src/ui/whats-new.ts
+  s_12a8861fa2e09a::t_cacb0945803631 3
+tests/race-read-ui.test.tsx
+  s_12a8861fa2e09a::t_843254b0426051 41-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "859f8c8347e32c766aba0611e8b5043f6876e815",
+  "prompts": {},
+  "sessions": {
+    "s_12a8861fa2e09a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f59f9d3d-07e0-4ff2-956a-4ace4d958827",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
