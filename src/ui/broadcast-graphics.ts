@@ -4,8 +4,9 @@ import type { Contest, Party as SimParty } from '../sim/types';
 import { kindLabel, priorWinnerParty, ranked } from './format';
 import { partyOf } from '../shared/primary-schedule';
 import type { BoardData, BoardKind, Chamber, ChamberStanding, DelegateCountData, DelegateCountParty, ClosestData, ComingUpData, JustClosedData, CountingRow, EventTracker, FeedChannel, NightEvent, NightEventKind, Party, PathData, PickupRow, PickupsData, PrimaryNightData, PrimaryNightParty, PrimaryNightState, RaceRow, StateRoundupData, TopOfHourData, TurnoutData, VoteTypeData, WatchlistData } from './broadcast-graphics-types';
-import { BOARD_LABEL } from './broadcast-graphics-types';
+import { BOARD_LABEL, RACE_BOARDS } from './broadcast-graphics-types';
 import { TYPE_LABEL, typeShares, voteTypeSummary } from './VoteFlow';
+import { countySwing, stateSwing, statewide } from './swing-data';
 import type { Shot } from './broadcaster-types';
 import { deskMarkReason, type DeskMarks } from './desk-marks';
 import { MARKS } from './race-notes';
@@ -317,6 +318,8 @@ export function boardOffered(kind: BoardKind, game: Game): boolean {
   if (!(kind in BOARD_LABEL)) return false;
   if (kind === 'pickups') return !isPrimaryNight(game);
   if (kind === 'countyVote' || kind === 'voteType') return !isPrimaryNight(game) && game.contests.length > 0;
+  if (kind === 'swingCounties') return !isPrimaryNight(game) && game.contests.some(statewide);
+  if (kind === 'swingStates') return !isPrimaryNight(game) && Boolean(game.scenario.modes.pres);
   if (kind === 'delegateCount') return isPrimaryNight(game);
   if (kind === 'presPath') return !isPrimaryNight(game) && Boolean(game.scenario.modes.pres);
   if (kind === 'housePath') return !isPrimaryNight(game) && Boolean(game.scenario.modes.hou);
@@ -329,7 +332,8 @@ export function airableShot(shot: Shot, game: Game): Shot | null {
   if (!(shot.board in BOARD_LABEL)) return null;
   if (shot.board === 'pickups' && isPrimaryNight(game)) return null;
   if (shot.board === 'presPath' || shot.board === 'housePath') return boardOffered(shot.board, game) ? shot : null;
-  if (shot.board === 'countyVote' || shot.board === 'voteType') return boardOffered(shot.board, game) && game.contests.some(c => c.id === shot.contestId) ? shot : null;
+  if (shot.board === 'swingStates') return boardOffered(shot.board, game) ? shot : null;
+  if (RACE_BOARDS.has(shot.board)) return boardOffered(shot.board, game) && game.contests.some(c => c.id === shot.contestId) ? shot : null;
   if (isPrimaryNight(game)) return shot.board === 'asWeStand' ? { ...shot, board: 'primaryNight' } : shot;
   return shot.board === 'primaryNight' ? null : shot;
 }
@@ -642,6 +646,8 @@ export function boardData(kind: BoardKind, game: GameView, onAir: GameView, opts
     case 'turnout': return { kind, data: turnoutData(scoped(onAir)) };
     case 'countyVote': return { kind, data: countyVote(onAir.contests.find(c => c.id === opts.contestId)) };
     case 'voteType': return { kind, data: voteType(onAir.contests.find(c => c.id === opts.contestId)) };
+    case 'swingCounties': return { kind, data: countySwing(onAir.contests.find(c => c.id === opts.contestId)) };
+    case 'swingStates': return { kind, data: stateSwing(scoped(onAir).contests) };
     case 'stateRoundup': return { kind, data: stateRoundup(scoped(game), onAir, opts.state ?? closestRaces(game, onAir, 1, undefined, only).rows[0]?.state ?? '') };
   }
 }

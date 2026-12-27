@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'Swing since 2024', items: ['New full screen graphics compare tonight\'s counted states and counties with 2024 and 2020, and mark bellwether counties.'] },
   { title: 'Early vote on air', items: ['A new full screen graphic shows a race\'s early, Election Day and late vote against what was expected.'] },
   { title: 'How sure is the desk?', items: ['The confidence note now gives the likely range for the final margin.'] },
   { title: 'Your station, no rivals', items: ['Broadcasts no longer show other networks\' calls. Rival networks stay in Decision Desk games.'] },
