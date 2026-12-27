@@ -65,6 +65,12 @@ export function fmtCloseHour(closeT: number): string {
 export const fmtVotes = (n: number) => Math.round(n).toLocaleString('en-US');
 export const fmtPct = (x: number, d = 1) => (x * 100).toFixed(d) + '%';
 
+/** Counted share for whole-percent wording. Above zero but under half a percent reads "<1%", never "0%". */
+export function fmtCounted(x: number): string {
+  if (x > 0 && x < 0.005) return '<1%';
+  return fmtPct(x, 0);
+}
+
 export function fmtCompact(n: number): string {
   const a = Math.abs(n);
   if (a >= 1e6) return (n / 1e6).toFixed(2) + 'M';
