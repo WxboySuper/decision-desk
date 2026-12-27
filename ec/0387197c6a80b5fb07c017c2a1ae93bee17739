@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_528b9eb400b1f1 12-13
+docs/data-model-v4.md
+  s_55a6ce4d6e8c2d::t_8e895cd279a20d 334-348
+scripts/measure-calibration.ts
+  s_55a6ce4d6e8c2d::t_c0c1874d2a1d45 1-50
+tests/model-calibration-v7.test.ts
+  s_55a6ce4d6e8c2d::t_9b8802ed22db60 1-13
+tests/suites.json
+  s_55a6ce4d6e8c2d::t_1aa2d431d01a74 196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ec0387197c6a80b5fb07c017c2a1ae93bee17739",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
