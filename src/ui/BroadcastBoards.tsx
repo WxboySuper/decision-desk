@@ -391,6 +391,20 @@ function BoardBody({ board, year, page, layout }: { board: BoardData; year: numb
           </table>}
       </Panel></main>;
     }
+    case 'polls': {
+      const { rows, names } = board.data;
+      return <main className="bb-content"><Panel className="bb-counties bb-types">
+        {!rows.length ? <div className="bb-empty">Select a race</div> :
+          <table><thead><tr><th>Source</th>{names.map((c, i) => <th key={i}>{c.name}</th>)}<th>Margin</th></tr></thead>
+            <tbody>{rows.map(row => <tr key={row.source}>
+              <th scope="row">{row.source}{row.detail && <small className="bb-source">{row.detail}</small>}</th>
+              {row.shares ? <>{row.shares.map((share, i) => <td key={i}><strong>{(share * 100).toFixed(1)}%</strong></td>)}
+                <td><strong>{Math.abs(row.margin!) < .05 ? 'Even' : `${names[row.margin! > 0 ? 0 : 1].name} +${Math.abs(row.margin!).toFixed(1)}`}</strong></td></>
+                : <td colSpan={names.length + 1}>{row.note}</td>}
+            </tr>)}</tbody>
+          </table>}
+      </Panel></main>;
+    }
     case 'stateRoundup':
       return <main className="bb-content bb-roundup"><Panel className="bb-state-total"><span title={board.data.stateName}>{board.data.stateName || 'STATE RESULTS'}</span><b>{pct(board.data.pctIn)}</b><small>VOTE COUNTED</small><Bar value={board.data.pctIn} label={`${board.data.stateName} vote counted`} /><small>{board.data.turnout == null || board.data.expectedTurnout == null ? 'TURNOUT ESTIMATE UNAVAILABLE' : `${fmtCompact(board.data.turnout)} REPORTED / ${fmtCompact(board.data.expectedTurnout)} EXPECTED`}</small></Panel><RaceTable rows={racesOnPage(board.data.rows, page).map(row => ({ ...row, title: row.title.replace(`${board.data.stateName} — `, '') }))} empty="NO RACES REPORTED FOR THIS STATE" /></main>;
   }
@@ -421,6 +435,7 @@ export function BoardGraphic({ board, station, year, page, layout: layoutOverrid
     case 'voteType': kicker = board.data.title; break;
     case 'swingCounties': kicker = `${board.data.title} | Same places, counted votes`; break;
     case 'swingStates': kicker = 'PRESIDENT | SAME PLACES, COUNTED VOTES'; break;
+    case 'polls': kicker = board.data.title; break;
     case 'stateRoundup': kicker = ''; break;
   }
   const office = 'office' in board ? board.office : undefined;

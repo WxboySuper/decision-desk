@@ -27,7 +27,7 @@ assert.ok(held().length > 0, 'the desk is holding calls that have not aired');
 
 const ids = held().map(c => c.id);
 const station = { name: 'Decision Desk', color: '#1366d6' };
-const KINDS: BoardKind[] = ['asWeStand', 'presPath', 'housePath', 'pickups', 'closest', 'stillCounting', 'comingUp', 'justClosed', 'topOfHour', 'watchlist', 'countyVote', 'voteType', 'swingCounties', 'swingStates', 'stateRoundup'];
+const KINDS: BoardKind[] = ['asWeStand', 'presPath', 'housePath', 'pickups', 'closest', 'stillCounting', 'comingUp', 'justClosed', 'topOfHour', 'watchlist', 'countyVote', 'voteType', 'swingCounties', 'swingStates', 'polls', 'stateRoundup'];
 const closeT = game.contests.find(c => c.id === ids[0])!.closeT;
 
 function picture(source: Game, onAir: Game) {

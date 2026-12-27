@@ -144,6 +144,7 @@
     "tsx tests/broadcast-turnout.test.tsx",
     "tsx tests/vote-type-split.test.ts",
     "tsx tests/swing-data.test.ts",
+    "tsx tests/polls-board.test.ts",
     "tsx tests/broadcast-stand-layout.test.tsx",
     "tsx tests/broadcast-race-picture.test.tsx",
     "tsx tests/broadcast-on-air-controls.test.tsx",
