@@ -9,6 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: the election desk footer shows "Double-click a state for counties" again while a race is selected on the live board.
 - Fixed: primary nights open the same Race analysis panel as election night, with labels and notes, a call button for every candidate, county returns, trends, vote types and polls. Delegate estimates and what is still out are inside it. (#177)
 - Fixed: new rows in Latest vote drops are readable in light mode. (#177)
 - Added: call, hold, retract or project too close for the race on the live board from a dock under the graphic. (#176)
