@@ -63,7 +63,7 @@ export function ObserverPrimaryExplore({ game, selected, select }: { game: Game;
       })}</div>
     </aside>
     <div className="obx-stage">
-      <PrimaryBroadcast key={contest?.id ?? 'overview'} game={game} contest={contest} zoom={!!contest}/>
+      <PrimaryBroadcast key={contest?.id ?? 'overview'} game={game} contest={contest}/>
     </div>
   </div>;
 }
