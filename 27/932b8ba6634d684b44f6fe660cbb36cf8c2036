@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_55a6ce4d6e8c2d::t_cc7aec831e024c 12-13
+src/ui/confidence-explanation.ts
+  s_55a6ce4d6e8c2d::t_e041d5a53eff7c 5-21
+src/ui/whats-new.ts
+  s_55a6ce4d6e8c2d::t_71d4da44faf8aa 3
+tests/confidence-explanation.test.ts
+  s_55a6ce4d6e8c2d::t_e5bd5a971cdf30 13-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "27932b8ba6634d684b44f6fe660cbb36cf8c2036",
+  "prompts": {},
+  "sessions": {
+    "s_55a6ce4d6e8c2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73e37daf-a050-4483-9908-956245ff359c",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <SuperPlays1020@gmail.com>"
+    }
+  }
+}
