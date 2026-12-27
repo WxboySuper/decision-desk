@@ -11,6 +11,8 @@ assert.equal(partial.pctIn, .25);
 assert.equal(partial.remaining, 3000);
 assert.deepEqual(partial.rows.map(r => [r.name, r.votes, r.share, r.priorShare]), [['Dana Blue', 600, .6, .65], ['Rex Red', 400, .4, .35]]);
 assert.deepEqual(partial.past.map(p => p.year), [2024, 2020, 2016]);
+// The 2024 row and the 2024 shares must be the same baseline (the one swing uses), not stored history.
+assert.equal(partial.past[0].margin, 'D+30.0');
 assert.ok(!JSON.stringify(partial).includes('9999'), 'unreported votes never reach the card');
 
 const done = countyCard(contest, { ...unit, done: 2 } as Unit);
