@@ -6,6 +6,8 @@ import { activeCall, activeTooClose, TOO_CLOSE_COLOR } from './common';
 import { fmtMargin, fmtPct, fmtSwing, fmtVotes, partyColor, unitSwing } from './format';
 import { CITY_LABELS, CODE_BY_FIPS, fitBounds, loadCountyGeometry, placeCityLabels, stateLabelAnchor, type Bounds, type CountyGeometry, type MapShape } from './mapGeometry';
 import { useGameVersion, useUi } from './store';
+import { CountyCard } from './CountyCard';
+import { countyCard } from './county-card';
 import { ZOOM_REQUEST_MAX_AGE_MS, type MapZoomRequest } from './live-zoom';
 
 interface Geo {
@@ -129,13 +131,15 @@ interface MapTooltipOverlayProps {
   detail: CountyGeometry | null;
   zoomState: string | null;
   size: { width: number; height: number };
+  countyCards: boolean;
 }
 
-function MapTooltipOverlay({ tipStore, game, index, states, detail, zoomState, size }: MapTooltipOverlayProps) {
+function MapTooltipOverlay({ tipStore, game, index, states, detail, zoomState, size, countyCards }: MapTooltipOverlayProps) {
   const tip = useSyncExternalStore(tipStore.subscribeTip, tipStore.getTip, () => null);
   if (!tip) return null;
   const tipEntry = tip.county ? index.get(tip.key) : states.has(tip.key) ? { c: states.get(tip.key)!, u: null } : undefined;
   const lines = tipEntry ? mapTipLines(tipEntry, game) : tip.county ? [detail?.counties[zoomState ?? '']?.find((c) => c.id === tip.key)?.name ?? 'County', 'No county reporting unit in this scenario'] : [];
+  if (countyCards && tip.pinned && tipEntry?.u) return <CountyCard key={tip.key} data={countyCard(tipEntry.c, tipEntry.u)} onClose={() => tipStore.setTip(null)}/>;
   if (!lines.length) return null;
   return <div className="maptip" role="status" style={{ left: tip.x, top: Math.max(8, Math.min(tip.y, size.height - (lines.length + 1) * 18 - 16)), maxWidth: 'calc(100% - 16px)', whiteSpace: 'normal', maxHeight: 'calc(100% - 16px)', overflowY: 'auto', pointerEvents: tip.pinned ? 'auto' : 'none' }}>
     {lines.map((text, i) => <div key={i} className={i === 0 ? 'b' : ''}>{text}</div>)}
@@ -173,6 +177,8 @@ interface Props {
   isolatedState?: boolean;
   /** National view frames only these states (a primary night's contests) instead of the whole country. */
   focusStates?: readonly string[];
+  /** A pinned county opens a results card with a past-election comparison instead of the small tooltip. */
+  countyCards?: boolean;
 }
 const NONE = '#333333', UNREPORTED = '#67717f', ARTWORK_UNREPORTED = '#bfbfbf', HIGHLIGHT = '#efdf17';
 const CALLOUTS: Record<string, [number, number]> = { VT: [1027, 60], NH: [1027, 115], MA: [1027, 170], RI: [1027, 225], CT: [1027, 280], NJ: [1027, 335], DE: [1027, 390], MD: [1027, 445], DC: [1027, 500] };
@@ -280,7 +286,7 @@ export function mapTipLines(e: Entry, game: Game): string[] {
   return lines;
 }
 
-export function GeoMap({ game, kind, layer = 'results', closedOnly = false, broadcast = true, fillContainer = false, onZoomChange, initialZoomState, hideControls = false, externalZoom, reportedOnly = false, nationalArtwork = false, showLabels = true, callsOnly = false, nationalDetail = 'states', isolatedState = false, focusStates }: Props) {
+export function GeoMap({ game, kind, layer = 'results', closedOnly = false, broadcast = true, fillContainer = false, onZoomChange, initialZoomState, hideControls = false, externalZoom, reportedOnly = false, nationalArtwork = false, showLabels = true, callsOnly = false, nationalDetail = 'states', isolatedState = false, focusStates, countyCards = false }: Props) {
   if (game.scenario.primary) layer = 'results';
   const { selected, select } = useUi();
   const reliefId = useId();
@@ -433,7 +439,7 @@ export function GeoMap({ game, kind, layer = 'results', closedOnly = false, broa
   if (!geo) return <div className="geoload" role="status">{error || 'Loading map…'}</div>;
   return <div className={`geomap${broadcast ? ' geomap-broadcast' : ''}${isolatedState ? ' geomap-isolated-state' : ''}`} data-national-detail={nationalCounties ? 'counties' : 'states'} ref={wrap}
     style={{ position: 'relative', width: '100%', height: fillContainer ? '100%' : undefined, aspectRatio: fillContainer ? undefined : '1060 / 610', maxWidth: fillContainer ? 'none' : undefined, overflow: 'hidden', background: broadcast ? '#194f74' : undefined, borderRadius: broadcast ? 0 : undefined }}
-    onKeyDown={(ev) => { if (ev.key === 'Escape') { ev.preventDefault(); back(); } }}>
+    onKeyDown={(ev) => { if (ev.key === 'Escape') { ev.preventDefault(); if (countyCards && tipStore.getPinnedCounty()) tipStore.setTip(null); else back(); } }}>
     <svg viewBox={vb.join(' ')} preserveAspectRatio="xMidYMid meet" role="group"
       aria-label={zoomState ? `${states.get(zoomState)?.stateName ?? zoomState} county map. Escape returns to the whole US.` : nationalCounties ? 'United States reported results by county. Select a county for returns or double-click to zoom into its state. State controls support Enter and Arrow up.' : 'Election results by state. Select a state, then use Zoom, or double-click to open counties.'}
       style={{ display: 'block', width: '100%', height: '100%', outline: 'none' }}>
@@ -517,6 +523,6 @@ export function GeoMap({ game, kind, layer = 'results', closedOnly = false, broa
     {hideControls ? null : zoomState ? <button type="button" className="btn mapreset" style={controlStyle} onClick={back}>← Whole US</button>
       : <button type="button" className="btn mapzoom" style={{ ...controlStyle, opacity: selectedState ? 1 : .65, cursor: selectedState ? 'pointer' : 'default' }} disabled={!selectedState} onClick={() => { if (selectedState) void zoomTo(selectedState); }}>{selectedState ? `Zoom ${selectedState} counties` : 'Select a state to zoom'}</button>}
     {error && <div role="status" style={{ position: 'absolute', bottom: 12, left: 12, right: 12, padding: 10, color: '#fff', background: '#152131ee', fontSize: 13 }}>{error}</div>}
-    <MapTooltipOverlay tipStore={tipStore} game={game} index={index} states={states} detail={detail} zoomState={zoomState} size={size} />
+    <MapTooltipOverlay tipStore={tipStore} game={game} index={index} states={states} detail={detail} zoomState={zoomState} size={size} countyCards={countyCards} />
   </div>;
 }

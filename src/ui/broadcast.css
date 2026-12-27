@@ -58,3 +58,18 @@
 }
 @keyframes mr-batch-arrive { from { box-shadow: inset 0 0 0 2px var(--sc-cyan, #54dae8); } }
 @media (prefers-reduced-motion: reduce) { .race-read-chip.mr-batch-freshness { animation: none; } }
+.county-card { position: absolute; left: 12px; top: 56px; z-index: 8; width: min(320px, calc(100% - 24px)); max-height: calc(100% - 68px); overflow-y: auto; background: #101c2cf5; color: #fff; border-top: 4px solid #efdf17; box-shadow: 0 8px 24px #0008; font: 13px Arial, sans-serif; text-align: left; }
+.county-card header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 10px 12px 6px; }
+.county-card header b { font-size: 17px; text-transform: uppercase; }
+.county-card table { width: 100%; border-collapse: collapse; }
+.county-card th, .county-card td { padding: 5px 12px; text-align: right; border-top: 1px solid #ffffff22; font-variant-numeric: tabular-nums; }
+.county-card th:first-child { text-align: left; }
+.county-card thead th { font-size: 11px; color: #b9c6d4; }
+.county-card i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; }
+.county-card dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; padding: 8px 12px; border-top: 1px solid #ffffff22; }
+.county-card-past { display: contents; }
+.county-card dt { color: #b9c6d4; }
+.county-card dd { margin: 0; text-align: right; font-weight: 700; }
+.county-card footer { display: flex; gap: 8px; padding: 0 12px 10px; }
+.county-card button { font: inherit; color: inherit; background: transparent; border: 1px solid #ffffff77; padding: 6px 10px; cursor: pointer; }
+.county-card button[aria-pressed="true"] { background: #fff; color: #101c2c; }

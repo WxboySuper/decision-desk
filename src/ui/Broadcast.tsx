@@ -110,6 +110,6 @@ export function Broadcast({ game, clean = false, className = '', projection = fa
     })}
     map={contest?.kind === 'HOU'
       ? <HouseRaceMap game={game} contest={contest}/>
-      : <GeoMap game={game} kind={kind as 'PRES' | 'SEN' | 'GOV'} layer="results" broadcast fillContainer hideControls={clean} reportedOnly={!!displayCall} initialZoomState={contest?.state} isolatedState={!!contest} externalZoom={landing ? null : zoomRequest} nationalArtwork={!contest} showLabels={nationalLabels} callsOnly={!contest && nationalCallsOnly} nationalDetail={nationalDetail}/>}
+      : <GeoMap game={game} kind={kind as 'PRES' | 'SEN' | 'GOV'} layer="results" broadcast fillContainer hideControls={clean} reportedOnly={!!displayCall} initialZoomState={contest?.state} isolatedState={!!contest} externalZoom={landing ? null : zoomRequest} nationalArtwork={!contest} showLabels={nationalLabels} callsOnly={!contest && nationalCallsOnly} nationalDetail={nationalDetail} countyCards={!clean}/>}
     modes={clean ? null : modeSwitcher} displaySwitch={contest?.kind === 'HOU' ? <button type="button" disabled={!inspectRace} onClick={() => inspectRace?.(contest.id)}>Analyze &amp; call</button> : !contest && kind === 'PRES' ? nationalSwitcher : labelSwitcher}/>;
 }
