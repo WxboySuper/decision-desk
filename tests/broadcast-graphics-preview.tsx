@@ -1,3 +1,4 @@
+import { CycleGame } from '../src/sim/cycle-game';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Game } from '../src/sim/engine';
@@ -158,6 +159,12 @@ function Pair({ name, children }: { name: string; children: ReactNode | ((bars: 
   </section>;
 }
 
+// A primary season a few counts in, so the delegate graphics have leaders and estimates to fit.
+const season = CycleGame.start({ seed: 'BCR-DELEGATE-COUNT', cycle: { version: 1, parties: ['D', 'R'], newsLevel: 'normal' }, modes: { pres: true, sen: false, hou: false }, network: 'Test', assist: 'analyst', playMode: 'live', turnMinutes: 10 }).primary;
+const counted = Math.min(...season.contests.map(c => c.closeT)) + 600;
+(season as unknown as { advance(t: number): void }).advance(counted);
+season.t = counted;
+
 function Preview() {
   const [theme, setTheme] = useState('dark');
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
@@ -170,6 +177,9 @@ function Preview() {
         {bars => <BoardGraphic board={board} station={station} year={year} bars={bars} />}
       </Pair>;
     })}
+    {(['delegateCount', 'primaryNight'] as const).map(kind => <Pair key={kind} name={BOARD_LABEL[kind]}>
+      {bars => <BoardGraphic board={boardData(kind, season, season)} station={station} year={year} bars={bars} />}
+    </Pair>)}
     {events.map(event => <Pair key={event.kind} name={event.headline}>
       <EventCard event={{ ...event, id: event.kind, t: game.t }} game={game} station={station} holdMs={2_147_000_000} onDone={() => {}} />
     </Pair>)}
