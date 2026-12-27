@@ -1,5 +1,6 @@
 /** Player-facing highlights, newest first. Hand-picked from CHANGELOG.md: only what a player would notice. */
 export const WHATS_NEW: { title: string; items: string[] }[] = [
+  { title: 'How sure is the desk?', items: ['The confidence note now gives the likely range for the final margin.'] },
   { title: 'Your station, no rivals', items: ['Broadcasts no longer show other networks\' calls. Rival networks stay in Decision Desk games.'] },
   { title: 'No two counts alike', items: ['States now count fast or slow on different nights, and the early vote can mislead before election-day ballots arrive.'] },
   { title: 'Turnout tracker', items: ['A full screen graphic of votes in against expected turnout, state by state.'] },

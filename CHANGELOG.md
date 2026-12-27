@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- The confidence explanation now gives the likely final margin range (#23).
+
 - Internal: desk calibration is now measured and tested by race type on current nights (#30).
 
 ### Removed
