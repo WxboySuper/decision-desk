@@ -331,3 +331,18 @@ end-of-game reveal (final results, storylines, hidden parameters). Exported as J
 - [x] `primaryModelV4` handles multi-candidate leaders and delegate viability using counted prefixes and prior information only.
 - [x] Generation versions 1-3 remain covered by the byte-for-byte fixture hashes.
 - [ ] Review and merge only after the PR checks and collaborator review are complete.
+
+## Calibration on generation 7 nights (#30)
+
+First read at 90% confidence, 10 nights (`npx tsx scripts/measure-calibration.ts 7 10`):
+
+| Race type | Reads | Wrong |
+|---|---|---|
+| President, statewide | 477 | 14 (2.9%) |
+| President, district | 46 | 2 (4.3%) |
+| Senate | 346 | 0 |
+| Governor | 109 | 0 |
+| House | 4343 | 9 (0.2%) |
+| Primary | 510 | 1 (0.2%) |
+
+None came before 10% was in. Varied counting makes presidential reads riskier than on generation 4 (1 of 509), still inside the 10% the number claims.
