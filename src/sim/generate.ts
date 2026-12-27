@@ -13,6 +13,7 @@ import { FIRST_NAMES, GOVERNOR_STATES_2028, ISSUES, LAST_NAMES, POLLSTERS, REGIO
 import { consumeLegacyV4PollDraws, generateV4DeskInputs, makeV4PollWorld, type V4PollWorld } from './polling-v4';
 import { applyShakeupDownBallot, applyShakeupTruth, type ShakeupFlavor, type ShakeupPlan } from './shakeup-v5';
 import { varyCountingV6 } from './counting-v6';
+import { varyCountingV7 } from './counting-v7';
 
 type County = [string,string,number,number,number,string?,([number|null,number|null,number|null,number|null]|null)?];
 const COUNTY_DATA = counties as unknown as Record<string, County[]>;
@@ -414,6 +415,7 @@ export function* generateScenarioSteps(opts:SetupOptions):Generator<void,Scenari
   const { options, randomized } = resolveRandomSetup(opts);
   const scenario = yield* generateResolvedScenarioSteps(options);
   if (scenario.generationVersion === 6 && !scenario.cycleSeason) varyCountingV6(scenario);
+  if (scenario.generationVersion === 7 && !scenario.cycleSeason) varyCountingV7(scenario);
   if (randomized) scenario.randomized = randomized;
   return scenario;
 }
