@@ -1,0 +1,536 @@
+/* Decision Desk standard look (docs/ui-standard.md), shared by the election night desk and the primary season desk.
+   Every rule is scoped to .desk-standard (the desk root, added by both desks) or .election-race-panel (the race panel
+   drawer), so the observer, control room, setup and tutorial keep their own styles. Colours, radii and type come from
+   the --sc-* tokens in studio-command.css. The broadcast graphic (MapResults, bc-*) keeps its own artwork. */
+
+/* ---------- shell ---------- */
+.desk-standard {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 600px;
+  background: var(--sc-canvas);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.desk-standard :is(button, select, input, summary):focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+
+/* ---------- top bar: brand, clock and controls, utilities ---------- */
+.desk-standard .election-topbar {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  min-height: 0;
+  padding: 10px 16px;
+  background: var(--sc-surface);
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+  position: relative;
+  z-index: 25;
+}
+.desk-standard .election-topbar .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.desk-standard .election-topbar .brand b {
+  display: block;
+  font: 700 22px/1 var(--sc-font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--sc-text);
+  white-space: nowrap;
+}
+.desk-standard .election-topbar .brand small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--sc-text-muted);
+  white-space: nowrap;
+}
+/* The DECISION DESK mark. Its artwork is set by desk-theme.css for .desk-top, which this desk no longer uses. */
+.desk-standard .desk-star {
+  display: block;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  background-image: url('/broadcast/decision-desk-mark.svg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.desk-standard .desk-timeline { display: flex; align-items: center; gap: 14px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.desk-standard .clock { padding-right: 14px; border-right: 1px solid var(--sc-line); white-space: nowrap; }
+.desk-standard .clock b { display: block; font: 700 30px/1 var(--sc-font-display); color: var(--sc-text); }
+.desk-standard .clock small { display: block; margin-top: 4px; font-size: 11px; color: var(--sc-text-muted); }
+.desk-standard .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.desk-standard .controls .kit-btn { min-height: 38px; }
+.desk-standard .controls .kit-btn.play.on { background: var(--sc-blue); }
+.desk-standard .desk-speed {
+  min-height: 38px;
+  max-width: 130px;
+  padding: 8px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px var(--sc-font-ui);
+}
+.desk-standard .waitbox { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--sc-text-secondary); }
+.desk-standard .waitbox b { font: 700 16px/1.1 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.desk-standard .waitbox .timer { color: var(--sc-gold-text); }
+.desk-standard .menuwrap { position: relative; }
+.desk-standard .desk-utilities { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-left: auto; justify-content: flex-end; }
+.desk-standard .desk-utilities .btn,
+.desk-standard .theme-toggle {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px/1.2 var(--sc-font-ui);
+  white-space: nowrap;
+  box-shadow: none;
+}
+.desk-standard .desk-utilities .btn:hover:not(:disabled),
+.desk-standard .theme-toggle:hover { border-color: var(--sc-cyan-text); }
+.desk-standard .scorebox {
+  display: block;
+  min-width: 62px;
+  padding: 0 0 0 14px;
+  border: 0;
+  border-left: 1px solid var(--sc-line);
+  background: transparent;
+  color: var(--sc-text);
+  text-align: center;
+  cursor: pointer;
+}
+.desk-standard .scorebox b { display: block; font: 700 28px/1 var(--sc-font-display); color: var(--sc-text); }
+.desk-standard .scorebox small { display: block; font-size: 9px; letter-spacing: 0.14em; color: var(--sc-text-muted); }
+
+/* Popovers from the Controls and Game buttons. */
+.desk-standard .menu.desk-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 40;
+  width: 290px;
+  max-height: 70dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.45);
+}
+.desk-standard .menu.desk-game-menu { left: auto; right: 0; }
+.desk-standard .menu.desk-popover h3,
+.desk-standard .menu.desk-popover h4 { margin: 0; font-family: var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.desk-standard .menu.desk-popover h3 { font-size: 20px; }
+.desk-standard .menu.desk-popover h4 { font-size: 14px; margin-top: 6px; }
+.desk-standard .menu.desk-popover label { font-size: 13px; line-height: 1.4; color: var(--sc-text-secondary); display: flex; align-items: center; gap: 8px; }
+.desk-standard .menu.desk-popover select { background: var(--sc-surface-raised); color: var(--sc-text); border: 1px solid var(--sc-line-strong); border-radius: var(--sc-radius-control); padding: 6px; }
+.desk-standard .menu.desk-popover details summary { cursor: pointer; font-weight: 700; color: var(--sc-text); }
+.desk-standard .menu.desk-popover hr { border: 0; border-top: 1px solid var(--sc-line); margin: 4px 0; }
+.desk-standard .menu.desk-popover .kit-btn { width: 100%; justify-content: flex-start; text-align: left; }
+.desk-standard .menu.desk-popover small { font-size: 12px; color: var(--sc-text-muted); }
+
+/* ---------- tab bar: pill tabs and tools ---------- */
+.desk-standard .kit-tabbar { background: var(--sc-canvas); border-bottom: 1px solid var(--sc-line); padding: 10px 16px; }
+.desk-standard .kit-pill-tabs { background: var(--sc-surface); }
+.desk-standard .studio-nav-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.desk-standard .studio-nav-tools .kit-btn { min-height: 36px; }
+.desk-standard .desk-update-dot { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: var(--sc-red); vertical-align: middle; }
+.desk-standard .desk-count { display: inline-block; margin-left: 7px; padding: 2px 6px; border-radius: 999px; background: var(--sc-gold); color: var(--sc-ink-on-gold); font: 700 11px var(--sc-font-ui); }
+
+/* The race desk views keep their current body; this is the heading and sub-tabs above them. */
+.desk-standard .desk-workspace-heading { padding: 18px 20px 12px; color: var(--sc-text); }
+.desk-standard .desk-workspace-heading small { color: var(--sc-cyan-text); font-size: 10px; font-weight: 800; letter-spacing: 0.14em; }
+.desk-standard .desk-workspace-heading h1 { font: 700 40px/1 var(--sc-font-display); text-transform: uppercase; margin: 6px 0; color: var(--sc-text); }
+.desk-standard .desk-workspace-heading p { font-size: 13px; color: var(--sc-text-secondary); }
+.desk-standard .desk-secondary { padding: 0 20px 12px; background: transparent; border-bottom: 0; }
+
+/* ---------- board: the graphic and the race list as rounded panels ---------- */
+.desk-standard .broadcast-main { padding: 14px 16px; background: var(--sc-canvas); align-items: stretch; }
+.desk-standard .live-split { height: 100%; gap: 14px; }
+.desk-standard .live-stage {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  background: var(--sc-surface);
+}
+.desk-standard .live-sidebar {
+  flex: 0 0 340px;
+  width: 340px;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-card);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font: 13px/1.3 var(--sc-font-ui);
+}
+.desk-standard .live-sidebar-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--sc-line); }
+.desk-standard .live-sidebar-head > b { font: 700 18px/1 var(--sc-font-display); letter-spacing: 0.02em; color: var(--sc-text); }
+.desk-standard .live-sidebar-count { padding: 2px 8px; border-radius: 999px; background: var(--sc-surface-raised); color: var(--sc-text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.desk-standard .live-sidebar-side { margin-left: auto; display: flex; gap: 4px; }
+.desk-standard .live-sidebar-side .icon-button,
+.desk-standard .live-sidebar-side button { min-width: 30px; min-height: 30px; border: 1px solid var(--sc-line-strong); border-radius: 8px; background: var(--sc-surface-raised); color: var(--sc-text-secondary); cursor: pointer; }
+.desk-standard .live-sidebar-side button.on { background: var(--sc-blue); border-color: var(--sc-blue); color: var(--sc-ink-on-blue); }
+.desk-standard .live-sidebar-filters { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--sc-line); }
+.desk-standard .live-sidebar-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.desk-standard .live-sidebar .chip {
+  padding: 5px 11px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 999px;
+  background: var(--sc-surface-raised);
+  color: var(--sc-text-secondary);
+  font: 600 12px var(--sc-font-ui);
+  cursor: pointer;
+}
+.desk-standard .live-sidebar .chip.on { background: var(--sc-blue); border-color: var(--sc-blue); color: var(--sc-ink-on-blue); }
+.desk-standard .live-sidebar-selects { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.desk-standard .live-sidebar select,
+.desk-standard .live-sidebar input {
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 13px var(--sc-font-ui);
+  width: 100%;
+}
+.desk-standard .live-sidebar input::placeholder { color: var(--sc-text-muted); }
+.desk-standard .live-sidebar-list { background: transparent; }
+.desk-standard .live-row { border-bottom: 1px solid var(--sc-line); background: transparent; }
+.desk-standard .live-row.sel { background: var(--sc-glass-strong); box-shadow: inset 3px 0 0 var(--sc-blue); }
+.desk-standard .live-row-main { color: var(--sc-text); }
+.desk-standard .live-row-main:hover { background: var(--sc-glass); }
+.desk-standard .live-row-title { font-weight: 600; color: var(--sc-text); }
+.desk-standard .live-row-title small,
+.desk-standard .live-row-line small,
+.desk-standard .live-row .muted,
+.desk-standard .live-row-model { color: var(--sc-text-secondary); }
+.desk-standard .live-row .star { color: var(--sc-text-muted); }
+.desk-standard .live-row .star.on { color: var(--sc-gold-text); }
+.desk-standard .live-row-label {
+  padding: 4px 8px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sc-text-secondary);
+  font: 600 11px var(--sc-font-ui);
+  cursor: pointer;
+}
+.desk-standard .live-row-label.on { border-color: var(--sc-cyan-text); color: var(--sc-cyan-text); }
+.desk-standard .live-more { margin: 10px 12px; width: calc(100% - 24px); }
+
+/* Studio clean (full screen presentation): the board alone, no chrome. */
+.desk-standard.studio-clean .broadcast-main { padding: 0; }
+.desk-standard.studio-clean .live-stage { border: 0; border-radius: 0; }
+
+/* ---------- bottom call dock ---------- */
+.desk-standard .kit-call-dock { padding: 12px 16px; min-height: 84px; }
+.desk-standard .desk-onboard { display: flex; flex-direction: column; gap: 3px; min-width: 150px; }
+.desk-standard .desk-onboard b { font: 700 18px/1.1 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.desk-standard .desk-board-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.desk-standard .desk-map-help { font-size: 12px; color: var(--sc-text-muted); }
+.desk-standard .dock-status { display: block; font-size: 12px; color: var(--sc-text-secondary); }
+.desk-standard .dock-calls { flex: 1 1 320px; min-width: 0; }
+.desk-standard .dock-calls .callbtns { margin: 0; gap: 8px; }
+.desk-standard .dock-calls .callbtn { border-radius: var(--sc-radius-control); }
+
+/* ---------- race panel (opens over the board) ---------- */
+.desk-standard .studio-analysis-shade { background: rgb(2 6 14 / 0.6); }
+.desk-standard .election-race-panel {
+  width: min(580px, calc(100vw - 24px));
+  height: calc(100% - 24px);
+  margin: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.5);
+}
+.desk-standard .election-race-panel .studio-analysis-head {
+  position: static;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: transparent;
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+.desk-standard .election-race-panel .studio-analysis-head > b { font: 700 22px/1 var(--sc-font-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.desk-standard .election-race-panel .studio-analysis-head > div { display: flex; gap: 8px; align-items: center; }
+.desk-standard .election-race-panel .studio-analysis-head .btn {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px var(--sc-font-ui);
+}
+.desk-standard .election-race-panel .studio-analysis-head .btn[aria-label="Close panel"] { font-size: 18px; line-height: 1; min-width: 34px; }
+.desk-standard .election-race-panel .studio-analysis-head .kit-btn { min-height: 34px; }
+.desk-standard .election-race-panel > .detail,
+.desk-standard .election-race-panel .race-detail {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 16px 28px;
+  background: transparent;
+  color: var(--sc-text);
+  border: 0;
+}
+.desk-standard .election-race-panel .dhead h3 { font: 700 30px/1.05 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); margin: 4px 0 6px; }
+.desk-standard .election-race-panel .kindtag { color: var(--sc-cyan-text); font-size: 11px; letter-spacing: 0.14em; }
+.desk-standard .election-race-panel .muted,
+.desk-standard .election-race-panel .race-status { color: var(--sc-text-secondary); }
+.desk-standard .election-race-panel .bad { color: var(--sc-bad); }
+.desk-standard .election-race-panel .good { color: var(--sc-good); }
+.desk-standard .election-race-panel .warn { color: var(--sc-warn); }
+.desk-standard .election-race-panel .race-section {
+  margin: 0 0 12px;
+  background: var(--sc-glass);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  overflow: hidden;
+}
+.desk-standard .election-race-panel .race-section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--sc-text);
+}
+.desk-standard .election-race-panel .race-section > summary::-webkit-details-marker { display: none; }
+.desk-standard .election-race-panel .race-section > summary > span { font: 700 18px/1 var(--sc-font-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.desk-standard .election-race-panel .race-section > summary > small { font-size: 12px; color: var(--sc-text-secondary); text-align: right; }
+.desk-standard .election-race-panel .race-section-body { padding: 0 16px 16px; }
+.desk-standard .election-race-panel .callbox {
+  margin: 0 0 12px;
+  padding: 14px;
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-card);
+  color: var(--sc-text);
+}
+.desk-standard .election-race-panel .callbox.done { border-color: var(--sc-gold); }
+.desk-standard .election-race-panel .calllabel { color: var(--sc-text-secondary); }
+.desk-standard .election-race-panel .callbtn {
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font: 600 14px var(--sc-font-ui);
+}
+.desk-standard .election-race-panel .btn {
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px var(--sc-font-ui);
+  box-shadow: none;
+}
+.desk-standard .election-race-panel .btn.ghost { background: transparent; border-color: transparent; color: var(--sc-text-secondary); }
+.desk-standard .election-race-panel :is(input, select, textarea):not([type='checkbox'], [type='radio']) {
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.desk-standard .election-race-panel :is(input, textarea)::placeholder { color: var(--sc-text-muted); }
+.desk-standard .election-race-panel :is(h1, h2, h3, h4, h5) { color: var(--sc-text); font-family: var(--sc-font-display); }
+.desk-standard .election-race-panel table,
+.desk-standard .election-race-panel .tbl { color: var(--sc-text); }
+.desk-standard .election-race-panel :is(th, td) { border-color: var(--sc-line); }
+.desk-standard .election-race-panel .stats,
+.desk-standard .election-race-panel .mrow,
+.desk-standard .election-race-panel .prevbox { color: var(--sc-text); border-color: var(--sc-line); }
+.desk-standard .election-race-panel .stats small,
+.desk-standard .election-race-panel .stat-label { color: var(--sc-text-secondary); }
+.desk-standard .election-race-panel .stats b { color: var(--sc-text); font-family: var(--sc-font-display); }
+.desk-standard .election-race-panel .race-close-guidance,
+.desk-standard .election-race-panel .race-close-recorded { color: var(--sc-text-secondary); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  /* Two rows: brand and utilities on top, the clock and call controls on their own full-width row. */
+  .desk-standard .election-topbar .kit-topbar-middle { order: 3; flex: 1 1 100%; }
+  .desk-standard .election-topbar .desk-timeline { flex-wrap: nowrap; }
+  /* Below 1100px the race list gets 330px, with the two selects side by side and every label in full. The
+     chrome is tighter so the list keeps its rows on a 640px-tall window. */
+  .desk-standard .live-sidebar { flex-basis: 330px; width: 330px; }
+  .desk-standard .election-topbar { padding: 6px 12px; gap: 6px 12px; }
+  .desk-standard .kit-tabbar { padding: 6px 12px; }
+  .desk-standard .kit-call-dock { padding: 8px 12px; min-height: 0; }
+  .desk-standard .live-sidebar-head { padding: 8px 12px; }
+  .desk-standard .live-sidebar-filters { padding: 8px 10px; gap: 6px; }
+  .desk-standard .live-sidebar-chips { gap: 4px; }
+  .desk-standard .live-sidebar .chip { padding: 3px 8px; font-size: 11px; }
+  .desk-standard .live-sidebar-selects { gap: 6px; grid-template-columns: 1.12fr 1fr; }
+  .desk-standard .live-sidebar select,
+  .desk-standard .live-sidebar input { min-height: 30px; padding: 4px 6px; font-size: 12px; }
+  .desk-standard .live-sidebar select { padding-right: 14px; font-size: 11px; }
+  .desk-standard .live-row-main { padding: 6px 10px 6px 12px; gap: 2px; }
+  .desk-standard .clock b { font-size: 26px; }
+  .desk-standard .desk-next { display: none; }
+  .desk-standard .desk-map-help { display: none; }
+  /* The call buttons get their own row; the title, board actions and Analyze share the row above. */
+  .desk-standard .kit-call-dock-body { flex-wrap: wrap; }
+  .desk-standard .dock-calls { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 760px) {
+  .desk-standard .election-topbar { padding: 8px 10px; }
+  .desk-standard .desk-utilities { width: 100%; margin-left: 0; justify-content: flex-start; }
+  .desk-standard .broadcast-main { padding: 8px; }
+  .desk-standard .live-split { flex-direction: column; }
+  .desk-standard .live-sidebar { flex: 0 0 42%; width: 100%; }
+  .desk-standard .election-race-panel { width: calc(100vw - 16px); margin: 8px; height: calc(100% - 16px); }
+  .desk-standard .kit-tabbar { padding: 8px 10px; }
+}
+
+/* Light global rules that the desk replaces: the Full screen button, the dock call buttons and the race stat boxes. */
+.desk-standard .studio-present {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px var(--sc-font-ui);
+  box-shadow: none;
+}
+.desk-standard .dock-calls .callbtn {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 14px var(--sc-font-ui);
+}
+.desk-standard .election-race-panel .stats { background: var(--sc-line); border-color: var(--sc-line); }
+.desk-standard .election-race-panel .stats div { background: var(--sc-surface-raised); color: var(--sc-text); }
+.desk-standard .desk-workspace-heading { background: var(--sc-canvas); }
+
+/* The Updates drawer (Election updates) reuses the race panel: its wire header and alert items get the navy look. */
+.desk-standard .election-race-panel .wire { background: transparent; color: var(--sc-text); }
+.desk-standard .election-race-panel .wire h4 {
+  margin: 0;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--sc-line);
+  font: 700 18px/1.2 var(--sc-font-display);
+  text-transform: uppercase;
+  color: var(--sc-text);
+}
+.desk-standard .election-race-panel .wire .muted { padding: 12px 16px; color: var(--sc-text-secondary); }
+.desk-standard .election-race-panel .alert {
+  background: var(--sc-glass);
+  border: 1px solid var(--sc-line);
+  border-left: 3px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+.desk-standard .election-race-panel .alert:hover { background: var(--sc-glass-strong); }
+.desk-standard .election-race-panel .alert.major { border-left-color: var(--sc-cyan); }
+.desk-standard .election-race-panel .alert .at,
+.desk-standard .election-race-panel .alert .ai { color: var(--sc-text-secondary); }
+.desk-standard .election-race-panel .alert .atx { color: var(--sc-text); }
+/* Share bars keep their fills; only the light tracks change. */
+.desk-standard .election-race-panel .cand .cbar,
+.desk-standard .election-race-panel .pctbar { background: var(--sc-line); }
+
+/* Race desk views and Calls & score use the same navy rounded panels as the board. Tokens resolve per theme. */
+.desk-standard .desk-workspace { background: var(--sc-canvas); color: var(--sc-text); }
+.desk-standard .desk-workspace .view { background: transparent; padding: 14px 16px 24px; color: var(--sc-text); }
+.desk-standard .desk-workspace :is(.card, .seatcard, .mappanel, .tablewrap, .stats, .netrow, .verdict, .desk-map-graphic) {
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-card);
+  box-shadow: none;
+}
+.desk-standard .desk-workspace :is(.card, .seatcard, .mappanel, .tablewrap) { padding: 12px 14px; }
+.desk-standard .desk-workspace :is(h1, h2, h3, h4) { color: var(--sc-text); font-family: var(--sc-font-display); letter-spacing: .01em; }
+.desk-standard .desk-workspace :is(.muted, small, .sub, .seathead small) { color: var(--sc-text-muted); }
+.desk-standard .desk-workspace .tbl :is(th, td) { color: var(--sc-text); border-bottom: 1px solid var(--sc-line); background: transparent; }
+.desk-standard .desk-workspace .tbl th { color: var(--sc-text-muted); font-family: var(--sc-font-display); text-transform: uppercase; letter-spacing: .04em; }
+.desk-standard .desk-workspace .tbl tr:hover td { background: var(--sc-glass); }
+.desk-standard .desk-workspace .chip {
+  background: var(--sc-glass);
+  color: var(--sc-text-secondary);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: 999px;
+}
+.desk-standard .desk-workspace .chip:is([aria-pressed="true"], .on, .active, .selected) {
+  background: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+  border-color: transparent;
+}
+.desk-standard .desk-workspace :is(input, select, textarea) {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+}
+.desk-standard .desk-workspace :is(.cbar, .seatbar, .pctbar, .bar) { background: var(--sc-line); }
+.desk-standard .desk-workspace .good { color: var(--sc-good); }
+.desk-standard .desk-workspace .bad { color: var(--sc-bad); }
+.desk-standard .desk-workspace .warn { color: var(--sc-warn); }
+.desk-standard .desk-workspace :is(.big.good) { color: var(--sc-good); }
+.desk-standard .desk-workspace :is(.big.bad) { color: var(--sc-bad); }
+.desk-standard .desk-workspace .lg,
+.desk-standard .desk-workspace .legend { color: var(--sc-text-secondary); }
+
+/* Light theme. The tokens sit on the desk's chrome containers only, so the root and the dark stage keep the dark set.
+   The primary desk adds its views, dialogs (How to play, turn recap) and notices to the same list. */
+html[data-theme="light"] .desk-standard:not(.studio-clean) :is(.election-topbar, .kit-tabbar, .desk-workspace, .live-sidebar, .kit-call-dock, .election-race-panel, .desk-secondary, .primary-workspace, .primary-dialog > .modalcard, .primary-notice) {
+  --sc-canvas: #EEF2F6;
+  --sc-surface: #FFFFFF;
+  --sc-surface-raised: #F4F7FA;
+  --sc-glass: rgba(15, 23, 42, .04);
+  --sc-glass-strong: rgba(15, 23, 42, .08);
+  --sc-glass-border: rgba(15, 23, 42, .14);
+  --sc-line: #D5DDE7;
+  --sc-line-strong: #B7C3D2;
+  --sc-text: #0F172A;
+  --sc-text-secondary: #475569;
+  --sc-text-muted: #64748B;
+  --sc-blue: #1D4ED8;
+  --sc-red: #B91C1C;
+  --sc-violet: #6D28D9;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #0891B2;
+  --sc-good: #047857;
+  --sc-warn: #92400E;
+  --sc-bad: #B91C1C;
+  --sc-blue-text: #1D4ED8;
+  --sc-red-text: #B91C1C;
+  --sc-violet-text: #6D28D9;
+  --sc-gold-text: #92400E;
+  --sc-cyan-text: #0E7490;
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #FFFFFF;
+  --sc-ink-on-gold: #0F172A;
+  --sc-ink-on-cyan: #0F172A;
+}
+html[data-theme="light"] .desk-standard:not(.studio-clean) {
+  background: #EEF2F6;
+  color: #0F172A;
+}
+html[data-theme="light"] .desk-standard:not(.studio-clean) .broadcast-main {
+  background: #EEF2F6;
+}

@@ -70,8 +70,10 @@ import './bcr-prep-view.css';
 import './bcr-poll-closings-panel.css';
 import './broadcaster-finale.css';
 import './broadcast-output.css';
-// Last, so the election desk's standard look wins over the older desk rules it replaces (scoped to .election-desk).
-import './election-desk.css';
+// Last, so the standard desk look wins over the older desk rules it replaces (scoped to .desk-standard).
+import './desk-standard.css';
+// Primary-only rules, scoped to .primary-desk; loaded after the shared desk look.
+import './primary-desk.css';
 
 const soloPreview = import.meta.env.VITE_SOLO_PREVIEW === 'true';
 // Set only by an in-app update: the activity to reopen on this launch. Taken once, so a reload does not repeat it.
@@ -261,7 +263,7 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
 
   return (
     <Ctx.Provider value={ctx}>
-      <div className={'app studio-app election-desk' + (clean ? ' studio-clean' : '')} ref={appRef}>
+      <div className={'app studio-app election-desk desk-standard' + (clean ? ' studio-clean' : '')} ref={appRef}>
         <TopBar game={game} onNew={onNew} hidden={clean} onTutorial={onTutorial ?? openHelp} />
         {mp && !clean && <TurnStatusBar />}
         {!clean && <TabBar label="Main navigation" start={<PillTabs label="Main views" value={topView} onChange={setView} tabs={mainTabs} />} end={<div className="studio-nav-tools">
