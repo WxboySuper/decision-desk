@@ -9,6 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: in light theme the local music panel and its toast, the desktop update banner and panel, the desk build tag and the control room seconds are readable (the build tag and seconds were under 4.5:1). (#193)
 - Changed: the start screen, tutorial and How to play, the terms gate, saves, What's new, the shortcut sheet, the turn recap, the night report and the shared turn reports follow the light theme, with one summary card and one-click network suggestions. Save and lobby dropdowns are native-looking. Dark theme and the desks are unchanged. (#192)
 
 - Fixed: a spectator who joins a multiplayer room sees the game when the host starts it, instead of staying on the lobby screen with "Join the room first". (#191)
