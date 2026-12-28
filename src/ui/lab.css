@@ -108,4 +108,4 @@
 .cand .inc.held { color: #9ad0ff; font-weight: 600; }
 
 /* Build number on the Decision Desk heading: there if you look, easy to ignore. */
-.build-tag { opacity: 0.45; font-size: 0.85em; letter-spacing: 0.02em; text-transform: none; }
+.build-tag { color: var(--sc-text-muted); font-size: 0.85em; letter-spacing: 0.02em; text-transform: none; }

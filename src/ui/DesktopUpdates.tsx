@@ -140,7 +140,7 @@ export function DesktopUpdates() {
   const showBanner = status.kind === 'available' && dismissed !== status.version && !open;
 
   return (
-    <div className={'du-root' + (broadcast ? ' du-on-air' : '')}>
+    <div className={'du-root' + (broadcast ? ' du-on-air' : ' kit-theme')}>
       {showBanner && (
         <div className={'du-banner' + (broadcast ? ' du-banner-on-air' : '')} role="status">
           <span>
