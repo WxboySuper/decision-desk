@@ -451,3 +451,85 @@
 /* Share bars keep their fills; only the light tracks change. */
 .election-desk .election-race-panel .cand .cbar,
 .election-desk .election-race-panel .pctbar { background: var(--sc-line); }
+
+/* Race desk views and Calls & score use the same navy rounded panels as the board. Tokens resolve per theme. */
+.election-desk .desk-workspace { background: var(--sc-canvas); color: var(--sc-text); }
+.election-desk .desk-workspace .view { background: transparent; padding: 14px 16px 24px; color: var(--sc-text); }
+.election-desk .desk-workspace :is(.card, .seatcard, .mappanel, .tablewrap, .stats, .netrow, .verdict, .desk-map-graphic) {
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-card);
+  box-shadow: none;
+}
+.election-desk .desk-workspace :is(.card, .seatcard, .mappanel, .tablewrap) { padding: 12px 14px; }
+.election-desk .desk-workspace :is(h1, h2, h3, h4) { color: var(--sc-text); font-family: var(--sc-font-display); letter-spacing: .01em; }
+.election-desk .desk-workspace :is(.muted, small, .sub, .seathead small) { color: var(--sc-text-muted); }
+.election-desk .desk-workspace .tbl :is(th, td) { color: var(--sc-text); border-bottom: 1px solid var(--sc-line); background: transparent; }
+.election-desk .desk-workspace .tbl th { color: var(--sc-text-muted); font-family: var(--sc-font-display); text-transform: uppercase; letter-spacing: .04em; }
+.election-desk .desk-workspace .tbl tr:hover td { background: var(--sc-glass); }
+.election-desk .desk-workspace .chip {
+  background: var(--sc-glass);
+  color: var(--sc-text-secondary);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: 999px;
+}
+.election-desk .desk-workspace .chip:is([aria-pressed="true"], .on, .active, .selected) {
+  background: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+  border-color: transparent;
+}
+.election-desk .desk-workspace :is(input, select, textarea) {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+}
+.election-desk .desk-workspace :is(.cbar, .seatbar, .pctbar, .bar) { background: var(--sc-line); }
+.election-desk .desk-workspace .good { color: var(--sc-good); }
+.election-desk .desk-workspace .bad { color: var(--sc-bad); }
+.election-desk .desk-workspace .warn { color: var(--sc-warn); }
+.election-desk .desk-workspace :is(.big.good) { color: var(--sc-good); }
+.election-desk .desk-workspace :is(.big.bad) { color: var(--sc-bad); }
+.election-desk .desk-workspace .lg,
+.election-desk .desk-workspace .legend { color: var(--sc-text-secondary); }
+
+/* Light theme. The tokens sit on the desk's chrome containers only, so the root and the dark stage keep the dark set. */
+html[data-theme="light"] .election-desk:not(.studio-clean) :is(.election-topbar, .kit-tabbar, .desk-workspace, .live-sidebar, .kit-call-dock, .election-race-panel, .desk-secondary) {
+  --sc-canvas: #EEF2F6;
+  --sc-surface: #FFFFFF;
+  --sc-surface-raised: #F4F7FA;
+  --sc-glass: rgba(15, 23, 42, .04);
+  --sc-glass-strong: rgba(15, 23, 42, .08);
+  --sc-glass-border: rgba(15, 23, 42, .14);
+  --sc-line: #D5DDE7;
+  --sc-line-strong: #B7C3D2;
+  --sc-text: #0F172A;
+  --sc-text-secondary: #475569;
+  --sc-text-muted: #64748B;
+  --sc-blue: #1D4ED8;
+  --sc-red: #B91C1C;
+  --sc-violet: #6D28D9;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #0891B2;
+  --sc-good: #047857;
+  --sc-warn: #92400E;
+  --sc-bad: #B91C1C;
+  --sc-blue-text: #1D4ED8;
+  --sc-red-text: #B91C1C;
+  --sc-violet-text: #6D28D9;
+  --sc-gold-text: #92400E;
+  --sc-cyan-text: #0E7490;
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #FFFFFF;
+  --sc-ink-on-gold: #0F172A;
+  --sc-ink-on-cyan: #0F172A;
+}
+html[data-theme="light"] .election-desk:not(.studio-clean) {
+  background: #EEF2F6;
+  color: #0F172A;
+}
+html[data-theme="light"] .election-desk:not(.studio-clean) .broadcast-main {
+  background: #EEF2F6;
+}
