@@ -6,10 +6,8 @@ import { AccessibleDialog } from './AccessibleDialog';
 import { IconButton } from './common';
 import { ContingentElection } from './ContingentElection';
 import { contingentResult } from './contingent';
-import { useUi } from './store';
 
-export function Report({ game, onClose, onNew }: { game: Game; onClose: () => void; onNew: () => void }) {
-  const { mp } = useUi();
+export function Report({ game, onClose, onNew, mp = false }: { game: Game; onClose: () => void; onNew: () => void; mp?: boolean }) {
   const s = game.score();
   const sc = game.scenario;
   const fin = game.isFinished();

@@ -321,6 +321,7 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
           <LazyBoundary label="Loading report…">
             <LazyReport
               game={game}
+              mp={!!mp}
               onClose={() => setReport(false)}
               onNew={() => {
                 setReport(false);
