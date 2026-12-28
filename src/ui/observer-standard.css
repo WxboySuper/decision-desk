@@ -1,0 +1,109 @@
+/* Observer (watch) desk in the Decision Desk standard look, both themes (docs/ui-standard.md, PR 4).
+   The viewer chrome takes the light token set in the light theme: the top bar, and the Explore view (its tabs, live
+   board panel and race list, and the race detail panel). Everything on air keeps the dark set in both themes: the
+   broadcast picture, the ticker, the chyron and the rundown are not listed here, so they inherit the dark root tokens.
+   Scoped to the observer root (#root .observer-app), not the playing desk, which has its own rules. */
+
+html[data-theme="light"] #root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) :is(.observer-bar, .observer-explore-body, .observer-detail) {
+  --sc-canvas: #EEF2F6;
+  --sc-surface: #FFFFFF;
+  --sc-surface-raised: #F4F7FA;
+  --sc-glass: rgba(15, 23, 42, .04);
+  --sc-glass-strong: rgba(15, 23, 42, .08);
+  --sc-glass-border: rgba(15, 23, 42, .14);
+  --sc-line: #D5DDE7;
+  --sc-line-strong: #B7C3D2;
+  --sc-text: #0F172A;
+  --sc-text-secondary: #475569;
+  --sc-text-muted: #56657A;
+  --sc-blue: #1D4ED8;
+  --sc-red: #B91C1C;
+  --sc-violet: #6D28D9;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #0891B2;
+  --sc-good: #047857;
+  --sc-warn: #92400E;
+  --sc-bad: #B91C1C;
+  --sc-blue-text: #1D4ED8;
+  --sc-red-text: #B91C1C;
+  --sc-violet-text: #6D28D9;
+  --sc-gold-text: #92400E;
+  --sc-cyan-text: #0E7490;
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #FFFFFF;
+  --sc-ink-on-gold: #0F172A;
+  --sc-ink-on-cyan: #0F172A;
+  --bg: var(--sc-canvas);
+  --panel: var(--sc-surface);
+  --panel2: var(--sc-surface-raised);
+  --fg: var(--sc-text);
+  --muted: var(--sc-text-secondary);
+  --line: var(--sc-line);
+  --line2: var(--sc-line-strong);
+  color-scheme: light;
+}
+
+/* The top bar and the Explore body follow the light surface; the Explore background field is the desk canvas. */
+html[data-theme="light"] #root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body {
+  background: var(--sc-surface);
+  background-image: none;
+  color: var(--sc-text);
+}
+
+/* The Explore board: the live picture (.live-stage) is the on-air graphic, so it keeps the dark set. The race list
+   beside it is chrome, so it takes the light surface, with the same parts the election desk's race list uses. */
+html[data-theme="light"] #root .observer-explore-body .live-stage {
+  --sc-canvas: #070B14;
+  --sc-surface: #0F172A;
+  --sc-surface-raised: #162033;
+  --sc-line: #22304A;
+  --sc-line-strong: #33456A;
+  --sc-text: #F4F7FC;
+  --sc-text-secondary: #AAB8CD;
+  --sc-text-muted: #8FA1BA;
+  --sc-blue: #2563EB;
+  --sc-red: #DC2626;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #06B6D4;
+  --sc-good: #34D399;
+  --sc-warn: #FBBF24;
+  --sc-bad: #F87171;
+  --sc-blue-text: #60A5FA;
+  --sc-red-text: #F87171;
+  --sc-gold-text: #FBBF24;
+  --sc-cyan-text: #22D3EE;
+  --bg: var(--sc-canvas);
+  --panel: var(--sc-surface);
+  --panel2: var(--sc-surface-raised);
+  --fg: var(--sc-text);
+  --muted: var(--sc-text-secondary);
+  --line: var(--sc-line);
+  --line2: var(--sc-line-strong);
+  color-scheme: dark;
+}
+html[data-theme="light"] #root .observer-explore-body .live-sidebar {
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border-color: var(--sc-line);
+}
+html[data-theme="light"] #root .observer-explore-body .live-sidebar-head,
+html[data-theme="light"] #root .observer-explore-body .live-sidebar-filters { border-color: var(--sc-line); }
+html[data-theme="light"] #root .observer-explore-body .live-sidebar-head > b { color: var(--sc-text); }
+html[data-theme="light"] #root .observer-explore-body .live-sidebar-count { background: var(--sc-surface-raised); color: var(--sc-text-secondary); }
+html[data-theme="light"] #root .observer-explore-body .live-sidebar-side button { background: var(--sc-surface-raised); border-color: var(--sc-line-strong); color: var(--sc-text-secondary); }
+html[data-theme="light"] #root .observer-explore-body .live-sidebar .chip { background: var(--sc-surface-raised); border-color: var(--sc-line-strong); color: var(--sc-text-secondary); }
+html[data-theme="light"] #root .observer-explore-body .live-sidebar .chip.on { background: var(--sc-blue); border-color: var(--sc-blue); color: var(--sc-ink-on-blue); }
+html[data-theme="light"] #root .observer-explore-body .live-sidebar select,
+html[data-theme="light"] #root .observer-explore-body .live-sidebar input { background: var(--sc-surface-raised); color: var(--sc-text); border-color: var(--sc-line-strong); }
+html[data-theme="light"] #root .observer-explore-body .live-sidebar input::placeholder { color: var(--sc-text-muted); }
+html[data-theme="light"] #root .observer-explore-body .live-row { border-color: var(--sc-line); background: transparent; }
+html[data-theme="light"] #root .observer-explore-body .live-row.sel { background: var(--sc-glass-strong); }
+html[data-theme="light"] #root .observer-explore-body .live-row-main { color: var(--sc-text); }
+html[data-theme="light"] #root .observer-explore-body .live-row-title { color: var(--sc-text); }
+html[data-theme="light"] #root .observer-explore-body .live-row-title small,
+html[data-theme="light"] #root .observer-explore-body .live-row-line small,
+html[data-theme="light"] #root .observer-explore-body .live-row .muted,
+html[data-theme="light"] #root .observer-explore-body .live-row-model { color: var(--sc-text-secondary); }
+html[data-theme="light"] #root .observer-explore-body .live-row-label { border-color: var(--sc-line-strong); color: var(--sc-text-secondary); background: transparent; }
+html[data-theme="light"] #root .observer-explore-body .live-row-label.on { border-color: var(--sc-cyan-text); color: var(--sc-cyan-text); }

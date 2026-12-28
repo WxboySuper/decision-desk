@@ -75,6 +75,7 @@ import './desk-standard.css';
 // Primary-only rules, scoped to .primary-desk; loaded after the shared desk look.
 import './primary-desk.css';
 import './control-room-standard.css';
+import './observer-standard.css';
 
 const soloPreview = import.meta.env.VITE_SOLO_PREVIEW === 'true';
 // Set only by an in-app update: the activity to reopen on this launch. Taken once, so a reload does not repeat it.

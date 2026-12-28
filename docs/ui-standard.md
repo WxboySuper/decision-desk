@@ -92,6 +92,15 @@ Do not add a second panel for a mode. A mode that needs different content adds a
 
 ## Adoption status
 
+- PR 4: the control room (`BroadcasterDesk`, styles in `src/ui/control-room-standard.css`) and the observer watch desk
+  (`ObserverShell` and `ObserverDesk`, styles in `src/ui/observer-standard.css`) follow the standard look in both
+  themes. The control room gets the theme toggle in its top bar (it was hidden in the settings menu), blue transport
+  buttons and pill view tabs. The observer's top bar and Explore view (tabs, live panel, race list, race detail) take
+  the light set; the on-air picture, ticker, chyron, rundown and the live-board graphic keep the dark set in both themes.
+  The election desk's House districts view bar (`house-graphic-views`, desk only) is pill tabs, and the primary
+  Delegates board uses the full width. Shared rule: on-air elements never inherit a light token set. Checked: no text
+  cut off at 1440x900, 1280x720 and 900x640 in the screens touched; contrast 4.5:1 (3:1 large) on every text run in
+  both themes at 1440x900 and 1280x720.
 - PR 3: the primary desk uses the same pieces. The shared top bar and pill tabs, the party switch and season status
   in the tab row, the toolbar (National map, Race list, Follow) as a kit tab bar, the board and race list in rounded
   panels, the call dock with its guidance and call buttons, the race panel, the delegate, calendar, news and Calls & score
