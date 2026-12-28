@@ -1,0 +1,39 @@
+src/ui/primary-desk.css
+  s_5ff03f78dc00a1::t_a4269e96e3329f 1-3,6-57,64-120,123-175,181-270,273-319,321-322,324-325,327-336,338,361-362,364-365
+  s_5ff03f78dc00a1::t_94ff6b6f161610 320
+  s_5ff03f78dc00a1::t_0bbb7111f84d31 4-5
+  s_5ff03f78dc00a1::t_88a10837e8ac29 58-63
+  s_5ff03f78dc00a1::t_6d9a400ad0d188 121-122
+  s_5ff03f78dc00a1::t_fd8271af45e075 176-180
+  s_5ff03f78dc00a1::t_67b27cb7e15e38 271-272
+  s_5ff03f78dc00a1::t_ee8c21ec4100fd 323
+  s_5ff03f78dc00a1::t_7f384b18508a51 326
+  s_5ff03f78dc00a1::t_9831a4c7f677bb 337
+  s_5ff03f78dc00a1::t_ac4c054b23f9df 339-341,358-360
+  s_5ff03f78dc00a1::t_c919228296d6e3 363
+  s_5ff03f78dc00a1::t_6d1fee52b0012d 342-357
+src/ui/desk-standard.css
+  s_5ff03f78dc00a1::t_ebc5db06200953 497-499
+src/ui/App.tsx
+  s_5ff03f78dc00a1::t_c281488bb89704 73-76,266
+src/ui/PrimaryControls.tsx
+  s_5ff03f78dc00a1::t_c735fd26c8ed93 9,13-14,16-18,36,39-40
+src/ui/PrimaryDesk.tsx
+  s_5ff03f78dc00a1::t_2be78018b30bc0 22,67,246-257,259-263,265-268
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa58cb9c5d5b1a194639ff0fbbaac9936090b367",
+  "prompts": {},
+  "sessions": {
+    "s_5ff03f78dc00a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a35780b-30f0-4e5d-bb4e-b8559d6e84a0",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
