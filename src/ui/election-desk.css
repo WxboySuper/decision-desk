@@ -399,3 +399,27 @@
 .election-desk .election-race-panel .stats { background: var(--sc-line); border-color: var(--sc-line); }
 .election-desk .election-race-panel .stats div { background: var(--sc-surface-raised); color: var(--sc-text); }
 .election-desk .desk-workspace-heading { background: var(--sc-canvas); }
+
+/* The Updates drawer (Election updates) reuses the race panel: its wire header and alert items get the navy look. */
+.election-desk .election-race-panel .wire { background: transparent; color: var(--sc-text); }
+.election-desk .election-race-panel .wire h4 {
+  margin: 0;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--sc-line);
+  font: 700 18px/1.2 var(--sc-font-display);
+  text-transform: uppercase;
+  color: var(--sc-text);
+}
+.election-desk .election-race-panel .wire .muted { padding: 12px 16px; color: var(--sc-text-secondary); }
+.election-desk .election-race-panel .alert {
+  background: var(--sc-glass);
+  border: 1px solid var(--sc-line);
+  border-left: 3px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+.election-desk .election-race-panel .alert:hover { background: var(--sc-glass-strong); }
+.election-desk .election-race-panel .alert.major { border-left-color: var(--sc-cyan); }
+.election-desk .election-race-panel .alert .at,
+.election-desk .election-race-panel .alert .ai { color: var(--sc-text-secondary); }
+.election-desk .election-race-panel .alert .atx { color: var(--sc-text); }
