@@ -117,7 +117,51 @@ html[data-theme="light"] #root .observer-explore-body .live-row-label.on { borde
   white-space: normal;
 }
 
-/* On narrow windows the race list's two dropdowns stack, so their labels ("Polls closed, uncalled") are not cut off. */
-@media (max-width: 1000px) {
-  #root .observer-explore-body .live-sidebar-selects { grid-template-columns: minmax(0, 1fr); }
+/* The Explore race list takes the desk's standard race list parts (desk-standard.css, .desk-standard .live-sidebar):
+   pill chips, rounded dock and label buttons, and full-height selects and search. Shapes and sizes only; the colours
+   stay with the theme rules above and in observer.css. Both themes. */
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body .live-sidebar {
+  border-radius: var(--sc-radius-card);
+  overflow: hidden;
 }
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body .live-sidebar-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body .live-sidebar-side button {
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 8px;
+}
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body .live-sidebar .chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font: 600 12px var(--sc-font-ui);
+}
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body .live-sidebar-chips { gap: 6px; }
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body .live-sidebar-selects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body .live-sidebar select,
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body .live-sidebar input {
+  min-width: 0;
+  min-height: 34px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--sc-radius-control);
+  font: 13px var(--sc-font-ui);
+}
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body .live-row-label {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font: 600 11px var(--sc-font-ui);
+}
+
+/* All races uses the same pill chips as the Explore race list. */
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .explore-race-workspace .chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+

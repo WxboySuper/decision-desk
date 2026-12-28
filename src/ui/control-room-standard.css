@@ -148,3 +148,7 @@ html[data-theme="light"] .bcr-app .bcr-monitor {
   color: var(--sc-ink-on-blue) !important;
   box-shadow: none !important;
 }
+
+/* The race list's two dropdowns stack in the control room rail too (lab.css sets two columns), so "Polls closed,
+   uncalled" is not cut off. Same rule as the observer's Explore race list. */
+.bcr-app .live-sidebar-selects { grid-template-columns: minmax(0, 1fr); }
