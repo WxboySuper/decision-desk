@@ -1,0 +1,37 @@
+CHANGELOG.md
+  s_48329d2dda3cd5::t_6247cd6c3f3f24 13
+src/ui/App.tsx
+  s_48329d2dda3cd5::t_d459103a32eb71 79,324,347
+src/ui/BroadcastRoom.tsx
+  s_48329d2dda3cd5::t_5ff904a23673e8 101
+src/ui/Report.tsx
+  s_48329d2dda3cd5::t_e8d93c51cd47af 10,36
+src/ui/TurnReport.tsx
+  s_48329d2dda3cd5::t_cffe6e2fee75f6 85
+src/ui/mp/Lobby.tsx
+  s_48329d2dda3cd5::t_1107bef758b58e 42,96
+src/ui/mp/SharedTurnReport.tsx
+  s_48329d2dda3cd5::t_58e2fdb9800dbb 58
+src/ui/mp/TurnStatus.tsx
+  s_48329d2dda3cd5::t_880e209d855c4d 66,100
+src/ui/mp/mp-standard.css
+  s_48329d2dda3cd5::t_c34d0527165909 1-112
+src/ui/styles.css
+  s_48329d2dda3cd5::t_cdfe370c64308f 410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "81832497ef7c4e18790e4f97a8dbb8f10e0dd3a1",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
