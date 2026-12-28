@@ -107,3 +107,17 @@ html[data-theme="light"] #root .observer-explore-body .live-row .muted,
 html[data-theme="light"] #root .observer-explore-body .live-row-model { color: var(--sc-text-secondary); }
 html[data-theme="light"] #root .observer-explore-body .live-row-label { border-color: var(--sc-line-strong); color: var(--sc-text-secondary); background: transparent; }
 html[data-theme="light"] #root .observer-explore-body .live-row-label.on { border-color: var(--sc-cyan-text); color: var(--sc-cyan-text); }
+
+/* The brand subtitle ("Election 2028 · Decision Desk") wraps on narrow windows instead of being cut with an ellipsis
+   (studio.css caps .desk-top .brand small at 150px and truncates it below 1100px). Both themes. */
+#root .observer-app > .observer-bar .brand small {
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+/* On narrow windows the race list's two dropdowns stack, so their labels ("Polls closed, uncalled") are not cut off. */
+@media (max-width: 1000px) {
+  #root .observer-explore-body .live-sidebar-selects { grid-template-columns: minmax(0, 1fr); }
+}
