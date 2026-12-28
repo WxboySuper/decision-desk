@@ -507,7 +507,7 @@ html[data-theme="light"] .desk-standard:not(.studio-clean) :is(.election-topbar,
   --sc-line-strong: #B7C3D2;
   --sc-text: #0F172A;
   --sc-text-secondary: #475569;
-  --sc-text-muted: #64748B;
+  --sc-text-muted: #56657A;
   --sc-blue: #1D4ED8;
   --sc-red: #B91C1C;
   --sc-violet: #6D28D9;
@@ -534,3 +534,7 @@ html[data-theme="light"] .desk-standard:not(.studio-clean) {
 html[data-theme="light"] .desk-standard:not(.studio-clean) .broadcast-main {
   background: #EEF2F6;
 }
+
+/* House graphic on the desk: the on-air graphic is navy in both themes. On the desk, the light theme uses a light
+   surface with the desk text colours. Scoped to .desk-standard, so the on-air graphic keeps its look. */
+html[data-theme="light"] #root .desk-standard .house-graphic { background: var(--sc-surface); color: var(--sc-text); }
