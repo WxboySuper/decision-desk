@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Changed: the start screen, tutorial and How to play, the terms gate, saves, What's new, the shortcut sheet, the turn recap, the night report and the shared turn reports follow the light theme, with one summary card and one-click network suggestions. Save and lobby dropdowns are native-looking. Dark theme and the desks are unchanged. (#192)
+
 - Fixed: a spectator who joins a multiplayer room sees the game when the host starts it, instead of staying on the lobby screen with "Join the room first". (#191)
 - Changed: multiplayer desks show the race list beside the board for host, guest and spectator, as in solo. Picking a row puts that race on the board. Rows show only calls that have been revealed. (#189)
 - Fixed: the disabled scenario seed, station name and dropdowns in the control room's Prep view are readable in light mode, and the disabled "Pin graphic" and "Add to loop" buttons are readable in both themes. (#190)
