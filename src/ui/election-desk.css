@@ -423,3 +423,6 @@
 .election-desk .election-race-panel .alert .at,
 .election-desk .election-race-panel .alert .ai { color: var(--sc-text-secondary); }
 .election-desk .election-race-panel .alert .atx { color: var(--sc-text); }
+/* Share bars keep their fills; only the light tracks change. */
+.election-desk .election-race-panel .cand .cbar,
+.election-desk .election-race-panel .pctbar { background: var(--sc-line); }
