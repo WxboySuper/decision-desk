@@ -50,6 +50,8 @@ import { useElectionBulletins } from './useElectionBulletins';
 import { ElectionBulletinGraphic } from './ElectionBulletinGraphic';
 import { PollClosingNotice } from './PollClosingNotice';
 import { AnalysisDrawer } from './AnalysisDrawer';
+import { CallDock, KitButton, PillTabs, TabBar, type PillTab } from './kit/components';
+import './kit/kit.css';
 import './studio.css';
 import './primary.css';
 import './cycle.css';
@@ -68,6 +70,8 @@ import './bcr-prep-view.css';
 import './bcr-poll-closings-panel.css';
 import './broadcaster-finale.css';
 import './broadcast-output.css';
+// Last, so the election desk's standard look wins over the older desk rules it replaces (scoped to .election-desk).
+import './election-desk.css';
 
 const soloPreview = import.meta.env.VITE_SOLO_PREVIEW === 'true';
 // Set only by an in-app update: the activity to reopen on this launch. Taken once, so a reload does not repeat it.
@@ -247,25 +251,32 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
   const selectedContest = selected ? game.byId.get(selected) : null;
   const dockStatus = (c: NonNullable<typeof selectedContest>) => activeCall(game, c) ? 'Called' : mp?.staged.has(c.id) ? 'Staged' : game.t < c.closeT ? 'Polls open' : c.total ? `${fmtCounted(c.pctIn)} counted` : 'Awaiting returns';
   const readyCount = sc.assist === 'veteran' ? 0 : game.contests.filter(c => game.t >= c.closeT && c.total > 0 && c.model && c.model.p >= .97 && !activeCall(game, c)).length;
+  // The three main views. Every race desk sub-view counts as the Race desk tab.
+  const topView: View = view === 'broadcast' || view === 'scoreboard' ? view : 'overview';
+  const mainTabs: PillTab<View>[] = [
+    { id: 'broadcast', label: 'Live board' },
+    { id: 'overview', label: 'Race desk', title: readyCount ? `${readyCount} races to review` : 'Find and analyze races', count: readyCount || undefined },
+    ...(!mp?.spectating ? [{ id: 'scoreboard' as const, label: 'Calls & score' }] : []),
+  ];
 
   return (
     <Ctx.Provider value={ctx}>
-      <div className={'app studio-app' + (clean ? ' studio-clean' : '')} ref={appRef}>
+      <div className={'app studio-app election-desk' + (clean ? ' studio-clean' : '')} ref={appRef}>
         <TopBar game={game} onNew={onNew} hidden={clean} onTutorial={onTutorial ?? openHelp} />
         {mp && !clean && <TurnStatusBar />}
-        {!clean && <nav className="studio-tabs" aria-label="Main navigation">
-          <button className={'tab' + (view === 'broadcast' ? ' on' : '')} aria-current={view === 'broadcast' ? 'page' : undefined} onClick={() => setView('broadcast')}>Live board</button>
-          <button aria-label="Race desk" title={readyCount ? `${readyCount} races to review` : 'Find and analyze races'} className={'tab' + (raceDesk ? ' on' : '')} aria-current={raceDesk ? 'page' : undefined} onClick={() => setView('overview')}>Race desk{readyCount > 0 && <span className="desk-count">{readyCount}</span>}</button>
-          {!mp?.spectating && <button className={'tab' + (view === 'scoreboard' ? ' on' : '')} aria-current={view === 'scoreboard' ? 'page' : undefined} onClick={() => setView('scoreboard')}>Calls &amp; score</button>}
-          <div className="studio-nav-tools">{!mp && view === 'broadcast' && sidebarSide === 'off' && <button className="btn ghost" onClick={() => setSidebarSide('right')}>Race list</button>}<button className="btn ghost" onClick={onTutorial ?? openHelp}>How to play</button><button className="btn ghost" onClick={() => { setDrawer('wire'); setAnalysisOpen(true); }}>Updates{game.alerts.some(a => a.major) && <span className="desk-update-dot" aria-hidden="true" />}</button><button className="btn studio-present" onClick={present}>⛶ Full screen</button></div>
-        </nav>}
+        {!clean && <TabBar label="Main navigation" start={<PillTabs label="Main views" value={topView} onChange={setView} tabs={mainTabs} />} end={<div className="studio-nav-tools">
+          {!mp && view === 'broadcast' && sidebarSide === 'off' && <KitButton variant="ghost" onClick={() => setSidebarSide('right')}>Race list</KitButton>}
+          <KitButton variant="ghost" onClick={onTutorial ?? openHelp}>How to play</KitButton>
+          <KitButton variant="ghost" onClick={() => { setDrawer('wire'); setAnalysisOpen(true); }}>Updates{game.alerts.some(a => a.major) && <span className="desk-update-dot" aria-hidden="true" />}</KitButton>
+          <KitButton className="studio-present" onClick={present}>⛶ Full screen</KitButton>
+        </div>} />}
         {bulletin.notice && !projection.current && !pendingAnnouncements && !showTurnReport && !report && !saves && <PollClosingNotice bulletin={bulletin.notice} onDismiss={bulletin.dismissNotice} onOpen={() => bulletin.presentClosings(bulletin.notice!)}/>}
         <main className={'main' + (view === 'broadcast' ? ' broadcast-main' : ' desk-workspace')}>
           {view === 'broadcast' ? (liveSidebar && !clean
             ? <div className={'live-split side-' + liveSidebar}><div className="live-stage"><Broadcast game={game} clean={clean} /></div><LiveSidebar game={game} side={liveSidebar} onSide={setSidebarSide} /></div>
             : <Broadcast game={game} clean={clean} />) : <section className="left">
-            <header className="desk-workspace-heading"><div><small>DECISION DESK / {view === 'scoreboard' ? 'YOUR RECORD' : 'RACE ANALYSIS'}<span className="build-tag" title={'Build number from CI: ' + buildInfo().label}> · {buildInfo().label}</span></small><h1>{view === 'scoreboard' ? 'Calls & score' : 'Race desk'}</h1><p>{view === 'scoreboard' ? 'Track your projections and see how your network compares.' : 'Choose a race. Review the returns. Make your call when you’re ready.'}</p></div>{selectedContest && <button className="btn" onClick={showRace}>Resume {selectedContest.label} →</button>}</header>
-            {raceDesk && <nav className="desk-secondary" aria-label="Race desk views">{raceTabs.filter(t => t.show).map(t => <button key={t.id} className={'tab' + (view === t.id ? ' on' : '')} aria-current={view === t.id ? 'page' : undefined} onClick={() => setView(t.id)}>{t.label}</button>)}</nav>}
+            <header className="desk-workspace-heading"><div><small>DECISION DESK / {view === 'scoreboard' ? 'YOUR RECORD' : 'RACE ANALYSIS'}<span className="build-tag" title={'Build number from CI: ' + buildInfo().label}> · {buildInfo().label}</span></small><h1>{view === 'scoreboard' ? 'Calls & score' : 'Race desk'}</h1><p>{view === 'scoreboard' ? 'Track your projections and see how your network compares.' : 'Choose a race. Review the returns. Make your call when you’re ready.'}</p></div>{selectedContest && <KitButton onClick={showRace}>Resume {selectedContest.label} →</KitButton>}</header>
+            {raceDesk && <div className="desk-secondary"><PillTabs label="Race desk views" value={view} onChange={setView} tabs={raceTabs.filter(t => t.show).map(({ id, label }) => ({ id, label }))} /></div>}
             <div className="view">
               {view === 'overview' && <Overview game={game} />}
               {view === 'president' && <MapPanel game={game} kind="PRES" />}
@@ -277,14 +288,14 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
             </div>
           </section>}
         </main>
-        {view === 'broadcast' && !clean && <footer className="studio-dock">
-          <div className="desk-onboard"><small>ON THE BOARD</small><b>{selectedContest?.title ?? 'National overview'}</b>{selectedContest && <span className="dock-status">{dockStatus(selectedContest)}</span>}</div>
+        {view === 'broadcast' && !clean && <CallDock label="On the board">
+          <div className="desk-onboard"><b>{selectedContest?.title ?? 'National overview'}</b>{selectedContest && <span className="dock-status">{dockStatus(selectedContest)}</span>}</div>
           {selectedContest && <div className="dock-calls"><CallPanel key={selectedContest.id} game={game} c={selectedContest} /></div>}
-          <div className="desk-board-actions">{selected && <button className="btn ghost" onClick={() => select(null)}>← National</button>}<button className="btn" onClick={() => setView('board')}>Find a race</button></div>
+          <div className="desk-board-actions">{selected && <KitButton variant="ghost" onClick={() => select(null)}>← National</KitButton>}<KitButton onClick={() => setView('board')}>Find a race</KitButton></div>
           <span className="desk-map-help">{selectedContest ? 'Double-click a state for counties' : 'Select a state or chamber seat to begin'}</span>
-          <button className="btn primary" onClick={selected ? showRace : () => setView('overview')}>{selected ? 'Analyze →' : 'Review races →'}</button>
-        </footer>}
-        {analysisOpen && !projection.current && !pendingAnnouncements && !clean && !report && !saves && !showTurnReport && <AnalysisDrawer label={drawer === 'race' ? 'Race analysis and calls' : 'Election updates'} title={drawer === 'race' ? 'Race analysis' : 'Election updates'} onClose={() => setAnalysisOpen(false)} actions={drawer === 'race' && analysisRace && <button className="btn" onClick={() => { if (!inspectedRace) setView('broadcast'); setAnalysisOpen(false); }}>{inspectedRace ? 'Back to map' : 'Show on board'}</button>}>{drawer === 'race' ? <RaceDetail game={game} id={analysisRace} /> : <Wire game={game} />}</AnalysisDrawer>}
+          <KitButton variant="primary" onClick={selected ? showRace : () => setView('overview')}>{selected ? 'Analyze →' : 'Review races →'}</KitButton>
+        </CallDock>}
+        {analysisOpen && !projection.current && !pendingAnnouncements && !clean && !report && !saves && !showTurnReport && <AnalysisDrawer className="election-race-panel" label={drawer === 'race' ? 'Race analysis and calls' : 'Election updates'} title={drawer === 'race' ? 'Race analysis' : 'Election updates'} onClose={() => setAnalysisOpen(false)} actions={drawer === 'race' && analysisRace && <KitButton onClick={() => { if (!inspectedRace) setView('broadcast'); setAnalysisOpen(false); }}>{inspectedRace ? 'Back to map' : 'Show on board'}</KitButton>}>{drawer === 'race' ? <RaceDetail game={game} id={analysisRace} /> : <Wire game={game} />}</AnalysisDrawer>}
         {clean && <button className="studio-exit" onClick={exitPresentation}>Back to controls · Esc</button>}
         {help && !projection.current && <LazyBoundary label="Loading how to play…"><LazyHowToPlay onClose={() => setHelp(false)} onPractice={onTutorial ? () => { setHelp(false); onTutorial(); } : undefined} /></LazyBoundary>}
         {saves && onLoadSave && (

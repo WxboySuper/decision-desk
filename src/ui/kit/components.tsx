@@ -1,13 +1,22 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import './kit.css';
+import type { ButtonHTMLAttributes, KeyboardEvent, ReactNode, Ref } from 'react';
 
 /** Top bar with three slots: start (brand), middle (tabs or status), end (actions). */
-export function AppTopBar({ label, start, middle, end }: { label: string; start?: ReactNode; middle?: ReactNode; end?: ReactNode }) {
-  return <header className="kit-topbar" aria-label={label}>
+export function AppTopBar({ label, start, middle, end, className = '', headerRef, hidden = false }: {
+  label: string; start?: ReactNode; middle?: ReactNode; end?: ReactNode; className?: string; headerRef?: Ref<HTMLElement>; hidden?: boolean;
+}) {
+  return <header ref={headerRef} className={`kit-topbar ${className}`.trim()} aria-label={label} hidden={hidden}>
     {start && <div className="kit-topbar-start">{start}</div>}
     {middle && <div className="kit-topbar-middle">{middle}</div>}
     {end && <div className="kit-topbar-end">{end}</div>}
   </header>;
+}
+
+/** A row under the top bar that holds the pill tabs on the left and secondary tools on the right. */
+export function TabBar({ label, start, end }: { label: string; start?: ReactNode; end?: ReactNode }) {
+  return <nav className="kit-tabbar" aria-label={label}>
+    {start && <div className="kit-tabbar-start">{start}</div>}
+    {end && <div className="kit-tabbar-end">{end}</div>}
+  </nav>;
 }
 
 /** Card with an optional title and actions. */
@@ -18,12 +27,35 @@ export function Panel({ title, actions, children, className = '' }: { title?: Re
   </section>;
 }
 
-export type PillTab<T extends string> = { id: T; label: string; count?: number };
+export type PillTab<T extends string> = { id: T; label: string; count?: number; title?: string };
 
-/** Pill-shaped tabs. Arrow keys are left to the caller; each tab is a real button with aria-selected. */
+/**
+ * The tab that Arrow keys, Home and End move to, or null when the key does nothing here. Left and right wrap around.
+ * Pure so the keyboard rule can be tested without a DOM.
+ */
+export function nextPillTabId<T extends string>(tabs: readonly PillTab<T>[], value: T, key: string): T | null {
+  const index = tabs.findIndex(tab => tab.id === value);
+  if (index < 0 || tabs.length === 0) return null;
+  if (key === 'ArrowRight') return tabs[(index + 1) % tabs.length].id;
+  if (key === 'ArrowLeft') return tabs[(index - 1 + tabs.length) % tabs.length].id;
+  if (key === 'Home') return tabs[0].id;
+  if (key === 'End') return tabs[tabs.length - 1].id;
+  return null;
+}
+
+/** Pill-shaped tabs. Each tab is a button with role "tab"; arrow keys select the next or previous tab, as the ARIA tab pattern asks. */
 export function PillTabs<T extends string>({ label, tabs, value, onChange }: { label: string; tabs: PillTab<T>[]; value: T; onChange: (id: T) => void }) {
-  return <div className="kit-pill-tabs" role="tablist" aria-label={label}>
-    {tabs.map(tab => <button key={tab.id} role="tab" type="button" className="kit-pill-tab" aria-selected={tab.id === value} onClick={() => onChange(tab.id)}>
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const next = nextPillTabId(tabs, value, event.key);
+    if (next === null) return;
+    event.preventDefault();
+    onChange(next);
+    event.currentTarget.querySelector<HTMLElement>(`[data-tab-id="${next}"]`)?.focus();
+  };
+  // Roving tabindex: only the selected tab is in the Tab order (the first one when nothing matches the value).
+  const focusable = tabs.some(tab => tab.id === value) ? value : tabs[0]?.id;
+  return <div className="kit-pill-tabs" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
+    {tabs.map(tab => <button key={tab.id} role="tab" type="button" data-tab-id={tab.id} title={tab.title} className="kit-pill-tab" aria-selected={tab.id === value} tabIndex={tab.id === focusable ? 0 : -1} onClick={() => onChange(tab.id)}>
       {tab.label}{tab.count !== undefined && <span className="kit-pill-tab-count">{tab.count}</span>}
     </button>)}
   </div>;
@@ -36,10 +68,10 @@ export function KitButton({ variant = 'default', className = '', ...rest }: Butt
   return <button type="button" {...rest} className={`kit-btn${variantClass} ${className}`.trim()} />;
 }
 
-/** Bottom dock for the call buttons. The race's call controls go inside. */
+/** Bottom dock for the call buttons. The race's call controls go inside; the body takes the remaining width. */
 export function CallDock({ label, children }: { label: string; children: ReactNode }) {
   return <footer className="kit-call-dock" aria-label={label}>
     <span className="kit-call-dock-label">{label}</span>
-    {children}
+    <div className="kit-call-dock-body">{children}</div>
   </footer>;
 }

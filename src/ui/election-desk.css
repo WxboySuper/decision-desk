@@ -1,0 +1,535 @@
+/* Election night desk, standard look (docs/ui-standard.md, PR 2).
+   Every rule is scoped to .election-desk (the desk root) or .election-race-panel (its race panel), so the
+   primaries, observer, control room and tutorial keep their own styles. Colours, radii and type come from the
+   --sc-* tokens in studio-command.css. The broadcast graphic (MapResults, bc-*) keeps its own artwork. */
+
+/* ---------- shell ---------- */
+.election-desk {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 600px;
+  background: var(--sc-canvas);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.election-desk :is(button, select, input, summary):focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+
+/* ---------- top bar: brand, clock and controls, utilities ---------- */
+.election-desk .election-topbar {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  min-height: 0;
+  padding: 10px 16px;
+  background: var(--sc-surface);
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+  position: relative;
+  z-index: 25;
+}
+.election-desk .election-topbar .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.election-desk .election-topbar .brand b {
+  display: block;
+  font: 700 22px/1 var(--sc-font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--sc-text);
+  white-space: nowrap;
+}
+.election-desk .election-topbar .brand small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--sc-text-muted);
+  white-space: nowrap;
+}
+/* The DECISION DESK mark. Its artwork is set by desk-theme.css for .desk-top, which this desk no longer uses. */
+.election-desk .desk-star {
+  display: block;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  background-image: url('/broadcast/decision-desk-mark.svg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.election-desk .desk-timeline { display: flex; align-items: center; gap: 14px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.election-desk .clock { padding-right: 14px; border-right: 1px solid var(--sc-line); white-space: nowrap; }
+.election-desk .clock b { display: block; font: 700 30px/1 var(--sc-font-display); color: var(--sc-text); }
+.election-desk .clock small { display: block; margin-top: 4px; font-size: 11px; color: var(--sc-text-muted); }
+.election-desk .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.election-desk .controls .kit-btn { min-height: 38px; }
+.election-desk .controls .kit-btn.play.on { background: var(--sc-blue); }
+.election-desk .desk-speed {
+  min-height: 38px;
+  max-width: 130px;
+  padding: 8px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px var(--sc-font-ui);
+}
+.election-desk .waitbox { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--sc-text-secondary); }
+.election-desk .waitbox b { font: 700 16px/1.1 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.election-desk .waitbox .timer { color: var(--sc-gold-text); }
+.election-desk .menuwrap { position: relative; }
+.election-desk .desk-utilities { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-left: auto; justify-content: flex-end; }
+.election-desk .desk-utilities .btn,
+.election-desk .theme-toggle {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px/1.2 var(--sc-font-ui);
+  white-space: nowrap;
+  box-shadow: none;
+}
+.election-desk .desk-utilities .btn:hover:not(:disabled),
+.election-desk .theme-toggle:hover { border-color: var(--sc-cyan-text); }
+.election-desk .scorebox {
+  display: block;
+  min-width: 62px;
+  padding: 0 0 0 14px;
+  border: 0;
+  border-left: 1px solid var(--sc-line);
+  background: transparent;
+  color: var(--sc-text);
+  text-align: center;
+  cursor: pointer;
+}
+.election-desk .scorebox b { display: block; font: 700 28px/1 var(--sc-font-display); color: var(--sc-text); }
+.election-desk .scorebox small { display: block; font-size: 9px; letter-spacing: 0.14em; color: var(--sc-text-muted); }
+
+/* Popovers from the Controls and Game buttons. */
+.election-desk .menu.desk-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 40;
+  width: 290px;
+  max-height: 70dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.45);
+}
+.election-desk .menu.desk-game-menu { left: auto; right: 0; }
+.election-desk .menu.desk-popover h3,
+.election-desk .menu.desk-popover h4 { margin: 0; font-family: var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.election-desk .menu.desk-popover h3 { font-size: 20px; }
+.election-desk .menu.desk-popover h4 { font-size: 14px; margin-top: 6px; }
+.election-desk .menu.desk-popover label { font-size: 13px; line-height: 1.4; color: var(--sc-text-secondary); display: flex; align-items: center; gap: 8px; }
+.election-desk .menu.desk-popover select { background: var(--sc-surface-raised); color: var(--sc-text); border: 1px solid var(--sc-line-strong); border-radius: var(--sc-radius-control); padding: 6px; }
+.election-desk .menu.desk-popover details summary { cursor: pointer; font-weight: 700; color: var(--sc-text); }
+.election-desk .menu.desk-popover hr { border: 0; border-top: 1px solid var(--sc-line); margin: 4px 0; }
+.election-desk .menu.desk-popover .kit-btn { width: 100%; justify-content: flex-start; text-align: left; }
+.election-desk .menu.desk-popover small { font-size: 12px; color: var(--sc-text-muted); }
+
+/* ---------- tab bar: pill tabs and tools ---------- */
+.election-desk .kit-tabbar { background: var(--sc-canvas); border-bottom: 1px solid var(--sc-line); padding: 10px 16px; }
+.election-desk .kit-pill-tabs { background: var(--sc-surface); }
+.election-desk .studio-nav-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.election-desk .studio-nav-tools .kit-btn { min-height: 36px; }
+.election-desk .desk-update-dot { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: var(--sc-red); vertical-align: middle; }
+.election-desk .desk-count { display: inline-block; margin-left: 7px; padding: 2px 6px; border-radius: 999px; background: var(--sc-gold); color: var(--sc-ink-on-gold); font: 700 11px var(--sc-font-ui); }
+
+/* The race desk views keep their current body; this is the heading and sub-tabs above them. */
+.election-desk .desk-workspace-heading { padding: 18px 20px 12px; color: var(--sc-text); }
+.election-desk .desk-workspace-heading small { color: var(--sc-cyan-text); font-size: 10px; font-weight: 800; letter-spacing: 0.14em; }
+.election-desk .desk-workspace-heading h1 { font: 700 40px/1 var(--sc-font-display); text-transform: uppercase; margin: 6px 0; color: var(--sc-text); }
+.election-desk .desk-workspace-heading p { font-size: 13px; color: var(--sc-text-secondary); }
+.election-desk .desk-secondary { padding: 0 20px 12px; background: transparent; border-bottom: 0; }
+
+/* ---------- board: the graphic and the race list as rounded panels ---------- */
+.election-desk .broadcast-main { padding: 14px 16px; background: var(--sc-canvas); align-items: stretch; }
+.election-desk .live-split { height: 100%; gap: 14px; }
+.election-desk .live-stage {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  background: var(--sc-surface);
+}
+.election-desk .live-sidebar {
+  flex: 0 0 340px;
+  width: 340px;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-card);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font: 13px/1.3 var(--sc-font-ui);
+}
+.election-desk .live-sidebar-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--sc-line); }
+.election-desk .live-sidebar-head > b { font: 700 18px/1 var(--sc-font-display); letter-spacing: 0.02em; color: var(--sc-text); }
+.election-desk .live-sidebar-count { padding: 2px 8px; border-radius: 999px; background: var(--sc-surface-raised); color: var(--sc-text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.election-desk .live-sidebar-side { margin-left: auto; display: flex; gap: 4px; }
+.election-desk .live-sidebar-side .icon-button,
+.election-desk .live-sidebar-side button { min-width: 30px; min-height: 30px; border: 1px solid var(--sc-line-strong); border-radius: 8px; background: var(--sc-surface-raised); color: var(--sc-text-secondary); cursor: pointer; }
+.election-desk .live-sidebar-side button.on { background: var(--sc-blue); border-color: var(--sc-blue); color: var(--sc-ink-on-blue); }
+.election-desk .live-sidebar-filters { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--sc-line); }
+.election-desk .live-sidebar-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.election-desk .live-sidebar .chip {
+  padding: 5px 11px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 999px;
+  background: var(--sc-surface-raised);
+  color: var(--sc-text-secondary);
+  font: 600 12px var(--sc-font-ui);
+  cursor: pointer;
+}
+.election-desk .live-sidebar .chip.on { background: var(--sc-blue); border-color: var(--sc-blue); color: var(--sc-ink-on-blue); }
+.election-desk .live-sidebar-selects { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.election-desk .live-sidebar select,
+.election-desk .live-sidebar input {
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 13px var(--sc-font-ui);
+  width: 100%;
+}
+.election-desk .live-sidebar input::placeholder { color: var(--sc-text-muted); }
+.election-desk .live-sidebar-list { background: transparent; }
+.election-desk .live-row { border-bottom: 1px solid var(--sc-line); background: transparent; }
+.election-desk .live-row.sel { background: var(--sc-glass-strong); box-shadow: inset 3px 0 0 var(--sc-blue); }
+.election-desk .live-row-main { color: var(--sc-text); }
+.election-desk .live-row-main:hover { background: var(--sc-glass); }
+.election-desk .live-row-title { font-weight: 600; color: var(--sc-text); }
+.election-desk .live-row-title small,
+.election-desk .live-row-line small,
+.election-desk .live-row .muted,
+.election-desk .live-row-model { color: var(--sc-text-secondary); }
+.election-desk .live-row .star { color: var(--sc-text-muted); }
+.election-desk .live-row .star.on { color: var(--sc-gold-text); }
+.election-desk .live-row-label {
+  padding: 4px 8px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sc-text-secondary);
+  font: 600 11px var(--sc-font-ui);
+  cursor: pointer;
+}
+.election-desk .live-row-label.on { border-color: var(--sc-cyan-text); color: var(--sc-cyan-text); }
+.election-desk .live-more { margin: 10px 12px; width: calc(100% - 24px); }
+
+/* Studio clean (full screen presentation): the board alone, no chrome. */
+.election-desk.studio-clean .broadcast-main { padding: 0; }
+.election-desk.studio-clean .live-stage { border: 0; border-radius: 0; }
+
+/* ---------- bottom call dock ---------- */
+.election-desk .kit-call-dock { padding: 12px 16px; min-height: 84px; }
+.election-desk .desk-onboard { display: flex; flex-direction: column; gap: 3px; min-width: 150px; }
+.election-desk .desk-onboard b { font: 700 18px/1.1 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.election-desk .desk-board-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.election-desk .desk-map-help { font-size: 12px; color: var(--sc-text-muted); }
+.election-desk .dock-status { display: block; font-size: 12px; color: var(--sc-text-secondary); }
+.election-desk .dock-calls { flex: 1 1 320px; min-width: 0; }
+.election-desk .dock-calls .callbtns { margin: 0; gap: 8px; }
+.election-desk .dock-calls .callbtn { border-radius: var(--sc-radius-control); }
+
+/* ---------- race panel (opens over the board) ---------- */
+.election-desk .studio-analysis-shade { background: rgb(2 6 14 / 0.6); }
+.election-desk .election-race-panel {
+  width: min(580px, calc(100vw - 24px));
+  height: calc(100% - 24px);
+  margin: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.5);
+}
+.election-desk .election-race-panel .studio-analysis-head {
+  position: static;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: transparent;
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+.election-desk .election-race-panel .studio-analysis-head > b { font: 700 22px/1 var(--sc-font-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.election-desk .election-race-panel .studio-analysis-head > div { display: flex; gap: 8px; align-items: center; }
+.election-desk .election-race-panel .studio-analysis-head .btn {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px var(--sc-font-ui);
+}
+.election-desk .election-race-panel .studio-analysis-head .btn[aria-label="Close panel"] { font-size: 18px; line-height: 1; min-width: 34px; }
+.election-desk .election-race-panel .studio-analysis-head .kit-btn { min-height: 34px; }
+.election-desk .election-race-panel > .detail,
+.election-desk .election-race-panel .race-detail {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 16px 28px;
+  background: transparent;
+  color: var(--sc-text);
+  border: 0;
+}
+.election-desk .election-race-panel .dhead h3 { font: 700 30px/1.05 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); margin: 4px 0 6px; }
+.election-desk .election-race-panel .kindtag { color: var(--sc-cyan-text); font-size: 11px; letter-spacing: 0.14em; }
+.election-desk .election-race-panel .muted,
+.election-desk .election-race-panel .race-status { color: var(--sc-text-secondary); }
+.election-desk .election-race-panel .bad { color: var(--sc-bad); }
+.election-desk .election-race-panel .good { color: var(--sc-good); }
+.election-desk .election-race-panel .warn { color: var(--sc-warn); }
+.election-desk .election-race-panel .race-section {
+  margin: 0 0 12px;
+  background: var(--sc-glass);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  overflow: hidden;
+}
+.election-desk .election-race-panel .race-section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--sc-text);
+}
+.election-desk .election-race-panel .race-section > summary::-webkit-details-marker { display: none; }
+.election-desk .election-race-panel .race-section > summary > span { font: 700 18px/1 var(--sc-font-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.election-desk .election-race-panel .race-section > summary > small { font-size: 12px; color: var(--sc-text-secondary); text-align: right; }
+.election-desk .election-race-panel .race-section-body { padding: 0 16px 16px; }
+.election-desk .election-race-panel .callbox {
+  margin: 0 0 12px;
+  padding: 14px;
+  background: var(--sc-surface-raised);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-card);
+  color: var(--sc-text);
+}
+.election-desk .election-race-panel .callbox.done { border-color: var(--sc-gold); }
+.election-desk .election-race-panel .calllabel { color: var(--sc-text-secondary); }
+.election-desk .election-race-panel .callbtn {
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font: 600 14px var(--sc-font-ui);
+}
+.election-desk .election-race-panel .btn {
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px var(--sc-font-ui);
+  box-shadow: none;
+}
+.election-desk .election-race-panel .btn.ghost { background: transparent; border-color: transparent; color: var(--sc-text-secondary); }
+.election-desk .election-race-panel :is(input, select, textarea):not([type='checkbox'], [type='radio']) {
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font-family: var(--sc-font-ui);
+}
+.election-desk .election-race-panel :is(input, textarea)::placeholder { color: var(--sc-text-muted); }
+.election-desk .election-race-panel :is(h1, h2, h3, h4, h5) { color: var(--sc-text); font-family: var(--sc-font-display); }
+.election-desk .election-race-panel table,
+.election-desk .election-race-panel .tbl { color: var(--sc-text); }
+.election-desk .election-race-panel :is(th, td) { border-color: var(--sc-line); }
+.election-desk .election-race-panel .stats,
+.election-desk .election-race-panel .mrow,
+.election-desk .election-race-panel .prevbox { color: var(--sc-text); border-color: var(--sc-line); }
+.election-desk .election-race-panel .stats small,
+.election-desk .election-race-panel .stat-label { color: var(--sc-text-secondary); }
+.election-desk .election-race-panel .stats b { color: var(--sc-text); font-family: var(--sc-font-display); }
+.election-desk .election-race-panel .race-close-guidance,
+.election-desk .election-race-panel .race-close-recorded { color: var(--sc-text-secondary); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  /* Two rows: brand and utilities on top, the clock and call controls on their own full-width row. */
+  .election-desk .election-topbar .kit-topbar-middle { order: 3; flex: 1 1 100%; }
+  .election-desk .election-topbar .desk-timeline { flex-wrap: nowrap; }
+  /* Below 1100px the race list gets 330px, with the two selects side by side and every label in full. The
+     chrome is tighter so the list keeps its rows on a 640px-tall window. */
+  .election-desk .live-sidebar { flex-basis: 330px; width: 330px; }
+  .election-desk .election-topbar { padding: 6px 12px; gap: 6px 12px; }
+  .election-desk .kit-tabbar { padding: 6px 12px; }
+  .election-desk .kit-call-dock { padding: 8px 12px; min-height: 0; }
+  .election-desk .live-sidebar-head { padding: 8px 12px; }
+  .election-desk .live-sidebar-filters { padding: 8px 10px; gap: 6px; }
+  .election-desk .live-sidebar-chips { gap: 4px; }
+  .election-desk .live-sidebar .chip { padding: 3px 8px; font-size: 11px; }
+  .election-desk .live-sidebar-selects { gap: 6px; grid-template-columns: 1.12fr 1fr; }
+  .election-desk .live-sidebar select,
+  .election-desk .live-sidebar input { min-height: 30px; padding: 4px 6px; font-size: 12px; }
+  .election-desk .live-sidebar select { padding-right: 14px; font-size: 11px; }
+  .election-desk .live-row-main { padding: 6px 10px 6px 12px; gap: 2px; }
+  .election-desk .clock b { font-size: 26px; }
+  .election-desk .desk-next { display: none; }
+  .election-desk .desk-map-help { display: none; }
+  /* The call buttons get their own row; the title, board actions and Analyze share the row above. */
+  .election-desk .kit-call-dock-body { flex-wrap: wrap; }
+  .election-desk .dock-calls { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 760px) {
+  .election-desk .election-topbar { padding: 8px 10px; }
+  .election-desk .desk-utilities { width: 100%; margin-left: 0; justify-content: flex-start; }
+  .election-desk .broadcast-main { padding: 8px; }
+  .election-desk .live-split { flex-direction: column; }
+  .election-desk .live-sidebar { flex: 0 0 42%; width: 100%; }
+  .election-desk .election-race-panel { width: calc(100vw - 16px); margin: 8px; height: calc(100% - 16px); }
+  .election-desk .kit-tabbar { padding: 8px 10px; }
+}
+
+/* Light global rules that the desk replaces: the Full screen button, the dock call buttons and the race stat boxes. */
+.election-desk .studio-present {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px var(--sc-font-ui);
+  box-shadow: none;
+}
+.election-desk .dock-calls .callbtn {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 14px var(--sc-font-ui);
+}
+.election-desk .election-race-panel .stats { background: var(--sc-line); border-color: var(--sc-line); }
+.election-desk .election-race-panel .stats div { background: var(--sc-surface-raised); color: var(--sc-text); }
+.election-desk .desk-workspace-heading { background: var(--sc-canvas); }
+
+/* The Updates drawer (Election updates) reuses the race panel: its wire header and alert items get the navy look. */
+.election-desk .election-race-panel .wire { background: transparent; color: var(--sc-text); }
+.election-desk .election-race-panel .wire h4 {
+  margin: 0;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--sc-line);
+  font: 700 18px/1.2 var(--sc-font-display);
+  text-transform: uppercase;
+  color: var(--sc-text);
+}
+.election-desk .election-race-panel .wire .muted { padding: 12px 16px; color: var(--sc-text-secondary); }
+.election-desk .election-race-panel .alert {
+  background: var(--sc-glass);
+  border: 1px solid var(--sc-line);
+  border-left: 3px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text);
+}
+.election-desk .election-race-panel .alert:hover { background: var(--sc-glass-strong); }
+.election-desk .election-race-panel .alert.major { border-left-color: var(--sc-cyan); }
+.election-desk .election-race-panel .alert .at,
+.election-desk .election-race-panel .alert .ai { color: var(--sc-text-secondary); }
+.election-desk .election-race-panel .alert .atx { color: var(--sc-text); }
+/* Share bars keep their fills; only the light tracks change. */
+.election-desk .election-race-panel .cand .cbar,
+.election-desk .election-race-panel .pctbar { background: var(--sc-line); }
+
+/* Race desk views and Calls & score use the same navy rounded panels as the board. Tokens resolve per theme. */
+.election-desk .desk-workspace { background: var(--sc-canvas); color: var(--sc-text); }
+.election-desk .desk-workspace .view { background: transparent; padding: 14px 16px 24px; color: var(--sc-text); }
+.election-desk .desk-workspace :is(.card, .seatcard, .mappanel, .tablewrap, .stats, .netrow, .verdict, .desk-map-graphic) {
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-card);
+  box-shadow: none;
+}
+.election-desk .desk-workspace :is(.card, .seatcard, .mappanel, .tablewrap) { padding: 12px 14px; }
+.election-desk .desk-workspace :is(h1, h2, h3, h4) { color: var(--sc-text); font-family: var(--sc-font-display); letter-spacing: .01em; }
+.election-desk .desk-workspace :is(.muted, small, .sub, .seathead small) { color: var(--sc-text-muted); }
+.election-desk .desk-workspace .tbl :is(th, td) { color: var(--sc-text); border-bottom: 1px solid var(--sc-line); background: transparent; }
+.election-desk .desk-workspace .tbl th { color: var(--sc-text-muted); font-family: var(--sc-font-display); text-transform: uppercase; letter-spacing: .04em; }
+.election-desk .desk-workspace .tbl tr:hover td { background: var(--sc-glass); }
+.election-desk .desk-workspace .chip {
+  background: var(--sc-glass);
+  color: var(--sc-text-secondary);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: 999px;
+}
+.election-desk .desk-workspace .chip:is([aria-pressed="true"], .on, .active, .selected) {
+  background: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+  border-color: transparent;
+}
+.election-desk .desk-workspace :is(input, select, textarea) {
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+}
+.election-desk .desk-workspace :is(.cbar, .seatbar, .pctbar, .bar) { background: var(--sc-line); }
+.election-desk .desk-workspace .good { color: var(--sc-good); }
+.election-desk .desk-workspace .bad { color: var(--sc-bad); }
+.election-desk .desk-workspace .warn { color: var(--sc-warn); }
+.election-desk .desk-workspace :is(.big.good) { color: var(--sc-good); }
+.election-desk .desk-workspace :is(.big.bad) { color: var(--sc-bad); }
+.election-desk .desk-workspace .lg,
+.election-desk .desk-workspace .legend { color: var(--sc-text-secondary); }
+
+/* Light theme. The tokens sit on the desk's chrome containers only, so the root and the dark stage keep the dark set. */
+html[data-theme="light"] .election-desk:not(.studio-clean) :is(.election-topbar, .kit-tabbar, .desk-workspace, .live-sidebar, .kit-call-dock, .election-race-panel, .desk-secondary) {
+  --sc-canvas: #EEF2F6;
+  --sc-surface: #FFFFFF;
+  --sc-surface-raised: #F4F7FA;
+  --sc-glass: rgba(15, 23, 42, .04);
+  --sc-glass-strong: rgba(15, 23, 42, .08);
+  --sc-glass-border: rgba(15, 23, 42, .14);
+  --sc-line: #D5DDE7;
+  --sc-line-strong: #B7C3D2;
+  --sc-text: #0F172A;
+  --sc-text-secondary: #475569;
+  --sc-text-muted: #64748B;
+  --sc-blue: #1D4ED8;
+  --sc-red: #B91C1C;
+  --sc-violet: #6D28D9;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #0891B2;
+  --sc-good: #047857;
+  --sc-warn: #92400E;
+  --sc-bad: #B91C1C;
+  --sc-blue-text: #1D4ED8;
+  --sc-red-text: #B91C1C;
+  --sc-violet-text: #6D28D9;
+  --sc-gold-text: #92400E;
+  --sc-cyan-text: #0E7490;
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #FFFFFF;
+  --sc-ink-on-gold: #0F172A;
+  --sc-ink-on-cyan: #0F172A;
+}
+html[data-theme="light"] .election-desk:not(.studio-clean) {
+  background: #EEF2F6;
+  color: #0F172A;
+}
+html[data-theme="light"] .election-desk:not(.studio-clean) .broadcast-main {
+  background: #EEF2F6;
+}

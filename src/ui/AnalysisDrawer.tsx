@@ -1,14 +1,15 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
 /** The right-hand analysis drawer, shared by election night and primary night. */
-export function AnalysisDrawer({ label, title, actions, onClose, children }: { label: string; title: string; actions?: ReactNode; onClose: () => void; children: ReactNode }) {
+/** `className` lets a desk restyle its own drawer (the election desk's race panel) without changing the others. */
+export function AnalysisDrawer({ label, title, actions, onClose, children, className = '' }: { label: string; title: string; actions?: ReactNode; onClose: () => void; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     ref.current?.focus();
     return () => { if (previous?.isConnected) previous.focus(); };
   }, []);
-  return <div className="studio-analysis-shade" onClick={onClose}><aside className="studio-analysis" role="dialog" aria-modal="true" aria-label={label} ref={ref} tabIndex={-1} onClick={e => e.stopPropagation()} onKeyDown={e => {
+  return <div className="studio-analysis-shade" onClick={onClose}><aside className={`studio-analysis ${className}`.trim()} role="dialog" aria-modal="true" aria-label={label} ref={ref} tabIndex={-1} onClick={e => e.stopPropagation()} onKeyDown={e => {
     if (e.key === 'Escape') { onClose(); e.preventDefault(); e.stopPropagation(); }
     if (e.key === 'Tab') {
       const els = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex="0"]')).filter(el => el.getClientRects().length);

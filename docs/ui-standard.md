@@ -92,6 +92,15 @@ Do not add a second panel for a mode. A mode that needs different content adds a
 
 ## Adoption status
 
+- PR 2: the election desk uses the pieces above. The top bar, pill tabs (with Arrow, Home and End keys), the board's
+  graphic and race list in rounded panels, the call dock, the race panel, the race desk views (Priorities, All races,
+  the maps, House districts) and Calls & score use the `--sc-*` look in `src/ui/election-desk.css`. The desk
+  restyle is scoped to `.election-desk` and `.election-race-panel`. Both themes ship in this PR: the dark set is the
+  root default, and the light set is applied to the desk's chrome containers under `html[data-theme="light"]`. The
+  on-air stage keeps the dark set in both themes. Checked: the board's control list is identical before and after
+  (96 visible controls at 1440x900), and the race desk and Calls & score screenshots were checked in both themes.
+- Rule from PR 2 on: each PR that restyles a screen ships both themes (a dark set and a light set, same layout and
+  shapes, readable contrast), and its screenshots cover both.
 - PR 1: the pieces above exist. The race panel is used by the election desk drawer. Primary, observer and the tutorial
   also render `RaceDetail`, so they run through the same registry. Checked: rendered markup is byte-identical to the
   previous `RaceDetail` for House, Senate and President races. Not yet checked: the primary and tutorial views.

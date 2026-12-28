@@ -197,7 +197,8 @@
     "tsx tests/onair-css-order.test.ts",
     "tsx tests/onair-polish.test.tsx",
     "tsx tests/onair-rail-scale.test.ts",
-    "tsx tests/race-panel-sections.test.tsx"
+    "tsx tests/race-panel-sections.test.tsx",
+    "tsx tests/election-desk-standard.test.tsx"
   ],
   "engine": [
     "tsx tests/generator-v4.test.ts",
