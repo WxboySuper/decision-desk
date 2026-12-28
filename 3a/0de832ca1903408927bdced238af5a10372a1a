@@ -1,0 +1,31 @@
+CHANGELOG.md
+  s_48329d2dda3cd5::t_bd7ece09ce2137 12
+src/ui/DesktopUpdates.tsx
+  s_6a063d2a467b33::t_42c663a11467df 1,131-149,164
+src/ui/desktop-updates.css
+  s_48329d2dda3cd5::t_8c8d9d025d6725 18,20-21,128-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3a0de832ca1903408927bdced238af5a10372a1a",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_6a063d2a467b33": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "be414e36-72ba-4b49-af56-43015ba807ce",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
