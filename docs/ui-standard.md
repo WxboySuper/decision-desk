@@ -92,9 +92,18 @@ Do not add a second panel for a mode. A mode that needs different content adds a
 
 ## Adoption status
 
+- PR 3: the primary desk uses the same pieces. The shared top bar and pill tabs, the party switch and season status
+  in the tab row, the toolbar (National map, Race list, Follow) as a kit tab bar, the board and race list in rounded
+  panels, the call dock with its guidance and call buttons, the race panel, the delegate, calendar, news and Calls & score
+  views, and the turn recap dialog use the same --sc-* look. The shared stylesheet is now `src/ui/desk-standard.css`
+  (renamed from `election-desk.css`, same rules, `.desk-standard` scope), used by both desks. Primary-only
+  rules live in `src/ui/primary-desk.css`, scoped to `.primary-desk`, and a test checks that scope. Both
+  themes ship. Checked: the election desk is pixel-identical before and after at 1440x900, 1280x720 and 900x640 in both
+  themes. On-air projections match the previous look. The primary race list shows as many races at 900x640 as before
+  (3); race titles keep the truncation they had before.
 - PR 2: the election desk uses the pieces above. The top bar, pill tabs (with Arrow, Home and End keys), the board's
   graphic and race list in rounded panels, the call dock, the race panel, the race desk views (Priorities, All races,
-  the maps, House districts) and Calls & score use the `--sc-*` look in `src/ui/election-desk.css`. The desk
+  the maps, House districts) and Calls & score use the `--sc-*` look in `src/ui/desk-standard.css`. The desk
   restyle is scoped to `.election-desk` and `.election-race-panel`. Both themes ship in this PR: the dark set is the
   root default, and the light set is applied to the desk's chrome containers under `html[data-theme="light"]`. The
   on-air stage keeps the dark set in both themes. Checked: the board's control list is identical before and after
