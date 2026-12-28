@@ -6,8 +6,10 @@ import { AccessibleDialog } from './AccessibleDialog';
 import { IconButton } from './common';
 import { ContingentElection } from './ContingentElection';
 import { contingentResult } from './contingent';
+import { useUi } from './store';
 
 export function Report({ game, onClose, onNew }: { game: Game; onClose: () => void; onNew: () => void }) {
+  const { mp } = useUi();
   const s = game.score();
   const sc = game.scenario;
   const fin = game.isFinished();
@@ -33,7 +35,7 @@ export function Report({ game, onClose, onNew }: { game: Game; onClose: () => vo
   if (sc.modes.hou) kinds.push('HOU');
   if (sc.modes.gov) kinds.push('GOV');
   return (
-    <AccessibleDialog className="modal" ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
+    <AccessibleDialog className={'modal' + (mp ? ' mp-standard' : '')} ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
       <div className="modalcard" onClick={(e) => e.stopPropagation()}>
         <div className="mhead">
           <h2 id={titleId}>Night report</h2>
