@@ -7,7 +7,11 @@
 .bpr-night>.bpr-panel-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px}
 .bpr-night label{display:grid;gap:4px;font-size:12px}
 .bpr-night label small{grid-column:1/-1;color:var(--bcr-muted);line-height:1.4}
-.bpr-night :is(input,select):disabled{opacity:1;color:#e8edf5;background:#0f141d;border-color:#43516a;-webkit-text-fill-color:#e8edf5}
+/* Disabled fields keep their values readable in both themes: the colours come from the theme tokens, not a dark-set
+   literal (which read as near-white on the light field). */
+.bpr-night :is(input,select):disabled{opacity:1;color:var(--sc-text-secondary);background:var(--sc-glass);border-color:var(--sc-line);-webkit-text-fill-color:var(--sc-text-secondary)}
+/* Disabled buttons in the Prep view ("Pin graphic", "Add to loop"): the control room's disabled opacity dropped them under 4.5:1. */
+.bcr-app .bcr-room .bpr-root .btn:disabled:not(.bcr-frame, .bcr-frame *){opacity:1;color:var(--sc-text-secondary);background:var(--sc-glass);border-color:var(--sc-line)}
 .bpr-room-note{grid-column:1/-1;margin:0;padding:6px 8px;border-radius:4px;background:#101620;color:#e8edf5;border:1px solid #3a465c;font-size:12px;line-height:1.4}
 .bpr-night fieldset{display:flex;gap:10px;flex-wrap:wrap;border:1px solid var(--bcr-line);border-radius:4px;font-size:12px}
 .bpr-night fieldset label,.bpr-night>div>label:has(input[type=checkbox]){display:flex;align-items:center;gap:5px}
