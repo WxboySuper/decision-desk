@@ -55,7 +55,7 @@ export function SharedTurnReportModal({ game, report, mp, onReady }: { game: Gam
   if (current?.kind === 'president') return <PresidentialProjection key={`${report.turn}:${step}`} game={game} announcement={current.call.announcement} network={current.call.networks.map(n => n.name).join(' + ')} artworkNetwork={current.call.networks.length > 1 ? `${current.call.networks.length} NETWORKS` : current.call.networks[0].name} autoAdvance continueLabel={continueLabel} onContinue={next}/>;
   if (current?.kind === 'bulletin') return <ElectionBulletinGraphic key={`${report.turn}:${step}`} bulletin={current.bulletin} year={game.scenario.env.year} network="ALL NETWORKS" autoAdvance continueLabel="View turn recap →" onContinue={next}/>;
   const countdown = mp.deadline ? fmtCountdown(mp.deadline - now) : null;
-  return <div className="modal turnmodal shared-turn-report" ref={panel} role="dialog" aria-modal="true" aria-labelledby="shared-report-title" onKeyDown={event => {
+  return <div className="modal turnmodal shared-turn-report mp-standard" ref={panel} role="dialog" aria-modal="true" aria-labelledby="shared-report-title" onKeyDown={event => {
     if (event.key === 'Tab') {
       const focusable = Array.from(panel.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') ?? []);
       if (!focusable.length) { event.preventDefault(); return; }

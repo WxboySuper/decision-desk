@@ -98,7 +98,7 @@ function CreateRoom({ query }: { query: URLSearchParams }) {
 }
 
 function RoomMessage({ title, detail, children }: { title: string; detail?: string; children?: React.ReactNode }) {
-  return <div className="bcr-resume sc-room-screen"><div className="bcr-resume-card" role="status">
+  return <div className="bcr-resume sc-room-screen mp-standard"><div className="bcr-resume-card" role="status">
     <div className="sc-room-brand"><DeskMark className="desk-mark-room" /><span>DECISION DESK</span></div>
     <h2>{title}</h2>{detail && <p>{detail}</p>}{children}
   </div></div>;
