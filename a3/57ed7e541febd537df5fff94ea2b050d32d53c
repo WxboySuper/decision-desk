@@ -1,0 +1,21 @@
+src/ui/kit/kit.css
+  s_efd9346555a8d9::t_52dae0b710544c 243,268-274
+src/ui/kit/light.css
+  s_efd9346555a8d9::t_5f44ba7c163272 41,49-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a357ed7e541febd537df5fff94ea2b050d32d53c",
+  "prompts": {},
+  "sessions": {
+    "s_efd9346555a8d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d0d7fec-5258-452f-8e02-243d42f41d9f",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
