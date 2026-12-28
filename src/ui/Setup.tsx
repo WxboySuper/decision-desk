@@ -200,7 +200,7 @@ export function Setup({ onStart, busy, friends, onLoad, onTutorial, onProduce, i
   const extras = showExtras && <details className="desk-customize ds-extras">
     <summary><span>Extras</span><small>{[!broadcast && 'Network name', showCandidates && 'Presidential candidates'].filter(Boolean).join(' · ')}</small></summary>
     <div className="desk-customize-body">
-      {!broadcast && <div className="setuprow"><label>Your network<input list="desk-networks" value={network} onChange={e => setNetwork(e.target.value)}/><datalist id="desk-networks">{NETWORKS.map(n => <option key={n} value={n}/>)}</datalist></label></div>}
+      {!broadcast && <div className="setuprow"><label>Your network<input value={network} onChange={e => setNetwork(e.target.value)}/></label><div className="kit-suggest" role="group" aria-label="Network suggestions">{NETWORKS.map(n => <button key={n} type="button" className="kit-chip" aria-pressed={network === n} onClick={() => setNetwork(n)}>{n}</button>)}</div></div>}
       {showCandidates && <section className="desk-candidate-setup" aria-labelledby="desk-candidate-heading">
         <h3 id="desk-candidate-heading">Presidential candidates</h3>
         <p className="desk-field-note" id="desk-candidate-note">Names for your ballot and broadcast graphics. Leave blank for a generated candidate.</p>
@@ -264,7 +264,7 @@ export function Setup({ onStart, busy, friends, onLoad, onTutorial, onProduce, i
       {seedField}{extras}</>;
   }
 
-  return <div className="setup desk-setup">
+  return <div className="setup desk-setup kit-theme">
     <ThemeToggle className="theme-toggle-floating" />
     <AccountChip className="account-chip-floating" onOpenSaves={onLoad} />
     <div className="setupcard desk-setup-shell">

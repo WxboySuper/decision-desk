@@ -55,6 +55,8 @@ import './ui/sc-settings.css';
 import './ui/sc-tutorial.css';
 import './ui/sc-dialogs.css';
 import './ui/bcr-shortcuts.css';
+// Last on purpose: the light token set for .kit-theme screens must win over the dark defaults of the sheets above.
+import './ui/kit/light.css';
 
 initTheme();
 installDesktopDeepLinks();

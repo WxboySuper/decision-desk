@@ -149,3 +149,116 @@
   gap: 10px 14px;
   min-width: 0;
 }
+
+/* Summary cards (PR 6): the one container for turn recaps, the night report and the shared reports. The card scrolls
+   as a whole and its footer stays pinned, so the primary action is always in view. Colours come from the --sc-* set,
+   which the light theme scopes to .kit-theme (src/ui/kit/light.css). */
+.kit-report {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 0;
+  color: var(--sc-text);
+}
+.kit-report-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--sc-line);
+}
+.kit-report-titles { min-width: 0; }
+.kit-report-kicker {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--sc-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sc-cyan-text);
+}
+.kit-report-head h2 {
+  margin: 0;
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--sc-text);
+}
+.kit-report-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sc-text-secondary);
+}
+.kit-report-body {
+  min-width: 0;
+  padding: 18px 24px 20px;
+}
+.kit-report-foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  background: var(--sc-surface);
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+
+/* Dropdowns outside the desks: the kit's control look with a chevron drawn from the text token. */
+:root[data-theme] body .kit-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 36px;
+  max-width: 100%;
+  min-width: max-content;
+  padding: 8px 34px 8px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background-color: var(--sc-surface-raised);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--sc-text-secondary) 50%),
+    linear-gradient(135deg, var(--sc-text-secondary) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--sc-text);
+  font: 600 14px/1.2 var(--sc-font-ui);
+  cursor: pointer;
+}
+:root[data-theme] body .kit-select:disabled { opacity: 0.5; cursor: not-allowed; }
+:root[data-theme] body .kit-select:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+
+/* Suggestion chips: a row of one-click choices beside a free-text field. */
+:root[data-theme] body .kit-chip {
+  padding: 7px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 999px;
+  background: var(--sc-surface-raised);
+  color: var(--sc-text-secondary);
+  font: 600 13px/1.2 var(--sc-font-ui);
+  cursor: pointer;
+}
+:root[data-theme] body .kit-chip:hover:not(:disabled) { border-color: var(--sc-cyan-text); color: var(--sc-text); }
+:root[data-theme] body .kit-chip[aria-pressed='true'] {
+  background: var(--sc-blue);
+  border-color: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+}
+:root[data-theme] body .kit-chip:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+.kit-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}

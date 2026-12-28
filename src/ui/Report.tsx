@@ -4,6 +4,7 @@ import { shakeupSummary } from '../sim/shakeup-v5';
 import { fmtPct, kindLabel, partyColor } from './format';
 import { AccessibleDialog } from './AccessibleDialog';
 import { IconButton } from './common';
+import { ReportCard } from './kit/components';
 import { ContingentElection } from './ContingentElection';
 import { contingentResult } from './contingent';
 
@@ -33,12 +34,17 @@ export function Report({ game, onClose, onNew, mp = false }: { game: Game; onClo
   if (sc.modes.hou) kinds.push('HOU');
   if (sc.modes.gov) kinds.push('GOV');
   return (
-    <AccessibleDialog className={'modal' + (mp ? ' mp-standard' : '')} ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
-      <div className="modalcard" onClick={(e) => e.stopPropagation()}>
-        <div className="mhead">
-          <h2 id={titleId}>Night report</h2>
-          <IconButton className="btn ghost" label="Close" icon="✕" onClick={onClose} />
-        </div>
+    <AccessibleDialog className={'modal kit-theme' + (mp ? ' mp-standard' : '')} ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
+      <ReportCard titleId={titleId} title="Night report" onClick={(e) => e.stopPropagation()}
+        close={<IconButton className="btn ghost" label="Close" icon="✕" onClick={onClose} />}
+        footer={<>
+          <button className="btn" onClick={onClose}>
+            Back to the desk
+          </button>
+          <button className="btn primary" onClick={onNew}>
+            New scenario
+          </button>
+        </>}>
         <div className="reportgrid">
           <div className="grade">{fin || s.correct + s.miscalls > 0 ? grade : '—'}</div>
           <div>
@@ -118,15 +124,7 @@ export function Report({ game, onClose, onNew, mp = false }: { game: Game; onClo
           <p className="muted small">The full reveal of the scenario (polling bias, early-vote tilt, archetype) unlocks when the count finishes.</p>
         )}
         {houseShow && <ContingentElection game={game} onClose={() => setHouseShow(false)}/>}
-        <div className="mfoot">
-          <button className="btn" onClick={onClose}>
-            Back to the desk
-          </button>
-          <button className="btn primary" onClick={onNew}>
-            New scenario
-          </button>
-        </div>
-      </div>
+      </ReportCard>
     </AccessibleDialog>
   );
 }

@@ -1,0 +1,38 @@
+/* Light token set for the screens outside the desks (PR 6, docs/ui-standard.md): the start screen, the tutorial and
+   How to play, the dialogs, the turn and night reports, the save manager, the update banner and the lobby dropdowns.
+   A screen root carries .kit-theme, and only those roots take this set. The dark set in studio-command.css stays the
+   default, so the same components read dark in dark theme. The values match .mp-standard and the control room's
+   light set. On-air graphics never carry .kit-theme, so they keep the dark set in both themes. */
+
+:root[data-theme="light"] body .kit-theme {
+  --sc-canvas: #EEF2F6;
+  --sc-surface: #FFFFFF;
+  --sc-surface-raised: #F4F7FA;
+  --sc-glass: rgba(15, 23, 42, .04);
+  --sc-glass-strong: rgba(15, 23, 42, .08);
+  --sc-glass-border: rgba(15, 23, 42, .14);
+  --sc-line: #D5DDE7;
+  --sc-line-strong: #B7C3D2;
+  --sc-text: #0F172A;
+  --sc-text-secondary: #475569;
+  --sc-text-muted: #56657A;
+  --sc-blue: #1D4ED8;
+  --sc-red: #B91C1C;
+  --sc-violet: #6D28D9;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #0891B2;
+  --sc-good: #047857;
+  --sc-warn: #92400E;
+  --sc-bad: #B91C1C;
+  --sc-blue-text: #1D4ED8;
+  --sc-red-text: #B91C1C;
+  --sc-violet-text: #6D28D9;
+  --sc-gold-text: #7C2D12;
+  --sc-cyan-text: #0B6478;
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #FFFFFF;
+  --sc-ink-on-gold: #0F172A;
+  --sc-ink-on-cyan: #0F172A;
+  color-scheme: light;
+}

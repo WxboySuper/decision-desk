@@ -349,7 +349,7 @@ export function HowToPlay({ onClose, onPractice }: { onClose: () => void; onPrac
     return () => window.removeEventListener('keydown', onKey, true);
   }, [all.length]);
   return (
-    <AccessibleDialog className="modal howto" ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
+    <AccessibleDialog className="modal howto kit-theme" ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
       <div className="modalcard howtocard" onClick={(e) => e.stopPropagation()}>
         <div className="mhead">
           <div>

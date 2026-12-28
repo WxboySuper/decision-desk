@@ -39,7 +39,9 @@ for (const [file, what] of roots) {
 const summaries = ['TurnReport.tsx', 'Report.tsx', 'mp/SharedTurnReport.tsx', 'PrimaryDesk.tsx'];
 for (const file of summaries) {
   assert.match(src(file), /\bReportCard\b/, `${file} renders its summary in the shared ReportCard`);
-  assert.doesNotMatch(src(file), /className="mhead"/, `${file} no longer builds its own header container`);
+  // The shared report function in PrimaryDesk.tsx must not build its own header; other functions in that file still may.
+  const body = file === 'PrimaryDesk.tsx' ? src(file).split('export function PrimarySharedReport')[1].split('export function PrimaryDesk')[0] : src(file);
+  assert.doesNotMatch(body, /className="mhead"/, `${file} no longer builds its own header container`);
 }
 assert.match(readFileSync(new URL('../src/ui/kit/components.tsx', import.meta.url), 'utf8'), /export function ReportCard\b/, 'the kit exports ReportCard');
 
