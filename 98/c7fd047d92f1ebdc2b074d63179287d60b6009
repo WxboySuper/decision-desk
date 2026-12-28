@@ -1,0 +1,21 @@
+tests/light-theme-cleanup.test.ts
+  s_c48106a0e165e8::t_975a0c9577c9e5 1-41
+tests/suites.json
+  s_c48106a0e165e8::t_b3ef3f98394608 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "98c7fd047d92f1ebdc2b074d63179287d60b6009",
+  "prompts": {},
+  "sessions": {
+    "s_c48106a0e165e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77add2a3-893e-4b00-89fc-6c86ef722e65",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
