@@ -1,0 +1,25 @@
+src/ui/PrimaryDesk.tsx
+  s_6ce56a28c30103::t_d953ed3b4b097a 236-237
+  s_6ce56a28c30103::t_b8a2430453a4a8 98
+src/ui/App.tsx
+  s_6ce56a28c30103::t_a4b4a3fe3c2021 272
+  s_6ce56a28c30103::t_e8ae74386c0278 99,102
+src/ui/PrimaryControls.tsx
+  s_6ce56a28c30103::t_f242b0b187c62f 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "21044b1a6c94353ae7ae450d86f9e686a4fc5bb8",
+  "prompts": {},
+  "sessions": {
+    "s_6ce56a28c30103": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "608cd1dc-8827-4a41-9469-003e92db7e23",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
