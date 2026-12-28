@@ -1,0 +1,25 @@
+src/ui/TurnReport.tsx
+  s_6ce56a28c30103::t_e3198cc6b3567d 85
+src/ui/mp/SharedTurnReport.tsx
+  s_6ce56a28c30103::t_f0c87ae5727981 58
+src/ui/mp/TurnStatus.tsx
+  s_6ce56a28c30103::t_acc62641d66e28 66,100
+src/ui/styles.css
+  s_6ce56a28c30103::t_bf456e3672b7a4 410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "303d61bc68cfa0fbcffb3ca7989f158b684f47fe",
+  "prompts": {},
+  "sessions": {
+    "s_6ce56a28c30103": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "608cd1dc-8827-4a41-9469-003e92db7e23",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
