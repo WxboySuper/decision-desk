@@ -1,0 +1,31 @@
+tests/primary-desk-standard.test.tsx
+  s_5ff03f78dc00a1::t_07bd6faca01afb 1-48
+tests/primary-ui.test.tsx
+  s_5ff03f78dc00a1::t_f5f8776e40e6e3 66
+tests/suites.json
+  s_432c16d64fe191::t_4e8eb06c21ba92 201-202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e806ab4fe07f46166977070363bfc5d37dcaf932",
+  "prompts": {},
+  "sessions": {
+    "s_432c16d64fe191": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b72afb86-462b-4694-8b20-eb287d5913de",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_5ff03f78dc00a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a35780b-30f0-4e5d-bb4e-b8559d6e84a0",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
