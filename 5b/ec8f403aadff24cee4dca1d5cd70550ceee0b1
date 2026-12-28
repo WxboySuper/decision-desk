@@ -1,0 +1,19 @@
+src/ui/observer-standard.css
+  s_3dae3a49e14c42::t_5c01fcd9e303d6 110-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5bec8f403aadff24cee4dca1d5cd70550ceee0b1",
+  "prompts": {},
+  "sessions": {
+    "s_3dae3a49e14c42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cffea4c-3793-437d-9551-fd7b17ca8ab6",
+        "model": "unknown"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
