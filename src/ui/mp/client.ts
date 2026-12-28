@@ -186,7 +186,8 @@ export class MpClient {
   }
 
   send(m: ClientMsg) {
-    if (this.spectate && m.type !== 'ping') return;
+    // A spectator may only join (as a viewer) and keep its socket alive. Every other message is a room action.
+    if (this.spectate && m.type !== 'ping' && m.type !== 'join') return;
     if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(m));
   }
 
