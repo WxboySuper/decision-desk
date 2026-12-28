@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_dcb0e2f976f60d::t_eb03fbe61b0c3d 12
+docs/ui-standard.md
+  s_dcb0e2f976f60d::t_adde49c4b51731 96-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "505271c227c59ed6a1573b8e7023954efd855036",
+  "prompts": {},
+  "sessions": {
+    "s_dcb0e2f976f60d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "119b51ae-9804-4690-88b4-a43733c13488",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}

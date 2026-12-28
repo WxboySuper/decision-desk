@@ -1,0 +1,29 @@
+src/ui/RaceDetail.tsx
+  s_eb1af99d2ea4ee::t_c16a6128c8764c 1,170-171,294-295,311-328,330,332-334,351-352,354-357,419-421,423-426,474-476,478-481,484-486,488-491,510-584,587-588
+src/ui/kit/RacePanel.tsx
+  s_eb1af99d2ea4ee::t_254b3cbd57947a 1-49
+src/ui/kit/components.tsx
+  s_eb1af99d2ea4ee::t_9765739723eb6b 1-45
+src/ui/kit/kit.css
+  s_eb1af99d2ea4ee::t_c1f2eb48cc0443 1-113
+tests/race-panel-sections.test.tsx
+  s_eb1af99d2ea4ee::t_9887c4e0bc0862 1-73
+tests/suites.json
+  s_eb1af99d2ea4ee::t_ca8eecd3825d44 199-200
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f65a218b565ad6c537a4171deae53c1706c751cc",
+  "prompts": {},
+  "sessions": {
+    "s_eb1af99d2ea4ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c7838e03-9a87-4dfe-9107-91228e3f5936",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
