@@ -1,0 +1,30 @@
+src/ui/App.tsx
+  s_6ce56a28c30103::t_dd56d061f9a5f6 79
+  s_6ce56a28c30103::t_781900fc1afedb 346
+src/ui/mp/mp-standard.css
+  s_6ce56a28c30103::t_3639a1550eba81 1-101
+  s_6ce56a28c30103::t_196ce9a78e78fd 110
+  s_6ce56a28c30103::t_20be185bac842b 109,111-112
+  s_6ce56a28c30103::t_3d48a4066d32ae 102-104,106-108
+  s_6ce56a28c30103::t_82042e5851623d 105
+src/ui/BroadcastRoom.tsx
+  s_6ce56a28c30103::t_9cb8ecf0932ce6 101
+src/ui/mp/Lobby.tsx
+  s_6ce56a28c30103::t_b05db92bf44ce0 42,96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1d0d8689e1a8000e239502c987cb8cccc65dbbaa",
+  "prompts": {},
+  "sessions": {
+    "s_6ce56a28c30103": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "608cd1dc-8827-4a41-9469-003e92db7e23",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
