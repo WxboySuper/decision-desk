@@ -1,0 +1,19 @@
+src/ui/election-desk.css
+  s_6a10e47e3029e0::t_e5911af2e6fd86 426-428
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "658de93da2dd8c19ac1c5a6b79d63edfe793461b",
+  "prompts": {},
+  "sessions": {
+    "s_6a10e47e3029e0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ba49-a1eb-70f3-aab7-29e0bb4a4de1",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
