@@ -1,0 +1,365 @@
+/* Primary season desk on the Decision Desk standard look (docs/ui-standard.md, PR 3).
+   The shared pieces (top bar, pill tabs, panels, race list, call dock, race panel) come from desk-standard.css, which
+   the desk root carries too. These rules cover only what the primary desk shows on top of them: the party switch, the
+   season status, the toolbar row, the decision dock's text, the views (delegates, calendar, campaign news, calls and
+   score), the dialogs and the notices. Everything is scoped to .primary-desk, so the cycle's own screens, the observer
+   and the on-air graphics keep their styles. Colours come from the --sc-* tokens in studio-command.css. */
+
+/* ---------- layout: the chrome keeps its height and the board takes what is left (the election desk's column) ---------- */
+.primary-desk > * { flex-shrink: 0; }
+.primary-desk > .primary-live { flex: 1 1 0; min-height: 200px; }
+.primary-desk > .primary-workspace { flex: 1 1 0; min-height: 0; }
+/* The top bar's buttons are a little tighter, so the clock, the controls and the utilities share one row at 1440px. */
+.primary-desk .election-topbar .kit-btn { padding: 8px 10px; font-size: 13px; }
+.primary-desk .election-topbar .desk-speed { max-width: 118px; min-height: 36px; }
+/* The race list keeps the two selects side by side, as the primary desk always had them. */
+.primary-desk .live-sidebar-selects { grid-template-columns: 1fr 1fr; }
+
+/* ---------- tab row: the party switch and the season status ---------- */
+.primary-desk .cycle-party-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  max-width: 100%;
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line);
+  border-radius: 999px;
+}
+.primary-desk .cycle-party-switch button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sc-text-secondary);
+  font: 600 14px/1 var(--sc-font-ui);
+  padding: 9px 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.primary-desk .cycle-party-switch button:hover { color: var(--sc-text); }
+.primary-desk .cycle-party-switch button[aria-pressed='true'] { background: var(--sc-blue); color: var(--sc-ink-on-blue); }
+.primary-desk .cycle-party-switch button[data-party='R'][aria-pressed='true'] { background: var(--sc-red); color: var(--sc-ink-on-red); }
+.primary-desk .cycle-party-switch button:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+.primary-desk .primary-season-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--sc-text-secondary);
+  font: 600 13px/1.25 var(--sc-font-ui);
+  text-align: right;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.primary-desk .primary-season-status > span { font-size: 12px; color: var(--sc-cyan-text); text-decoration: underline; text-underline-offset: 3px; }
+.primary-desk .primary-season-status:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+
+/* ---------- toolbar row under the tabs: map controls, the race picker, staged calls ---------- */
+.primary-desk .primary-toolbar { gap: 10px; align-items: center; padding: 6px 16px; }
+.primary-desk .kit-tabbar { padding-top: 8px; padding-bottom: 8px; }
+.primary-desk .primary-toolbar .kit-btn { min-height: 34px; }
+.primary-desk .primary-toolbar .kit-btn[aria-pressed='true'] { background: var(--sc-blue); border-color: var(--sc-blue); color: var(--sc-ink-on-blue); }
+.primary-desk .primary-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font: 600 13px var(--sc-font-ui);
+  color: var(--sc-text-secondary);
+}
+.primary-desk .primary-toolbar label > span {
+  font: 700 14px/1 var(--sc-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sc-text-muted);
+}
+.primary-desk .primary-toolbar select {
+  min-width: 230px;
+  min-height: 36px;
+  max-width: 320px;
+  padding: 6px 8px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 13px var(--sc-font-ui);
+}
+.primary-desk .primary-toolbar > span { margin-left: auto; font-size: 12px; color: var(--sc-text-muted); }
+.primary-desk .primary-toolbar .primary-staged-review { position: relative; }
+.primary-desk .primary-toolbar .primary-staged-review summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px/1.2 var(--sc-font-ui);
+}
+.primary-desk .primary-toolbar .primary-staged-review summary::-webkit-details-marker { display: none; }
+.primary-desk .primary-toolbar .primary-staged-review > div {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  min-width: 260px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.45);
+}
+.primary-desk .primary-toolbar .primary-staged-review p { margin: 0; font: 400 12px/1.4 var(--sc-font-ui); color: var(--sc-text-secondary); }
+.primary-desk .primary-toolbar .primary-staged-review .kit-btn { width: 100%; justify-content: flex-start; }
+
+/* ---------- decision dock: the state, the guidance and the call buttons ---------- */
+.primary-desk .primary-call-dock { position: relative; }
+.primary-desk .primary-call-dock::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sc-cyan) 0 50%, var(--sc-red) 50%);
+}
+.primary-desk .primary-call-dock .kit-call-dock-body { align-items: center; gap: 16px 22px; }
+.primary-desk .primary-decision-state { display: flex; flex-direction: column; gap: 3px; min-width: 150px; }
+.primary-desk .primary-decision-state small {
+  font: 700 12px/1 var(--sc-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-cyan-text);
+}
+.primary-desk .primary-decision-state b { font: 700 18px/1.1 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.primary-desk .primary-decision-state span { font-size: 12px; color: var(--sc-text-secondary); }
+.primary-desk .primary-decision-guidance { flex: 1 1 260px; min-width: 210px; max-width: 420px; }
+.primary-desk .primary-decision-guidance > strong {
+  display: block;
+  font: 700 18px/1.1 var(--sc-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--sc-text);
+}
+.primary-desk .primary-decision-guidance > strong[data-tone='ready'],
+.primary-desk .primary-decision-guidance > strong[data-tone='called'] { color: var(--sc-good); }
+.primary-desk .primary-decision-guidance p { margin: 3px 0; font-size: 12px; line-height: 1.4; color: var(--sc-text-secondary); }
+.primary-desk .primary-analysis-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sc-cyan-text);
+  font: 600 12px/1.4 var(--sc-font-ui);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.primary-desk .primary-analysis-link:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 3px; }
+.primary-desk .primary-call-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 55%;
+}
+.primary-desk .primary-call-buttons > strong { font: 700 16px/1.2 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.primary-desk .primary-call-buttons .kit-btn { min-height: 40px; padding: 8px 12px; }
+.primary-desk .primary-call-buttons .bks-badge { margin-right: 6px; }
+.primary-desk .primary-call-confirm { flex-basis: 100%; font-size: 13px; font-weight: 700; color: var(--sc-text); }
+
+/* ---------- views: delegates, calendar, campaign news, calls & score ---------- */
+.primary-desk .primary-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 20px 24px;
+  background: var(--sc-canvas);
+  color: var(--sc-text);
+}
+.primary-desk .primary-workspace > .desk-workspace-heading { padding: 18px 0 12px; }
+.primary-desk .primary-workspace .kit-panel h2 {
+  font: 700 20px/1 var(--sc-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0 0 12px;
+  color: var(--sc-text);
+}
+.primary-desk .primary-calendar-list { display: grid; gap: 14px; }
+.primary-desk .primary-calendar-list > section > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.primary-desk .primary-calendar-list button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-card);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font: inherit;
+}
+.primary-desk .primary-calendar-list button:hover { border-color: var(--sc-cyan-text); }
+.primary-desk .primary-calendar-list button:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+.primary-desk .primary-calendar-list button b { font: 700 16px/1.2 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.primary-desk .primary-calendar-list button span,
+.primary-desk .primary-calendar-list button small { font-size: 12px; color: var(--sc-text-secondary); }
+.primary-desk .primary-calendar-list button strong { font-size: 13px; color: var(--sc-text); }
+.primary-desk .primary-calendar-list button em { font-style: normal; font-size: 12px; color: var(--sc-good); }
+.primary-desk .cycle-news { display: grid; gap: 8px; max-width: none; margin: 0; padding: 14px; list-style: none; }
+.primary-desk .cycle-news li {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line);
+  border-left: 4px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.primary-desk .cycle-news li time { font: 700 12px/1.4 var(--sc-font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sc-text-muted); }
+.primary-desk .cycle-news li[data-kind='dropout'] { border-left-color: var(--sc-red); }
+.primary-desk .cycle-news li[data-kind='endorsement'] { border-left-color: var(--sc-blue); }
+.primary-desk .primary-score-list > p { margin: 0; color: var(--sc-text-secondary); }
+.primary-desk .primary-score-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+  font-size: 14px;
+}
+.primary-desk .primary-score-list > div:last-of-type { border-bottom: 0; }
+.primary-desk .primary-score-list > div strong { font: 700 16px/1.2 var(--sc-font-display); color: var(--sc-text); white-space: nowrap; }
+.primary-desk .primary-call-ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font: 400 14px/1.3 var(--sc-font-ui);
+}
+.primary-desk .primary-call-ledger:hover { border-color: var(--sc-cyan-text); }
+.primary-desk .primary-call-ledger:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+.primary-desk .primary-call-ledger b { font: 700 16px/1.2 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.primary-desk .primary-call-ledger strong { font: 700 14px/1.2 var(--sc-font-ui); color: var(--sc-good); }
+
+/* ---------- dialogs: How to play and the turn recap ---------- */
+.primary-desk .primary-dialog > .modalcard {
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.5);
+  padding: 22px 24px;
+}
+.primary-desk .primary-dialog :is(h1, h2, h3, h4) { color: var(--sc-text); font-family: var(--sc-font-display); text-transform: uppercase; }
+.primary-desk .primary-dialog p { color: var(--sc-text-secondary); line-height: 1.5; }
+.primary-desk .primary-dialog strong { color: var(--sc-text); }
+.primary-desk .primary-dialog .mhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.primary-desk .primary-dialog .mhead small { font: 700 11px/1.2 var(--sc-font-ui); letter-spacing: 0.14em; color: var(--sc-cyan-text); }
+.primary-desk .primary-dialog .mhead h2 { font: 700 34px/1.05 var(--sc-font-display); margin: 4px 0; }
+.primary-desk .primary-dialog .mfoot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--sc-line); }
+.primary-desk .primary-help .primary-help-lead { font-size: 16px; line-height: 1.55; color: var(--sc-text); }
+.primary-desk .primary-help ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 12px 0; }
+.primary-desk .primary-help li > b { display: block; font: 700 22px/1.1 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.primary-desk .primary-help-example {
+  background: var(--sc-glass);
+  border: 1px solid var(--sc-line);
+  border-left: 4px solid var(--sc-blue);
+  border-radius: var(--sc-radius-control);
+  padding: 12px 18px;
+  margin: 16px 0 20px;
+}
+.primary-desk .primary-help-example h3 { font: 700 20px/1.1 var(--sc-font-display); margin: 6px 0 8px; color: var(--sc-text); }
+.primary-desk .primary-turn-report .primary-analysis-summary h3 { font: 700 18px/1.2 var(--sc-font-display); margin: 14px 0 6px; color: var(--sc-text); }
+.primary-desk .primary-turn-report ul { list-style: none; margin: 10px 0; padding: 0; }
+.primary-desk .primary-turn-report li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--sc-line);
+  font-size: 14px;
+  color: var(--sc-text);
+}
+.primary-desk .primary-turn-report li b { color: var(--sc-bad); }
+.primary-desk .report-party-race { border-top: 1px solid var(--sc-line); padding-top: 8px; margin-top: 8px; }
+.primary-desk .report-party-race small { font-size: 11px; letter-spacing: 0.12em; color: var(--sc-cyan-text); }
+.primary-desk .report-party-race strong { display: block; font: 700 20px/1.2 var(--sc-font-display); text-transform: uppercase; color: var(--sc-text); }
+.primary-desk .primary-report-players { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.primary-desk .primary-report-players span {
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--sc-text-secondary);
+}
+
+/* ---------- notices above the views ---------- */
+.primary-desk .primary-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border-bottom: 1px solid var(--sc-line);
+  font: 600 14px/1.3 var(--sc-font-ui);
+}
+
+/* ---------- narrow windows: the same two-row chrome as the election desk ---------- */
+@media (max-width: 1100px) {
+  /* Below 1100px the page scrolls, as the primary desk always has, and the board keeps 400px so its race list shows
+     three rows in a 640px window. The dock is below the fold until the page is scrolled. */
+  .primary-desk { height: auto; min-height: 100dvh; }
+  .primary-desk > .primary-live { flex: none; height: 400px; min-height: 400px; }
+  /* Decision dock: the state, the guidance and the four call buttons share one row at 900px. */
+  .primary-desk .primary-decision-state { min-width: 110px; }
+  .primary-desk .primary-decision-guidance { flex-basis: 170px; min-width: 170px; max-width: none; }
+  .primary-desk .primary-call-buttons { max-width: none; flex: 0 1 auto; margin-left: auto; }
+  .primary-desk .primary-call-buttons .kit-btn { padding: 8px 10px; font-size: 13px; }
+  /* Tabs, race list heading and filters are tighter, so the race list keeps its rows in a 640px window. */
+  .primary-desk .kit-tabbar { padding: 6px 12px; }
+  .primary-desk .kit-pill-tab { padding: 7px 10px; font-size: 13px; }
+  .primary-desk .cycle-party-switch button { padding: 6px 9px; font-size: 13px; }
+  .primary-desk .live-sidebar-head { padding: 4px 12px; }
+  .primary-desk .live-sidebar-filters { padding: 5px 10px; gap: 3px; }
+  .primary-desk .primary-toolbar { padding: 4px 16px; }
+  .primary-desk .primary-toolbar .kit-btn { min-height: 32px; }
+  /* The season status reads on one line beside the party switch. */
+  .primary-desk .primary-season-status { flex-direction: row; align-items: center; gap: 8px; white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .primary-desk .primary-workspace { padding: 0 12px 16px; }
+}
+
