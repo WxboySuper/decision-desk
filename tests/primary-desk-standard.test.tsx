@@ -41,7 +41,7 @@ function topLevel(sel: string): string[] {
 }
 for (const sel of selectors) {
   for (const part of topLevel(sel)) {
-    assert.ok(part.startsWith('.primary-desk'), `"${part}" is scoped to .primary-desk`);
+    assert.ok(part.startsWith('.primary-desk') || part.startsWith('#root .primary-desk'), `"${part}" is scoped to .primary-desk`);
   }
 }
 
