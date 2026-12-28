@@ -1,0 +1,32 @@
+src/ui/App.tsx
+  s_dcb0e2f976f60d::t_94a8063d65cb39 291-292,294,296-298
+  s_dcb0e2f976f60d::t_d00cc9e7a3bcec 53
+  s_dcb0e2f976f60d::t_83063898a6f8bc 278-279
+  s_dcb0e2f976f60d::t_30f490a1cd3a1a 264
+  s_dcb0e2f976f60d::t_671d8f5194676f 267-272
+  s_dcb0e2f976f60d::t_ea197b77e39f39 254-260
+  s_dcb0e2f976f60d::t_ce79308b1a76e3 73-74
+  s_dcb0e2f976f60d::t_2cb1083a5d772d 54
+src/ui/election-desk.css
+  s_dcb0e2f976f60d::t_c191b4e0c12315 1-375,380
+  s_dcb0e2f976f60d::t_83147846ceaae3 376-379,381-401
+src/ui/TopBar.tsx
+  s_dcb0e2f976f60d::t_2a741aad45ca60 86
+  s_dcb0e2f976f60d::t_e6a35bc3ed5496 9,41-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b5ffb9d575a708b6ab5889f812df4a2e0613b01",
+  "prompts": {},
+  "sessions": {
+    "s_dcb0e2f976f60d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "119b51ae-9804-4690-88b4-a43733c13488",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
