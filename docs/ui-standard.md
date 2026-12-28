@@ -92,6 +92,11 @@ Do not add a second panel for a mode. A mode that needs different content adds a
 
 ## Adoption status
 
+- PR 2: the election desk uses the pieces above. The top bar, pill tabs (with Arrow, Home and End keys), the board's
+  graphic and race list in rounded panels, the call dock and the race panel use the `--sc-*` look, scoped to
+  `.election-desk` and `.election-race-panel` (`src/ui/election-desk.css`). The desk is navy in both themes until PR 7
+  adds the light token set. The race desk views (Priorities, All races, Calls & score) keep their current bodies.
+  Checked: the board's control list is identical before and after (96 visible controls at 1440x900).
 - PR 1: the pieces above exist. The race panel is used by the election desk drawer. Primary, observer and the tutorial
   also render `RaceDetail`, so they run through the same registry. Checked: rendered markup is byte-identical to the
   previous `RaceDetail` for House, Senate and President races. Not yet checked: the primary and tutorial views.
