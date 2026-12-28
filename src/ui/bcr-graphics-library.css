@@ -40,3 +40,6 @@
 .bsb-race-list .live-row-main{color:var(--bcr-fg)}
 .bsb-race-list .live-row>.bsb-pin{margin-right:4px}
 .bsb .bpc-row{flex-wrap:wrap}
+/* A card with a picker (race, state or office) spans two columns, so its select has room for the full name
+   ("Indiana — President") on its own row, instead of being cut off in a one-column card. */
+.bsb-grid .bsb-item:has(> select) { grid-column: span 2; }

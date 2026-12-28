@@ -9,6 +9,11 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Changed: the broadcaster control room uses the standard look in light and dark themes, with the theme toggle in the top bar. On-air program graphics are unchanged and stay dark. Every control, shortcut and label is still there. (#187)
+- Changed: the observer watch desk top bar, Explore and race detail follow the light theme, and the race list uses the desk's pill chips, buttons and selects. The on-air board, ticker and chyron are unchanged. The brand subtitle and race-list select labels are no longer cut off at 900 px. (#187)
+- Changed: the House districts view bar uses the standard pill tabs for National, State and District view and Map, Tiles and Semicircle, in light and dark themes. (#187)
+- Changed: the primary Delegates view fills the window width instead of leaving a blank right third at 1440 px. (#187)
+
 - Changed: secondary text in the light theme is darker on the election and primary desks, so it meets 4.5:1 contrast. Dark theme is unchanged. (#186)
 - Changed: the primary desk uses the same standard look as the election night desk in light and dark themes: the top bar, pill tabs, party switch, toolbar, rounded race list and board, call dock, delegate, calendar, news and Calls & score views, and the turn recap. Every control, shortcut, label and call hint is still there. (#186)
 - Changed: the election night desk uses the shared standard look in light and dark themes: a top bar with the DECISION DESK mark, pill tabs for the main views and the race desk, rounded panels for the board, the race list, the race desk views and Calls & score, a call dock along the bottom, and a race panel that opens over the board. Every control, shortcut and race list option is still there. (#185)

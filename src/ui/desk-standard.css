@@ -538,3 +538,44 @@ html[data-theme="light"] .desk-standard:not(.studio-clean) .broadcast-main {
 /* House graphic on the desk: the on-air graphic is navy in both themes. On the desk, the light theme uses a light
    surface with the desk text colours. Scoped to .desk-standard, so the on-air graphic keeps its look. */
 html[data-theme="light"] #root .desk-standard .house-graphic { background: var(--sc-surface); color: var(--sc-text); }
+
+/* ---------- House districts bar (desk only) ----------
+   The graphic's view bar (National / State / District, Map / Tiles / Semicircle) is drawn only on the desk; the on-air
+   graphic is the clean variant, which hides this nav. Standard pill tabs in both themes. */
+.desk-standard .house-graphic-views {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--sc-surface);
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+.desk-standard .house-graphic-views button,
+.desk-standard .house-graphic-style button {
+  min-height: 34px;
+  padding: 7px 14px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 999px;
+  background: var(--sc-surface-raised);
+  color: var(--sc-text-secondary);
+  font: 600 13px/1.1 var(--sc-font-ui);
+  cursor: pointer;
+}
+.desk-standard .house-graphic-views button:hover:not(:disabled) { color: var(--sc-text); border-color: var(--sc-cyan-text); }
+.desk-standard .house-graphic-views button[aria-pressed="true"] {
+  background: var(--sc-blue);
+  border-color: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+}
+.desk-standard .house-graphic-views button:disabled { opacity: 0.5; cursor: default; }
+.desk-standard .house-graphic-style {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px;
+  border: 1px solid var(--sc-line);
+  border-radius: 999px;
+  background: var(--sc-surface);
+}
+.desk-standard .house-graphic-style button { min-height: 30px; padding: 5px 12px; border-color: transparent; background: transparent; }
+.desk-standard .house-graphic-style button[aria-pressed="true"] { background: var(--sc-blue); color: var(--sc-ink-on-blue); }

@@ -1,0 +1,154 @@
+/* Control room in the Decision Desk standard look (docs/ui-standard.md, PR 4). The chrome (top bar, view tabs, panels,
+   rail, graphics library, ready list, auto feed) follows the desk's --sc-* tokens in both themes.
+   The on-air program and the preview and auto monitors are the broadcast itself: they keep the dark set in both themes,
+   so nothing on air changes. Scoped to .bcr-app, the control room root. */
+
+/* ---------- light theme: the chrome takes the light token set ---------- */
+html[data-theme="light"] .bcr-app {
+  --sc-canvas: #EEF2F6;
+  --sc-surface: #FFFFFF;
+  --sc-surface-raised: #F4F7FA;
+  --sc-glass: rgba(15, 23, 42, .04);
+  --sc-glass-strong: rgba(15, 23, 42, .08);
+  --sc-glass-border: rgba(15, 23, 42, .14);
+  --sc-line: #D5DDE7;
+  --sc-line-strong: #B7C3D2;
+  --sc-text: #0F172A;
+  --sc-text-secondary: #475569;
+  --sc-text-muted: #56657A;
+  --sc-blue: #1D4ED8;
+  --sc-red: #B91C1C;
+  --sc-violet: #6D28D9;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #0891B2;
+  --sc-good: #047857;
+  --sc-warn: #92400E;
+  --sc-bad: #B91C1C;
+  --sc-blue-text: #1D4ED8;
+  --sc-red-text: #B91C1C;
+  --sc-violet-text: #6D28D9;
+  --sc-gold-text: #92400E;
+  --sc-cyan-text: #0E7490;
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #FFFFFF;
+  --sc-ink-on-gold: #0F172A;
+  --sc-ink-on-cyan: #0F172A;
+  --bcr-bg: var(--sc-canvas);
+  --bcr-panel: var(--sc-surface);
+  --bcr-line: var(--sc-line);
+  --bcr-fg: var(--sc-text);
+  --bcr-muted: var(--sc-text-secondary);
+  --bcr-red: var(--sc-red);
+  --bcr-green: var(--sc-good);
+  --bcr-yellow: var(--sc-gold);
+  color-scheme: light;
+  background: var(--sc-canvas);
+  color: var(--sc-text);
+}
+
+/* The on-air monitors keep the dark set in both themes (the broadcast is always dark). */
+html[data-theme="light"] .bcr-app .bcr-program,
+html[data-theme="light"] .bcr-app .bcr-monitor {
+  --sc-canvas: #070B14;
+  --sc-surface: #0F172A;
+  --sc-surface-raised: #162033;
+  --sc-glass: rgba(148, 178, 230, 0.08);
+  --sc-glass-strong: rgba(148, 178, 230, 0.14);
+  --sc-glass-border: rgba(148, 178, 230, 0.22);
+  --sc-line: #22304A;
+  --sc-line-strong: #33456A;
+  --sc-text: #F4F7FC;
+  --sc-text-secondary: #AAB8CD;
+  --sc-text-muted: #8FA1BA;
+  --sc-blue: #2563EB;
+  --sc-red: #DC2626;
+  --sc-violet: #8B5CF6;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #06B6D4;
+  --sc-good: #34D399;
+  --sc-warn: #FBBF24;
+  --sc-bad: #F87171;
+  --sc-blue-text: #60A5FA;
+  --sc-red-text: #F87171;
+  --sc-violet-text: #A78BFA;
+  --sc-gold-text: #FBBF24;
+  --sc-cyan-text: #22D3EE;
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #070B14;
+  --sc-ink-on-gold: #070B14;
+  --sc-ink-on-cyan: #070B14;
+  --bcr-bg: #0b0f16;
+  --bcr-panel: #141a24;
+  --bcr-line: #263041;
+  --bcr-fg: #e8edf5;
+  --bcr-muted: #8d99ab;
+  --bcr-red: #e5262f;
+  --bcr-green: #2fbf61;
+  --bcr-yellow: #efdf17;
+  color-scheme: dark;
+}
+
+/* ---------- transport: the play button is the standard blue primary (both themes) ---------- */
+.bcr-app .bcr-bar .btn.primary,
+.bcr-app .bcr-bar .btn.primary.play.on {
+  background: var(--sc-blue);
+  border-color: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+  box-shadow: none;
+}
+.bcr-app .bcr-bar .btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--sc-blue) 88%, var(--sc-text));
+  border-color: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+}
+.bcr-app .bcr-bar .btn.primary:disabled {
+  background: color-mix(in srgb, var(--sc-blue) 40%, var(--sc-surface));
+  border-color: color-mix(in srgb, var(--sc-blue) 40%, var(--sc-line));
+  color: var(--sc-ink-on-blue);
+}
+
+/* ---------- view tabs: standard pill tabs (the selected view is blue, not the station colour) ---------- */
+.bcr-app .bcr-bar .bcr-views.observer-mode {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+.bcr-app .observer-mode button.on,
+.bcr-app .bcr-bar .observer-mode button.on {
+  background: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+  box-shadow: none;
+}
+.bcr-app .observer-mode button { color: var(--sc-text-secondary); }
+.bcr-app .observer-mode button:hover { color: var(--sc-text); }
+
+/* ---------- the theme toggle sits in the top bar, like the desks ---------- */
+.bcr-app .bcr-bar .theme-toggle {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 13px/1.2 var(--sc-font-ui);
+  white-space: nowrap;
+  box-shadow: none;
+}
+.bcr-app .bcr-bar .theme-toggle:hover { border-color: var(--sc-cyan-text); color: var(--sc-text); }
+
+/* observer.css paints the observer bar's primary button with an id selector; the control room bar is the same element,
+   so the standard blue has to win here. */
+#root .bcr-app .bcr-bar .btn.primary {
+  background: var(--sc-blue) !important;
+  border-color: var(--sc-blue) !important;
+  color: var(--sc-ink-on-blue) !important;
+  box-shadow: none !important;
+}
+
+/* The race list's two dropdowns stack in the control room rail too (lab.css sets two columns), so "Polls closed,
+   uncalled" is not cut off. Same rule as the observer's Explore race list. */
+.bcr-app .live-sidebar-selects { grid-template-columns: minmax(0, 1fr); }
