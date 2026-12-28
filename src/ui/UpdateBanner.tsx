@@ -34,7 +34,7 @@ export function UpdateBanner() {
 
   if (!stale) return null;
   return (
-    <div className="updatebanner" role="status">
+    <div className="updatebanner kit-theme" role="status">
       <span>
         <b>A new version is available.</b> Refresh to get it. Multiplayer games rejoin automatically with your staged calls kept; in a single-player game, save first (💾 Saves).
       </span>

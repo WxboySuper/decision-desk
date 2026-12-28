@@ -143,7 +143,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
         {o.watch ? <div className="mpopts">
           <p className="muted small">{o.cycle ? 'A watch party: everyone in the room watches the same station cover a whole election cycle in sync: the primaries, both conventions, then election night. You control the clock; viewers can vote to pause.' : "A watch party: everyone in the room watches the same station's election-night broadcast, in sync. You control the clock; viewers can vote to pause."}</p>
           <label className="desk-field">What to watch
-            <select disabled={!host} value={o.cycle ? 'cycle' : 'night'} onChange={e => patch(e.target.value === 'cycle' ? { cycle: defaultCycleOptions(), generationVersion: 5 as const, modes: { ...o.modes, pres: true } } : { cycle: undefined })}>
+            <select className="kit-select" disabled={!host} value={o.cycle ? 'cycle' : 'night'} onChange={e => patch(e.target.value === 'cycle' ? { cycle: defaultCycleOptions(), generationVersion: 5 as const, modes: { ...o.modes, pres: true } } : { cycle: undefined })}>
               <option value="night">Election night</option>
               <option value="cycle" disabled={!(o.collectiveReports === true && (o.generationVersion ?? 1) >= 4)}>Full election cycle</option>
             </select>
@@ -168,7 +168,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
             </label>
             <label>
               Station decision desk
-              <select disabled={!host} value={o.watch.observer.reckless === 'random' ? 'random' : o.watch.observer.reckless ? 'reckless' : 'careful'} onChange={e => patch({ watch: { observer: { ...o.watch!.observer, reckless: e.target.value === 'random' ? 'random' : e.target.value === 'reckless' } } })}>
+              <select className="kit-select" disabled={!host} value={o.watch.observer.reckless === 'random' ? 'random' : o.watch.observer.reckless ? 'reckless' : 'careful'} onChange={e => patch({ watch: { observer: { ...o.watch!.observer, reckless: e.target.value === 'random' ? 'random' : e.target.value === 'reckless' } } })}>
                 <option value="careful">Careful</option>
                 <option value="reckless">Reckless</option>
                 <option value="random">Random — hidden until the report</option>
@@ -176,7 +176,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
             </label>
             <label>
               What kind of night?
-              <select disabled={!host} value={o.difficulty ?? 'normal'} onChange={(e) => patch({ difficulty: e.target.value as NonNullable<RoomOptions['difficulty']> })}>
+              <select className="kit-select" disabled={!host} value={o.difficulty ?? 'normal'} onChange={(e) => patch({ difficulty: e.target.value as NonNullable<RoomOptions['difficulty']> })}>
                 <option value="calm">Calm — a few awkward races</option>
                 <option value="normal">Normal</option>
                 <option value="wild">Wild — mirages and late surprises</option>
@@ -196,7 +196,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
           <div className="setuprow">
             <label>
               Format
-              <select disabled={!host} value={o.cycle ? 'cycle' : 'general'} onChange={e => patch(e.target.value === 'cycle' ? { primary: undefined, cycle: defaultCycleOptions(), generationVersion: 5 as const, modes: { ...o.modes, pres: true } } : { primary: undefined, cycle: undefined, modes: { pres: true, sen: true, hou: true, ...(o.generationVersion !== undefined && o.generationVersion >= 3 ? { gov: true } : {}) } })}>
+              <select className="kit-select" disabled={!host} value={o.cycle ? 'cycle' : 'general'} onChange={e => patch(e.target.value === 'cycle' ? { primary: undefined, cycle: defaultCycleOptions(), generationVersion: 5 as const, modes: { ...o.modes, pres: true } } : { primary: undefined, cycle: undefined, modes: { pres: true, sen: true, hou: true, ...(o.generationVersion !== undefined && o.generationVersion >= 3 ? { gov: true } : {}) } })}>
                 <option value="general">General election night</option>
                 <option value="cycle" disabled={!(o.collectiveReports === true && (o.generationVersion ?? 1) >= 4)}>Full election cycle</option>
               </select>
@@ -213,7 +213,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
           <div className="setuprow">
             <label>
               Desk assistance
-              <select disabled={!host} value={o.assist} onChange={(e) => patch({ assist: e.target.value as RoomOptions['assist'] })}>
+              <select className="kit-select" disabled={!host} value={o.assist} onChange={(e) => patch({ assist: e.target.value as RoomOptions['assist'] })}>
                 <option value="rookie">Rookie — model with confidence %</option>
                 <option value="analyst">Analyst — projection, no confidence</option>
                 <option value="veteran">Veteran — raw numbers only</option>
@@ -222,7 +222,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
             {(o.generationVersion ?? 1) >= 4 && (
               <label>
                 Night difficulty
-                <select disabled={!host} value={o.difficulty ?? 'normal'} onChange={(e) => patch({ difficulty: e.target.value as NonNullable<RoomOptions['difficulty']> })}>
+                <select className="kit-select" disabled={!host} value={o.difficulty ?? 'normal'} onChange={(e) => patch({ difficulty: e.target.value as NonNullable<RoomOptions['difficulty']> })}>
                   <option value="calm">Calm — a few awkward races</option>
                   <option value="normal">Normal</option>
                   <option value="wild">Wild — mirages and late surprises</option>
@@ -233,7 +233,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
             )}
             <label>
               Minutes of counting per turn
-              <select disabled={!host} value={o.turnMinutes} onChange={(e) => patch({ turnMinutes: Number(e.target.value) })}>
+              <select className="kit-select" disabled={!host} value={o.turnMinutes} onChange={(e) => patch({ turnMinutes: Number(e.target.value) })}>
                 {[1, 2, 5, 10].map((m) => (
                   <option key={m} value={m}>
                     {m} min
@@ -243,7 +243,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
             </label>
             <label>
               Turn timer
-              <select disabled={!host} value={o.turnSeconds} onChange={(e) => patch({ turnSeconds: Number(e.target.value) })}>
+              <select className="kit-select" disabled={!host} value={o.turnSeconds} onChange={(e) => patch({ turnSeconds: Number(e.target.value) })}>
                 <option value={0}>Wait for everyone</option>
                 {[30, 60, 90, 120, 180].map((m) => (
                   <option key={m} value={m}>

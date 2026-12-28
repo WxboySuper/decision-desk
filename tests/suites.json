@@ -2,6 +2,7 @@
   "test": [
     "tsx tests/mp-race-list.test.tsx",
     "tsx tests/control-room-disabled-fields.test.ts",
+    "tsx tests/summary-light-theme.test.ts",
     "tsx tests/counting-v6.test.ts",
     "tsx tests/counting-v7.test.ts",
     "tsx tests/ultrawide-layout.test.ts",

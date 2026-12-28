@@ -221,7 +221,7 @@ export function SavesDialog({ game, onLoad, onClose, only }: { game: Game | null
   });
 
   return (
-    <AccessibleDialog className="modal" ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
+    <AccessibleDialog className="modal kit-theme" ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
       <div className="modalcard wide savemgr" onClick={(e) => e.stopPropagation()}>
         <div className="mhead">
           <h2 id={titleId}>{only === 'broadcast' ? 'Saved broadcasts' : game ? 'Save points' : 'Saves'}</h2>
@@ -263,7 +263,7 @@ export function SavesDialog({ game, onLoad, onClose, only }: { game: Game | null
           <input type="search" aria-label="Search saves" placeholder="Search name, seed or race…" value={search} onChange={(e) => setSearch(e.target.value)} />
           <label className="savesort">
             <span>Sort</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value as SaveSort)}>
+            <select className="kit-select" value={sort} onChange={(e) => setSort(e.target.value as SaveSort)}>
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
               <option value="name">Name</option>
@@ -273,7 +273,7 @@ export function SavesDialog({ game, onLoad, onClose, only }: { game: Game | null
           {signedIn && (
             <label className="savesort">
               <span>Where</span>
-              <select value={place} onChange={(e) => setPlace(e.target.value as PlaceFilter)}>
+              <select className="kit-select" value={place} onChange={(e) => setPlace(e.target.value as PlaceFilter)}>
                 <option value="all">Everywhere</option>
                 <option value="device">On this device</option>
                 <option value="account">In my account</option>

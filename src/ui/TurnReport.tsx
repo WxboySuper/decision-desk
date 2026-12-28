@@ -5,6 +5,7 @@ import { fmtClock, fmtCounted, partyColor } from './format';
 import { useUi } from './store';
 import { biggestDrops, TypeBadge } from './VoteFlow';
 import { buildElectionBulletin, type ElectionBulletin } from './election-bulletins';
+import { ReportCard } from './kit/components';
 
 /** Full-screen report shown between turns: what happened, then "continue" to the next turn. */
 export function TurnReportModal({ game, watermark, onContinue, onViewClosings }: { game: Game; watermark: number; onContinue: () => void; onViewClosings?: (bulletin: ElectionBulletin) => void }) {
@@ -82,20 +83,22 @@ export function TurnReportModal({ game, watermark, onContinue, onViewClosings }:
     );
 
   return (
-    <AccessibleDialog className={'modal turnmodal' + (mp ? ' mp-standard' : '')} ariaLabelledBy={titleId} onClose={onContinue} initialFocusRef={continueButton}>
-      <div className="modalcard wide">
-        <div className="mhead">
-          <div>
-            <span className="kindtag">Turn recap</span>
-            <h2 id={titleId}>
-              Turn {r.turn} complete{' '}
-              <span className="muted small">
-                {fmtClock(r.fromT, year)} → {fmtClock(r.toT, year)}
-                {r.skipped > 0 ? ` · skipped ${Math.round(r.skipped)} quiet min` : ''}
-              </span>
-            </h2>
-          </div>
-        </div>
+    <AccessibleDialog className={'modal turnmodal kit-theme' + (mp ? ' mp-standard' : '')} ariaLabelledBy={titleId} onClose={onContinue} initialFocusRef={continueButton}>
+      <ReportCard className="wide" titleId={titleId} kicker="Turn recap" title={<>
+        Turn {r.turn} complete{' '}
+        <span className="muted small">
+          {fmtClock(r.fromT, year)} → {fmtClock(r.toT, year)}
+          {r.skipped > 0 ? ` · skipped ${Math.round(r.skipped)} quiet min` : ''}
+        </span>
+      </>}
+        footer={<>
+          <span className="muted small" style={{ marginRight: 'auto' }}>
+            {mp ? 'The next turn timer is already running. ' : ''}Press Enter to continue · {fmtCounted(counted)} of all expected votes counted
+          </span>
+          <button type="button" className="btn primary" ref={continueButton} onClick={onContinue}>
+            Continue to turn {r.turn + 1} ▶
+          </button>
+        </>}>
 
         {!!recap.closingBulletin?.closings.length && <section className="poll-closing-recap"><div><b>Polls closed this turn</b><p>{recap.closingBulletin.closings.map(state => state.stateName).join(', ')}.</p></div>{onViewClosings && <button className="btn" onClick={() => onViewClosings(recap.closingBulletin!)}>View poll-closing graphic</button>}</section>}
         <div className="trgrid">
@@ -247,15 +250,7 @@ export function TurnReportModal({ game, watermark, onContinue, onViewClosings }:
           </section>
         )}
 
-        <div className="mfoot">
-          <span className="muted small" style={{ marginRight: 'auto' }}>
-            {mp ? 'The next turn timer is already running. ' : ''}Press Enter to continue · {fmtCounted(counted)} of all expected votes counted
-          </span>
-          <button type="button" className="btn primary" ref={continueButton} onClick={onContinue}>
-            Continue to turn {r.turn + 1} ▶
-          </button>
-        </div>
-      </div>
+      </ReportCard>
     </AccessibleDialog>
   );
 }

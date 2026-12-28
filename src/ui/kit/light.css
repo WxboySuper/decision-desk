@@ -1,0 +1,78 @@
+/* Light token set for the screens outside the desks (PR 6, docs/ui-standard.md): the start screen, the tutorial and
+   How to play, the dialogs, the turn and night reports, the save manager, the update banner and the lobby dropdowns.
+   A screen root carries .kit-theme, and only those roots take this set. The dark set in studio-command.css stays the
+   default, so the same components read dark in dark theme. The values match .mp-standard and the control room's
+   light set. On-air graphics never carry .kit-theme, so they keep the dark set in both themes. */
+
+:root[data-theme="light"] body .kit-theme {
+  --sc-canvas: #EEF2F6;
+  --sc-surface: #FFFFFF;
+  --sc-surface-raised: #F4F7FA;
+  --sc-glass: rgba(15, 23, 42, .04);
+  --sc-glass-strong: rgba(15, 23, 42, .08);
+  --sc-glass-border: rgba(15, 23, 42, .14);
+  --sc-line: #D5DDE7;
+  --sc-line-strong: #B7C3D2;
+  --sc-text: #0F172A;
+  --sc-text-secondary: #475569;
+  --sc-text-muted: #56657A;
+  --sc-blue: #1D4ED8;
+  --sc-red: #B91C1C;
+  --sc-violet: #6D28D9;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #0891B2;
+  --sc-good: #047857;
+  --sc-warn: #92400E;
+  --sc-bad: #B91C1C;
+  --sc-blue-text: #1D4ED8;
+  --sc-red-text: #B91C1C;
+  --sc-violet-text: #6D28D9;
+  --sc-gold-text: #7C2D12;
+  --sc-cyan-text: #075060;
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #FFFFFF;
+  --sc-ink-on-gold: #0F172A;
+  --sc-ink-on-cyan: #0F172A;
+  color-scheme: light;
+}
+
+/* Disabled controls in the light set keep a readable grey (4.5:1), not a faded blue or dark (PR 6 contrast check). */
+:root[data-theme="light"] body #root .kit-theme :is(button, select, input):disabled {
+  opacity: 1;
+  color: var(--sc-text-muted);
+  background: var(--sc-surface-raised);
+  background-image: none;
+  border-color: var(--sc-line);
+}
+
+
+/* Primary buttons in the light set use one solid blue with white text (6.7:1), not a gradient the contrast check
+   cannot read. The gradient stays in dark theme. */
+:root[data-theme="light"] body #root .kit-theme .btn.primary:not(:disabled) {
+  background: var(--sc-blue);
+  background-image: none;
+  border-color: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+}
+
+/* Small-state rail chips on the tutorial map (VT, NH, MA ...) read as a light box with dark text and a dark outline,
+   and their leader lines stay visible on the light map. Too-close states keep their own ink. Dark theme is unchanged. */
+:root[data-theme="light"] body #root .kit-theme .geomap g[data-state] > rect {
+  fill: #FFFFFF !important;
+  stroke: #0F172A !important;
+}
+:root[data-theme="light"] body #root .kit-theme .geomap g[data-state] > line {
+  stroke: #334155 !important;
+}
+:root[data-theme="light"] body #root .kit-theme .geomap g[data-state]:not([data-desk-status="too-close"]) > text.map-state-label {
+  stroke: none !important;
+}
+
+/* A state on the pale highlight fill (rgb(128,196,236), the selected or focused tutorial state) takes the dark ink in
+   both themes. White text there reads 1.77:1. Matched on the path fill attribute; other states are untouched.
+   Scoped to .kit-theme. */
+:root[data-theme] body #root .kit-theme g[data-state]:has(> path[fill="rgb(128,196,236)"]):not([data-desk-status="too-close"]) > text.map-state-label {
+  fill: #0F172A !important;
+  stroke: none !important;
+}

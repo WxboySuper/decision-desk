@@ -25,7 +25,7 @@ export function LegalGate({ children }: { children: ReactNode }) {
   const [checked, setChecked] = useState(false);
   if (accepted) return <>{children}</>;
   return (
-    <div className="modal legal-gate" role="dialog" aria-modal="true" aria-labelledby="legal-gate-title" style={{ zIndex: 1000 }}>
+    <div className="modal legal-gate kit-theme" role="dialog" aria-modal="true" aria-labelledby="legal-gate-title" style={{ zIndex: 1000 }}>
       <div className="modalcard" style={{ maxWidth: 520 }}>
         <h2 id="legal-gate-title">Welcome to Decision Desk</h2>
         <p>Decision Desk is a free election-night game with fictional candidates. Before you play, please review how it works and what it stores.</p>

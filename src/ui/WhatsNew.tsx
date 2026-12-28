@@ -5,7 +5,7 @@ import { WHATS_NEW } from './whats-new';
 export function WhatsNewDialog({ onClose }: { onClose: () => void }) {
   const titleId = useId();
   return (
-    <AccessibleDialog className="modal" ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
+    <AccessibleDialog className="modal kit-theme" ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
       <div className="modalcard" onClick={(e) => e.stopPropagation()}>
         <div className="mhead"><h2 id={titleId}>What&apos;s new</h2></div>
         {WHATS_NEW.map((group) => (

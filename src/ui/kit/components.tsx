@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, KeyboardEvent, ReactNode, Ref } from 'react';
+import type { ButtonHTMLAttributes, KeyboardEvent, MouseEvent, ReactNode, Ref } from 'react';
 
 /** Top bar with three slots: start (brand), middle (tabs or status), end (actions). */
 export function AppTopBar({ label, start, middle, end, className = '', headerRef, hidden = false }: {
@@ -66,6 +66,29 @@ export type KitButtonVariant = 'default' | 'primary' | 'ghost' | 'danger' | 'cal
 export function KitButton({ variant = 'default', className = '', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: KitButtonVariant }) {
   const variantClass = variant === 'default' ? '' : ` kit-btn-${variant}`;
   return <button type="button" {...rest} className={`kit-btn${variantClass} ${className}`.trim()} />;
+}
+
+/**
+ * The one container for turn recaps, the night report and the shared reports. The header carries a kicker, the title,
+ * an optional subtitle and a close control; the body scrolls with the card; the footer holds the status line and the
+ * actions and stays pinned to the bottom. The content inside stays with each report.
+ */
+export function ReportCard({ kicker, title, titleId, subtitle, close, footer, className = '', onClick, children }: {
+  kicker?: ReactNode; title: ReactNode; titleId: string; subtitle?: ReactNode; close?: ReactNode; footer?: ReactNode;
+  className?: string; onClick?: (event: MouseEvent<HTMLElement>) => void; children: ReactNode;
+}) {
+  return <section className={`modalcard kit-report ${className}`.trim()} onClick={onClick}>
+    <header className="kit-report-head">
+      <div className="kit-report-titles">
+        {kicker && <span className="kit-report-kicker">{kicker}</span>}
+        <h2 id={titleId}>{title}</h2>
+        {subtitle && <p className="kit-report-sub">{subtitle}</p>}
+      </div>
+      {close}
+    </header>
+    <div className="kit-report-body">{children}</div>
+    {footer && <footer className="kit-report-foot">{footer}</footer>}
+  </section>;
 }
 
 /** Bottom dock for the call buttons. The race's call controls go inside; the body takes the remaining width. */

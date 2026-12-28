@@ -45,6 +45,6 @@ export function ShortcutHelp({ rows }: { rows: ShortcutRows }) {
   }, []);
   return <>
     <button type="button" className="btn ghost" title="Keyboard shortcuts (?)" onClick={() => setOpen(true)}>Keyboard shortcuts</button>
-    <ShortcutCheatSheet open={open} onClose={() => setOpen(false)} rows={rows} />
+    <div className="kit-theme" style={{ display: 'contents' }}><ShortcutCheatSheet open={open} onClose={() => setOpen(false)} rows={rows} /></div>
   </>;
 }

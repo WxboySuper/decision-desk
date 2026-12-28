@@ -90,7 +90,7 @@ export function Tutorial({ onExit, returningToGame = false }: { onExit: () => vo
   ];
 
   return <Ctx.Provider value={ctx}>
-    <div className="tutorial">
+    <div className="tutorial kit-theme">
       <header className="tutorial-header">
         <div className="tutorial-brand"><DeskMark className="desk-mark-tutorial" /><div><b>DECISION DESK</b><small>LEARN BY PLAYING</small></div></div>
         <div className="tutorial-clock"><b>{clock.time}</b><small>ET · Practice turn {game.turn}</small></div>
