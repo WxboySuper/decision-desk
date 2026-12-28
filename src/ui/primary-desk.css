@@ -382,7 +382,7 @@
 .primary-desk .primary-delegates > header p { color: var(--sc-text-secondary); margin: 0; }
 .primary-desk .primary-delegate-board {
   width: 100%;
-  max-width: 1040px;
+  max-width: none;
   margin: 0 0 24px;
   background: var(--sc-surface);
   color: var(--sc-text);
