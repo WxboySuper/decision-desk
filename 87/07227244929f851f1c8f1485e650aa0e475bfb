@@ -1,0 +1,19 @@
+src/ui/election-desk.css
+  s_dcb0e2f976f60d::t_a802622016ada9 454-535
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8707227244929f851f1c8f1485e650aa0e475bfb",
+  "prompts": {},
+  "sessions": {
+    "s_dcb0e2f976f60d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "119b51ae-9804-4690-88b4-a43733c13488",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
