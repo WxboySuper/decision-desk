@@ -105,6 +105,7 @@
     "tsx tests/watch-room.test.mjs",
     "tsx tests/spectator-room.test.mjs",
     "tsx tests/spectator-ui.test.tsx",
+    "tsx tests/spectator-client.test.ts",
     "tsx tests/watch-client.test.ts",
     "tsx tests/watch-clock.test.ts",
     "tsx tests/observer-runto.test.ts",
