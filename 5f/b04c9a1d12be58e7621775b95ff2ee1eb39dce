@@ -1,0 +1,59 @@
+src/ui/mp/SharedTurnReport.tsx
+  s_efd9346555a8d9::t_e7dc6607d47232 59
+  s_efd9346555a8d9::t_b6ee6ae6385ec7 11,66,71
+src/ui/kit/components.tsx
+  s_efd9346555a8d9::t_08eee71bd699b4 1
+  s_efd9346555a8d9::t_68b5954ba47c91 71-93
+src/ui/kit/light.css
+  s_efd9346555a8d9::t_07f81042f6cca4 1-38
+src/main.tsx
+  s_efd9346555a8d9::t_7d869b41e01180 58-59
+src/ui/Report.tsx
+  s_efd9346555a8d9::t_93a0b7770037a3 127
+  s_efd9346555a8d9::t_938144814783ad 7
+  s_efd9346555a8d9::t_5e3c455a75909e 37-47
+src/ui/TurnReport.tsx
+  s_efd9346555a8d9::t_a5a7909cdf5e9d 253
+  s_efd9346555a8d9::t_cfe63534d8f77d 8
+  s_efd9346555a8d9::t_5a4bc986f1c26f 86-101
+src/ui/LegacyTutorial.tsx
+  s_efd9346555a8d9::t_d63d1313bc5704 352
+src/ui/LegalGate.tsx
+  s_efd9346555a8d9::t_40746bd69853da 28
+src/ui/PrimaryDesk.tsx
+  s_efd9346555a8d9::t_df68117cbf2dde 1-2,54,69
+src/ui/SavesDialog.tsx
+  s_efd9346555a8d9::t_aa187fcf885a33 224,266,276
+src/ui/Setup.tsx
+  s_efd9346555a8d9::t_5bc1ac946894d4 203,267
+src/ui/ShortcutHelp.tsx
+  s_efd9346555a8d9::t_9d0f39631ffced 48
+src/ui/Tutorial.tsx
+  s_efd9346555a8d9::t_5acfa363d1a259 93
+src/ui/UpdateBanner.tsx
+  s_efd9346555a8d9::t_55500310c12ff1 37
+src/ui/WhatsNew.tsx
+  s_efd9346555a8d9::t_3ce5d16a8444f3 8
+src/ui/kit/kit.css
+  s_efd9346555a8d9::t_c4ff6b72521028 152-264
+src/ui/mp/Lobby.tsx
+  s_efd9346555a8d9::t_852994c4118f09 146,171,179,199,216,225,236,246
+tests/summary-light-theme.test.ts
+  s_efd9346555a8d9::t_982a0ade138f0e 42-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5fb04c9a1d12be58e7621775b95ff2ee1eb39dce",
+  "prompts": {},
+  "sessions": {
+    "s_efd9346555a8d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d0d7fec-5258-452f-8e02-243d42f41d9f",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
