@@ -10,7 +10,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 - Changed: the broadcaster control room uses the standard look in light and dark themes, with the theme toggle in the top bar. On-air program graphics are unchanged and stay dark. Every control, shortcut and label is still there. (#187)
-- Changed: the observer watch desk top bar, Explore and race detail follow the light theme, and the race list matches the desk. The on-air board, ticker and chyron are unchanged. The brand subtitle and race-list select labels are no longer cut off at 900 px. (#187)
+- Changed: the observer watch desk top bar, Explore and race detail follow the light theme, and the race list uses the desk's pill chips, buttons and selects. The on-air board, ticker and chyron are unchanged. The brand subtitle and race-list select labels are no longer cut off at 900 px. (#187)
 - Changed: the House districts view bar uses the standard pill tabs for National, State and District view and Map, Tiles and Semicircle, in light and dark themes. (#187)
 - Changed: the primary Delegates view fills the window width instead of leaving a blank right third at 1440 px. (#187)
 
