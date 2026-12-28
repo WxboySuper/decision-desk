@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_718fdd871c3d43::t_7e297c559f07da 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "81669fa56896899701ae928e9edea7e9f919cd9f",
+  "prompts": {},
+  "sessions": {
+    "s_718fdd871c3d43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "61bb8549-6eec-4104-8d2a-ab55a2016a6c",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
