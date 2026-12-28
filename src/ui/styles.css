@@ -407,26 +407,4 @@ button.alert:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 .trdrops { margin-top: 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
 .trdrops h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
 
-/* ---------- multiplayer turn status strip ---------- */
-.turnstatus { --panel2: #1b2230; --line: #263041; --line2: #3a465c; --fg: #e8edf5; --muted: #a1adbf; --muted2: #8997aa; --good: #34d399; --bad: #f87171; --accent: #facc15; padding: 8px 14px 9px; border-bottom: 1px solid var(--line); background: #0f1626; color: var(--fg); color-scheme: dark; }
-.turnstatus .tsrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.tsturn { color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
-.tschips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
-.pchip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 11px 3px 8px; font-size: 13px; font-weight: 600; border: 1px solid var(--line2); background: var(--panel2); }
-.pchip i { font-style: normal; width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; }
-.pchip em { font-style: normal; font-weight: 500; font-size: 11px; color: var(--muted); }
-.pchip.locked { border-color: #1f6f52; background: #0e2a21; }
-.pchip.locked i { background: var(--good); color: #052e1d; }
-.pchip.thinking i { background: #3a2a0a; color: var(--accent); }
-.pchip.offline { border-color: #7f2a2a; background: #2a1414; color: #fca5a5; }
-.pchip.offline i { background: var(--bad); color: #2b0a0a; }
-.tscount { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
-.tstimer { color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; font-size: 15px; }
-.tsmsg { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
-.tsmsg span { color: var(--muted); }
-.ts-wait { box-shadow: inset 4px 0 0 var(--accent); }
-.ts-ok { box-shadow: inset 4px 0 0 var(--good); }
-.ts-ok .tsmsg b { color: var(--good); }
-.ts-bad { box-shadow: inset 4px 0 0 var(--bad); background: #1a1119; }
-.ts-bad .tsmsg b { color: #fca5a5; }
-.ts-done { box-shadow: inset 4px 0 0 var(--muted2); }
+

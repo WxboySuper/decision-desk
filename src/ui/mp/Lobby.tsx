@@ -39,7 +39,7 @@ export function MpEntry({ initialCode, onClient, onBack }: { initialCode?: strin
   };
 
   return (
-    <div className="setup">
+    <div className="setup mp-standard">
       <div className="setupcard">
         <div className="setuphead">
           <DeskMark className="desk-mark-lobby" />
@@ -93,7 +93,7 @@ export function Lobby({ client, onLeave }: { client: MpClient; onLeave: () => vo
   const anyMode = o.modes.pres || o.modes.sen || o.modes.hou || o.modes.gov;
 
   return (
-    <div className="setup">
+    <div className="setup mp-standard">
       <div className="setupcard">
         <div className="setuphead">
           <DeskMark className="desk-mark-lobby" />
