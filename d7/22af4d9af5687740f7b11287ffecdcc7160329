@@ -1,0 +1,21 @@
+src/ui/Report.tsx
+  s_6ce56a28c30103::t_358d300457d0ee 10
+src/ui/App.tsx
+  s_6ce56a28c30103::t_a0593d33c8e1a7 324
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d722af4d9af5687740f7b11287ffecdcc7160329",
+  "prompts": {},
+  "sessions": {
+    "s_6ce56a28c30103": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "608cd1dc-8827-4a41-9469-003e92db7e23",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
