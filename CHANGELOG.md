@@ -10,6 +10,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 ## Unreleased
 
 - Fixed: a spectator who joins a multiplayer room sees the game when the host starts it, instead of staying on the lobby screen with "Join the room first". (#191)
+- Changed: multiplayer desks show the race list beside the board for host, guest and spectator, as in solo. Picking a row puts that race on the board. Rows show only calls that have been revealed. (#189)
+- Fixed: the disabled scenario seed, station name and dropdowns in the control room's Prep view are readable in light mode, and the disabled "Pin graphic" and "Add to loop" buttons are readable in both themes. (#190)
 - Changed: multiplayer screens follow the light theme: the join screen, room lobbies, crew invite and join pages, the turn strip, the turn recap, the shared turn report and the Night report. Notices and the "Waiting for …" line are readable in both themes. Single-player screens are unchanged. (#188)
 - Changed: the broadcaster control room uses the standard look in light and dark themes, with the theme toggle in the top bar. On-air program graphics are unchanged and stay dark. Every control, shortcut and label is still there. (#187)
 - Changed: the observer watch desk top bar, Explore and race detail follow the light theme, and the race list uses the desk's pill chips, buttons and selects. The on-air board, ticker and chyron are unchanged. The brand subtitle and race-list select labels are no longer cut off at 900 px. (#187)

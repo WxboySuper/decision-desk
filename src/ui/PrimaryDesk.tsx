@@ -95,7 +95,7 @@ export function PrimaryDesk({ game, onNew, mp = null, onLoadSave, cycle, onSeaso
   // The same race list as the general election's live board, in the same place.
   const [sidebarSide, setSidebarSideState] = useState<SidebarSide>(() => readSidebarSide());
   const setSidebarSide = useCallback((side: SidebarSide) => { setSidebarSideState(side); saveSidebarSide(side); }, []);
-  const liveSidebar = !mp && sidebarSide !== 'off' ? sidebarSide : null;
+  const liveSidebar = sidebarSide !== 'off' ? sidebarSide : null;
   const stationName = game.scenario.observer?.station.name ?? game.scenario.network;
   const [airing, setAiring] = useState<Projection[]>([]);
   const clearProjection = useCallback(() => setProjection(null), []);
@@ -233,8 +233,8 @@ export function PrimaryDesk({ game, onNew, mp = null, onLoadSave, cycle, onSeaso
       case 'national': select(null); return;
       case 'counties': select(selected && view === 'live' ? null : lastRace.current); return;
       case 'follow': { const next = nextPrimaryToWatch(game, mp?.staged, filterParty); if (next) select(next.id); return; }
-      case 'sidebar': if (!mp) { setSidebarSide(liveSidebar ? 'off' : 'right'); setView('live'); } return;
-      case 'search': if (!mp) { setSidebarSide(liveSidebar ?? 'right'); setView('live'); setTimeout(focusSearch); } return;
+      case 'sidebar': setSidebarSide(liveSidebar ? 'off' : 'right'); setView('live'); return;
+      case 'search': setSidebarSide(liveSidebar ?? 'right'); setView('live'); setTimeout(focusSearch); return;
       case 'star': if (contest) game.toggleStar(contest.id); return;
     }
   };
