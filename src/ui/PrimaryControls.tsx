@@ -13,7 +13,7 @@ export function PrimaryToolbar({ game, selected, select, mp, party, raceList, sh
   return <div className="kit-tabbar primary-toolbar">
     <KitButton aria-pressed={!selected} onClick={()=>select(null)}>National map</KitButton>
     {!raceList && <label><span>On the board</span><select value={selected??''} onChange={e=>select(e.target.value||null)}><option value="">All states</option>{[...new Set(game.contests.map(c=>c.primary!.date))].sort().map(day=><optgroup key={day} label={primaryDate(day)}>{game.contests.filter(c=>c.primary!.date===day&&inParty(c,party)).sort((x,y)=>x.closeT-y.closeT||Number(!!x.primary!.downBallot)-Number(!!y.primary!.downBallot)||x.title.localeCompare(y.title)).map(c=><option key={c.id} value={c.id}>{c.title}{c.pctIn===1?' ✓':''}</option>)}</optgroup>)}</select></label>}
-    {!raceList && !mp && showRaceList && <KitButton variant="ghost" onClick={showRaceList}>Race list</KitButton>}
+    {!raceList && showRaceList &&<KitButton variant="ghost" onClick={showRaceList}>Race list</KitButton>}
     {next && next.id!==selected && <KitButton variant="ghost" onClick={()=>select(next.id)}>Follow {next.stateName} →</KitButton>}
     {!!mp?.staged.size && <details className="primary-staged-review"><summary>{mp.staged.size} staged call{mp.staged.size===1?'':'s'}</summary><div><p>Private until everyone locks in.</p>{[...mp.staged].map(([id,index])=><KitButton key={id} onClick={()=>select(id)}>{game.byId.get(id)?.stateName} · {game.byId.get(id)?.cands[index].name}</KitButton>)}</div></details>}
     <span>Double-click a state for counties</span>
