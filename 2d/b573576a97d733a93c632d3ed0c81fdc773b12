@@ -1,0 +1,19 @@
+tests/desktop-banner-strip.test.ts
+  s_48329d2dda3cd5::t_2c4c83929202a4 12-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2db573576a97d733a93c632d3ed0c81fdc773b12",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
