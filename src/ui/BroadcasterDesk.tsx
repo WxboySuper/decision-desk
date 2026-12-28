@@ -2028,6 +2028,7 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
           <nav className="observer-mode bcr-views" aria-label="View">
             {viewChoices.length > 1 && viewChoices.map(v => <button key={v.id} type="button" aria-pressed={view === v.id} className={view === v.id ? 'on' : ''} onClick={() => setView(v.id)} title={v.hint}>{link && role === 'producer' && v.id === 'director' ? 'Stories' : v.label}{' '}{role === 'director' && v.id === 'director' && unreadPitchCount > 0 && <><span className="bcr-unread-badge is-unread" aria-label={`${unreadPitchCount} new pitches`}>{unreadPitchCount} new</span>{' '}</>}<KeyBadge combo={keymap[v.shortcut]} /></button>)}
           </nav>
+          <ThemeToggle />
           <Popover label="Control room settings" trigger="⋯">
             {close => <>
               {runsClock && <>
@@ -2049,7 +2050,6 @@ export function BroadcasterDesk({ game, onNew, initialView, initialState, link, 
               <label>Ultrawide<select value={ultrawide.setting} onChange={e => ultrawide.set(e.target.value as typeof ultrawide.setting)}>
                 <option value="auto">Auto{ultrawide.detected ? ' (on)' : ''}</option><option value="on">On</option><option value="off">Off</option>
               </select></label>
-              <ThemeToggle />
               <details><summary>Sound</summary>
                 <label className="bcr-sound"><input type="checkbox" checked={musicOn} onChange={e => { setMusicOn(e.target.checked); observerScore.setMusicMuted(!e.target.checked); }} /> Built-in music</label>
                 <label className="bcr-sound"><input type="checkbox" checked={soundsOn} onChange={e => { setSoundsOn(e.target.checked); observerScore.setSfxMuted(!e.target.checked); }} /> Sound effects</label>
