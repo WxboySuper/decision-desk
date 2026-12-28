@@ -1,0 +1,19 @@
+src/ui/bcr-prep-view.css
+  s_6ce56a28c30103::t_067fc12e44ce53 10-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e31b611b62ca3c4afa3bc20d9d4e737d9d566c0d",
+  "prompts": {},
+  "sessions": {
+    "s_6ce56a28c30103": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "608cd1dc-8827-4a41-9469-003e92db7e23",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
