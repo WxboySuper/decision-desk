@@ -1,0 +1,21 @@
+tests/mp-race-list.test.tsx
+  s_6ce56a28c30103::t_ae85f003e37f0d 1-68
+tests/suites.json
+  s_6ce56a28c30103::t_c9a826c68e0dd9 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2b4d34c2b199b46890db31049551912b4206afd2",
+  "prompts": {},
+  "sessions": {
+    "s_6ce56a28c30103": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "608cd1dc-8827-4a41-9469-003e92db7e23",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
