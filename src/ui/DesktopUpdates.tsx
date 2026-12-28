@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { buildInfo } from './build-info';
 import { hasTauriShell, getDesktopFullscreen, setDesktopFullscreen, subscribeDesktopFullscreen } from './desktop';
 import {
@@ -128,6 +128,25 @@ export function DesktopUpdates() {
     }
   };
 
+  // Outside a broadcast the banner is a strip of its own: publish its height so the page can make room for it.
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const strip = supported && !output && !broadcast && status.kind === 'available' && dismissed !== status.version && !open;
+  useLayoutEffect(() => {
+    const banner = bannerRef.current;
+    if (!strip || !banner) return;
+    const root = document.documentElement;
+    const apply = () => root.style.setProperty('--du-strip', `${banner.offsetHeight}px`);
+    apply();
+    root.classList.add('du-strip-open');
+    const observer = new ResizeObserver(apply);
+    observer.observe(banner);
+    return () => {
+      observer.disconnect();
+      root.classList.remove('du-strip-open');
+      root.style.removeProperty('--du-strip');
+    };
+  }, [strip]);
+
   const later = (version: string) => {
     setDismissed(version);
     setOpen(false);
@@ -142,7 +161,7 @@ export function DesktopUpdates() {
   return (
     <div className={'du-root' + (broadcast ? ' du-on-air' : ' kit-theme')}>
       {showBanner && (
-        <div className={'du-banner' + (broadcast ? ' du-banner-on-air' : '')} role="status">
+        <div ref={bannerRef} className={'du-banner' + (broadcast ? ' du-banner-on-air' : '')} role="status">
           <span>
             <b>Desktop update available.</b> Version {status.version} is on the {channelLabel} channel.
           </span>

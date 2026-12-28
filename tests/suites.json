@@ -1,5 +1,6 @@
 {
   "test": [
+    "tsx tests/desktop-banner-strip.test.ts",
     "tsx tests/whats-new-dialog.test.ts",
     "tsx tests/mp-race-list.test.tsx",
     "tsx tests/control-room-disabled-fields.test.ts",
