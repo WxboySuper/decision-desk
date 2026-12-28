@@ -63,7 +63,7 @@ ok(rejoined.includes('Riley South') && rejoined.includes('First Desk + Second De
 const live = renderToStaticMarkup(<PrimaryDesk game={game} onNew={noop} mp={{ ...mp, sharedReportAutoplay: true }}/>);
 ok(live.includes('state-call-animation-layer') && live.includes('First Desk + Second Desk'), 'a newly resolved shared report starts the projection reel');
 const ready = renderToStaticMarkup(<PrimaryDesk game={game} onNew={noop} mp={{ ...mp, report: { turn: 1, ready: ['a'] } }}/>);
-ok(ready.includes('disabled="">Ready — waiting for others'), 'a player who finished the report waits for the rest of the room');
+ok(/disabled=""[^>]*>Ready — waiting for others/.test(ready), 'a player who finished the report waits for the rest of the room');
 
 const recapGame = new Game(generateScenario({ seed: 'primary-ui-recap', network: 'First Desk', modes: { pres: true, sen: false, hou: false }, assist: 'rookie', playMode: 'turn', primary: { version: 1, party: 'R', candidates: names } }));
 const recapBefore = captureTurnRecapStart(recapGame);
