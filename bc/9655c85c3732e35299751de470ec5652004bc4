@@ -1,0 +1,53 @@
+CHANGELOG.md
+  s_a8df8914a2d6f8::t_1539cd22a2f4b2 13
+src/ui/App.tsx
+  s_e21f514b158b36::t_be6bcf9c954476 79,324,347
+src/ui/BroadcastRoom.tsx
+  s_e21f514b158b36::t_d39b768e1195a9 101
+src/ui/Report.tsx
+  s_e21f514b158b36::t_509aad9f6fd0a0 10,36
+src/ui/TurnReport.tsx
+  s_e21f514b158b36::t_cba23f1b12fdcc 85
+src/ui/mp/Lobby.tsx
+  s_e21f514b158b36::t_4d9cf50de39f6d 42,96
+src/ui/mp/SharedTurnReport.tsx
+  s_e21f514b158b36::t_adf4e9b7c3bfe2 58
+src/ui/mp/TurnStatus.tsx
+  s_e21f514b158b36::t_ee0a9abe116267 66,100
+src/ui/mp/mp-standard.css
+  s_48329d2dda3cd5::t_3bc756949e4f40 1-112
+src/ui/styles.css
+  s_e21f514b158b36::t_3544d241752d9f 410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bc9655c85c3732e35299751de470ec5652004bc4",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_a8df8914a2d6f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9ccaf03-84ee-4508-a2c1-90ac0fec69ff",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_e21f514b158b36": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d63efe94cffeUKHGo6LKwzDwrc",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
