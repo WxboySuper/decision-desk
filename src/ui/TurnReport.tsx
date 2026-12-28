@@ -82,7 +82,7 @@ export function TurnReportModal({ game, watermark, onContinue, onViewClosings }:
     );
 
   return (
-    <AccessibleDialog className="modal turnmodal" ariaLabelledBy={titleId} onClose={onContinue} initialFocusRef={continueButton}>
+    <AccessibleDialog className={'modal turnmodal' + (mp ? ' mp-standard' : '')} ariaLabelledBy={titleId} onClose={onContinue} initialFocusRef={continueButton}>
       <div className="modalcard wide">
         <div className="mhead">
           <div>
