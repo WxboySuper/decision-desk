@@ -1,0 +1,113 @@
+/* Shared Decision Desk pieces. Tokens only: every colour and radius comes from the --sc-* set in
+   src/ui/studio-command.css, so a light token set can restyle these pieces later without touching components. */
+
+.kit-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 20px;
+  background: var(--sc-surface);
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+.kit-topbar-start,
+.kit-topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.kit-topbar-middle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.kit-topbar-end { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+
+.kit-panel {
+  background: var(--sc-glass);
+  border: 1px solid var(--sc-glass-border);
+  border-radius: var(--sc-radius-card);
+  color: var(--sc-text);
+  padding: 16px;
+  min-width: 0;
+}
+.kit-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.kit-panel-title {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-size: 20px;
+  margin: 0;
+}
+
+.kit-pill-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line);
+  border-radius: 999px;
+}
+.kit-pill-tab {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sc-text-secondary);
+  font: 600 14px/1 var(--sc-font-ui);
+  padding: 9px 16px;
+  cursor: pointer;
+}
+.kit-pill-tab[aria-selected='true'] {
+  background: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
+}
+.kit-pill-tab:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+.kit-pill-tab-count { margin-left: 6px; color: var(--sc-text-muted); font-variant-numeric: tabular-nums; }
+.kit-pill-tab[aria-selected='true'] .kit-pill-tab-count { color: var(--sc-ink-on-blue); opacity: 0.85; }
+
+.kit-btn {
+  appearance: none;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-surface-raised);
+  color: var(--sc-text);
+  font: 600 14px/1.2 var(--sc-font-ui);
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.kit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.kit-btn:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
+.kit-btn-primary { background: var(--sc-blue); border-color: var(--sc-blue); color: var(--sc-ink-on-blue); }
+.kit-btn-ghost { background: transparent; border-color: transparent; color: var(--sc-text-secondary); }
+.kit-btn-danger { background: var(--sc-red); border-color: var(--sc-red); color: var(--sc-ink-on-red); }
+.kit-btn-call { background: var(--sc-surface); border-width: 2px; color: var(--sc-text); }
+
+.kit-call-dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--sc-surface);
+  border-top: 1px solid var(--sc-line);
+  color: var(--sc-text);
+}
+.kit-call-dock-label {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--sc-text-muted);
+  margin-right: auto;
+}
