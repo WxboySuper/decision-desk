@@ -1,0 +1,21 @@
+src/ui/bcr-graphics-library.css
+  s_3dae3a49e14c42::t_90999d52c82816 43-45
+src/ui/bcr-inbox.css
+  s_3dae3a49e14c42::t_6a0b8cc821db55 23-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5be60e5033f455973d94cb846234adf2a23445b",
+  "prompts": {},
+  "sessions": {
+    "s_3dae3a49e14c42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cffea4c-3793-437d-9551-fd7b17ca8ab6",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
