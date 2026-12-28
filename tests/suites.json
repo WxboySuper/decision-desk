@@ -1,5 +1,6 @@
 {
   "test": [
+    "tsx tests/mp-race-list.test.tsx",
     "tsx tests/counting-v6.test.ts",
     "tsx tests/counting-v7.test.ts",
     "tsx tests/ultrawide-layout.test.ts",
