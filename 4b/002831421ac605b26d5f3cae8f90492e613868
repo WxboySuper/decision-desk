@@ -1,0 +1,19 @@
+src/ui/election-desk.css
+  s_48329d2dda3cd5::t_373af6a0740015 104,386,389
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4b002831421ac605b26d5f3cae8f90492e613868",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
