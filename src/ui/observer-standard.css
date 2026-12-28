@@ -165,3 +165,14 @@ html[data-theme="light"] #root .observer-explore-body .live-row-label.on { borde
   border-radius: 999px;
 }
 
+
+/* Short windows: the Explore body scrolls instead of squeezing the board and race list. The board and list panel
+   keeps a height of at least 660px, so the race list scrolls inside it and still shows several rows (the filters take about 280px of it).
+   Both themes. Explore only; the playing desk and the on-air graphics are not in this rule. */
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body {
+  overflow-y: auto;
+}
+#root .observer-app:not(.bcr-frame):not(.bcr-cycle-frame) .observer-explore-body > .explore-live {
+  flex: 0 0 auto;
+  height: max(660px, calc(100vh - 250px));
+}
