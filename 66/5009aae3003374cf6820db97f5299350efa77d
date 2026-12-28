@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_48329d2dda3cd5::t_857042ad7b12fc 13
+src/ui/bcr-prep-view.css
+  s_48329d2dda3cd5::t_2a7504bacad3e4 10-14
+tests/control-room-disabled-fields.test.ts
+  s_48329d2dda3cd5::t_e07566d7c012cf 1-17
+tests/suites.json
+  s_48329d2dda3cd5::t_3ab96e4488b21c 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "665009aae3003374cf6820db97f5299350efa77d",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
