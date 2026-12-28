@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_a8df8914a2d6f8::t_81c5552ec4747f 12
+src/ui/county-card.ts
+  s_62541c3b084dca::t_b1ca7e2ed3fe22 36-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "354dd8723945a9c2b31b2839c6c80ecaee4a8703",
+  "prompts": {},
+  "sessions": {
+    "s_62541c3b084dca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "89160841-cfe7-4677-9c9b-65494118021b",
+        "model": "unknown"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_a8df8914a2d6f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9ccaf03-84ee-4508-a2c1-90ac0fec69ff",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
