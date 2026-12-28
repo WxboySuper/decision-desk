@@ -363,3 +363,69 @@
   .primary-desk .primary-workspace { padding: 0 12px 16px; }
 }
 
+
+/* ---------- one theme per page: the views sit on the desk canvas, not the on-air field ----------
+   The broadcast boards paint a dark signal field on every primary view (#root rules, !important). The desk
+   views keep the desk canvas in both themes, so headings and cards follow the active theme. */
+#root .primary-desk .primary-workspace {
+  background: var(--sc-canvas) !important;
+  background-image: none !important;
+  color: var(--sc-text);
+  width: auto;
+  margin: 0;
+  font-family: var(--sc-font-ui);
+}
+.primary-desk .primary-delegates { display: flex; flex-direction: column; gap: 14px; }
+.primary-desk .primary-delegates > header { padding: 18px 0 4px; }
+.primary-desk .primary-delegates > header small { color: var(--sc-cyan-text); }
+.primary-desk .primary-delegates > header h1 { color: var(--sc-text); margin: 6px 0; font-family: var(--sc-font-display); }
+.primary-desk .primary-delegates > header p { color: var(--sc-text-secondary); margin: 0; }
+.primary-desk .primary-delegate-board {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 0 24px;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-line);
+  box-shadow: none;
+}
+#root .primary-desk .primary-delegate-heading {
+  background: var(--sc-surface-raised) !important;
+  color: var(--sc-text);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--sc-line);
+}
+.primary-desk .primary-delegate-heading span { color: var(--sc-cyan-text); }
+.primary-desk .primary-delegate-heading b { color: var(--sc-text); }
+.primary-desk .primary-delegate-heading b small { color: var(--sc-text-secondary); }
+.primary-desk .primary-delegate-board footer { color: var(--sc-text-secondary); }
+.primary-desk .primary-delegate-board footer b { color: var(--sc-text); }
+
+/* ---------- race list: full titles (two lines) and readable filter labels ---------- */
+.primary-desk .live-row-title { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+.primary-desk .live-row-title small { white-space: nowrap; }
+.primary-desk .live-sidebar-selects { grid-template-columns: 1.3fr 1fr; }
+.primary-desk .live-sidebar-selects select { font-size: 12px; min-width: 0; }
+.primary-desk .live-row .live-row-main { padding-top: 5px; padding-bottom: 5px; gap: 2px; }
+.primary-desk .live-row .live-row-title { line-height: 1.2; }
+.primary-desk .live-row .live-row-line { font-size: 11.5px; }
+.primary-desk .live-row .live-row-label { padding-top: 2px; padding-bottom: 2px; }
+.primary-desk .live-row .live-row-line { flex-wrap: nowrap; }
+.primary-desk .live-row .live-row-line > * { min-width: 0; }
+.primary-desk .live-row .live-row-line .badge { font-size: 9px; letter-spacing: 0; flex: 0 0 auto; }
+.primary-desk .live-row .live-row-main { padding-top: 4px; padding-bottom: 4px; gap: 1px; }
+.primary-desk .live-row .live-row-title { line-height: 1.15; }
+
+/* ---------- headings and calendar rows: left-aligned like the election desk's heading ---------- */
+.primary-desk .primary-workspace > .desk-workspace-heading { display: block; text-align: left; padding: 18px 0 12px; }
+.primary-desk .primary-workspace > .desk-workspace-heading h1 { margin: 6px 0; }
+.primary-desk .primary-calendar-list > section { padding: 16px 20px; }
+.primary-desk .live-sidebar-selects { grid-template-columns: 1fr 1fr; }
+.primary-desk .live-sidebar-selects select { font-size: 11.5px; padding: 5px 22px 5px 7px; }
+.primary-desk .live-sidebar-selects select { font-size: 11px; padding: 5px 18px 5px 6px; }
+.primary-desk .live-sidebar-selects { grid-template-columns: 1.3fr 1fr; }
+@media (max-width: 1100px) {
+  .primary-desk .live-sidebar-selects { grid-template-columns: 1.15fr 1fr; }
+  .primary-desk .live-sidebar-selects select { padding: 5px 16px 5px 5px; }
+}
+.primary-desk .live-sidebar-selects { grid-template-columns: 1.1fr 1fr; }
