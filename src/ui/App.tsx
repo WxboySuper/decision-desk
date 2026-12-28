@@ -97,10 +97,10 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
   const [selected, setSelected] = useState<string | null>(null);
   const [view, setView] = useState<View>(() => typeof window !== 'undefined' && window.innerWidth < 650 ? 'overview' : 'broadcast');
   const [analysisOpen, setAnalysisOpen] = useState(false);
-  // Lab prototype: race list docked beside the live board (solo lab build only).
+  // Race list docked beside the live board, in every mode (solo and multiplayer). Its rows show only revealed calls.
   const [sidebarSide, setSidebarSideState] = useState<SidebarSide>(() => readSidebarSide());
   const setSidebarSide = useCallback((side: SidebarSide) => { setSidebarSideState(side); saveSidebarSide(side); }, []);
-  const liveSidebar = !mp && sidebarSide !== 'off' ? sidebarSide : null;
+  const liveSidebar = sidebarSide !== 'off' ? sidebarSide : null;
   const [inspectedRace, setInspectedRace] = useState<string | null>(null);
   const [drawer, setDrawer] = useState<'race' | 'wire'>('race');
   const select = useCallback((id: string | null) => {
@@ -270,7 +270,7 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
         <TopBar game={game} onNew={onNew} hidden={clean} onTutorial={onTutorial ?? openHelp} />
         {mp && !clean && <TurnStatusBar />}
         {!clean && <TabBar label="Main navigation" start={<PillTabs label="Main views" value={topView} onChange={setView} tabs={mainTabs} />} end={<div className="studio-nav-tools">
-          {!mp && view === 'broadcast' && sidebarSide === 'off' && <KitButton variant="ghost" onClick={() => setSidebarSide('right')}>Race list</KitButton>}
+          {view === 'broadcast' && sidebarSide === 'off' && <KitButton variant="ghost" onClick={() => setSidebarSide('right')}>Race list</KitButton>}
           <KitButton variant="ghost" onClick={onTutorial ?? openHelp}>How to play</KitButton>
           <KitButton variant="ghost" onClick={() => { setDrawer('wire'); setAnalysisOpen(true); }}>Updates{game.alerts.some(a => a.major) && <span className="desk-update-dot" aria-hidden="true" />}</KitButton>
           <KitButton className="studio-present" onClick={present}>⛶ Full screen</KitButton>
