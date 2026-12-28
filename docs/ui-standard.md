@@ -1,0 +1,97 @@
+# Decision Desk interface standard
+
+This is the target look and layout for every mode. It was set by the owner after the interface audit
+(`ui-audit/REPORT.md` in the review folder). Work is split into seven PRs; this file says which screens adopt what, and
+it is updated as each PR lands.
+
+## Decisions
+
+1. **Look.** The control room and setup card style: the `--sc-*` tokens in `src/ui/studio-command.css`. Dark navy
+   canvas, 16px rounded panels, Barlow Condensed headings, pill tabs.
+2. **Layout for every mode.** A top bar, pill tabs, a big map or graphic with a race list, call buttons in a bottom
+   dock, and **one race panel** that opens on demand over the board.
+3. **The race panel shows everything in every mode**: candidates, the desk model and pre-election model results,
+   polls (including additional polls), county returns, trends, vote types, history, labels and notes, and calls. It
+   has room for more sections later. A section hides only when it cannot apply to that race.
+4. **Nothing on a screen today is removed.** On-air broadcast graphics do not change. No new game features.
+5. **Light theme** comes last (PR 7). Components use `--sc-*` tokens only, so a light token set can be added without
+   touching them.
+
+## Order of work
+
+| PR | Scope | Screens that adopt the shared pieces |
+| --- | --- | --- |
+| 1 | Shared pieces (`src/ui/kit/`), this document, and the race panel registry | Election desk race analysis drawer (the panel). Other screens unchanged. |
+| 2 | Election desk | Top bar, pill tabs, call dock, race list |
+| 3 | Primaries | Same pieces as the election desk |
+| 4 | Control room and watch mode | Top bar, panels, race panel (watch mode uses the same panel) |
+| 5 | Multiplayer | Lobbies, rooms, turn status, shared report |
+| 6 | Setup, tutorial, summaries and saves | Setup cards, tutorial shell, night and turn reports, saves dialog |
+| 7 | Light theme | A light `--sc-*` set and the screens that stayed dark |
+
+## Shared pieces (`src/ui/kit/`)
+
+Import from the file named. The one stylesheet is `src/ui/kit/kit.css`; it uses only `--sc-*` tokens.
+
+| Piece | File | Props | Use for |
+| --- | --- | --- | --- |
+| App top bar | `components.tsx` `AppTopBar` | `label`, `start?`, `middle?`, `end?` (nodes) | Brand on the left, tabs or status in the middle, actions on the right |
+| Panel | `components.tsx` `Panel` | `title?`, `actions?`, `children`, `className?` | Any card with a heading |
+| Pill tabs | `components.tsx` `PillTabs` | `label`, `tabs: {id, label, count?}[]`, `value`, `onChange(id)` | Mode and view tabs. Each tab is a `role="tab"` button |
+| Button | `components.tsx` `KitButton` | any button attribute, `variant?: 'default' \| 'primary' \| 'ghost' \| 'danger' \| 'call'` | All new buttons. `call` is the outlined call button |
+| Call dock | `components.tsx` `CallDock` | `label`, `children` | The bottom strip with the call buttons |
+| Race panel | `RacePanel.tsx` `RacePanel` | `ctx`, `resetKey` (race id), `sections`, `header?` | The one race panel. Render inside the drawer shell (`AnalysisDrawer`) |
+| Section shell | `RacePanel.tsx` `CollapsibleSection` | `label`, `hint`, `children` | A collapsible block (`details.race-section`) |
+
+Existing code is reused, not copied: `RaceDetail.tsx` (`CallPanel`, the section list), `LiveSidebar.tsx` (race list),
+and `AnalysisDrawer.tsx` (the drawer shell with focus trap).
+
+## The race panel and its section registry
+
+`RACE_ANALYSIS_SECTIONS` in `src/ui/RaceDetail.tsx` is the list. Each entry is:
+
+```ts
+type RacePanelSection<Ctx> = {
+  id: string;                          // unique; also the React key prefix
+  title: string | ((ctx: Ctx) => string);
+  hint?: string | ((ctx: Ctx) => string);
+  applies: (ctx: Ctx) => boolean;      // false = not rendered at all
+  collapsible?: boolean;               // default true: a <details> block. false renders the body directly
+  render: (ctx: Ctx) => ReactNode;
+};
+```
+
+`buildRaceCtx(game, c)` computes the values every section reads (the active call, the sorted returns, the leader,
+the model, the state swing, the prior margin, the rivals). Add a value there if several sections need it.
+
+### How to add a section
+
+1. If the section needs a new value, add it to `buildRaceCtx` in `src/ui/RaceDetail.tsx`.
+2. Write the body as a component that takes `{ ctx }` (see `TrendsSection`), or inline it in `render` if it is short.
+3. Add an entry to `RACE_ANALYSIS_SECTIONS` at the position where it should appear. Write `applies` so it is false only
+   when the section cannot apply (for example, `applies: ({ c }) => !!c.primary` for primary-only content).
+4. Add a case to `tests/race-panel-sections.test.tsx` for the kinds where it shows and where it hides.
+5. Add a changelog line under Unreleased if players will notice it.
+
+Do not add a second panel for a mode. A mode that needs different content adds a section and an `applies` rule.
+
+## Which sections show where (current)
+
+| Section | Shows when | Collapsible |
+| --- | --- | --- |
+| Labels & notes | always | no |
+| Candidates | always | no |
+| Vote counted, votes reported and lead | always | no |
+| Call this race | always (the call box hides itself in observer and spectator views) | no |
+| Delegates & what's out | primary races | yes |
+| Reporting areas or County returns | always | yes |
+| Trends & desk analysis (or Vote trends for veteran play) | always (the model block needs a closed race) | yes |
+| Vote types & latest drops | always | yes |
+| Polls & background | always | yes |
+| Other networks | not in observer view | yes |
+
+## Adoption status
+
+- PR 1: the pieces above exist. The race panel is used by the election desk drawer. Primary, observer and the tutorial
+  also render `RaceDetail`, so they run through the same registry. Checked: rendered markup is byte-identical to the
+  previous `RaceDetail` for House, Senate and President races. Not yet checked: the primary and tutorial views.
