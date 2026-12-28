@@ -240,7 +240,7 @@
 :root[data-theme] body .kit-select:focus-visible { outline: 2px solid var(--sc-cyan-text); outline-offset: 2px; }
 
 /* Saves dropdowns: the shared .savetools field padding would cut the arrow room and the longest option. */
-:root[data-theme] body .modal .savetools select.kit-select { padding-right: 34px; min-width: max-content; }
+:root[data-theme] body .modal .savetools select.kit-select { padding-right: 34px; min-width: 9.5rem; }
 
 /* Suggestion chips: a row of one-click choices beside a free-text field. */
 :root[data-theme] body .kit-chip {
@@ -264,4 +264,11 @@
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 8px;
+}
+
+/* The tutorial's call footer names the race and candidate. At 900 px it wraps rather than cutting the name off. */
+:root[data-theme] body #root .kit-theme .call-graphic-controls > div > span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

@@ -38,7 +38,7 @@
 }
 
 /* Disabled controls in the light set keep a readable grey (4.5:1), not a faded blue or dark (PR 6 contrast check). */
-:root[data-theme="light"] body .kit-theme :is(button, select, input):disabled {
+:root[data-theme="light"] body #root .kit-theme :is(button, select, input):disabled {
   opacity: 1;
   color: var(--sc-text-muted);
   background: var(--sc-surface-raised);
@@ -46,7 +46,12 @@
   border-color: var(--sc-line);
 }
 
-/* Map state labels on the broadcast-style maps read white on the state fills. Too-close states keep their own ink. */
-:root[data-theme="light"] body .kit-theme .geomap.geomap-broadcast .map-state-label:not(:where([data-desk-status="too-close"] *)) {
-  fill: #FFFFFF !important;
+
+/* Primary buttons in the light set use one solid blue with white text (6.7:1), not a gradient the contrast check
+   cannot read. The gradient stays in dark theme. */
+:root[data-theme="light"] body #root .kit-theme .btn.primary:not(:disabled) {
+  background: var(--sc-blue);
+  background-image: none;
+  border-color: var(--sc-blue);
+  color: var(--sc-ink-on-blue);
 }
