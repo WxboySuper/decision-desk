@@ -43,6 +43,17 @@
   color: var(--sc-text-muted);
   white-space: nowrap;
 }
+/* The DECISION DESK mark. Its artwork is set by desk-theme.css for .desk-top, which this desk no longer uses. */
+.election-desk .desk-star {
+  display: block;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  background-image: url('/broadcast/decision-desk-mark.svg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 .election-desk .desk-timeline { display: flex; align-items: center; gap: 14px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
 .election-desk .clock { padding-right: 14px; border-right: 1px solid var(--sc-line); white-space: nowrap; }
 .election-desk .clock b { display: block; font: 700 30px/1 var(--sc-font-display); color: var(--sc-text); }
@@ -362,7 +373,21 @@
   /* Two rows: brand and utilities on top, the clock and call controls on their own full-width row. */
   .election-desk .election-topbar .kit-topbar-middle { order: 3; flex: 1 1 100%; }
   .election-desk .election-topbar .desk-timeline { flex-wrap: nowrap; }
-  .election-desk .live-sidebar { flex-basis: 300px; width: 300px; }
+  /* Below 1100px the race list gets 330px, with the two selects side by side and every label in full. The
+     chrome is tighter so the list keeps its rows on a 640px-tall window. */
+  .election-desk .live-sidebar { flex-basis: 330px; width: 330px; }
+  .election-desk .election-topbar { padding: 6px 12px; gap: 6px 12px; }
+  .election-desk .kit-tabbar { padding: 6px 12px; }
+  .election-desk .kit-call-dock { padding: 8px 12px; min-height: 0; }
+  .election-desk .live-sidebar-head { padding: 8px 12px; }
+  .election-desk .live-sidebar-filters { padding: 8px 10px; gap: 6px; }
+  .election-desk .live-sidebar-chips { gap: 4px; }
+  .election-desk .live-sidebar .chip { padding: 3px 8px; font-size: 11px; }
+  .election-desk .live-sidebar-selects { gap: 6px; }
+  .election-desk .live-sidebar select,
+  .election-desk .live-sidebar input { min-height: 30px; padding: 4px 6px; font-size: 12px; }
+  .election-desk .live-sidebar select { padding-right: 20px; }
+  .election-desk .live-row-main { padding: 6px 10px 6px 12px; gap: 2px; }
   .election-desk .clock b { font-size: 26px; }
   .election-desk .desk-next { display: none; }
   .election-desk .desk-map-help { display: none; }
