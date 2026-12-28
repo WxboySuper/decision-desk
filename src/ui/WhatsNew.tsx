@@ -1,10 +1,12 @@
 import { useId, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AccessibleDialog } from './AccessibleDialog';
 import { WHATS_NEW } from './whats-new';
 
 export function WhatsNewDialog({ onClose }: { onClose: () => void }) {
   const titleId = useId();
-  return (
+  // Portalled: the opening link sits in the setup footer, whose tiny spaced-out text would be inherited.
+  const dialog = (
     <AccessibleDialog className="modal kit-theme" ariaLabelledBy={titleId} onClose={onClose} onClick={onClose}>
       <div className="modalcard" onClick={(e) => e.stopPropagation()}>
         <div className="mhead"><h2 id={titleId}>What&apos;s new</h2></div>
@@ -18,6 +20,8 @@ export function WhatsNewDialog({ onClose }: { onClose: () => void }) {
       </div>
     </AccessibleDialog>
   );
+  // Server rendering (tests) has no body to portal into.
+  return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body);
 }
 
 /** Footer entry on the start screen. */
