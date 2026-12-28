@@ -9,6 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Fixed: the What's new popup on the start screen no longer shows its notes in tiny spaced-out text (#194)
 - Fixed: in light theme the local music panel and its toast, the desktop update banner and panel, the desk build tag and the control room seconds are readable (the build tag and seconds were under 4.5:1). (#193)
 - Changed: the start screen, tutorial and How to play, the terms gate, saves, What's new, the shortcut sheet, the turn recap, the night report and the shared turn reports follow the light theme, with one summary card and one-click network suggestions. Save and lobby dropdowns are native-looking. Dark theme and the desks are unchanged. (#192)
 
