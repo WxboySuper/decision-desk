@@ -1,0 +1,21 @@
+tests/spectator-client.test.ts
+  s_8dadf7833eeb0e::t_70968cdce30d49 1-85
+tests/suites.json
+  s_8dadf7833eeb0e::t_0475da031e7e6f 108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "420d9257c737acf997f42e5891148bb3fbd9c971",
+  "prompts": {},
+  "sessions": {
+    "s_8dadf7833eeb0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d45a8361-c850-4b5b-a557-51c1b89230ca",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
