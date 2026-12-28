@@ -1,0 +1,112 @@
+/* Multiplayer screens in the Decision Desk standard look (docs/ui-standard.md, PR 5): the join screen, the room lobby
+   (crew, watch party, rival networks), the desk's turn strip and the shared turn report. Colours come from the --sc-*
+   token set only (src/ui/studio-command.css). Every multiplayer root carries .mp-standard, and the light set below
+   applies to it, so one theme runs top to bottom. The dark set is the root default. */
+
+/* ---------- light theme: multiplayer roots take the light token set (same values as the control room) ---------- */
+:root[data-theme="light"] .mp-standard {
+  --sc-canvas: #EEF2F6;
+  --sc-surface: #FFFFFF;
+  --sc-surface-raised: #F4F7FA;
+  --sc-glass: rgba(15, 23, 42, .04);
+  --sc-glass-strong: rgba(15, 23, 42, .08);
+  --sc-glass-border: rgba(15, 23, 42, .14);
+  --sc-line: #D5DDE7;
+  --sc-line-strong: #B7C3D2;
+  --sc-text: #0F172A;
+  --sc-text-secondary: #475569;
+  --sc-text-muted: #56657A;
+  --sc-blue: #1D4ED8;
+  --sc-red: #B91C1C;
+  --sc-violet: #6D28D9;
+  --sc-gold: #F59E0B;
+  --sc-cyan: #0891B2;
+  --sc-good: #047857;
+  --sc-warn: #92400E;
+  --sc-bad: #B91C1C;
+  --sc-blue-text: #1D4ED8;
+  --sc-red-text: #B91C1C;
+  --sc-violet-text: #6D28D9;
+  --sc-gold-text: #92400E;
+  --sc-cyan-text: #0E7490;
+  --sc-ink-on-blue: #FFFFFF;
+  --sc-ink-on-red: #FFFFFF;
+  --sc-ink-on-violet: #FFFFFF;
+  --sc-ink-on-gold: #0F172A;
+  --sc-ink-on-cyan: #0F172A;
+}
+/* The join screen and lobby root sets the dark colour scheme for native controls; the light theme needs light ones. */
+:root[data-theme="light"] body .mp-standard.setup {
+  color-scheme: light;
+}
+
+/* ---------- the turn strip on the desk: who has locked in, who we wait for, the timer ---------- */
+.turnstatus.mp-standard {
+  padding: 8px 14px 9px;
+  border-bottom: 1px solid var(--sc-line);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+}
+.turnstatus.mp-standard .tsrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.turnstatus.mp-standard .tsturn { color: var(--sc-gold-text); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+.turnstatus.mp-standard .tschips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.turnstatus.mp-standard .pchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 3px 11px 3px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--sc-line-strong);
+  background: var(--sc-glass);
+  color: var(--sc-text);
+}
+.turnstatus.mp-standard .pchip i {
+  font-style: normal;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  background: var(--sc-glass-strong);
+  color: var(--sc-text-secondary);
+}
+.turnstatus.mp-standard .pchip em { font-style: normal; font-weight: 500; font-size: 11px; color: var(--sc-text-muted); }
+.turnstatus.mp-standard .pchip.locked {
+  border-color: color-mix(in srgb, var(--sc-good) 55%, transparent);
+  background: color-mix(in srgb, var(--sc-good) 14%, transparent);
+}
+.turnstatus.mp-standard .pchip.locked i { background: var(--sc-good); color: var(--sc-surface); }
+.turnstatus.mp-standard .pchip.thinking i { background: var(--sc-warn); color: var(--sc-surface); }
+.turnstatus.mp-standard .pchip.offline {
+  border-color: color-mix(in srgb, var(--sc-bad) 55%, transparent);
+  background: color-mix(in srgb, var(--sc-bad) 12%, transparent);
+  color: var(--sc-text);
+}
+.turnstatus.mp-standard .pchip.offline i { background: var(--sc-bad); color: var(--sc-surface); }
+.turnstatus.mp-standard .tscount { font-variant-numeric: tabular-nums; color: var(--sc-text-muted); font-size: 13px; }
+.turnstatus.mp-standard .tstimer { color: var(--sc-gold-text); font-weight: 800; font-variant-numeric: tabular-nums; font-size: 15px; }
+.turnstatus.mp-standard .tsmsg { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
+.turnstatus.mp-standard .tsmsg span { color: var(--sc-text-secondary); }
+.turnstatus.mp-standard.ts-wait { box-shadow: inset 4px 0 0 var(--sc-gold); }
+.turnstatus.mp-standard.ts-ok { box-shadow: inset 4px 0 0 var(--sc-good); }
+.turnstatus.mp-standard.ts-ok .tsmsg b { color: var(--sc-good); }
+.turnstatus.mp-standard.ts-bad {
+  box-shadow: inset 4px 0 0 var(--sc-bad);
+  background: color-mix(in srgb, var(--sc-bad) 7%, var(--sc-surface));
+}
+.turnstatus.mp-standard.ts-bad .tsmsg b { color: var(--sc-bad); }
+.turnstatus.mp-standard.ts-done { box-shadow: inset 4px 0 0 var(--sc-text-muted); }
+
+/* The desk top bar's "Waiting for …" line during a multiplayer turn. Its legacy muted colour is a light-theme grey, too faint
+   on the dark set; the token follows the theme. Scoped to the desk timeline, where only a multiplayer turn shows a wait box. */
+.desk-standard .desk-timeline .waitbox small { color: var(--sc-text-muted); }
+
+/* Notices on the join screen and the room lobby ("No room with that code", "Reconnecting…"): error and muted text
+   take the --sc-* tokens, so they read in both themes. */
+:root[data-theme] body .mp-standard .bad,
+:root[data-theme] body .setup.mp-standard .setupcard > p.bad { color: var(--sc-bad); }
+:root[data-theme] body .mp-standard .muted,
+:root[data-theme] body .mp-standard .setupcard .muted { color: var(--sc-text-muted); }

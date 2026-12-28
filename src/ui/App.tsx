@@ -76,6 +76,7 @@ import './desk-standard.css';
 import './primary-desk.css';
 import './control-room-standard.css';
 import './observer-standard.css';
+import './mp/mp-standard.css';
 
 const soloPreview = import.meta.env.VITE_SOLO_PREVIEW === 'true';
 // Set only by an in-app update: the activity to reopen on this launch. Taken once, so a reload does not repeat it.
@@ -320,6 +321,7 @@ export function Desk({ game, onNew, mp = null, onLoadSave, onTutorial, announced
           <LazyBoundary label="Loading report…">
             <LazyReport
               game={game}
+              mp={!!mp}
               onClose={() => setReport(false)}
               onNew={() => {
                 setReport(false);
@@ -342,7 +344,7 @@ function MpRoot({ client, onLeave }: { client: MpClient; onLeave: () => void }) 
   useSyncExternalStore(client.subscribe, client.getVersion);
   if (client.state.phase === 'closed')
     return (
-      <div className="setup">
+      <div className="setup mp-standard">
         <div className="setupcard center">
           <h2>That room is gone</h2>
           <p className="muted">It may have expired or the code was wrong.</p>

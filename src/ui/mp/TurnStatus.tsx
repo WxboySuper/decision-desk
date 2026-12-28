@@ -63,7 +63,7 @@ export function TurnStatusBar() {
   let detail: string | null = null;
 
   if (mp.report) {
-    return <div className="turnstatus ts-wait" role="status" aria-live="polite"><div className="tsrow"><b className="tsturn">Turn {mp.report.turn} report</b><span>{mp.report.ready.length}/{players.length} ready</span></div><p className="tsmsg"><b>Next-turn clock paused.</b> Everyone is reviewing the same revealed calls. Choose Ready in the report; the next turn opens when all connected players are ready.</p></div>;
+    return <div className="turnstatus mp-standard ts-wait" role="status" aria-live="polite"><div className="tsrow"><b className="tsturn">Turn {mp.report.turn} report</b><span>{mp.report.ready.length}/{players.length} ready</span></div><p className="tsmsg"><b>Next-turn clock paused.</b> Everyone is reviewing the same revealed calls. Choose Ready in the report; the next turn opens when all connected players are ready.</p></div>;
   }
   if (fin) {
     tone = 'done';
@@ -97,7 +97,7 @@ export function TurnStatusBar() {
   }
 
   return (
-    <div className={'turnstatus ts-' + tone} role="status" aria-live="polite">
+    <div className={'turnstatus mp-standard ts-' + tone} role="status" aria-live="polite">
       <div className="tsrow">
         <b className="tsturn">Turn {mp.turn}</b>
         <div className="tschips">
