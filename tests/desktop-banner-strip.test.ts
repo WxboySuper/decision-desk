@@ -9,4 +9,6 @@ assert.match(css, /du-strip-open body\s*\{[^}]*padding-top:\s*var\(--du-strip\)/
 for (const root of ['.desk-standard', '.studio-app', '.primary-app', '.bcr-app', '.app']) {
   assert.ok(css.includes('.du-strip-open ' + root), root + ' shrinks by the strip height');
 }
+// The on-air corner notice lost to the later .du-banner rule and floated over the control room tabs.
+assert.match(css, /\.du-banner\.du-banner-on-air\s*\{[^}]*position:\s*static/, 'the on-air notice stays in its corner');
 console.log('desktop-banner-strip: ok');
