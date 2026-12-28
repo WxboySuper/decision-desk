@@ -9,6 +9,8 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
+- Changed: secondary text in the light theme is darker on the election and primary desks, so it meets 4.5:1 contrast. Dark theme is unchanged. (#186)
+- Changed: the primary desk uses the same standard look as the election night desk in light and dark themes: the top bar, pill tabs, party switch, toolbar, rounded race list and board, call dock, delegate, calendar, news and Calls & score views, and the turn recap. Every control, shortcut, label and call hint is still there. (#186)
 - Changed: the election night desk uses the shared standard look in light and dark themes: a top bar with the DECISION DESK mark, pill tabs for the main views and the race desk, rounded panels for the board, the race list, the race desk views and Calls & score, a call dock along the bottom, and a race panel that opens over the board. Every control, shortcut and race list option is still there. (#185)
 - Changed: the race analysis panel is built from one shared section list, so new sections can be added without rewriting it. Every section and figure is unchanged. (#184)
 - Fixed: a call made when the race was under 1% counted reads "<1% in" on the live board dock, not "0% in". (#182)
