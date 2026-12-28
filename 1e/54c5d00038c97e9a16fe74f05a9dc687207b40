@@ -1,0 +1,24 @@
+src/ui/control-room-standard.css
+  s_3dae3a49e14c42::t_5b8247cf2374fa 1-141
+  s_3dae3a49e14c42::t_c646e874e0b326 142-150
+src/ui/BroadcasterDesk.tsx
+  s_3dae3a49e14c42::t_79d01d54324b56 2031
+src/ui/App.tsx
+  s_3dae3a49e14c42::t_66ab9a4548575a 77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1e54c5d00038c97e9a16fe74f05a9dc687207b40",
+  "prompts": {},
+  "sessions": {
+    "s_3dae3a49e14c42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cffea4c-3793-437d-9551-fd7b17ca8ab6",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
