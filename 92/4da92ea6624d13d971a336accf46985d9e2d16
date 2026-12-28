@@ -1,0 +1,21 @@
+tests/suites.json
+  s_48329d2dda3cd5::t_456ecdb0e347ea 3
+tests/whats-new-dialog.test.ts
+  s_48329d2dda3cd5::t_77fdf77122dee4 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "924da92ea6624d13d971a336accf46985d9e2d16",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WeatherboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
