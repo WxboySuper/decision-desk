@@ -1,0 +1,24 @@
+src/ui/AnalysisDrawer.tsx
+  s_dcb0e2f976f60d::t_81402fecc89185 12
+  s_dcb0e2f976f60d::t_85521170f57679 4-5
+src/ui/kit/components.tsx
+  s_dcb0e2f976f60d::t_9e8f9ff1b26995 1,4-7,14-21,30,32-46,48-58,71,75
+src/ui/kit/kit.css
+  s_dcb0e2f976f60d::t_1360098d2eb1c9 14,31-50,77,80,93,96,113,116,120,128-129,133,136,140-141,143-150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a4fafa32cb83dbb19e3f9ab649639bdbc3ea5dd3",
+  "prompts": {},
+  "sessions": {
+    "s_dcb0e2f976f60d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "119b51ae-9804-4690-88b4-a43733c13488",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
