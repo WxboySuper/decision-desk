@@ -101,7 +101,7 @@
   text-align: center;
   cursor: pointer;
 }
-.election-desk .scorebox b { display: block; font: 700 28px/1 var(--sc-font-display); }
+.election-desk .scorebox b { display: block; font: 700 28px/1 var(--sc-font-display); color: var(--sc-text); }
 .election-desk .scorebox small { display: block; font-size: 9px; letter-spacing: 0.14em; color: var(--sc-text-muted); }
 
 /* Popovers from the Controls and Game buttons. */
@@ -383,10 +383,10 @@
   .election-desk .live-sidebar-filters { padding: 8px 10px; gap: 6px; }
   .election-desk .live-sidebar-chips { gap: 4px; }
   .election-desk .live-sidebar .chip { padding: 3px 8px; font-size: 11px; }
-  .election-desk .live-sidebar-selects { gap: 6px; }
+  .election-desk .live-sidebar-selects { gap: 6px; grid-template-columns: 1.12fr 1fr; }
   .election-desk .live-sidebar select,
   .election-desk .live-sidebar input { min-height: 30px; padding: 4px 6px; font-size: 12px; }
-  .election-desk .live-sidebar select { padding-right: 20px; }
+  .election-desk .live-sidebar select { padding-right: 14px; font-size: 11px; }
   .election-desk .live-row-main { padding: 6px 10px 6px 12px; gap: 2px; }
   .election-desk .clock b { font-size: 26px; }
   .election-desk .desk-next { display: none; }
