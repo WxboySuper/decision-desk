@@ -15,8 +15,10 @@
   bottom: 10px;
   align-items: flex-start;
 }
-.du-banner-on-air {
+.du-banner.du-banner-on-air {
   position: static;
+  transform: none;
+  flex-wrap: wrap;
   max-width: min(420px, calc(100vw - 28px));
 }
 .du-toggle {
@@ -122,6 +124,31 @@
 }
 .du-banner b {
   color: var(--accent);
+}
+/* Outside a broadcast the banner is a full-width strip above the app, so it covers no buttons. */
+.du-strip-open .du-banner {
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: none;
+  max-width: none;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-radius: 0 !important;
+  border-width: 0 0 1px !important;
+  box-shadow: none !important;
+}
+.du-strip-open body {
+  padding-top: var(--du-strip);
+}
+/* Full-height screens give up the strip's height so their bottom bars stay on screen. */
+.du-strip-open .desk-standard,
+.du-strip-open .studio-app,
+.du-strip-open .primary-app,
+.du-strip-open .bcr-app,
+.du-strip-open .app {
+  height: calc(100dvh - var(--du-strip)) !important;
+  min-height: calc(600px - var(--du-strip)) !important;
 }
 /* In a game the floating button would sit on call buttons and race lists. It comes back when there is an update. */
 body:has(.desk-top) .du-toggle:not(.du-has-update):not([aria-expanded='true']) {
