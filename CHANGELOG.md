@@ -9,7 +9,7 @@ Sections: **Added**, **Changed**, **Fixed**, **Sim** (anything that changes what
 
 ## Unreleased
 
-- Changed: the race analysis panel is built from one shared section list, so new sections can be added without rewriting it. Every section and figure is unchanged. (#PR)
+- Changed: the race analysis panel is built from one shared section list, so new sections can be added without rewriting it. Every section and figure is unchanged. (#184)
 - Fixed: a call made when the race was under 1% counted reads "<1% in" on the live board dock, not "0% in". (#182)
 
 - Fixed: the county results card's 2024 margin now matches its 2024 shares and swing. (#183)
