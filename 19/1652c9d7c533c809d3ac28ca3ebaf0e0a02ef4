@@ -1,0 +1,21 @@
+src/ui/control-room-standard.css
+  s_3dae3a49e14c42::t_2bfc77d5fdcbd8 151-154
+src/ui/observer-standard.css
+  s_3dae3a49e14c42::t_6be881630e9adf 120-125,127-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "191652c9d7c533c809d3ac28ca3ebaf0e0a02ef4",
+  "prompts": {},
+  "sessions": {
+    "s_3dae3a49e14c42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cffea4c-3793-437d-9551-fd7b17ca8ab6",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
