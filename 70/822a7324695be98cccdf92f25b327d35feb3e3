@@ -1,0 +1,26 @@
+src/ui/observer-standard.css
+  s_3dae3a49e14c42::t_1b16d044ea8819 2-5,7,47-49,51
+  s_3dae3a49e14c42::t_7217d468ff3874 50
+  s_3dae3a49e14c42::t_df19cd8251ec5e 1,6,8-46,52
+  s_3dae3a49e14c42::t_2af945265dc60e 53-109
+docs/ui-standard.md
+  s_3dae3a49e14c42::t_898d2ba0f2b26a 95-103
+src/ui/App.tsx
+  s_3dae3a49e14c42::t_d6daf08d81a905 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "70822a7324695be98cccdf92f25b327d35feb3e3",
+  "prompts": {},
+  "sessions": {
+    "s_3dae3a49e14c42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cffea4c-3793-437d-9551-fd7b17ca8ab6",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
