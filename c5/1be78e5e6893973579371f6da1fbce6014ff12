@@ -1,0 +1,41 @@
+CHANGELOG.md
+  s_48329d2dda3cd5::t_5a7f48336a74af 13-14
+src/ui/App.tsx
+  s_efd9346555a8d9::t_fa333a06cd5add 100,103,273
+src/ui/PrimaryControls.tsx
+  s_efd9346555a8d9::t_6dc7e99a84fdac 16
+src/ui/PrimaryDesk.tsx
+  s_efd9346555a8d9::t_8fbb25d91ecec5 98,236-237
+src/ui/bcr-prep-view.css
+  s_efd9346555a8d9::t_8dc6218065ce38 10-14
+tests/control-room-disabled-fields.test.ts
+  s_48329d2dda3cd5::t_441e0d87f8e8eb 1-17
+tests/mp-race-list.test.tsx
+  s_48329d2dda3cd5::t_897ec618e82d7c 1-68
+tests/suites.json
+  s_efd9346555a8d9::t_91d951893d677f 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c51be78e5e6893973579371f6da1fbce6014ff12",
+  "prompts": {},
+  "sessions": {
+    "s_48329d2dda3cd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ed402dd-2ac3-4a9d-bbc1-aa2f65d957d1",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_efd9346555a8d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d0d7fec-5258-452f-8e02-243d42f41d9f",
+        "model": "unknown"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
