@@ -1,0 +1,30 @@
+src/ui/desk-standard.css
+  s_5ff03f78dc00a1::t_ebc5db06200953 500
+  s_c00a42e5217e6c::t_2b2089f5d54cf7 1-4,7,16,19,30-31,39,47,57-64,74-80,91-93,104-105,108,126-136,139-144,147-151,154-156,164,175-184,193-196,207-220,229-230,233-234,237-245,248-249,262,274-276,285-288,297-304,311,321-325,333-335,341,349-350,357-369,374-375,378-393,395-396,399-405,409,419,424-426,429-430,438-439,446-450,452-453,456-458,465-471,477,482,488-495,497-499,530,534
+src/ui/App.tsx
+  s_5ff03f78dc00a1::t_c281488bb89704 73-76,266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b41f139a305eeb402a69a066307bdc5bf6a82ced",
+  "prompts": {},
+  "sessions": {
+    "s_5ff03f78dc00a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a35780b-30f0-4e5d-bb4e-b8559d6e84a0",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    },
+    "s_c00a42e5217e6c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aadba177-ff8d-462a-951b-acf2b57c6c37",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
