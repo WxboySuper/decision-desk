@@ -1,0 +1,20 @@
+src/ui/primary-desk.css
+  s_5ff03f78dc00a1::t_8cfdb49f580be2 392-393
+  s_5ff03f78dc00a1::t_ddc759dbe1f69c 366-391,394-431
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b58e029de0119019475dc5099b020b92c5dd21b",
+  "prompts": {},
+  "sessions": {
+    "s_5ff03f78dc00a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a35780b-30f0-4e5d-bb4e-b8559d6e84a0",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "WxboySuper <60972009+WxboySuper@users.noreply.github.com>"
+    }
+  }
+}
